@@ -734,21 +734,30 @@ export class PostDatePicker {
     this.gridObserver.observe(body, { childList: true, subtree: false });
   }
 
-  private enhanceAccessibility(focusOnDate: boolean = true) {
-    let body = this.dpContainer.querySelector('.air-datepicker-body--cells');
+  /**
+   * Get the cells container of the current view (days, months or years)
+   */
+  private getGridBody(): Element | null {
+    if (!this.dpContainer) return null;
 
     if (this.currentViewType === 'months') {
-      body = this.dpContainer.querySelector('.air-datepicker-body--cells.-months-');
-    } else if (this.currentViewType === 'years') {
-      body = this.dpContainer.querySelector('.air-datepicker-body--cells.-years-');
+      return this.dpContainer.querySelector('.air-datepicker-body--cells.-months-');
     }
+    if (this.currentViewType === 'years') {
+      return this.dpContainer.querySelector('.air-datepicker-body--cells.-years-');
+    }
+    return this.dpContainer.querySelector('.air-datepicker-body--cells');
+  }
+
+  private enhanceAccessibility(focusOnDate: boolean = true) {
+    const body = this.getGridBody();
     if (!body) return;
 
     body.setAttribute('role', 'grid');
     this.wrapCellsInRows(body);
 
+    this.updateCellsSelectedState();
     this.getCells().forEach(c => {
-      c.setAttribute('aria-selected', c.classList.contains('-selected-') ? 'true' : 'false');
       if (c.classList.contains('-current-')) {
         c.setAttribute('aria-current', 'date');
       }
@@ -932,10 +941,12 @@ export class PostDatePicker {
 
       this.inputMask.value = this.formatDatesForMask(dates);
 
-      this.dpInstance?.clear({ silent: true });
-      this.dpInstance?.selectDate(this.range ? dates : dates[0], { silent: true });
-      this.dpInstance?.setViewDate(dates[0]);
-      this.updateCellsSelectedState();
+      if (this.dpInstance) {
+        this.dpInstance.clear({ silent: true });
+        this.dpInstance.selectDate(this.range ? dates : dates[0], { silent: true });
+        this.setViewDateWithoutFocus(dates[0]);
+        this.updateCellsSelectedState();
+      }
     } finally {
       // Remember the new value without emitting input/change events (like a native input),
       // so the next user change is compared against it
@@ -1015,7 +1026,6 @@ export class PostDatePicker {
         onSelect: ({ date }) => {
           // Handle deselection (clicking the same date again)
           if (!date || (Array.isArray(date) && date.length === 0)) {
-            if (this._isInternalUpdate) return;
             this.inputMask.value = '';
             this.emitInputEvents();
             return;
@@ -1029,8 +1039,7 @@ export class PostDatePicker {
             return;
           }
 
-          // If this selection was triggered by the value setter, don't re-emit
-          if (this._isInternalUpdate) return;
+          // Values set from code never reach this point: they are selected with `silent: true`
 
           const dates = Array.isArray(date) ? date : [date];
           const isPartialRange = this.range && dates.length === 1;
@@ -1116,8 +1125,26 @@ export class PostDatePicker {
       // `silent: true` keeps AirDatepicker from calling onSelect, which would move focus to the
       // toggle button. Because onSelect is skipped, the cells' aria-selected is updated here.
       this.dpInstance.selectDate(this.range ? dates : dates[0], { silent: true });
-      this.dpInstance.setViewDate(dates[0]);
+      this.setViewDateWithoutFocus(dates[0]);
       this.updateCellsSelectedState();
+    }
+  }
+
+  /**
+   * Show the month of a date that was set from code, without moving focus into the calendar.
+   * AirDatepicker redraws the grid synchronously, and only when the visible month/year/decade changes.
+   * gridObserver reacts to that redraw by focusing a cell, so it is told to skip focus for this redraw.
+   */
+  private setViewDateWithoutFocus(date: Date) {
+    const body = this.getGridBody();
+    const firstChildBefore = body?.firstElementChild;
+
+    this.dpInstance.setViewDate(date);
+
+    // Only set the flag if the grid really redrew and gridObserver is there to see it (not on first load),
+    // otherwise the flag would stay set and skip the focus on the user's next navigation
+    if (this.gridObserver && body && body.firstElementChild !== firstChildBefore) {
+      this.skipFocusOnNextRender = true;
     }
   }
 
