@@ -117,25 +117,19 @@ jobs:
 
           echo "status=$STATUS" >> $GITHUB_OUTPUT
 
+      # Uses the shared validation of netlify-config.mjs (also used by deploy-documentation and release-documentation).
       - name: Get and validate netlify config
         if: steps.status.outputs.status == 'changed'
-        run: |
-          node -e "
-            const { siteId, siteUrl } = JSON.parse(require('fs').readFileSync('apps/documentation/netlify.config.json', 'utf8'));
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        with:
+          script: |
+            const fs = require('fs');
+            const { parseNetlifyConfig } = await import(`${process.env.GITHUB_WORKSPACE}/.github/workflows/scripts/netlify-config.mjs`);
 
-            if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\$/.test(siteId || '')) {
-              console.error('Error: Invalid site ID format.');
-              process.exit(1);
-            }
+            const { siteId, siteUrl } = parseNetlifyConfig(fs.readFileSync('apps/documentation/netlify.config.json', 'utf8'));
 
-            if (!/^[a-zA-Z0-9.-]+\.netlify\.app\$/.test(siteUrl || '')) {
-              console.error('Error: Invalid site URL format.');
-              process.exit(1);
-            }
-
-            console.log('SITE_ID=' + siteId);
-            console.log('SITE_URL=' + siteUrl);
-          " >> $GITHUB_ENV
+            core.exportVariable('SITE_ID', siteId);
+            core.exportVariable('SITE_URL', siteUrl);
 
       - name: Setup netlify-cli
         if: steps.status.outputs.status == 'changed'
