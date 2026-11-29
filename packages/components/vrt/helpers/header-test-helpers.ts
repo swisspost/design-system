@@ -1,4 +1,4 @@
-import { Page } from '@playwright/test';
+import { expect, Locator, Page } from '@playwright/test';
 
 export const WAIT_TIMES = {
   component: 1200,
@@ -70,15 +70,33 @@ export async function openBurgerMenu(page: Page): Promise<void> {
   await page.waitForTimeout(WAIT_TIMES.animation);
 }
 
+/**
+ * Moves the focus to the given element with the keyboard so that it matches `:focus-visible`.
+ * A programmatic `.focus()` after a pointer interaction (e.g. clicking a trigger) does not show the focus ring.
+ */
+async function focusWithKeyboard(page: Page, target: Locator): Promise<void> {
+  await target.focus();
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Tab');
+  await expect(target).toBeFocused();
+  await page.waitForTimeout(WAIT_TIMES.interaction);
+}
+
 export async function scrollMainNavToEnd(page: Page): Promise<void> {
   const nav = page.locator('post-mainnavigation').first();
-  await nav.evaluate(el => {
-    const scroller = el.shadowRoot?.querySelector('nav');
-    if (scroller) {
-      scroller.scrollLeft = scroller.scrollWidth;
-      scroller.dispatchEvent(new Event('scrollend'));
-    }
+  const hasOverflow = await nav.evaluate(el => {
+    const scroller = el.shadowRoot?.querySelector<HTMLElement>('nav');
+    if (!scroller || scroller.scrollWidth <= scroller.clientWidth) return false;
+
+    scroller.scrollLeft = scroller.scrollWidth;
+    scroller.dispatchEvent(new Event('scrollend'));
+    return true;
   });
+
+  if (!hasOverflow) {
+    throw new Error('The main navigation does not overflow, so there is nothing to scroll.');
+  }
+
   await page.waitForTimeout(WAIT_TIMES.interaction);
 }
 
@@ -92,28 +110,39 @@ export async function hoverMegadropdownTitleLink(page: Page, dropdownId: string)
 
 export async function focusMegadropdownLink(page: Page, dropdownId: string): Promise<void> {
   const link = page.locator(`post-megadropdown#${dropdownId} .post-megadropdown-list a`).first();
-  await link.focus();
-  await page.waitForTimeout(WAIT_TIMES.interaction);
+  await focusWithKeyboard(page, link);
 }
 
 export async function scrollMegadropdownInner(page: Page, dropdownId: string): Promise<void> {
   const megadropdown = page.locator(`post-megadropdown#${dropdownId}`);
-  await megadropdown.evaluate(el => {
-    const panel = el.shadowRoot?.querySelector('.megadropdown') as HTMLElement | null;
-    if (panel) {
-      panel.scrollTop = panel.scrollHeight;
-    }
+  const hasOverflow = await megadropdown.evaluate(el => {
+    const panel = el.shadowRoot?.querySelector<HTMLElement>('.megadropdown');
+    if (!panel || panel.scrollHeight <= panel.clientHeight) return false;
+
+    panel.scrollTop = panel.scrollHeight;
+    return true;
   });
+
+  if (!hasOverflow) {
+    throw new Error(
+      `The megadropdown "${dropdownId}" does not overflow, so there is nothing to scroll.`,
+    );
+  }
+
   await page.waitForTimeout(WAIT_TIMES.interaction);
 }
 
+/**
+ * The language menu items render their button (or link) in the light DOM.
+ * The list variant is only used inside the burger menu, so the burger menu must be open.
+ */
 export async function focusLanguageListItem(page: Page): Promise<void> {
-  const item = page.locator('post-language-menu-item').first();
-  await item.evaluate(el => {
-    const focusable = (el.shadowRoot?.querySelector('a, button') as HTMLElement | null) ?? el;
-    focusable.focus();
-  });
-  await page.waitForTimeout(WAIT_TIMES.interaction);
+  const item = page
+    .locator('post-language-menu[variant="list"] post-language-menu-item:not([active="true"])')
+    .first()
+    .locator('button, a')
+    .first();
+  await focusWithKeyboard(page, item);
 }
 
 export async function openSideNav(page: Page): Promise<void> {

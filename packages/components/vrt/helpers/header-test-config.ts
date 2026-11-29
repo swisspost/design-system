@@ -95,7 +95,9 @@ export const STATE_HANDLERS = {
     await scrollMegadropdownInner(page, 'letters');
   },
 
+  // The language menu only uses the list variant inside the burger menu
   'language-list-focus': async (page: Page) => {
+    await openBurgerMenu(page);
     await focusLanguageListItem(page);
   },
 
@@ -182,9 +184,14 @@ const REGRESSION_DESKTOP = [
   'megadropdown-link-focus',
 ] as const;
 
-const REGRESSION_BURGER = ['second-level-opened', 'megadropdown-inner-scrolled'] as const;
+const REGRESSION_TABLET = ['second-level-opened', 'language-list-focus'] as const;
 
-const LANGUAGE_LIST = ['language-list-focus'] as const;
+// The megadropdown content only overflows on mobile, on tablet it fits without scrolling
+const REGRESSION_MOBILE = [...REGRESSION_TABLET, 'megadropdown-inner-scrolled'] as const;
+
+const DESKTOP_ONLINE_SERVICE = ['megadropdown-open', 'user-menu-open'] as const;
+
+const BURGER_ONLINE_SERVICE = ['first-level-opened', 'user-menu-open'] as const;
 
 const SIDE_NAV = ['side-nav-open'] as const;
 
@@ -215,8 +222,8 @@ export const TEST_MATRIX: Record<string, VariantConfig> = {
   'application-compact': stateComposeHelper(SCROLLED_ONLY, LANGUAGE_AND_SCROLL),
   'application-condensed': stateComposeHelper(SCROLLED_ONLY, LANGUAGE_AND_SCROLL),
   'portal-overflow': stateComposeHelper(OVERFLOW_DESKTOP, [], []),
-  'portal-regression': stateComposeHelper(REGRESSION_DESKTOP, REGRESSION_BURGER),
-  'onepager-list': stateComposeHelper(LANGUAGE_LIST),
+  'portal-regression': stateComposeHelper(REGRESSION_DESKTOP, REGRESSION_TABLET, REGRESSION_MOBILE),
+  'online-service': stateComposeHelper(DESKTOP_ONLINE_SERVICE, BURGER_ONLINE_SERVICE),
   'application-sidenav': stateComposeHelper([], SIDE_NAV),
   'slots-minimal': stateComposeHelper([]),
 };

@@ -365,19 +365,22 @@ const COMPONENTS = {
     </button>
   </post-side-navigation-trigger>`,
 
-  languageMenuList: `<!-- Language menu (list variant) -->
-  <post-language-menu
-    variant="list"
-    text-change-language="Change the language"
-    text-current-language="The currently selected language is English."
-    name="language-menu-list-example"
-    slot="language-menu"
-  >
-    <post-language-menu-item code="de" name="German">de</post-language-menu-item>
-    <post-language-menu-item code="fr" name="French">fr</post-language-menu-item>
-    <post-language-menu-item code="it" name="Italian">it</post-language-menu-item>
-    <post-language-menu-item active="true" code="en" name="English">en</post-language-menu-item>
-  </post-language-menu>`,
+  // Two local actions, as in the "Online Service" story
+  localNavOnlineService: `<!-- Local navigation (Online Service) -->
+  <ul slot="local-nav">
+    <li>
+      <a href="#">
+        <span>Local action</span>
+        <post-icon aria-hidden="true" name="component"></post-icon>
+      </a>
+    </li>
+    <li>
+      <a href="#">
+        <span>Local action</span>
+        <post-icon aria-hidden="true" name="component"></post-icon>
+      </a>
+    </li>
+  </ul>`,
 
   // Main navigation with many top-level items to force the overflow scroll-button UI
   mainNavigationOverflow: `<!-- Main navigation (overflowing) -->
@@ -609,17 +612,27 @@ const VARIANTS = {
   // Megadropdown with an active item, a long unbreakable link and inner scroll
   'portal-regression': portalVariant('globalLogin', 'mainNavigationRich'),
 
-  // Language menu rendered as a list instead of a dropdown
-  'onepager-list': {
-    components: ['logo', 'languageMenuList', 'title'],
+  // Online service: audience, user menu and local actions next to the title, no global navigations
+  'online-service': {
+    components: [
+      'logo',
+      'audience',
+      'languageMenu',
+      'globalUserMenu',
+      'title',
+      'localNavOnlineService',
+      'mainNavigation',
+    ],
     replacements: {
-      '{{TITLE_TEXT}}': '[One Pager Title]',
+      '{{AUDIENCE_CURRENT}}': ' aria-current="location"',
+      '{{TITLE_TEXT}}': '[Online Service]',
     },
   },
 
   // Application header using the side-nav slot (the only slot not otherwise covered)
   'application-sidenav': {
     components: ['logo', 'sideNavTrigger', 'title', 'localNavApplication'],
+    stylesheet: 'post-compact.css',
     replacements: {
       '{{TITLE_TEXT}}': '[Application Title]',
       '{{SIBLING_CONTENT}}': SIDE_NAV_PANEL,
