@@ -27,7 +27,11 @@ import meta, * as ProgressbarStories from './progressbar.stories';
 
 <ComponentsPackageInstall component="<post-progressbar>" />
 
-<StylesPackageImport components={['progressbar']} required={{ 'signal-icons': true }} />
+<StylesPackageImport
+  components={['progressbar']}
+  required={{ 'signal-icons': true }}
+  componentsCss
+/>
 
 ## States
 
