@@ -1,7 +1,6 @@
 import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
 import meta, * as languageMenuStories from './language-menu.stories';
 import * as languageMenuItemStories from '../language-menu-item/language-menu-item.stories';
-import { PostBanner } from '@swisspost/design-system-components-react';
 import StoryTags from '@/shared/story-tags';
 import ComponentsPackageInstall from '@/shared/components-package-install.mdx';
 import StylesPackageImport from '@/shared/styles-package-import';
@@ -11,7 +10,7 @@ import StylesPackageImport from '@/shared/styles-package-import';
 <div className="docs-title">
   # Language Menu
 
-<link-design of={JSON.stringify(languageMenuStories)}></link-design>
+<story-links of={JSON.stringify(languageMenuStories)}></story-links>
 
 </div>
 
@@ -25,14 +24,12 @@ It is designed to be used within the `post-header` component.
 
 <Controls of={languageMenuStories.Default} />
 
-<PostBanner>
-  <p>
+<div className="inline-notification inline-notification-info mt-16">
     <b>Accessibility Note:</b> For each language in the selection menu, the accessible name is
     generated using the `name` property. It is essential that this property is set with the full,
     readable name of the language (e.g., English) to serve as an accurate and clear accessible name
     for assistive technologies.
-  </p>
-</PostBanner>
+</div>
 
 <ComponentsPackageInstall component="<post-language-menu>" />
 
@@ -50,3 +47,29 @@ The `post-language-menu` consists of a list of `post-language-menu-item` compone
 The language menu items can be used as links, which will navigate to a different page upon selection.
 
 <Canvas sourceState="shown" of={languageMenuStories.Links} />
+
+### Routing with Client-Side Frameworks
+
+To enable client-side routing (e.g. Next.js, Angular Router), slot your own anchor instead of using the `url` property. The component detects the slotted `<a>` and stops rendering its own, leaving your link's click handling untouched.
+
+<div className="inline-notification inline-notification-info mb-16">
+    Slot the `<a>` directly inside `<post-language-menu-item>`. The `url` property is ignored once
+    an anchor is slotted, and the component no longer renders its own link or button.
+</div>
+
+<div className="inline-notification inline-notification-warning">
+  <b>Accessibility Note:</b> When using client-side routing, the accessibility attributes are no
+  longer applied by the component and need to be added manually to the slotted `<a>`:
+  <ul>
+    <li>
+      the full language name as accessible name, e.g. in a `<span class="visually-hidden">`
+    </li>
+    <li>`lang` and `hreflang` set to the language code</li>
+    <li>
+      `aria-current="page"` on the active language, kept up to date when the route changes
+    </li>
+    <li>`aria-description`, if a description is needed</li>
+  </ul>
+</div>
+
+<Canvas sourceState="shown" of={languageMenuItemStories.ClientSideRouting} />
