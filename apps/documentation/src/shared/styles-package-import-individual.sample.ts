@@ -24,7 +24,7 @@ export interface Props {
   componentsCss?: boolean;
 }
 
-export const COMPONENTS_STYLES_IMPORT = `// required by every web component to avoid a flash of unstyled content (FOUC)
+export const COMPONENTS_STYLES_IMPORT = `// required by every web component to avoid a flash of unstyled content
 @use '@swisspost/design-system-components/post-components.css';`;
 
 export function getComponentStyleImports(props: Props, tokens: string) {
