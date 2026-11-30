@@ -116,7 +116,7 @@ export class StoryLinksComponent extends LitElement {
     const figmaLink =
       designParameter?.type === 'figma' && designParameter?.url
         ? html`<a class="figma-link btn btn-secondary" href="${designParameter.url}">
-            <img src="/assets/images/technologies/logo-figma.svg" alt="Figma logo" />
+            <img src="/assets/images/technologies/logo-figma.svg" aria-hidden="true" />
             <span>
               Figma Design
               <span class="visually-hidden"> for ${componentName} component</span>
