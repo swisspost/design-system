@@ -9,7 +9,7 @@ The documentation consists of two apps:
 - The **shell** provides the navigation, the search and the toolbar, and shows the documentation pages in an iframe.
 - The **preview** is a Storybook that renders the pages.
 
-The code of the preview is in `preview/src`, next to the Storybook configuration (`main.ts`, `preview.ts`, `preview-head.html` and `preview-body.html`):
+The code of the preview is in `preview/src`, next to the Storybook configuration (`main.ts`, `preview.ts` and `preview-head.html`):
 
 | Folder        | Content                                                                                             |
 | ------------- | --------------------------------------------------------------------------------------------------- |
