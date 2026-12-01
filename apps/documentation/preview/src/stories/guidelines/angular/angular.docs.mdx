@@ -3,7 +3,7 @@ import * as AngularStories from './angular.stories';
 import SampleIconsConfig from './sample-icons-config.sample.json?raw';
 import SampleWcAngularManually from './sample-web-components-angular-manually.component.ts?raw';
 import { packages } from '@preview/authoring/data/packages.data';
-import '@preview/authoring/blocks/tile/tile.component';
+import '@preview/authoring/blocks/post-docs-tile/post-docs-tile';
 import './angular.styles.scss';
 
 <Meta of={AngularStories} />
@@ -23,10 +23,10 @@ Currently, we are providing some of our packages with those technologies:
     .filter(pkg => pkg.type === 'WebComponents')
     .map(pkg => (
       <li key={pkg.name}>
-        <ti-le title={pkg.name} href={pkg.links.docs.href} ariaLabel={pkg.links.docs.ariaLabel}>
+        <post-docs-tile title={pkg.name} href={pkg.links.docs.href} ariaLabel={pkg.links.docs.ariaLabel}>
           <img src={pkg.image.src} alt={pkg.image.alt} />
           <span>{pkg.version}</span>
-        </ti-le>
+        </post-docs-tile>
       </li>
     ))}
 </ul>

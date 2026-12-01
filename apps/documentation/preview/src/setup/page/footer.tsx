@@ -63,7 +63,7 @@ const TEAM_MEMBERS: TeamMember[] = [
 ];
 
 export default () => (
-  <footer className="docs-footer">
+  <footer className="post-docs-footer">
     <div className="container">
       <div className="py-40">
         <h2 className="text-center mt-0 mb-32">Design System Team Members</h2>

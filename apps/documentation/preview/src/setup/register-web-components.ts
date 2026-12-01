@@ -4,7 +4,7 @@ import { setStencilDocJson } from '@kurbar/storybook-addon-docs-stencil';
 import { StencilJsonDocs } from '@kurbar/storybook-addon-docs-stencil/dist/types';
 import postComponentsDocJson from '@swisspost/design-system-components/dist/docs.json';
 import internetHeaderDocJson from '@swisspost/internet-header/dist/docs.json';
-import '@preview/authoring/blocks/story-links/story-links.component';
+import '@preview/authoring/blocks/post-docs-story-links/post-docs-story-links';
 
 defineHeader();
 

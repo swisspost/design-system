@@ -17,8 +17,8 @@ export default (props: PropsWithChildren<DocsContainerProps>) => {
   const { children, context } = props;
   const container =
     context.channel.data.docsPrepared[0].parameters.layout === 'fullscreen'
-      ? 'container docs-container sb-container-extended'
-      : 'container docs-container';
+      ? 'container post-docs-container post-docs-container-extended'
+      : 'container post-docs-container';
   const pathToStoryFile = context?.storyIdToCSFFile?.values()?.next()?.value?.meta
     ?.parameters?.fileName;
   return (

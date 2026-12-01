@@ -19,7 +19,7 @@ export class MigrationV78Component extends LitElement {
 
     return html`
       <div class="container py-40">
-        <h2 id="migration-from-v7-to-v8" class="docs-autolink">
+        <h2 id="migration-from-v7-to-v8" class="post-docs-autolink">
           Migration from v7 to v8
           <a
             aria-hidden="true"

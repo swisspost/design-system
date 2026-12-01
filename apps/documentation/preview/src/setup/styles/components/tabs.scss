@@ -33,7 +33,7 @@ tokens.$default-map: utilities.$post-spacing;
     }
   }
 
-  &:where(.sb-tabs-lg, :has(post-tab-panel > .sbdocs)) {
+  &:where(.post-docs-tabs-lg, :has(post-tab-panel > .sbdocs)) {
     margin-top: tokens.get('utility-gap-32');
 
     &::part(post-tabs) {
@@ -51,7 +51,7 @@ tokens.$default-map: utilities.$post-spacing;
     }
   }
 
-  &:not(.sb-tabs-lg, :has(post-tab-panel > .sbdocs)) {
+  &:not(.post-docs-tabs-lg, :has(post-tab-panel > .sbdocs)) {
     > post-tab-item {
       font-size: 0.875rem;
     }

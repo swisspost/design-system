@@ -7,12 +7,7 @@
   color: post.$yellow;
 }
 
-.docs-beta {
-  background-color: post.$info;
-  font-size: 1rem;
-}
-
-.docs-header {
+.post-docs-header {
   background-image: url('/assets/images/griddy.svg');
   background-repeat: no-repeat;
   background-position: center left 150px;
@@ -28,12 +23,7 @@
   }
 }
 
-.docs-alert {
-  margin-top: -2rem;
-  margin-bottom: 3rem;
-}
-
-.docs-footer {
+.post-docs-footer {
   background-color: post.$white;
 
   ul.list-profile {

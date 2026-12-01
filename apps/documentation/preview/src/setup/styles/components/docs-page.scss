@@ -1,19 +1,19 @@
 // Building blocks for full-width documentation pages (see `preview/src/authoring/blocks/docs-page/`).
 
-// A page containing `.docs-band` elements spans the full docs width; each band provides its own `.container`.
-// `.sbdocs-wrapper` is needed to outrank the `.docs-container` padding defined later in `preview.scss`.
-#storybook-docs .sbdocs-wrapper .docs-container:has(.docs-band) {
+// A page containing `.post-docs-band` elements spans the full docs width; each band provides its own `.container`.
+// `.sbdocs-wrapper` is needed to outrank the `.post-docs-container` padding defined later in `preview.scss`.
+#storybook-docs .sbdocs-wrapper .post-docs-container:has(.post-docs-band) {
   margin: 0;
   padding: 0;
   max-width: none;
 }
 
 // The band padding defines the vertical spacing, so the last element must not add any.
-.docs-band > .container > :last-child {
+.post-docs-band > .container > :last-child {
   margin-block-end: 0;
 }
 
-.docs-hero {
+.post-docs-hero {
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -40,7 +40,7 @@
   }
 }
 
-.docs-hero-image {
+.post-docs-hero-image {
   position: absolute;
   inset: 0;
   z-index: -1;

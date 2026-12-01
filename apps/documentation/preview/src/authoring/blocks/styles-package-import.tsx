@@ -19,7 +19,7 @@ export default function PackageTag(props: Props) {
 
   return (
     <>
-      <h2 id="style-imports" className="docs-autolink">
+      <h2 id="style-imports" className="post-docs-autolink">
         Style Imports
         <a aria-hidden="true" tabIndex={-1} href="#style-imports">
           <PostIcon name="link"></PostIcon>

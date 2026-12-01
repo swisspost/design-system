@@ -134,7 +134,7 @@ export class MigrationV910Component extends LitElement {
     if (!this.currentVersion || this.currentVersion > 9) return nothing;
     return html`
       <div class="container py-40">
-      <h2 id="migration-from-v9-to-v10" class="docs-autolink">
+      <h2 id="migration-from-v9-to-v10" class="post-docs-autolink">
         Migration from v9 to v10
         <a
           aria-hidden="true"

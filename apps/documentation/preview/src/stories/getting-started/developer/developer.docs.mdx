@@ -1,18 +1,18 @@
 import { Meta } from '@storybook/addon-docs/blocks';
 import * as DeveloperStories from './developer.stories';
 import { packages } from '@preview/authoring/data/packages.data';
-import '@preview/authoring/blocks/tile/tile.component';
+import '@preview/authoring/blocks/post-docs-tile/post-docs-tile';
 import './list-component';
 
 export const renderPackageTile = pkg => (
-  <ti-le
+  <post-docs-tile
     title={pkg.name}
     href={pkg.links.docs.href}
     ariaLabel={pkg.links.docs.ariaLabel}
   >
     <img src={pkg.image.src} alt={pkg.image.alt} />
     <span>{pkg.version}</span>
-  </ti-le>
+  </post-docs-tile>
 );
 
 <Meta of={DeveloperStories} />

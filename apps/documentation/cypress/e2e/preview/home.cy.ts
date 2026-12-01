@@ -4,6 +4,6 @@ describe('home', () => {
   });
 
   it.skip('should show the home page', () => {
-    cy.get('.docs-header h1').should('have.text', 'Swiss PostDesign System');
+    cy.get('.post-docs-header h1').should('have.text', 'Swiss PostDesign System');
   });
 });

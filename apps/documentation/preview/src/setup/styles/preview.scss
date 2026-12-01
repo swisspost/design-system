@@ -65,7 +65,7 @@ tokens.$default-map: utilities.$post-spacing;
 
   .sbdocs-content .container {
     // Support for autolink-headings
-    .docs-title :is(h1, h2, h3, h4, h5, h6),
+    .post-docs-title :is(h1, h2, h3, h4, h5, h6),
     post-tab-panel > :is(h1, h2, h3, h4, h5, h6),
     > :is(h1, h2, h3, h4, h5, h6) {
       > a {
@@ -95,8 +95,8 @@ tokens.$default-map: utilities.$post-spacing;
   }
 
   // Style buttons related to the current page next to the tile
-  .docs-title,
-  .docs-title > .buttons-container {
+  .post-docs-title,
+  .post-docs-title > .buttons-container {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -104,17 +104,17 @@ tokens.$default-map: utilities.$post-spacing;
   }
 
   // aligns figma and snapshot buttons to the title
-  .docs-title > story-links,
-  .docs-title > .buttons-container {
+  .post-docs-title > post-docs-story-links,
+  .post-docs-title > .buttons-container {
     margin-block-end: tokens.get('h1-margin-block-end', elements.$post-heading);
   }
 
   // ensures the focus ring is visible on anchor links
-  .docs-container ul li a > p {
+  .post-docs-container ul li a > p {
     display: inline;
   }
 
-  .docs-title {
+  .post-docs-title {
     margin-bottom: tokens.get('utility-gap-8');
 
     > :first-child {
@@ -151,7 +151,7 @@ tokens.$default-map: utilities.$post-spacing;
       max-width: none;
     }
 
-    .docs-container {
+    .post-docs-container {
       padding-top: 4rem;
     }
   }
@@ -356,7 +356,7 @@ tokens.$default-map: utilities.$post-spacing;
 }
 
 @include media.min(xl) {
-  .sb-container-extended {
+  .post-docs-container-extended {
     .sbdocs-preview {
       margin-inline: calc(-1 * ((100vw - var(--post-container-max-width)) / 2));
     }

@@ -2,10 +2,10 @@ import { css, LitElement, nothing, unsafeCSS } from 'lit';
 import { html, unsafeStatic } from 'lit/static-html.js';
 import { customElement, property } from 'lit/decorators.js';
 import { spread } from '@open-wc/lit-helpers';
-import Styles from './tile.component.scss?inline';
+import Styles from './post-docs-tile.scss?inline';
 
-@customElement('ti-le')
-export class TileComponent extends LitElement {
+@customElement('post-docs-tile')
+export class PostDocsTile extends LitElement {
   @property({ type: String }) title = '';
   @property({ type: String }) ariaLabel: string | null = null;
   @property({ type: String }) href: string | null = null;

@@ -54,8 +54,8 @@ function getDirectory(path: string): string {
 
 let instanceCount = 0;
 
-@customElement('story-links')
-export class StoryLinksComponent extends LitElement {
+@customElement('post-docs-story-links')
+export class PostDocsStoryLinks extends LitElement {
   @property({ type: Object }) of: StoriesModule | string = {};
 
   @state() private devMode = globalsHost.current.mode === 'dev';

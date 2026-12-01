@@ -1,7 +1,7 @@
 import { Markdown } from '@storybook/addon-docs/blocks';
 import { CodeOrSourceMdx } from '@preview/authoring/utils/codeOrSourceMdx';
 
-<post-tabs className='sb-tabs-lg'>
+<post-tabs className='post-docs-tabs-lg'>
   <post-tab-item name="instructions">Instructions</post-tab-item>
   <post-tab-panel for="instructions">
     {/* eslint-disable-next-line no-undef */}
@@ -11,7 +11,7 @@ import { CodeOrSourceMdx } from '@preview/authoring/utils/codeOrSourceMdx';
 <post-tab-item name="changelog">Changelog</post-tab-item>
 <post-tab-panel for="changelog">
 
-<Markdown className="sb-markdown-no-h1" options={{ overrides: { code: CodeOrSourceMdx } }}>
+<Markdown className="post-docs-markdown-no-h1" options={{ overrides: { code: CodeOrSourceMdx } }}>
 {/* eslint-disable-next-line no-undef */}
 {props.changelog}
 </Markdown>
