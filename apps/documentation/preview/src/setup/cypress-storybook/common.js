@@ -14,12 +14,15 @@ window.__storyId = null;
  * See https://gist.github.com/davidjrice/9d2af51100e41c6c4b4a
  */
 function sanitize(string) {
-  return string
-    .toLowerCase()
-    .replace(/[ ’–—―′¿'`~!@#$%^&*()_|+\-=?;:",.<>{}[\]\\/]/gi, '-')
-    .replace(/-+/g, '-')
-    .replace(/^-+/, '')
-    .replace(/-+$/, '');
+  return (
+    string
+      .toLowerCase()
+      .replace(/[ ’–—―′¿'`~!@#$%^&*()_|+\-=?;:",.<>{}[\]\\/]/gi, '-')
+      .replace(/-+/g, '-')
+      // Runs of dashes are collapsed first, so each end has at most one left.
+      .replace(/^-/, '')
+      .replace(/-$/, '')
+  );
 }
 
 function sanitizeSafe(string, part) {

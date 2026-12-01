@@ -169,7 +169,6 @@ tokens.$default-map: utilities.$post-spacing;
       display: flex;
       width: 100%;
       justify-content: space-between;
-      transition: all 0.3s ease;
       background: transparent;
 
       button {
@@ -272,7 +271,11 @@ tokens.$default-map: utilities.$post-spacing;
 
     @include media.min(md) {
       &::before {
-        transition: all 0.3s ease;
+        transition: transform 0.3s ease;
+
+        @media (prefers-reduced-motion: reduce) {
+          transition: none;
+        }
       }
 
       &--expanded::before {

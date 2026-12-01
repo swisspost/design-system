@@ -100,7 +100,8 @@ function toKey(args: Args): string {
     if (value === undefined) return '__undefined__';
     if (value && typeof value === 'object' && !Array.isArray(value)) {
       const entries = Object.entries(value as Record<string, unknown>);
-      return Object.fromEntries(entries.sort(([a], [b]) => a.localeCompare(b)));
+      entries.sort(([a], [b]) => a.localeCompare(b));
+      return Object.fromEntries(entries);
     }
     return value;
   });

@@ -89,11 +89,14 @@ export function normalizePath(path: string): string {
  * https://github.com/storybookjs/storybook/blob/v9.1.21/code/core/src/csf/index.ts).
  */
 function slugify(value: string): string {
-  return value
-    .trim()
-    .toLowerCase()
-    .replace(/[ ’–—―′¿'`~!@#$%^&*()_|+\-=?;:",.<>{}[\]\\/]/gi, '-')
-    .replace(/-+/g, '-')
-    .replace(/^-+/, '')
-    .replace(/-+$/, '');
+  return (
+    value
+      .trim()
+      .toLowerCase()
+      .replace(/[ ’–—―′¿'`~!@#$%^&*()_|+\-=?;:",.<>{}[\]\\/]/gi, '-')
+      .replace(/-+/g, '-')
+      // Runs of dashes are collapsed first, so each end has at most one left.
+      .replace(/^-/, '')
+      .replace(/-$/, '')
+  );
 }

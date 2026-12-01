@@ -62,14 +62,26 @@ const TEAM_MEMBERS: TeamMember[] = [
   },
 ];
 
+// Fisher–Yates gives every order the same chance, so every team member is
+// equally likely to be listed first. Sorting with a random comparator would
+// favour some positions, and its result depends on the browser's sort.
+function shuffle<T>(items: readonly T[]): T[] {
+  const shuffled = [...items];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
+
 export default () => (
   <footer className="post-docs-footer">
     <div className="container">
       <div className="py-40">
         <h2 className="text-center mt-0 mb-32">Design System Team Members</h2>
         <ul className="list-profile">
-          {TEAM_MEMBERS.sort(() => (Math.random() > 0.5 ? 1 : -1)).map((developer, index) => (
-            <li key={index}>
+          {shuffle(TEAM_MEMBERS).map(developer => (
+            <li key={developer.githubUsername}>
               <post-linkarea className="avatar">
                 <img
                   src={`https://avatars.githubusercontent.com/u/${developer.githubImageId}?v=4`}
