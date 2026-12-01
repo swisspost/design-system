@@ -1,8 +1,8 @@
 import type { Args, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit/static-html.js';
-import { MetaExtended } from '@preview/types/storybook';
+import { MetaExtended } from '@preview/authoring/types/storybook';
 import './position.styles.scss';
-import { bombArgs } from '@preview/utils/bomb-args';
+import { bombArgs } from '@preview/authoring/utils/bomb-args';
 
 const meta: MetaExtended = {
   id: '803a58e8-c734-4ad7-80a8-62da1bb29d4b',

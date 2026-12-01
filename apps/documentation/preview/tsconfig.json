@@ -15,7 +15,7 @@
     "noUnusedLocals": false,
     "noUnusedParameters": false
   },
-  "include": ["module.d.ts", "src", "src/data/*.json", ".storybook/**/*"],
-  "exclude": ["**/*.sample.*", ".storybook/main.ts"],
+  "include": ["module.d.ts", "src", "src/authoring/data/*.json"],
+  "exclude": ["**/*.sample.*", "src/main.ts"],
   "references": [{ "path": "../shared" }]
 }

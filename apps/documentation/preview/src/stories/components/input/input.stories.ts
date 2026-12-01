@@ -1,11 +1,11 @@
 import { Args, StoryContext, StoryObj } from '@storybook/web-components-vite';
 import { html, nothing, TemplateResult } from 'lit';
-import { MetaComponent } from '@preview/types/storybook';
+import { MetaComponent } from '@preview/authoring/types/storybook';
 import {
   getLabelText,
   getValidationMessages,
   VALIDATION_STATE_MAP,
-} from '@preview/utils/form-elements';
+} from '@preview/authoring/utils/form-elements';
 
 const meta: MetaComponent = {
   id: '2df77c32-5e33-402e-bd2e-54d54271ce19',

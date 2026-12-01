@@ -1,7 +1,7 @@
 import type { Args, StoryContext, StoryFn, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit/static-html.js';
-import { MetaExtended } from '@preview/types/storybook';
-import { parse } from '@preview/utils/sass-export';
+import { MetaExtended } from '@preview/authoring/types/storybook';
+import { parse } from '@preview/authoring/utils/sass-export';
 import scss from './gutters.module.scss';
 import './gutters.styles.scss';
 

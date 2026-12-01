@@ -3,8 +3,8 @@ import { renderMainnavigation } from '@preview/stories/components/header/self-ma
 import { renderSideNavigation } from '@preview/stories/components/header/self-managed/renderers/side-navigation';
 import { renderTitle } from '@preview/stories/components/header/self-managed/renderers/title';
 import { renderUserMenu } from '@preview/stories/components/header/self-managed/renderers/user-menu';
-import { fakeContent } from '@preview/utils/fake-content';
-import { MetaComponent } from '@preview/types/storybook';
+import { fakeContent } from '@preview/authoring/utils/fake-content';
+import { MetaComponent } from '@preview/authoring/types/storybook';
 import { Args, StoryContext, StoryFn, StoryObj } from '@storybook/web-components-vite';
 import { html, nothing } from 'lit';
 import { getSlottedContent } from './utils/get-slotted-content';

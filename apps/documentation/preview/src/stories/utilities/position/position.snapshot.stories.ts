@@ -1,9 +1,9 @@
 import type { StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
 import meta from './position.stories';
-import { bombArgs } from '@preview/utils/bomb-args';
+import { bombArgs } from '@preview/authoring/utils/bomb-args';
 import './position.styles.scss';
-import { schemes } from '@preview/utils/snapshots/schemes';
+import { schemes } from '@preview/authoring/utils/snapshots/schemes';
 
 const { id, ...metaWithoutId } = meta;
 

@@ -1,7 +1,7 @@
 import type { Args, StoryContext, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
 import meta, * as PaginationStories from './pagination.stories';
-import { schemes } from '@preview/utils/snapshots/schemes';
+import { schemes } from '@preview/authoring/utils/snapshots/schemes';
 
 const { id, ...metaWithoutId } = meta;
 

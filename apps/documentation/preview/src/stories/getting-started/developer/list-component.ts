@@ -2,7 +2,7 @@ import { html, LitElement } from 'lit';
 import { Task } from '@lit/task';
 import { customElement, property } from 'lit/decorators.js';
 import { PACKAGE_TAG_PREFIX } from '@shared/tags';
-import { getDocsPath, getTitleFromPath } from '@preview/utils/storybook-indexer';
+import { getDocsPath, getTitleFromPath } from '@preview/authoring/utils/storybook-indexer';
 
 const INDEX_PATH = '/index.json';
 const TAG_REDIRECT_PREFIX = 'redirect:';

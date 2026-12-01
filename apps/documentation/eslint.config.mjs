@@ -14,7 +14,7 @@ export default defineConfig(
 
   // The Storybook config dir is not at the package root, the recommended config only matches `.storybook/main.*`
   {
-    files: ['preview/.storybook/main.ts'],
+    files: ['preview/src/main.ts'],
     rules: { 'storybook/no-uninstalled-addons': 'error' },
   },
 

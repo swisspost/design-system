@@ -1,5 +1,5 @@
 import { StoryObj } from '@storybook/web-components-vite';
-import { MetaExtended } from '@preview/types/storybook';
+import { MetaExtended } from '@preview/authoring/types/storybook';
 
 const meta: MetaExtended = {
   id: '76ade552-2c03-4d6d-9dce-28daa560f755',

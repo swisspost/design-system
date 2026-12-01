@@ -1,4 +1,4 @@
-import { MetaExtended } from '@preview/types/storybook';
+import { MetaExtended } from '@preview/authoring/types/storybook';
 import { StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
 

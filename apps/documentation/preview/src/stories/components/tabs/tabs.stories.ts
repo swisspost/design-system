@@ -2,7 +2,7 @@ import { StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { unsafeHTML } from 'lit/directives/unsafe-html.js';
-import { MetaComponent } from '@preview/types/storybook';
+import { MetaComponent } from '@preview/authoring/types/storybook';
 
 const meta: MetaComponent<
   HTMLPostTabsElement & {

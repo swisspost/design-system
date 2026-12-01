@@ -1,4 +1,4 @@
-import { MetaComponent } from '@preview/types/storybook';
+import { MetaComponent } from '@preview/authoring/types/storybook';
 import { Args, StoryContext, StoryFn, StoryObj } from '@storybook/web-components-vite';
 import { html, nothing } from 'lit';
 import { keyed } from 'lit/directives/keyed.js';
@@ -6,7 +6,7 @@ import {
   getLabelText,
   VALIDATION_STATE_MAP,
   getValidationMessages,
-} from '@preview/utils/form-elements';
+} from '@preview/authoring/utils/form-elements';
 
 const meta: MetaComponent = {
   id: 'eb77cd02-48b2-42e1-a3e4-cd8a973d431e',

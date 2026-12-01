@@ -1,5 +1,5 @@
-import { spreadArgs } from '@preview/utils/spread-args';
-import { MetaComponent } from '@preview/types/storybook';
+import { spreadArgs } from '@preview/authoring/utils/spread-args';
+import { MetaComponent } from '@preview/authoring/types/storybook';
 import type { Args, StoryContext, StoryObj } from '@storybook/web-components-vite';
 import { html, TemplateResult } from 'lit';
 

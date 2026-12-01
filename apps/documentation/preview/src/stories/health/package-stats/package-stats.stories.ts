@@ -1,4 +1,4 @@
-import { MetaBase } from '@preview/types/storybook';
+import { MetaBase } from '@preview/authoring/types/storybook';
 import { StoryObj } from '@storybook/web-components-vite';
 
 const meta: MetaBase = {

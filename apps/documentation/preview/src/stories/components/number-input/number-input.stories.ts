@@ -2,8 +2,8 @@ import {
   getLabelText,
   getValidationMessages,
   VALIDATION_STATE_MAP,
-} from '@preview/utils/form-elements';
-import { MetaComponent } from '@preview/types/storybook';
+} from '@preview/authoring/utils/form-elements';
+import { MetaComponent } from '@preview/authoring/types/storybook';
 import { Args, StoryContext, StoryObj } from '@storybook/web-components-vite';
 import { html, nothing } from 'lit';
 import { repeat } from 'lit-html/directives/repeat.js';

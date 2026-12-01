@@ -1,7 +1,7 @@
 import { Args, StoryObj, StoryContext } from '@storybook/web-components-vite';
 import { html } from 'lit';
-import { schemes } from '@preview/utils/snapshots/schemes';
-import { bombArgs } from '@preview/utils/bomb-args';
+import { schemes } from '@preview/authoring/utils/snapshots/schemes';
+import { bombArgs } from '@preview/authoring/utils/bomb-args';
 import meta, { CustomIconSignalMapping } from './tag.stories';
 
 const { id, ...metaWithoutId } = meta;

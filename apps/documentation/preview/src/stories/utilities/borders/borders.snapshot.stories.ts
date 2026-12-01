@@ -2,7 +2,7 @@ import type { StoryObj, Args } from '@storybook/web-components-vite';
 import { html } from 'lit';
 import meta, { BorderRounded, BorderSides, RemoveBorders } from './borders.stories';
 import './borders.styles.scss';
-import { bombArgs } from '@preview/utils/bomb-args';
+import { bombArgs } from '@preview/authoring/utils/bomb-args';
 
 const { id, ...metaWithoutId } = meta;
 

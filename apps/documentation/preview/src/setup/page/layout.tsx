@@ -1,8 +1,8 @@
 import { DocsContainer, DocsContainerProps, Unstyled } from '@storybook/addon-docs/blocks';
 import { PropsWithChildren } from 'react';
 import './layout.scss';
-import Footer from '../footer';
-import Header from '../header';
+import Footer from './footer';
+import Header from './header';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
 function shouldShowHeader() {

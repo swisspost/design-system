@@ -3,10 +3,5 @@
   "compilerOptions": {
     "types": []
   },
-  "include": [
-    "paths.ts",
-    "preview/vite.config.ts",
-    "preview/.storybook/main.ts",
-    "shell/vite.config.ts"
-  ]
+  "include": ["paths.ts", "preview/vite.config.ts", "preview/src/main.ts", "shell/vite.config.ts"]
 }

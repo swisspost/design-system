@@ -9,6 +9,15 @@ The documentation consists of two apps:
 - The **shell** provides the navigation, the search and the toolbar, and shows the documentation pages in an iframe.
 - The **preview** is a Storybook that renders the pages.
 
+The code of the preview is in `preview/src`, next to the Storybook configuration (`main.ts`, `preview.ts`, `preview-head.html` and `preview-body.html`):
+
+| Folder        | Content                                                                                             |
+| ------------- | --------------------------------------------------------------------------------------------------- |
+| `stories`     | The documentation pages.                                                                            |
+| `authoring`   | What the pages use: doc blocks, data, demo components, story helpers and types.                     |
+| `setup`       | What the Storybook configuration adds to Storybook: the page layout, the styles and other helpers.  |
+| `integration` | What the shell needs from the preview: the connection to the shell, the globals and the deep links. |
+
 ## Development
 
 Start the documentation from the repository root:
@@ -47,12 +56,12 @@ Link to other pages by ID, not by title: `/bookmark?page=<id>`, optionally follo
 
 ### Tags
 
-| Tag               | Effect                                                                                             |
-| ----------------- | -------------------------------------------------------------------------------------------------- |
-| `package:<id>`    | Shows a link to a package on the page. The IDs are defined in `preview/src/data/packages.data.ts`. |
-| `status:new`      | Shows a "New" tag for the page.                                                                    |
-| `visibility:dev`  | Makes the page available in dev mode only. It stays reachable by its address.                      |
-| `keyword:<words>` | Adds a keyword under which the page can be found in the search.                                    |
+| Tag               | Effect                                                                                                       |
+| ----------------- | ------------------------------------------------------------------------------------------------------------ |
+| `package:<id>`    | Shows a link to a package on the page. The IDs are defined in `preview/src/authoring/data/packages.data.ts`. |
+| `status:new`      | Shows a "New" tag for the page.                                                                              |
+| `visibility:dev`  | Makes the page available in dev mode only. It stays reachable by its address.                                |
+| `keyword:<words>` | Adds a keyword under which the page can be found in the search.                                              |
 
 ### Navigation
 

@@ -2,13 +2,13 @@ import { useArgs } from 'storybook/preview-api';
 import type { Args, StoryContext, StoryObj } from '@storybook/web-components-vite';
 import { html, nothing } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { mapClasses } from '@preview/utils/map-classes';
-import { MetaComponent } from '@preview/types/storybook';
+import { mapClasses } from '@preview/authoring/utils/map-classes';
+import { MetaComponent } from '@preview/authoring/types/storybook';
 import {
   getLabelText,
   getValidationMessages,
   VALIDATION_STATE_MAP,
-} from '@preview/utils/form-elements';
+} from '@preview/authoring/utils/form-elements';
 
 const meta: MetaComponent = {
   id: 'e6ecc86f-d148-413b-b796-614a89da54be',

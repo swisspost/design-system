@@ -1,7 +1,7 @@
 import type { StoryContext, StoryObj } from '@storybook/web-components-vite';
 import meta, { megadropdownDecorator } from './megadropdown.stories';
 import { html } from 'lit';
-import { schemes } from '@preview/utils/snapshots/schemes';
+import { schemes } from '@preview/authoring/utils/snapshots/schemes';
 
 const { id, ...metaWithoutId } = meta;
 

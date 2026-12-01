@@ -1,8 +1,8 @@
 import { Args, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
 import { unsafeHTML } from 'lit/directives/unsafe-html.js';
-import { MetaComponent } from '@preview/types/storybook';
-import { fakeContent } from '@preview/utils/fake-content';
+import { MetaComponent } from '@preview/authoring/types/storybook';
+import { fakeContent } from '@preview/authoring/utils/fake-content';
 import { getDefaultNav, largeNav, smallNav } from './nav-content';
 
 const meta: MetaComponent = {

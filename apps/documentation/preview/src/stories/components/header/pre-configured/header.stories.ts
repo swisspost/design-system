@@ -1,5 +1,5 @@
-import { fakeContent } from '@preview/utils/fake-content';
-import { MetaComponent } from '@preview/types/storybook';
+import { fakeContent } from '@preview/authoring/utils/fake-content';
+import { MetaComponent } from '@preview/authoring/types/storybook';
 import { Args, StoryObj } from '@storybook/web-components-vite';
 import { html, nothing } from 'lit';
 

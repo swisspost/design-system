@@ -1,5 +1,5 @@
 import type { Decorator } from '@storybook/web-components-vite';
-import { recordStory } from '@preview/deep-links/story-records';
+import { recordStory } from './story-records';
 
 /**
  * Records the current args of each story, for the canvas actions and deep

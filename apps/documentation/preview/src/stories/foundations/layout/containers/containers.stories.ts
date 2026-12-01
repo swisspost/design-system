@@ -1,6 +1,6 @@
 import type { Args, StoryObj } from '@storybook/web-components-vite';
 import { StoryContext, StoryFn } from '@storybook/web-components-vite';
-import { MetaExtended } from '@preview/types/storybook';
+import { MetaExtended } from '@preview/authoring/types/storybook';
 import { html } from 'lit';
 import './containers.styles.scss';
 

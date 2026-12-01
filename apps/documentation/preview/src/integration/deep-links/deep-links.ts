@@ -1,7 +1,7 @@
 import type { Channel } from 'storybook/internal/channels';
 import { DOCS_RENDERED, UPDATE_STORY_ARGS } from 'storybook/internal/core-events';
 import { addons } from 'storybook/preview-api';
-import { parseArgs } from '@preview/utils/story-urls';
+import { parseArgs } from './story-urls';
 import { getStoryRecord } from './story-records';
 
 export const STORY_ANCHOR_PREFIX = 'story--';

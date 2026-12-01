@@ -1,8 +1,11 @@
 import type { Args, StoryContext, StoryObj } from '@storybook/web-components-vite';
 import meta from './textarea.stories';
 import { html } from 'lit';
-import { schemes } from '@preview/utils/snapshots/schemes';
-import { COMBINATIONS, getCombinations } from '@preview/utils/inputComponentsGetCombinations';
+import { schemes } from '@preview/authoring/utils/snapshots/schemes';
+import {
+  COMBINATIONS,
+  getCombinations,
+} from '@preview/authoring/utils/inputComponentsGetCombinations';
 
 const { id, ...metaWithoutId } = meta;
 

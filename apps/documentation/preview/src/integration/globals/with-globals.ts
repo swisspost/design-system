@@ -1,5 +1,5 @@
 import type { Decorator } from '@storybook/web-components-vite';
-import { globalsApplier } from '@preview/globals/globals-applier';
+import { globalsApplier } from './globals-applier';
 
 /**
  * Applies the story's own `globals` in story views, e.g.

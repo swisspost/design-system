@@ -1,4 +1,4 @@
-import { MetaExtended } from '@preview/types/storybook';
+import { MetaExtended } from '@preview/authoring/types/storybook';
 import type { StoryObj } from '@storybook/web-components-vite';
 
 const meta: MetaExtended = {

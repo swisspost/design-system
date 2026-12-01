@@ -1,8 +1,8 @@
 import { useArgs } from 'storybook/preview-api';
 import { StoryContext, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
-import { spreadArgs } from '@preview/utils/spread-args';
-import { MetaComponent } from '@preview/types/storybook';
+import { spreadArgs } from '@preview/authoring/utils/spread-args';
+import { MetaComponent } from '@preview/authoring/types/storybook';
 import { unsafeHTML } from 'lit/directives/unsafe-html.js';
 
 const meta: MetaComponent<HTMLPostCollapsibleElement> = {

@@ -8,7 +8,7 @@ export interface NavigationConfig {
   /**
    * The roots of the navigation, by name (the first segment of the page
    * titles). Their order comes from `storySort` in
-   * `preview/.storybook/preview.ts`.
+   * `preview/src/preview.ts`.
    */
   roots: Record<string, RootDefinition>;
 }

@@ -16,7 +16,7 @@ import {
 } from 'storybook/internal/core-events';
 import { stringifyGlobals } from '@shared/globals';
 import { previewUrl } from '@shared/urls';
-import { globalsHost } from '@preview/globals/globals-host';
+import { globalsHost } from '@preview/integration/globals/globals-host';
 import { interceptPageLinks, interceptStoryLinks, pointPageLinksToShell } from './links';
 import { ShellConnection, type ShellMessageEvent } from './shell-connection';
 import { forwardShortcuts } from './shortcuts';

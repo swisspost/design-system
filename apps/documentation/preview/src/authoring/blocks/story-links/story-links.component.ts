@@ -3,8 +3,8 @@ import { html } from 'lit/static-html.js';
 import { customElement, property, state } from 'lit/decorators.js';
 import { Task } from '@lit/task';
 import type { GlobalsChangeEvent } from '@shared/globals';
-import { globalsHost } from '@preview/globals/globals-host';
-import { getTitleFromPath } from '@preview/utils/storybook-indexer';
+import { globalsHost } from '@preview/integration/globals/globals-host';
+import { getTitleFromPath } from '@preview/authoring/utils/storybook-indexer';
 
 export interface DesignParameter {
   type: 'figma';

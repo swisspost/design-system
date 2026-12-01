@@ -1,5 +1,5 @@
 @use '@swisspost/design-system-styles/core' as post;
-@use '../../../../../styles/mixins';
+@use '../../../../../setup/styles/mixins';
 
 :host {
   @include mixins.code-element(false);

@@ -6,7 +6,7 @@ import {
   Props,
 } from './styles-package-import.utils';
 import { PostIcon } from '@swisspost/design-system-components-react';
-import { globalsHost } from '@preview/globals/globals-host';
+import { globalsHost } from '@preview/integration/globals/globals-host';
 
 function subscribeGlobals(onChange: VoidFunction): VoidFunction {
   globalsHost.addEventListener('globals-change', onChange);

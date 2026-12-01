@@ -1,8 +1,8 @@
 import { DEEP_LINK_GLOBALS_FILTER, filterGlobals } from '@shared/globals';
 import { bookmarkUrl } from '@shared/urls';
-import { getShellOrigin } from '@preview/bridge/storybook-adapter';
-import { globalsHost } from '@preview/globals/globals-host';
-import { storyUrl, stringifyArgs } from '@preview/utils/story-urls';
+import { getShellOrigin } from '@preview/integration/bridge/storybook-adapter';
+import { globalsHost } from '@preview/integration/globals/globals-host';
+import { storyUrl, stringifyArgs } from './story-urls';
 import { getPageStoryIds, STORY_ANCHOR_PREFIX, toStorySlug } from './deep-links';
 import { getStoryRecord, type StoryRecord } from './story-records';
 

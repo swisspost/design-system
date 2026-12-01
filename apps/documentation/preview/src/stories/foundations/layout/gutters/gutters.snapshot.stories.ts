@@ -1,9 +1,9 @@
 import type { Args, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
-import { COLOR_SCHEMES, schemes } from '@preview/utils/snapshots/schemes';
+import { COLOR_SCHEMES, schemes } from '@preview/authoring/utils/snapshots/schemes';
 import meta from './gutters.stories';
 import './gutters.styles.scss';
-import { bombArgs } from '@preview/utils/bomb-args';
+import { bombArgs } from '@preview/authoring/utils/bomb-args';
 
 const { id, ...metaWithoutId } = meta;
 
