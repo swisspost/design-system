@@ -36,8 +36,7 @@ export function toEnvelope<T extends MessageType>(
   type: T,
   payload: MessagePayload<T>,
 ): Envelope<T> {
-  // TypeScript can't relate a generic `T` to the distributive `Envelope<T>`.
-  return { source: BRIDGE_SOURCE, type, payload } as Envelope<T>;
+  return { source: BRIDGE_SOURCE, type, payload };
 }
 
 export function isEnvelope<T extends MessageType = MessageType>(

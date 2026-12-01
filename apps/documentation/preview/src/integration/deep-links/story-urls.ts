@@ -15,7 +15,7 @@ export interface StoryUrlOptions {
 }
 
 const STRING_REGEX = /^[a-zA-Z0-9 _-]*$/;
-const NUMBER_REGEX = /^-?[0-9]+(\.[0-9]+)?$/;
+const NUMBER_REGEX = /^-?\d+(\.\d+)?$/;
 
 const SPECIAL_VALUES: Record<string, ArgValue> = {
   '!true': true,
