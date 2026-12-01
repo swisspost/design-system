@@ -65,4 +65,26 @@ test.describe('components-angular (consumer-app)', () => {
       page.evaluate(() => (window as unknown as { __markerAlive?: boolean }).__markerAlive),
     ).resolves.toBe(true);
   });
+
+  test('post-language-menu-item: canceling postChange prevents a slotted routerLink from navigating', async ({
+    page,
+  }) => {
+    const slottedLink = 'post-language-menu-item > a[href="/home?lang=de"]';
+    await page.evaluate(selector => {
+      const win = window as unknown as { postChangeCount: number };
+      win.postChangeCount = 0;
+      document.querySelector(selector)!.addEventListener('postChange', event => {
+        win.postChangeCount++;
+        event.preventDefault();
+      });
+    }, `post-language-menu:has(${slottedLink})`);
+
+    await page.locator(slottedLink).first().click();
+    await page.waitForLoadState('networkidle');
+
+    expect(
+      await page.evaluate(() => (window as unknown as { postChangeCount: number }).postChangeCount),
+    ).toBe(1);
+    await expect(page).not.toHaveURL(/lang=/);
+  });
 });

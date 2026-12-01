@@ -14,7 +14,11 @@ test.describe('Language menu postChange cancellation', () => {
     await page.locator(`${HEADER_LANGUAGE_MENU} post-menu-trigger button`).click();
   });
 
-  async function listenToPostChange(page: Page, cancel: boolean) {
+  async function listenToPostChange(
+    page: Page,
+    cancel: boolean,
+    menuSelector = HEADER_LANGUAGE_MENU,
+  ) {
     await page.evaluate(
       ({ selector, shouldCancel }) => {
         const win = window as unknown as PostChangeWindow;
@@ -24,7 +28,7 @@ test.describe('Language menu postChange cancellation', () => {
           if (shouldCancel) event.preventDefault();
         });
       },
-      { selector: HEADER_LANGUAGE_MENU, shouldCancel: cancel },
+      { selector: menuSelector, shouldCancel: cancel },
     );
   }
 
@@ -66,5 +70,18 @@ test.describe('Language menu postChange cancellation', () => {
 
     expect(await postChangeCount(page)).toBe(1);
     await expect(page).not.toHaveURL(/lang=/);
+  });
+
+  test('does not let a slotted router link navigate when postChange is canceled', async ({
+    page,
+  }) => {
+    const slottedLink = 'post-language-menu-item > a[href="/csr?lang=de"]';
+    await listenToPostChange(page, true, `post-language-menu:has(${slottedLink})`);
+
+    await page.locator(slottedLink).click();
+    await page.waitForLoadState('networkidle');
+
+    expect(await postChangeCount(page)).toBe(1);
+    await expect(page).toHaveURL(/\/ssr$/);
   });
 });

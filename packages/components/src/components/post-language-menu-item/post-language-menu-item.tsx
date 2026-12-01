@@ -199,19 +199,25 @@ export class PostLanguageMenuItem {
 
   render() {
     const interactiveElement = this.renderInteractiveElement();
-    const onHostClick = this.hasSlottedAnchor
+    // Captured, so the click is handled before the slotted anchor (and any router listening on it)
+    const onHostClickCapture = this.hasSlottedAnchor
       ? (e: MouseEvent) => {
           const anchor = (e.target as Element).closest('a');
-          if (anchor && this.host.contains(anchor)) this.emitChangeOnLinkActivation(e);
+          if (!anchor || !this.host.contains(anchor) || opensLinkElsewhere(e)) return;
+
+          if (!this.emitChange()) {
+            e.preventDefault();
+            e.stopPropagation(); // Keeps the slotted anchor's router from navigating
+          }
         }
       : undefined;
 
     return this.variant === 'list' ? (
-      <Host data-version={version} role="listitem" onClick={onHostClick}>
+      <Host data-version={version} role="listitem" onClickCapture={onHostClickCapture}>
         {interactiveElement}
       </Host>
     ) : (
-      <Host data-version={version} onClick={onHostClick}>
+      <Host data-version={version} onClickCapture={onHostClickCapture}>
         <post-menu-item>{interactiveElement}</post-menu-item>
       </Host>
     );
