@@ -1647,7 +1647,7 @@ declare namespace LocalJSX {
     }
     interface PostLanguageMenu {
         /**
-          * An event emitted when the active language changes. The payload is the ISO 639 code of the newly active language.
+          * An event emitted when the user selects a language. The payload is the ISO 639 code of the language. Call `preventDefault()` to keep the active language unchanged and to prevent link navigation.
          */
         "onPostChange"?: (event: PostLanguageMenuCustomEvent<string>) => void;
         /**

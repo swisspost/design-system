@@ -106,9 +106,13 @@ export class PostLanguageMenuItem {
     this.emitChange();
   }
 
-  private emitChange() {
-    if (this.postChange.emit(this.code).defaultPrevented) return;
+  /**
+   * Returns `false` if `postChange` was canceled, so the caller can also cancel native navigation.
+   */
+  private emitChange(): boolean {
+    if (this.postChange.emit(this.code).defaultPrevented) return false;
     this.active = true;
+    return true;
   }
 
   private isNameRequired(): boolean {
@@ -117,9 +121,17 @@ export class PostLanguageMenuItem {
 
   render() {
     const lang = this.code.toLowerCase();
-    const emitOnKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        this.emitChange();
+    const handleClick = (event: MouseEvent) => {
+      if (!this.emitChange()) event.preventDefault();
+    };
+
+    // Enter triggers a native click. Space needs to be forwarded in the menu variant,
+    // where post-menu would otherwise handle it and toggle the menu.
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (this.variant === 'menu' && event.key === ' ') {
+        event.preventDefault();
+        event.stopPropagation();
+        (event.currentTarget as HTMLElement).click();
       }
     };
 
@@ -130,8 +142,8 @@ export class PostLanguageMenuItem {
         hreflang={lang}
         lang={lang}
         aria-description={this.description}
-        onClick={() => this.emitChange()}
-        onKeyDown={emitOnKeyDown}
+        onClick={handleClick}
+        onKeyDown={handleKeyDown}
       >
         <slot />
         <span class="visually-hidden">{this.name}</span>
@@ -141,8 +153,8 @@ export class PostLanguageMenuItem {
         aria-current={this.active ? 'true' : undefined}
         lang={lang}
         aria-description={this.description}
-        onClick={() => this.emitChange()}
-        onKeyDown={emitOnKeyDown}
+        onClick={handleClick}
+        onKeyDown={handleKeyDown}
       >
         <slot />
         <span class="visually-hidden">{this.name}</span>
