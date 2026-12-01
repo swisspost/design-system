@@ -1,7 +1,7 @@
 import { html, LitElement, unsafeCSS } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
-import sharedStyles from './shared.component.scss?inline';
-import { _restorePersistedState, MIGRATION_TYPE, setLocaleStorage } from './util/persist.util';
+import sharedStyles from './shared.scss?inline';
+import { _restorePersistedState, MIGRATION_TYPE, setLocaleStorage } from './util/persist';
 import { GlobalStateData } from './types';
 
 @customElement('migration-global-state')

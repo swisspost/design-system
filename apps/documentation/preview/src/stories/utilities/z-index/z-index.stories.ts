@@ -1,6 +1,6 @@
 import type { Args, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
-import './z-index.styles.scss';
+import './z-index.scss';
 import { MetaExtended } from '@preview/authoring/types/storybook';
 
 const options: Array<string> = ['n1', '0', '1', '2', '3', 'header', 'spinner', 'toast'];

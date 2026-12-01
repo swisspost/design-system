@@ -2,7 +2,7 @@ import type { Args, StoryContext, StoryObj } from '@storybook/web-components-vit
 import { html } from 'lit';
 import { COLOR_SCHEMES, schemes } from '@preview/authoring/utils/snapshots/schemes';
 import meta from './opacity.stories';
-import './opacity.styles.scss';
+import './opacity.scss';
 
 const { id, ...metaWithoutId } = meta;
 

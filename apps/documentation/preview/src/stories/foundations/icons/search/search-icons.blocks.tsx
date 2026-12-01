@@ -2,7 +2,7 @@ import React from 'react';
 import report from '@swisspost/design-system-icons/public/report.min.json';
 import migrationMap from '@preview/authoring/data/icons-migration-map.json';
 import { ReportIcon, ReportSourceIcon } from '@swisspost/design-system-icons/src/models/icon.model';
-import './search-icons.styles.scss';
+import './search-icons.scss';
 
 interface Icon {
   set: string;

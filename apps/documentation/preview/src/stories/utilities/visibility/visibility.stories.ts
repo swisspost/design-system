@@ -1,6 +1,6 @@
 import type { Args, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
-import './visibility.styles.scss';
+import './visibility.scss';
 import { MetaExtended } from '@preview/authoring/types/storybook';
 
 const visibilityOptions = ['visible', 'invisible'];

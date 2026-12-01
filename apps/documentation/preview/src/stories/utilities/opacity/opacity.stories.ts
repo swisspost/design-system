@@ -1,6 +1,6 @@
 import type { Args, StoryObj, StoryFn, StoryContext } from '@storybook/web-components-vite';
 import { html } from 'lit';
-import './opacity.styles.scss';
+import './opacity.scss';
 import { MetaExtended } from '@preview/authoring/types/storybook';
 
 const meta: MetaExtended = {

@@ -1,6 +1,6 @@
 import { html, LitElement, nothing } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
-import './migrationv4-5-manual-list.component';
+import './migration-version-4-5-manual-list';
 
 @customElement('migration-version-4-5')
 export class MigrationV45Component extends LitElement {

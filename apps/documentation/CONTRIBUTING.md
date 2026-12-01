@@ -56,12 +56,12 @@ Link to other pages by ID, not by title: `/bookmark?page=<id>`, optionally follo
 
 ### Tags
 
-| Tag               | Effect                                                                                                       |
-| ----------------- | ------------------------------------------------------------------------------------------------------------ |
-| `package:<id>`    | Shows a link to a package on the page. The IDs are defined in `preview/src/authoring/data/packages.data.ts`. |
-| `status:new`      | Shows a "New" tag for the page.                                                                              |
-| `visibility:dev`  | Makes the page available in dev mode only. It stays reachable by its address.                                |
-| `keyword:<words>` | Adds a keyword under which the page can be found in the search.                                              |
+| Tag               | Effect                                                                                                  |
+| ----------------- | ------------------------------------------------------------------------------------------------------- |
+| `package:<id>`    | Shows a link to a package on the page. The IDs are defined in `preview/src/authoring/data/packages.ts`. |
+| `status:new`      | Shows a "New" tag for the page.                                                                         |
+| `visibility:dev`  | Makes the page available in dev mode only. It stays reachable by its address.                           |
+| `keyword:<words>` | Adds a keyword under which the page can be found in the search.                                         |
 
 ### Navigation
 

@@ -2,7 +2,7 @@ import type { StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
 import { COLOR_SCHEMES, schemes } from '@preview/authoring/utils/snapshots/schemes';
 import meta from './flex.stories';
-import './flex.styles.scss';
+import './flex.scss';
 import {
   flexAlignContentValues,
   flexAlignItemsValues,

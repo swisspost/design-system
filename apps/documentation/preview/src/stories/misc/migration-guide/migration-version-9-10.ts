@@ -1,9 +1,9 @@
 ﻿import { html, LitElement, nothing } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import { V910Checks } from './types';
-import { _updateOnChange, _updatePersistedState } from './util/migration-checks.util';
-import { _restorePersistedState, MIGRATION_CHECKS_KEY_V9 } from './util/persist.util';
-import './migration-v9-10/icons-migration-map-block/icons-migration-map.component';
+import { _updateOnChange, _updatePersistedState } from './util/migration-checks';
+import { _restorePersistedState, MIGRATION_CHECKS_KEY_V9 } from './util/persist';
+import './migration-v9-10/icons-migration-map-block/icons-migration-map';
 
 @customElement('migration-version-9-10')
 export class MigrationV910Component extends LitElement {

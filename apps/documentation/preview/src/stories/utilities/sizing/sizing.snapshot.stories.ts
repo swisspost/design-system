@@ -1,6 +1,6 @@
 import type { StoryContext, StoryObj, Args } from '@storybook/web-components-vite';
 import { html, TemplateResult } from 'lit';
-import './sizing.styles.scss';
+import './sizing.scss';
 import meta from './sizing.stories';
 import { COLOR_SCHEMES, schemes } from '@preview/authoring/utils/snapshots/schemes';
 const { id, ...metaWithoutId } = meta;

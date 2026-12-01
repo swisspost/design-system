@@ -1,9 +1,9 @@
 import { html, LitElement, nothing } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
-import { _restorePersistedState, MIGRATION_CHECKS_KEY_V4 } from './util/persist.util';
-import { _templateAutoIcon } from './util/template.util';
+import { _restorePersistedState, MIGRATION_CHECKS_KEY_V4 } from './util/persist';
+import { _templateAutoIcon } from './util/template';
 import { V45Checks } from './types';
-import { _updateOnChange } from './util/migration-checks.util';
+import { _updateOnChange } from './util/migration-checks';
 
 @customElement('migration-version-4-5-manual-list')
 export class MigrationV45ManualListComponent extends LitElement {

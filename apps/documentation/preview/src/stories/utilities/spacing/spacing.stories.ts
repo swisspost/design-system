@@ -4,7 +4,7 @@ import { html } from 'lit/static-html.js';
 import { MetaExtended } from '@preview/authoring/types/storybook';
 import { parse } from '@preview/authoring/utils/sass-export';
 import scss from './spacing.module.scss';
-import './spacing.styles.scss';
+import './spacing.scss';
 
 /* eslint-disable-next-line @typescript-eslint/no-explicit-any */
 export const SCSS_VARIABLES: any = parse(scss);

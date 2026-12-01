@@ -1,7 +1,7 @@
 import type { Args, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit/static-html.js';
 import { MetaExtended } from '@preview/authoring/types/storybook';
-import './overflow.styles.scss';
+import './overflow.scss';
 
 const meta: MetaExtended = {
   id: '4b505a3e-f4ce-48ce-8fae-6aa8158d66e8',

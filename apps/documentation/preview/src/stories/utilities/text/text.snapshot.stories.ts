@@ -2,7 +2,7 @@ import type { StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
 import { schemes } from '@preview/authoring/utils/snapshots/schemes';
 import meta from './text.stories';
-import './text.styles.scss';
+import './text.scss';
 
 const { id, ...metaWithoutId } = meta;
 

@@ -1,7 +1,7 @@
 import { StoryObj, Args } from '@storybook/web-components-vite';
 import { MetaExtended } from '@preview/authoring/types/storybook';
 import { html } from 'lit';
-import './aria-labelledby.styles.scss';
+import './aria-labelledby.scss';
 
 const meta: MetaExtended = {
   id: '76ade552-2c03-4d6d-9dce-28daa3405678',

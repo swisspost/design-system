@@ -1,5 +1,5 @@
 import { V45Checks, V910Checks } from '../types';
-import { setLocaleStorage } from './persist.util';
+import { setLocaleStorage } from './persist';
 
 export function _updatePersistedState(key: string, state: V45Checks | V910Checks) {
   setLocaleStorage(key, state);

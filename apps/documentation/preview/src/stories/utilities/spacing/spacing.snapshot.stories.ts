@@ -2,7 +2,7 @@ import type { Args, StoryContext, StoryObj } from '@storybook/web-components-vit
 import { html } from 'lit';
 import { COLOR_SCHEMES, schemes } from '@preview/authoring/utils/snapshots/schemes';
 import meta, { MarginAndPadding as MandP, Gap as G } from './spacing.stories';
-import './spacing.styles.scss';
+import './spacing.scss';
 
 const { id, ...metaWithoutId } = meta;
 

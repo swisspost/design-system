@@ -1,6 +1,6 @@
 import { LitElement, css, html, unsafeCSS } from 'lit';
 import { customElement } from 'lit/decorators.js';
-import Styles from './icons-migration-map.component.scss?inline';
+import Styles from './icons-migration-map.scss?inline';
 import migrationMap from '@preview/authoring/data/icons-migration-map.json';
 
 @customElement('icons-migration-map')

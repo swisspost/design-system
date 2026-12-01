@@ -2,7 +2,7 @@ import type { Args, StoryObj } from '@storybook/web-components-vite';
 import { StoryContext, StoryFn } from '@storybook/web-components-vite';
 import { MetaExtended } from '@preview/authoring/types/storybook';
 import { html } from 'lit';
-import './containers.styles.scss';
+import './containers.scss';
 
 const meta: MetaExtended = {
   id: 'a4ca9660-bb4a-4cc7-adfd-84767382ac03',

@@ -1,6 +1,6 @@
 import { LitElement, css, html, unsafeCSS } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
-import Styles from './code-block.component.scss?inline';
+import Styles from './code-block.scss?inline';
 
 @customElement('code-block')
 export class CodeBlock extends LitElement {

@@ -1,5 +1,5 @@
 import { PACKAGE_TAG_PREFIX, STATUS_TAG_PREFIX } from '@shared/tags';
-import { packages } from '@preview/authoring/data/packages.data';
+import { packages } from '@preview/authoring/data/packages';
 import { MetaComponent } from '@preview/authoring/types/storybook';
 import {
   PostIcon,

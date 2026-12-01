@@ -1,6 +1,6 @@
 import { html, LitElement, nothing } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
-import { _templateAutoIcon } from './util/template.util';
+import { _templateAutoIcon } from './util/template';
 
 @customElement('migration-version-6-7')
 export class MigrationV67Component extends LitElement {

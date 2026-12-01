@@ -3,7 +3,7 @@ import { html } from 'lit';
 import { COLOR_SCHEMES, schemes } from '@preview/authoring/utils/snapshots/schemes';
 import meta from './display.stories';
 import { displayOptions } from './display.data';
-import './display.styles.scss';
+import './display.scss';
 
 const { id, ...metaWithoutId } = meta;
 

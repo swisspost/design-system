@@ -4,7 +4,7 @@ import { MetaComponent } from '@preview/authoring/types/storybook';
 import { unsafeHTML } from 'lit/directives/unsafe-html.js';
 import bannerMeta, { Dismissible as BannerDismissible } from '../banner/banner.stories';
 import dialogMeta, { Default as DialogDefault } from '../dialog/dialog.stories';
-import './button-close.styles.scss';
+import './button-close.scss';
 
 const meta: MetaComponent = {
   id: 'de313349-0c0b-4baf-adc6-cb8c2e36fc1a',

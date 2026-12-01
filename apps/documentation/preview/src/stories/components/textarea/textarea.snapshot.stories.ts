@@ -5,7 +5,7 @@ import { schemes } from '@preview/authoring/utils/snapshots/schemes';
 import {
   COMBINATIONS,
   getCombinations,
-} from '@preview/authoring/utils/inputComponentsGetCombinations';
+} from '@preview/authoring/utils/input-components-get-combinations';
 
 const { id, ...metaWithoutId } = meta;
 

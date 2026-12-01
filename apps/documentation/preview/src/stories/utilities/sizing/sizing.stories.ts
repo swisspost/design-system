@@ -3,7 +3,7 @@ import { html } from 'lit';
 import sizing from './sizing.module.scss';
 import { parse } from '@preview/authoring/utils/sass-export';
 import { MetaExtended } from '@preview/authoring/types/storybook';
-import './sizing.styles.scss';
+import './sizing.scss';
 import { camelToKebabCase } from '@preview/authoring/utils/naming';
 
 const sizes: Record<string, string> = parse(sizing);
