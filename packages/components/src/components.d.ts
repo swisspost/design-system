@@ -1682,7 +1682,7 @@ declare namespace LocalJSX {
          */
         "name"?: string;
         /**
-          * An event emitted when the language option is clicked. Call `preventDefault()` to keep the language menu's active language unchanged.
+          * An event emitted when the language option is clicked. Call `preventDefault()` to keep the language menu's active language unchanged and prevent navigation.
          */
         "onPostChange"?: (event: PostLanguageMenuItemCustomEvent<string>) => void;
         /**
