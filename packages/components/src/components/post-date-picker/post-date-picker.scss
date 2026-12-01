@@ -723,6 +723,25 @@ $current-day-inset: calc(var(--adp-cell-border-width) * -1);
   button {
     @include form-input-mx.input-btn();
 
+    top: calc(
+      var(
+          --datepicker-input-height,
+          #{tokens.get('input-sizing-height', components.$post-text-input)}
+        ) /
+        2
+    );
+
+    post-icon {
+      width: var(
+        --datepicker-icon-size,
+        #{tokens.get('input-sizing-icon', components.$post-text-input)}
+      );
+      height: var(
+        --datepicker-icon-size,
+        #{tokens.get('input-sizing-icon', components.$post-text-input)}
+      );
+    }
+
     // Safari applies its system accent color to buttons; reset it explicitly
     -webkit-appearance: none;
     appearance: none;
@@ -739,10 +758,6 @@ $current-day-inset: calc(var(--adp-cell-border-width) * -1);
       outline-style: solid !important;
       outline-width: tokens.get('focus-outline-width', helpers.$post-focus) !important;
       outline-color: tokens.get('focus-outline-color', helpers.$post-focus) !important;
-    }
-
-    :has(input.form-control-sm) & {
-      @include form-input-mx.input-btn-sm();
     }
   }
 

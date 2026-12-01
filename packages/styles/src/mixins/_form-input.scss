@@ -38,12 +38,3 @@
     }
   }
 }
-
-@mixin input-btn-sm() {
-  top: calc(#{tokens.get('input-small-sizing-height', components.$post-text-input)} / 2);
-
-  post-icon {
-    width: tokens.get('input-small-sizing-icon', components.$post-text-input);
-    height: tokens.get('input-small-sizing-icon', components.$post-text-input);
-  }
-}
