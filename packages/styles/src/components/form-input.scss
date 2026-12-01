@@ -198,11 +198,11 @@ input.form-control {
 
       // The input background is covered by the custom button, so the icon is drawn on the button itself.
       // With floating labels, the icon is already drawn by the .form-floating::after element.
-      *:not(.form-floating) > &.is-valid:not(:disabled)::after {
+      :not(.form-floating) > &.is-valid:not(:disabled)::after {
         background-image: var(--post-signal-icon-success);
       }
 
-      *:not(.form-floating) > &.is-invalid:not(:disabled)::after {
+      :not(.form-floating) > &.is-invalid:not(:disabled)::after {
         background-image: var(--post-signal-icon-error);
       }
     }
