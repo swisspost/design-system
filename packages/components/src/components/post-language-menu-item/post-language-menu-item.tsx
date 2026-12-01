@@ -106,7 +106,7 @@ export class PostLanguageMenuItem {
 
   /**
    * An event emitted when the language option is clicked.
-   * Call `preventDefault()` to keep the language menu's active language unchanged.
+   * Call `preventDefault()` to keep the language menu's active language unchanged and prevent navigation.
    */
   @Event({ cancelable: true }) postChange: EventEmitter<string>;
 
