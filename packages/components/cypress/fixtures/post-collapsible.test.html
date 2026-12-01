@@ -61,30 +61,14 @@
         </post-collapsible>
       </section>
 
-      <section id="findable">
-        <a id="find-link" href="#findable-target">Find content</a>
-        <post-collapsible-trigger for="findable-collapsible">
-          <button class="btn btn-secondary">Toggle findable content</button>
+      <section id="hidden-content">
+        <post-collapsible-trigger for="hidden-panel">
+          <button>Toggle hidden content</button>
         </post-collapsible-trigger>
-        <post-collapsible id="findable-collapsible" collapsed findable>
-          <p id="findable-target">Findable content</p>
-          <p id="encoded target">Encoded fragment content</p>
+        <post-collapsible id="hidden-panel" collapsed>
+          <a href="#hidden-content">Hidden link</a>
         </post-collapsible>
         <button id="after-hidden-content">After hidden content</button>
-      </section>
-
-      <section>
-        <post-collapsible id="not-findable" collapsed>
-          <p id="not-findable-target">Non-findable content</p>
-        </post-collapsible>
-      </section>
-
-      <section>
-        <post-collapsible id="outer-findable" collapsed findable>
-          <post-collapsible id="inner-findable" collapsed findable>
-            <p id="nested-target">Nested findable content</p>
-          </post-collapsible>
-        </post-collapsible>
       </section>
     </main>
   </body>

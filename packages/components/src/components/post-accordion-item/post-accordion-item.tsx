@@ -1,4 +1,4 @@
-import { EventFrom, nanoid, Type } from '@/utils';
+import { EventFrom, nanoid } from '@/utils';
 import { version } from '@root/package.json';
 import { Component, Element, h, Host, Listen, Method, Prop, State } from '@stencil/core';
 
@@ -16,7 +16,6 @@ import { Component, Element, h, Host, Listen, Method, Prop, State } from '@stenc
   shadow: true,
 })
 export class PostAccordionItem {
-  private readonly collapsibleId = `c${nanoid(6)}`;
   private collapsible: HTMLPostCollapsibleElement;
 
   @Element() host: HTMLPostAccordionItemElement;
@@ -27,14 +26,6 @@ export class PostAccordionItem {
    * If `true`, the element is collapsed otherwise it is displayed.
    */
   @Prop({ mutable: true, reflect: true }) collapsed?: boolean = false;
-
-  /**
-   * If `true`, browser search and links to content can expand the panel.
-   * Managed by the parent `post-accordion` when present.
-   */
-  @Prop()
-  @Type('boolean')
-  findable: boolean = false;
 
   // Capture to make sure the "collapsed" property is updated before the event is consumed
   @Listen('postToggle', { capture: true })
@@ -60,11 +51,9 @@ export class PostAccordionItem {
   }
 
   render() {
-    const collapsibleId = this.collapsibleId;
-    const accordion = this.host.closest('post-accordion');
-    const findable = accordion ? accordion.findable : this.findable;
+    const collapsibleId = `c${nanoid(6)}`;
 
-    const headingLevel = accordion?.getAttribute('heading-level');
+    const headingLevel = this.host.closest('post-accordion')?.getAttribute('heading-level');
     const HeadingTag = `h${headingLevel ?? 2}`;
 
     return (
@@ -93,7 +82,6 @@ export class PostAccordionItem {
         <post-collapsible
           id={collapsibleId}
           collapsed={this.collapsed}
-          findable={findable}
           ref={el => (this.collapsible = el)}
         >
           <div class="accordion-body" part="post-accordion-body">
