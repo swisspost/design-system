@@ -37,6 +37,7 @@ const meta: MetaComponent = {
     textSwitchYear: 'Switch to year view',
     label: 'Date',
     floatingLabel: true,
+    size: 'null',
     validation: 'null',
     requiredOptional: 'null',
     hint: 'This is a helpful text that provides guidance or additional information to assist the user in filling out this field correctly.',
@@ -119,6 +120,25 @@ const meta: MetaComponent = {
       },
     },
 
+    size: {
+      name: 'Size',
+      description: 'Defines the size of the input. A small input cannot have a floating label.',
+      control: {
+        type: 'radio',
+        labels: {
+          null: 'Default',
+          small: 'Small',
+        },
+      },
+      if: {
+        arg: 'floatingLabel',
+        truthy: false,
+      },
+      options: ['null', 'small'],
+      table: {
+        category: 'Input',
+      },
+    },
     label: {
       name: 'Label',
       description: 'A label for the date picker input, required for accessibility.',
@@ -241,6 +261,7 @@ function renderDatePickerContent(
 function render(args: Args, context: StoryContext) {
   const validationMessages = getValidationMessages(args, context, !args.inline);
   const validation = args.validation && args.validation !== 'null' ? ` ${args.validation}` : '';
+  const size = !args.floatingLabel && args.size === 'small' ? ' form-control-sm' : '';
 
   const ariaDescribedByParts = [
     args.hint ? `form-hint-${context.id}` : '',
@@ -252,7 +273,7 @@ function render(args: Args, context: StoryContext) {
   const input = html`<input
     id="${args.id}-input"
     type=${args.inline ? 'hidden' : 'text'}
-    class=${args.inline ? nothing : `form-control${validation}`}
+    class=${args.inline ? nothing : `form-control${validation}${size}`}
     value=${args.value ?? nothing}
     aria-describedby=${args.inline ? nothing : ariaDescribedBy}
     ?aria-invalid="${VALIDATION_STATE_MAP[args.validation]}"
