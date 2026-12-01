@@ -14,7 +14,7 @@ The code of the preview is in `preview/src`, next to the Storybook configuration
 | Folder        | Content                                                                                             |
 | ------------- | --------------------------------------------------------------------------------------------------- |
 | `stories`     | The documentation pages.                                                                            |
-| `authoring`   | What the pages use: doc blocks, data, demo components, story helpers and types.                     |
+| `authoring`   | What the pages use: doc blocks, components, demo components, data, story helpers and types.         |
 | `setup`       | What the Storybook configuration adds to Storybook: the page layout, the styles and other helpers.  |
 | `integration` | What the shell needs from the preview: the connection to the shell, the globals and the deep links. |
 

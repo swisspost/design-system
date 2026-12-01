@@ -1,5 +1,5 @@
 import changelog from '../../../../../../../packages/components-angular/CHANGELOG.md?raw';
-import PackageDocs from '@preview/authoring/blocks/packages-docs-layout.mdx';
+import PackageTabs from '@preview/authoring/blocks/package-tabs.mdx';
 import { Meta, Source } from '@storybook/addon-docs/blocks';
 import AngularAppComponentSample from './angular-app-component.sample.html?raw';
 import SampleCssGlobal from './angular-app-css-global.sample.css?raw';
@@ -19,7 +19,7 @@ import { PackageShields } from '@preview/authoring/blocks/package-shields';
   The Design System Angular Components, ready for use in your Angular project.
 </div>
 
-<PackageDocs changelog={changelog}>
+<PackageTabs changelog={changelog}>
 
 ## Installation
 
@@ -68,4 +68,4 @@ There are two ways to configure Angular to automatically set `nonce` attributes:
 This configuration will also apply automatically to components in the Components for Angular package.
 For more details, refer to the <a href="https://github.com/angular/angular/blob/main/adev/src/content/guide/security.md#content-security-policy">Angular security guide</a>.
 
-</PackageDocs>
+</PackageTabs>

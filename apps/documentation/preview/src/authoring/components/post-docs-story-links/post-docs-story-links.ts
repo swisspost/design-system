@@ -3,13 +3,9 @@ import { html } from 'lit/static-html.js';
 import { customElement, property, state } from 'lit/decorators.js';
 import { Task } from '@lit/task';
 import type { GlobalsChangeEvent } from '@shared/globals';
+import type { DesignParameter } from '@preview/authoring/types/storybook';
 import { globalsHost } from '@preview/integration/globals/globals-host';
-import { getTitleFromPath } from '@preview/authoring/utils/storybook-indexer';
-
-export interface DesignParameter {
-  type: 'figma';
-  url: string;
-}
+import { getTitleFromPath } from '@preview/authoring/utils/story-titles';
 
 interface StoriesMeta {
   id?: string;

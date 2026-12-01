@@ -2,7 +2,7 @@ import { Meta, Source } from '@storybook/addon-docs/blocks';
 import * as PackageStories from './styles.stories';
 import SampleVariable from './styles-variable.sample.scss?raw';
 import changelog from '../../../../../../../packages/styles/CHANGELOG.md?raw';
-import PackageDocs from '@preview/authoring/blocks/packages-docs-layout.mdx';
+import PackageTabs from '@preview/authoring/blocks/package-tabs.mdx';
 import { PackageShields } from '@preview/authoring/blocks/package-shields';
 
 <Meta of={PackageStories} />
@@ -11,7 +11,7 @@ import { PackageShields } from '@preview/authoring/blocks/package-shields';
 
 <PackageShields packageName="@swisspost/design-system-styles" />
 
-<PackageDocs changelog={changelog}>
+<PackageTabs changelog={changelog}>
 
 ## Installation
 
@@ -78,4 +78,4 @@ Import one of our stylesheets into your project:
 Use the SCSS core for your custom styles and make sure you're always using the most up-to-date definitions:
 
 <Source code={SampleVariable} language="scss" />
-</PackageDocs>
+</PackageTabs>

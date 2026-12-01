@@ -5,7 +5,7 @@ import SampleNodeOlder from './package-icons-node-old.sample.json?raw';
 import SampleNodeOlderJs from './package-icons-node-old.sample.js?raw';
 import SampleIconMeta from './package-icons-icon-meta.sample.html?raw';
 import changelog from '../../../../../../../packages/icons/CHANGELOG.md?raw';
-import PackageDocs from '@preview/authoring/blocks/packages-docs-layout.mdx';
+import PackageTabs from '@preview/authoring/blocks/package-tabs.mdx';
 import { PackageShields } from '@preview/authoring/blocks/package-shields';
 
 <Meta of={PackageIconsStories} />
@@ -16,7 +16,7 @@ import { PackageShields } from '@preview/authoring/blocks/package-shields';
 
 <div className="lead">The comprehensive collection of Swiss Post icons.</div>
 
-<PackageDocs changelog={changelog}>
+<PackageTabs changelog={changelog}>
   ## Installation
 
 <Source code={`npm install @swisspost/design-system-icons`} language="bash" />
@@ -93,4 +93,4 @@ All icons are also available from a CDN, which is the default if you don't confi
 If your project includes the <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy">Content-Security-Policy</a> response header (usually in `index.html`),
 make sure that `default-src` is set to `'self'`. In case you are using the `<post-icon>` component you need to add [`https://unpkg.com/`](https://unpkg.com/) to the `connect-src` in index.html. This is becasue the icons are retrived from there.
 
-</PackageDocs>
+</PackageTabs>

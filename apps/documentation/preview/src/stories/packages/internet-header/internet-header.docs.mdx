@@ -1,5 +1,5 @@
 import changelog from '../../../../../../../packages/internet-header/CHANGELOG.md?raw';
-import PackageDocs from '@preview/authoring/blocks/packages-docs-layout.mdx';
+import PackageTabs from '@preview/authoring/blocks/package-tabs.mdx';
 import { Meta, Source } from '@storybook/addon-docs/blocks';
 import SampleBareComponent from './internet-header-bare-component.sample.js?raw';
 import SampleCDNBareComponent from './internet-header-cdn-bare-component.sample.html?raw';
@@ -21,7 +21,7 @@ import { PackageShields } from '@preview/authoring/blocks/package-shields';
 
 <p className="lead">The internet header is built for external, client-facing applications.</p>
 
-<PackageDocs changelog={changelog}>
+<PackageTabs changelog={changelog}>
   <div className="card my-40">
     <div className="card-body">
       <h2>Request a configuration</h2>
@@ -156,4 +156,4 @@ Internet-header package provide two versions:
   </post-tab-panel>
 </post-tabs>
 
-</PackageDocs>
+</PackageTabs>

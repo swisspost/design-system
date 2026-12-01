@@ -11,7 +11,7 @@
 @use '@swisspost/design-system-styles/tokens/utilities';
 @use '@swisspost/design-system-tokens/device';
 @use './variables' as sb;
-@use './components';
+@use './partials';
 
 tokens.$default-map: utilities.$post-spacing;
 

@@ -8,7 +8,7 @@ import SSRStandaloneSample from './ssr-standalone.sample.tsx?raw';
 import IconSample from './icon.sample.tsx?raw';
 import IconStandaloneSample from './icon-standalone.sample.tsx?raw';
 import changelog from '../../../../../../../packages/components-react/CHANGELOG.md?raw';
-import PackageDocs from '@preview/authoring/blocks/packages-docs-layout.mdx';
+import PackageTabs from '@preview/authoring/blocks/package-tabs.mdx';
 import { PackageShields } from '@preview/authoring/blocks/package-shields';
 
 <Meta of={PackageStories} />
@@ -19,7 +19,7 @@ import { PackageShields } from '@preview/authoring/blocks/package-shields';
 
 <div className="lead">The Design System React Components, ready for use in your React project.</div>
 
-<PackageDocs changelog={changelog}>
+<PackageTabs changelog={changelog}>
 
 ## Installation
 
@@ -103,4 +103,4 @@ The standalone entry point gives you fine-grained control over your imports.
 </post-tab-panel>
 </post-tabs>
 
-</PackageDocs>
+</PackageTabs>

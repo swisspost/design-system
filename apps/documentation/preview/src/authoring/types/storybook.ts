@@ -1,7 +1,11 @@
 import { Args, Meta } from '@storybook/web-components-vite';
 import type { Globals } from '@shared/globals';
 import { PackageTag, Tag } from '@shared/tags';
-import { DesignParameter } from '@preview/authoring/blocks/post-docs-story-links/post-docs-story-links';
+
+export interface DesignParameter {
+  type: 'figma';
+  url: string;
+}
 
 export interface MetaBase<T = Args> extends Omit<Meta<T>, 'tags' | 'globals'> {
   tags?: Tag[];

@@ -4,7 +4,15 @@ import { setStencilDocJson } from '@kurbar/storybook-addon-docs-stencil';
 import { StencilJsonDocs } from '@kurbar/storybook-addon-docs-stencil/dist/types';
 import postComponentsDocJson from '@swisspost/design-system-components/dist/docs.json';
 import internetHeaderDocJson from '@swisspost/internet-header/dist/docs.json';
-import '@preview/authoring/blocks/post-docs-story-links/post-docs-story-links';
+import '@preview/authoring/components/post-docs-story-links/post-docs-story-links';
+import '@preview/authoring/components/post-docs-tile/post-docs-tile';
+import '@preview/authoring/demo-components/demo-button';
+import '@preview/authoring/demo-components/demo-input';
+import '@preview/authoring/demo-components/demo-label';
+import '@preview/authoring/demo-components/demo-list';
+import '@preview/authoring/demo-components/demo-list-item';
+import '@preview/authoring/demo-components/demo-list-item-group';
+import '@preview/authoring/demo-components/demo-span';
 
 defineHeader();
 

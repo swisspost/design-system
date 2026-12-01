@@ -20,14 +20,6 @@ import '@preview/setup/styles/preview.scss';
 import { SyntaxHighlighter } from 'storybook/internal/components';
 import scss from 'react-syntax-highlighter/dist/esm/languages/prism/scss';
 
-import '@preview/authoring/demo-components/demo-button';
-import '@preview/authoring/demo-components/demo-input';
-import '@preview/authoring/demo-components/demo-label';
-import '@preview/authoring/demo-components/demo-list';
-import '@preview/authoring/demo-components/demo-list-item';
-import '@preview/authoring/demo-components/demo-list-item-group';
-import '@preview/authoring/demo-components/demo-span';
-
 SyntaxHighlighter.registerLanguage('scss', scss);
 
 globalsApplier.start();
