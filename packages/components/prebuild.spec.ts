@@ -1,3 +1,4 @@
+import path from 'path';
 import { vol, fs as memfs } from 'memfs';
 
 // Mock the built-in 'fs' module so all fs calls inside prebuild use memfs
@@ -36,8 +37,14 @@ describe('prebuild', () => {
   it('should read out component folders', async () => {
     await createComponentNameOutput(componentNameOutputOptions);
 
-    const componentNamesJson = memfs.readFileSync('src/_generated/component-names.json', 'utf8');
-    const componentNamesScss = memfs.readFileSync('src/_generated/component-names.scss', 'utf8');
+    const componentNamesJson = memfs.readFileSync(
+      path.resolve('src/_generated/component-names.json'),
+      'utf8',
+    );
+    const componentNamesScss = memfs.readFileSync(
+      path.resolve('src/_generated/component-names.scss'),
+      'utf8',
+    );
 
     expect(componentNamesJson).toMatchSnapshot();
     expect(componentNamesScss).toMatchSnapshot();
