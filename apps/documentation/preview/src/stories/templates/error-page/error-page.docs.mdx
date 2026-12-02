@@ -1,0 +1,18 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as ErrorPageStories from './error-page.stories';
+
+<Meta of={ErrorPageStories} />
+
+<div className="post-docs-title">
+  # Error page template
+
+<post-docs-story-links of={JSON.stringify(ErrorPageStories)}></post-docs-story-links>
+
+</div>
+
+A generic error page pattern. The image is set automatically based on the container class that is set.
+
+<Canvas of={ErrorPageStories.Default} sourceState="shown" />
+<div className="hide-col-default">
+  <Controls of={ErrorPageStories.Default} />
+</div>
