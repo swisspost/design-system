@@ -11713,8 +11713,8 @@ packages:
       utf-8-validate:
         optional: true
 
-  ws@8.22.2:
-    resolution: {integrity: sha512-/rEZ2ejown2N5gxVTHUu9bVVC7ttu0/Tgzf5hbTOixR3Fs7mbbXgn2DbdbcKgJOmpQMtrIUWivtYuVMnp/W/yA==}
+  ws@8.23.1:
+    resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -14734,7 +14734,7 @@ snapshots:
       '@percy/logger': 1.33.1
       '@percy/monitoring': 1.33.1(supports-color@8.1.1)(typescript@6.0.3)
       minimatch: 9.0.9
-      ws: 8.22.2
+      ws: 8.23.1
     transitivePeerDependencies:
       - bufferutil
       - supports-color
@@ -14840,7 +14840,7 @@ snapshots:
       pako: 2.2.0
       path-to-regexp: 6.3.0
       rimraf: 3.0.2
-      ws: 8.22.2
+      ws: 8.23.1
       yaml: 2.9.1
     optionalDependencies:
       '@percy/cli-doctor': 1.33.1(supports-color@8.1.1)(typescript@6.0.3)
@@ -20280,7 +20280,7 @@ snapshots:
       whatwg-encoding: 2.0.0
       whatwg-mimetype: 3.0.0
       whatwg-url: 11.0.0
-      ws: 8.22.2
+      ws: 8.23.1
       xml-name-validator: 4.0.0
     transitivePeerDependencies:
       - bufferutil
@@ -20307,7 +20307,7 @@ snapshots:
       webidl-conversions: 8.0.1
       whatwg-mimetype: 4.0.0
       whatwg-url: 15.1.0
-      ws: 8.22.2
+      ws: 8.23.1
       xml-name-validator: 5.0.0
     transitivePeerDependencies:
       - '@noble/hashes'
@@ -23239,7 +23239,7 @@ snapshots:
       esbuild-register: 3.6.0(esbuild@0.25.12)(supports-color@10.2.2)
       recast: 0.23.21
       semver: 7.8.6
-      ws: 8.22.2
+      ws: 8.23.1
     optionalDependencies:
       prettier: 3.6.2
     transitivePeerDependencies:
@@ -23263,7 +23263,7 @@ snapshots:
       esbuild-register: 3.6.0(esbuild@0.25.12)(supports-color@8.1.1)
       recast: 0.23.21
       semver: 7.8.6
-      ws: 8.22.2
+      ws: 8.23.1
     optionalDependencies:
       prettier: 3.6.2
     transitivePeerDependencies:
@@ -24490,7 +24490,7 @@ snapshots:
 
   ws@7.5.14: {}
 
-  ws@8.22.2: {}
+  ws@8.23.1: {}
 
   xml-name-validator@4.0.0: {}
 
