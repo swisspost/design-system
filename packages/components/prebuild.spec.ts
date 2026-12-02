@@ -1,4 +1,4 @@
-import path from 'path';
+import path from 'node:path';
 import { vol, fs as memfs } from 'memfs';
 
 // Mock the built-in 'fs' module so all fs calls inside prebuild use memfs
