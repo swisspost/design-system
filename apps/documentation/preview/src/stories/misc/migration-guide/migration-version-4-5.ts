@@ -22,12 +22,8 @@ export class MigrationV45Component extends LitElement {
       <div class="palette palette-alternate">
         <div class="container py-40">
           <h2 id="migration-from-v4-to-v5" class="post-docs-autolink">
-            Migration from v4 to v5
-            <a
-              aria-hidden="true"
-              tabindex="-1"
-              href="/bookmark?page=c23b1d0b-76b3-4e38-aa76-b10c29bb873f#migration-from-v4-to-v5"
-            >
+            <a href="/bookmark?page=c23b1d0b-76b3-4e38-aa76-b10c29bb873f#migration-from-v4-to-v5">
+              Migration from v4 to v5
               <post-icon name="link"></post-icon>
             </a>
           </h2>

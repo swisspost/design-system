@@ -22,12 +22,8 @@ export class MigrationV67Component extends LitElement {
       <div class="palette palette-alternate">
         <div class="container py-40">
           <h2 id="migration-from-v6-to-v7" class="post-docs-autolink">
-            Migration from v6 to v7
-            <a
-              aria-hidden="true"
-              tabindex="-1"
-              href="/bookmark?page=c23b1d0b-76b3-4e38-aa76-b10c29bb873f#migration-from-v6-to-v7"
-            >
+            <a href="/bookmark?page=c23b1d0b-76b3-4e38-aa76-b10c29bb873f#migration-from-v6-to-v7">
+              Migration from v6 to v7
               <post-icon name="link"></post-icon>
             </a>
           </h2>

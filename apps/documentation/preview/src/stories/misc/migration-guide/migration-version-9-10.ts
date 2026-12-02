@@ -135,12 +135,8 @@ export class MigrationV910Component extends LitElement {
     return html`
       <div class="container py-40">
       <h2 id="migration-from-v9-to-v10" class="post-docs-autolink">
-        Migration from v9 to v10
-        <a
-          aria-hidden="true"
-          tabindex="-1"
-          href="/bookmark?page=c23b1d0b-76b3-4e38-aa76-b10c29bb873f#migration-from-v9-to-v10"
-        >
+        <a href="/bookmark?page=c23b1d0b-76b3-4e38-aa76-b10c29bb873f#migration-from-v9-to-v10">
+          Migration from v9 to v10
           <post-icon name="link"></post-icon>
         </a>
       </h2>
