@@ -8,15 +8,7 @@ export default defineConfig({
   e2e: {
     viewportWidth: 1024,
     viewportHeight: 576,
-    async setupNodeEvents(on, config) {
-      on('before:browser:launch', (browser, launchOptions) => {
-        if (!config.isTextTerminal && browser.family === 'chromium') {
-          launchOptions.args = launchOptions.args.filter(arg => arg !== '--headless=new');
-        }
-
-        return launchOptions;
-      });
-
+    async setupNodeEvents(_on, config) {
       await browsersPlugin(config);
       return config;
     },
