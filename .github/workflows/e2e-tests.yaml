@@ -138,7 +138,10 @@ jobs:
           retention-days: 14
           if-no-files-found: ignore
 
-  # Single status for the whole workflow, so that branch protection only requires this one check
+  # Single status for the whole workflow, so that branch protection only requires this one check,
+  # as the names of the test jobs change with the matrix
+  # always() makes it run even when a job it needs failed or was skipped: otherwise it would be
+  # skipped too, and GitHub counts a skipped check as passed. Its result is set by the script below
   e2e:
     name: e2e
     needs: [plan, test]
