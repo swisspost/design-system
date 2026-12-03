@@ -3,6 +3,7 @@
 /**
  * Builds the job matrix of the "End to end tests" workflow.
  *
+ * Every workspace package with an `e2e:ci` script that runs Cypress is a suite (see `getSuites`).
  * Only the suites of packages that changed (or depend on a changed package) are run, unless a
  * change can affect all of them (see `RUN_ALL_PATHS`). Large suites are split into shards so that
  * they run on several runners in parallel.
@@ -16,8 +17,8 @@
  */
 
 import { execFileSync } from 'node:child_process';
-import { appendFileSync, readdirSync, readFileSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { appendFileSync, readdirSync, readFileSync, realpathSync } from 'node:fs';
+import { basename, join, relative } from 'node:path';
 
 // A suite is split into as many shards as needed to keep each one at about `TESTS_PER_SHARD`
 // tests (or the `testsPerShard` of the suite), and each shard runs on its own runner.
@@ -25,25 +26,11 @@ import { join, relative } from 'node:path';
 // Small suites that are not split and share the same `job` run together on a single runner.
 const TESTS_PER_SHARD = 200;
 
-const SUITES = [
-  {
-    name: 'documentation',
-    package: '@swisspost/design-system-documentation',
-    dir: 'apps/documentation',
-    job: 'small',
-  },
-  {
-    name: 'components',
-    package: '@swisspost/design-system-components',
-    dir: 'packages/components',
-  },
-  {
-    name: 'internet-header',
-    package: '@swisspost/internet-header',
-    dir: 'packages/internet-header',
-    job: 'small',
-  },
-];
+// Optional settings of the suites, by package name. A suite without any runs on its own runner.
+const SUITE_OPTIONS = {
+  '@swisspost/design-system-documentation': { job: 'small' },
+  '@swisspost/internet-header': { job: 'small' },
+};
 
 // A change to one of these paths runs every suite.
 const RUN_ALL_PATHS = [
@@ -62,7 +49,7 @@ const RUN_ALL_PATHS = [
   ':(exclude)apps/documentation/cypress',
 ];
 
-// Same location as the default Cypress `specPattern`, which none of the suites overrides.
+// Same location as the default Cypress `specPattern`. A suite without this folder fails the plan.
 const SPEC_FOLDER = 'cypress/e2e';
 const SPEC_FILE = /\.cy\.[jt]sx?$/;
 
@@ -83,6 +70,37 @@ function listPackages(filter) {
   // Without a match, pnpm can print a message instead of a JSON list.
   if (!output.startsWith('[')) return new Set();
   return new Set(JSON.parse(output).map(pkg => pkg.name));
+}
+
+// Every workspace package with an `e2e:ci` script and a dependency on Cypress is a suite.
+// Packages tested with another tool, like the Playwright tests of the integration apps, run in
+// their own workflow. The root package is left out, its `e2e:ci` script runs the other suites.
+function getSuites() {
+  const root = realpathSync(process.cwd());
+  const packages = JSON.parse(run('pnpm', ['ls', '--recursive', '--depth', '-1', '--json']));
+  const suites = packages
+    .filter(pkg => realpathSync(pkg.path) !== root)
+    .filter(pkg => {
+      const manifest = JSON.parse(readFileSync(join(pkg.path, 'package.json'), 'utf8'));
+      const dependencies = { ...manifest.dependencies, ...manifest.devDependencies };
+      return Boolean(manifest.scripts?.['e2e:ci']) && 'cypress' in dependencies;
+    })
+    .map(pkg => ({
+      name: basename(pkg.path),
+      package: pkg.name,
+      dir: relative(root, realpathSync(pkg.path)).replaceAll('\\', '/'),
+      ...SUITE_OPTIONS[pkg.name],
+    }))
+    .sort((a, b) => a.name.localeCompare(b.name, 'en'));
+
+  // Settings of a renamed or removed package would otherwise be dropped without notice.
+  const unknown = Object.keys(SUITE_OPTIONS).filter(name => !suites.some(s => s.package === name));
+  if (unknown.length > 0) {
+    throw new Error(`SUITE_OPTIONS has packages without a Cypress suite: ${unknown.join(', ')}`);
+  }
+
+  report(`Suites: ${suites.map(suite => suite.name).join(', ')}`);
+  return suites;
 }
 
 // Returns the names of the affected packages, or null when every suite has to run.
@@ -194,11 +212,12 @@ const entry = (id, name, suites, specs) => ({
   specs,
 });
 
+const suites = getSuites();
 const affected = getAffectedPackages();
 const include = [];
 const combined = new Map();
 
-for (const suite of SUITES) {
+for (const suite of suites) {
   if (affected && !affected.has(suite.package)) {
     report(`- ${suite.name}: skipped, not affected by the changes`);
     continue;

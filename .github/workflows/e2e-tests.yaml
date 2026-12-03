@@ -10,13 +10,11 @@ name: End to end tests
 
 on:
   pull_request:
+    # Broad on purpose: the plan job selects the suites affected by the changes, and also finds
+    # the packages added later
     paths:
-      - 'apps/documentation/**'
-      - 'packages/styles/**'
-      - 'packages/components/**'
-      - 'packages/internet-header/**'
-      - 'packages/icons/**'
-      - 'packages/tokens/tokensstudio-generated/tokens.json'
+      - 'apps/**'
+      - 'packages/**'
       - 'tooling/**'
       - '.github/workflows/e2e-tests.yaml'
       - '.github/scripts/e2e-matrix.mjs'
