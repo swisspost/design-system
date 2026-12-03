@@ -1,7 +1,11 @@
 import { Meta } from '@storybook/addon-docs/blocks';
 import * as AboutStories from './about.stories';
 import { designPrinciples, etic, pourDiagram, pourPrinciples } from './about.data';
-import { GITHUB_ISSUES_LINK, SUPPORT_CHANNEL_LINK } from '@/shared/links';
+import {
+  ACCESSIBILITY_QUICK_CHECK_LINK,
+  GITHUB_ISSUES_LINK,
+  SUPPORT_CHANNEL_LINK,
+} from '@/shared/links';
 import Band from '@/shared/docs-page/band.mdx';
 import Hero from '@/shared/docs-page/hero.mdx';
 import TeaserRow from '@/shared/docs-page/teaser-row.mdx';
@@ -261,7 +265,7 @@ Good question, here’s the checklist.
   - **PDF:** We’ll compile a PDF with screenshots and descriptions of the findings.
 
 {/* prettier-ignore */}
-<a className="btn btn-primary mt-16" href="mailto:philipp.gfeller@post.ch?subject=Accessibility%20Quick%20Check&body=User%20journeys%20or%20pages%20to%20check%3A%0A%0AApplication%20URL%3A%20%0A%0AAccess%20information%3A%20%0A%0AReport%20findings%20to%3A%20">Order a Quick Check <post-icon name="arrowright" aria-hidden="true"></post-icon></a>
+<a className="btn btn-primary mt-16" href={ACCESSIBILITY_QUICK_CHECK_LINK}>Order a Quick Check <post-icon name="arrowright" aria-hidden="true"></post-icon></a>
 </Band>
 
 <TeaserRow
