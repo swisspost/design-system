@@ -11,14 +11,12 @@ function createLink({ type, target, urlProps = {} }: LinkConfig): string {
     .map(([key, value]) => `${key}=${encodeURIComponent(value)}`)
     .join('&');
 
-  switch (type) {
-    case 'mailto':
-      return `mailto:${target}${query ? `?${query}` : ''}`;
-    case 'url': {
-      const separator = target.includes('?') ? '&' : '?';
-      return `${target}${query ? separator + query : ''}`;
-    }
-  }
+  const link = type === 'mailto' ? `mailto:${target}` : target;
+  if (!query) return link;
+
+  // A 'url' target can already contain query parameters.
+  const separator = link.includes('?') ? '&' : '?';
+  return `${link}${separator}${query}`;
 }
 
 export const ORDER_ICON_LINK = createLink({
