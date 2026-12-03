@@ -3,6 +3,9 @@
 
 // Styles used for small input size in post-date-picker
 post-date-picker:has(input.form-control-sm) {
-  --datepicker-input-height: #{tokens.get('input-small-sizing-height', components.$post-text-input)};
-  --datepicker-icon-size: #{tokens.get('input-small-sizing-icon', components.$post-text-input)};
+  --post-datepicker-input-height: #{tokens.get(
+      'input-small-sizing-height',
+      components.$post-text-input
+    )};
+  --post-datepicker-icon-size: #{tokens.get('input-small-sizing-icon', components.$post-text-input)};
 }

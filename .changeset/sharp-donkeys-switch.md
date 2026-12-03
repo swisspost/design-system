@@ -3,4 +3,4 @@
 '@swisspost/design-system-styles': patch
 ---
 
-Added styles to properly size and align the small datepicker input.
+Added styles to properly size and align the icon for the small date picker input.
