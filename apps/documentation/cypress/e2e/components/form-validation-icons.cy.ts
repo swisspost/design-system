@@ -35,4 +35,34 @@ describe('Form validation icons', () => {
       });
     });
   });
+
+  describe('File input without floating label', () => {
+    const sizes: Record<string, number> = {};
+
+    ['', 'form-control-sm'].forEach(sizeClass => {
+      ['is-valid', 'is-invalid'].forEach(state => {
+        it(`draws the validation icon on the button (${sizeClass || 'default'} ${state})`, () => {
+          cy.document().then(doc => {
+            doc.body.insertAdjacentHTML(
+              'beforeend',
+              `<input type="file" id="test-file" class="form-control ${sizeClass} ${state}" />`,
+            );
+          });
+
+          cy.get('#test-file').should($input => {
+            const button = getComputedStyle($input[0], '::file-selector-button');
+
+            expect(button.backgroundImage).to.contain('data:image/svg+xml');
+            sizes[sizeClass] = parseFloat(button.backgroundSize);
+          });
+
+          cy.get('#test-file').then($input => $input.remove());
+        });
+      });
+    });
+
+    it('uses a smaller icon for the small variant', () => {
+      expect(sizes['form-control-sm']).to.be.lessThan(sizes['']);
+    });
+  });
 });
