@@ -28,7 +28,9 @@ $pour-color: #340060;
   justify-content: center;
   width: tokens.get('utility-gap-48');
   height: tokens.get('utility-gap-48');
-  border: 4px solid currentColor;
+  // The border is the text color in the Post theme and the background color in the Cargo theme.
+  // `light-dark()` tells the themes apart: the brand palette is light in Post and dark in Cargo.
+  border: 4px solid light-dark(currentColor, var(--post-current-bg));
   border-radius: 50%;
   line-height: 1;
 }
@@ -79,6 +81,9 @@ $pour-color: #340060;
 }
 
 .about-callout {
-  border: 4px solid color-mix(in srgb, var(--post-current-fg) 40%, transparent);
+  // The border is a lighter text color in the Post theme and the background color in the Cargo
+  // theme. `light-dark()` tells them apart: the brand palette is light in Post and dark in Cargo.
+  border: 4px solid
+    light-dark(color-mix(in srgb, var(--post-current-fg) 40%, transparent), var(--post-current-bg));
   border-radius: tokens.get('utility-gap-16');
 }

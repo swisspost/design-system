@@ -91,20 +91,48 @@ function StylesSwitcher() {
   }, [preview]);
 
   /**
-   * Sets the expected stylesheet in the preview head when the theme or appearance changes
+   * Sets the expected stylesheet in the preview head when the theme or appearance changes.
+   * The previous stylesheet is only removed once the new one has loaded,
+   * so that the page is never shown without styles.
    */
   useEffect(() => {
     if (!preview) return;
 
-    possibleStylesheets.forEach(stylesheet => {
-      const stylesheetLink = preview.head.querySelector(`link[href="${stylesheet}"]`);
-      if (stylesheetLink) stylesheetLink.remove();
-    });
+    const href = getStylesheetUrl(currentTheme, currentAppearance);
+    const removePreviousStylesheets = () => {
+      possibleStylesheets
+        .filter(stylesheet => stylesheet !== href)
+        .forEach(stylesheet => {
+          preview.head
+            .querySelectorAll(`link[href="${stylesheet}"]`)
+            .forEach(stylesheetLink => stylesheetLink.remove());
+        });
+    };
 
-    preview.head.insertAdjacentHTML(
-      'beforeend',
-      `<link rel="stylesheet" href="${getStylesheetUrl(currentTheme, currentAppearance)}" />`,
-    );
+    const existingLink = preview.head.querySelector<HTMLLinkElement>(`link[href="${href}"]`);
+    const link = existingLink ?? preview.createElement('link');
+    let loaded = Boolean(existingLink);
+
+    if (existingLink) {
+      removePreviousStylesheets();
+    } else {
+      link.rel = 'stylesheet';
+      link.href = href;
+      link.addEventListener(
+        'load',
+        () => {
+          loaded = true;
+          removePreviousStylesheets();
+        },
+        { once: true },
+      );
+      preview.head.append(link);
+    }
+
+    // Drops the new stylesheet if another one is selected before it has loaded
+    return () => {
+      if (!loaded) link.remove();
+    };
   }, [preview, currentTheme, currentAppearance]);
 
   useEffect(() => {
