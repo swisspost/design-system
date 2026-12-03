@@ -74,12 +74,11 @@ function listPackages(filter) {
 
 // Every workspace package with an `e2e:ci` script and a dependency on Cypress is a suite.
 // Packages tested with another tool, like the Playwright tests of the integration apps, run in
-// their own workflow. The root package is left out, its `e2e:ci` script runs the other suites.
+// their own workflow.
 function getSuites() {
   const root = realpathSync(process.cwd());
   const packages = JSON.parse(run('pnpm', ['ls', '--recursive', '--depth', '-1', '--json']));
   const suites = packages
-    .filter(pkg => realpathSync(pkg.path) !== root)
     .filter(pkg => {
       const manifest = JSON.parse(readFileSync(join(pkg.path, 'package.json'), 'utf8'));
       const dependencies = { ...manifest.dependencies, ...manifest.devDependencies };
