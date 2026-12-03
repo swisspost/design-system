@@ -37,6 +37,16 @@
   }
 }
 
+// The header and the bottom bar of the footer always keep the Swiss Post yellow, in every theme:
+// the brand palette gets the values it has in the Post theme.
+.docs-header,
+.docs-footer .palette-brand {
+  --post-theme-color-palettes-brand-scheme: var(--post-core-bg-scheme-light);
+  --post-theme-color-palettes-brand-bg: var(--post-core-color-brand-postyellow);
+  --post-theme-color-palettes-brand-fg: var(--post-core-color-sandgrey-100);
+  --post-theme-color-palettes-brand-fg-secondary: var(--post-core-color-sandgrey-100);
+}
+
 .docs-alert {
   margin-top: -2rem;
   margin-bottom: 3rem;

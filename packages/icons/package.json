@@ -47,7 +47,7 @@
     "eslint": "catalog:",
     "http-server": "14.1.1",
     "jest": "catalog:jest",
-    "node-html-parser": "7.0.2",
+    "node-html-parser": "7.1.0",
     "nodemon": "3.1.14",
     "prettier": "catalog:",
     "rimraf": "6.1.4",
