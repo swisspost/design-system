@@ -272,6 +272,57 @@ describe('date-picker', { includeShadowDom: true }, () => {
     });
   });
 
+  describe('inline with a value', () => {
+    const CELL_SELECTOR = '.air-datepicker-cell';
+
+    beforeEach(() => {
+      cy.visit(`/iframe.html?id=${DATEPICKER_ID}--inline&args=value:2026-03-10`, {
+        onBeforeLoad(win) {
+          cy.spy(win.HTMLElement.prototype, 'focus').as('focus');
+        },
+      });
+      cy.get('post-date-picker[data-hydrated]', { timeout: 30000 }).as('date-picker');
+      cy.get('@date-picker')
+        .find('.air-datepicker-cell.-selected-')
+        .should('have.attr', 'data-iso-date', '2026-03-10');
+
+      // Let the picker finish reacting to its initial value
+      cy.wait(500);
+    });
+
+    it('should not move focus into the grid when the value is set from code in another month', () => {
+      cy.get<sinon.SinonSpy>('@focus').invoke('resetHistory');
+
+      cy.get('@date-picker').then($datePicker => {
+        const doc = $datePicker[0].ownerDocument;
+        const heading = doc.createElement('h2');
+        heading.id = 'step-heading';
+        heading.tabIndex = -1;
+        heading.textContent = 'Step 2';
+        doc.body.prepend(heading);
+        heading.focus();
+
+        // April is not the month shown for the initial value, so the grid is redrawn
+        $datePicker[0].querySelector('input').value = '2026-04-15';
+      });
+
+      cy.get('@date-picker')
+        .find('.air-datepicker-cell.-selected-')
+        .should('have.attr', 'data-iso-date', '2026-04-15')
+        .and('have.attr', 'aria-selected', 'true');
+
+      // Whether a focus call lands depends on timing, so check that no cell is ever focused
+      cy.wait(500);
+      cy.get<sinon.SinonSpy>('@focus').then(focusSpy => {
+        const cellFocusCalls = focusSpy
+          .getCalls()
+          .filter(call => (call.thisValue as HTMLElement).matches(CELL_SELECTOR));
+        expect(cellFocusCalls).to.have.length(0);
+      });
+      cy.focused().should('have.id', 'step-heading');
+    });
+  });
+
   describe('i18n', () => {
     const START_DAY = 1;
     const END_DAY = 10;
