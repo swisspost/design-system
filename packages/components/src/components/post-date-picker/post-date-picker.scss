@@ -723,6 +723,25 @@ $current-day-inset: calc(var(--adp-cell-border-width) * -1);
   button {
     @include form-input-mx.input-btn();
 
+    top: calc(
+      var(
+          --post-datepicker-input-height,
+          #{tokens.get('input-sizing-height', components.$post-text-input)}
+        ) /
+        2
+    );
+
+    post-icon {
+      width: var(
+        --post-datepicker-icon-size,
+        #{tokens.get('input-sizing-icon', components.$post-text-input)}
+      );
+      height: var(
+        --post-datepicker-icon-size,
+        #{tokens.get('input-sizing-icon', components.$post-text-input)}
+      );
+    }
+
     // Safari applies its system accent color to buttons; reset it explicitly
     -webkit-appearance: none;
     appearance: none;
@@ -746,7 +765,10 @@ $current-day-inset: calc(var(--adp-cell-border-width) * -1);
     padding-inline-end: calc(
       #{tokens.get('search-position-inline-end-icon', components.$post-search-input)} +
         #{tokens.get('post-datepicker-input-icons-gap-inline')} +
-        #{tokens.get('select-sizing-icon', components.$post-select)}
+        var(
+          --post-datepicker-icon-size,
+          #{tokens.get('input-sizing-icon', components.$post-text-input)}
+        )
     ) !important;
   }
 }
@@ -769,8 +791,24 @@ $current-day-inset: calc(var(--adp-cell-border-width) * -1);
       calc(
         #{tokens.get('search-position-inline-end-icon', components.$post-search-input)} +
           #{tokens.get('post-datepicker-input-icons-gap-inline')} +
-          #{tokens.get('select-sizing-icon', components.$post-select)}
+          var(
+            --post-datepicker-icon-size,
+            #{tokens.get('input-sizing-icon', components.$post-text-input)}
+          )
       ) !important;
+    padding-inline-end: calc(
+      #{tokens.get('search-position-inline-end-icon', components.$post-search-input)} +
+        #{tokens.get('post-datepicker-input-icons-gap-inline')} +
+        var(
+          --post-datepicker-icon-size,
+          #{tokens.get('input-sizing-icon', components.$post-text-input)}
+        ) +
+        #{tokens.get('input-padding-inline-end', components.$post-text-input)} +
+        var(
+          --post-datepicker-icon-size,
+          #{tokens.get('input-sizing-icon', components.$post-text-input)}
+        )
+    ) !important;
   }
 
   [dir='rtl'] {
@@ -792,7 +830,10 @@ $current-day-inset: calc(var(--adp-cell-border-width) * -1);
       calc(
         #{tokens.get('search-position-inline-end-icon', components.$post-search-input)} +
           #{tokens.get('post-datepicker-input-icons-gap-inline')} +
-          #{tokens.get('select-sizing-icon', components.$post-select)}
+          var(
+            --post-datepicker-icon-size,
+            #{tokens.get('input-sizing-icon', components.$post-text-input)}
+          )
       ) !important;
   }
 }

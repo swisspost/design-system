@@ -352,7 +352,8 @@ input.form-control {
 }
 
 .form-label:has(+ input.form-control-sm),
-.form-label:has(+ .form-grid-control input.form-control-sm) {
+.form-label:has(+ .form-grid-control input.form-control-sm),
+.form-label:has(+ post-date-picker input.form-control-sm) {
   display: block;
   padding-inline: tokens.get('input-non-floating-small-label-padding-inline');
   padding-block: tokens.get('input-non-floating-small-label-padding-block');
