@@ -11,6 +11,8 @@ import {
   Host,
   Method,
   Prop,
+  State,
+  Watch,
 } from '@stencil/core';
 
 type InlineStyles = { [key: string]: string };
@@ -24,7 +26,12 @@ type InlineStyles = { [key: string]: string };
   shadow: true,
 })
 export class PostCollapsible {
+  private content: HTMLDivElement;
+  private animation?: Animation;
+
   @Element() host: HTMLPostCollapsibleElement;
+
+  @State() private animating = false;
 
   /**
    * If `true`, the element is collapsed otherwise it is displayed.
@@ -48,6 +55,18 @@ export class PostCollapsible {
     this.updateTriggers();
   }
 
+  @Watch('collapsed')
+  onCollapsedChange() {
+    this.updateTriggers();
+  }
+
+  disconnectedCallback() {
+    const animation = this.animation;
+    this.animation = undefined;
+    animation?.cancel();
+    this.animating = false;
+  }
+
   /**
    * Triggers the collapse programmatically.
    * If there is a collapsing transition running already, it will be reversed.
@@ -59,24 +78,42 @@ export class PostCollapsible {
     // and it matches the current state, the current state is returned and the function exits early
     if (shouldExpand === this.isExpanded) return this.isExpanded;
 
-    // applying the new state to this.collapsed will also indirectly update this.isExpanded,
-    // due to its implementation with the getter, which returns !this.collapsed
+    if (!Build.isBrowser || !this.host.isConnected) {
+      this.collapsed = !shouldExpand;
+      return shouldExpand;
+    }
+
+    this.animating = true;
+    this.content.removeAttribute('hidden');
     this.collapsed = !shouldExpand;
     const isExpanded = this.isExpanded;
 
-    if (Build.isBrowser) {
-      const animation = isExpanded ? expand(this.host) : collapse(this.host);
-      this.postToggle.emit(isExpanded);
+    const animation = isExpanded ? expand(this.host) : collapse(this.host);
+    const previousAnimation = this.animation;
+    this.animation = animation;
+    previousAnimation?.cancel();
+    this.postToggle.emit(isExpanded);
 
-      this.host.toggleAttribute('data-animating', true);
-      try {
-        await animation.finished;
-        animation.commitStyles();
-      } finally {
-        this.host.toggleAttribute('data-animating', false);
+    try {
+      await animation.finished;
+      if (this.animation !== animation) return isExpanded;
+      animation.commitStyles();
+      animation.cancel();
+    } catch (error) {
+      // Reversing or disconnecting supersedes the pending transition.
+      if (
+        this.animation !== animation &&
+        error instanceof DOMException &&
+        error.name === 'AbortError'
+      ) {
+        return isExpanded;
       }
-
-      this.updateTriggers();
+      throw error;
+    } finally {
+      if (this.animation === animation) {
+        this.animation = undefined;
+        this.animating = false;
+      }
     }
 
     return isExpanded;
@@ -86,6 +123,8 @@ export class PostCollapsible {
    * Update all post-collapsible-trigger elements referring to or wrapping the collapsible
    */
   private updateTriggers() {
+    if (!Build.isBrowser) return;
+
     const triggers = this.host.id
       ? Array.from(
           document.querySelectorAll<HTMLPostCollapsibleTriggerElement>(
@@ -109,10 +148,13 @@ export class PostCollapsible {
     return (
       <Host
         data-version={version}
+        data-animating={this.animating ? '' : undefined}
         tabindex={this.collapsed ? -1 : undefined}
         style={this.collapsed ? (collapsedKeyframe as InlineStyles) : undefined}
       >
-        <slot />
+        <div hidden={this.collapsed && !this.animating} ref={el => (this.content = el)}>
+          <slot />
+        </div>
       </Host>
     );
   }

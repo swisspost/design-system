@@ -60,6 +60,16 @@
           <post-closebutton>Close</post-closebutton>
         </post-collapsible>
       </section>
+
+      <section id="hidden-content">
+        <post-collapsible-trigger for="hidden-panel">
+          <button>Toggle hidden content</button>
+        </post-collapsible-trigger>
+        <post-collapsible id="hidden-panel" collapsed>
+          <a href="#hidden-content">Hidden link</a>
+        </post-collapsible>
+        <button id="after-hidden-content">After hidden content</button>
+      </section>
     </main>
   </body>
 </html>
