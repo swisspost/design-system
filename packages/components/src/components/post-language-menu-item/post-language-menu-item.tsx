@@ -121,7 +121,7 @@ export class PostLanguageMenuItem {
   @Event() postLanguageMenuItemInitiallyActive: EventEmitter<string>;
 
   /**
-   * Selects the language option programmatically.
+   * Selects the language option programmatically. If postChange is canceled, the option is not activated.
    */
   @Method()
   async select() {
