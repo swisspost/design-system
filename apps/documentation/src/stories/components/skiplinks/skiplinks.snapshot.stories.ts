@@ -15,6 +15,7 @@ type Story = StoryObj;
 export const Skiplinks: Story = {
   render: () => {
     return schemes(() => html`<div class="skiplinks-container">${renderSkiplinks()}</div> `, {
+      // the skiplinks use fixed ids, so they can only be rendered once per page
       filter: scheme => scheme === COLOR_SCHEMES.light,
     });
   },
