@@ -1,5 +1,9 @@
 import { POPOVER_OPEN_SELECTOR } from './helper/popovercontainer';
 
+// The popovercontainer ignores `hide()` and `toggle()` calls within 10ms of its last state change,
+// to prevent instant double toggles. Calls made through the API have to wait for that to pass.
+const TOGGLE_GUARD_DELAY = 50;
+
 describe('popover', { baseUrl: null, includeShadowDom: true }, () => {
   describe('default', () => {
     beforeEach(() => {
@@ -190,15 +194,15 @@ describe('popover', { baseUrl: null, includeShadowDom: true }, () => {
       cy.get('@content').should('be.visible');
       cy.get(POPOVER_OPEN_SELECTOR).should('exist');
 
-      cy.then(() => popover.hide());
+      cy.wait(TOGGLE_GUARD_DELAY).then(() => popover.hide());
       cy.get('@content').should('not.be.visible');
       cy.get(POPOVER_OPEN_SELECTOR).should('not.exist');
 
-      cy.then(() => popover.toggle(trigger));
+      cy.wait(TOGGLE_GUARD_DELAY).then(() => popover.toggle(trigger));
       cy.get('@content').should('be.visible');
       cy.get(POPOVER_OPEN_SELECTOR).should('exist');
 
-      cy.then(() => popover.toggle(trigger));
+      cy.wait(TOGGLE_GUARD_DELAY).then(() => popover.toggle(trigger));
       cy.get('@content').should('not.be.visible');
       cy.get(POPOVER_OPEN_SELECTOR).should('not.exist');
     });
