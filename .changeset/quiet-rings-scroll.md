@@ -2,4 +2,4 @@
 '@swisspost/design-system-styles': patch
 ---
 
-Keep fragment targets outside the sticky header visible using the expanded header height as their scroll margin, without changing viewport scrolling for header controls or popovers.
+Added a scroll margin for hash-references (www.example.com#hash-reference) so the targeted element is not hidden by the sticky header.
