@@ -5,6 +5,7 @@ import meta, * as accordionStories from './accordion.stories';
 import TabAccessibility from './content-tabs/accessibility.mdx';
 import TabInstallation from './content-tabs/installation.mdx';
 import TabOverview from './content-tabs/overview.mdx';
+import TabExamples from './content-tabs/examples.mdx';
 
 <Meta of={accordionStories} />
 
@@ -21,12 +22,15 @@ import TabOverview from './content-tabs/overview.mdx';
   The accordion is a vertically stacked list of headers that reveal or hide sections of content.
 </p>
 
+<div class="docs-section lightgray">
 <post-tabs size="large">
   <post-tab-item name="overview">Overview</post-tab-item>
   <post-tab-item name="accessibility">Accessibility</post-tab-item>
   <post-tab-item name="installation">Installation</post-tab-item>
-
+  <post-tab-item name="examples">Examples</post-tab-item>
   <TabOverview />
   <TabAccessibility />
   <TabInstallation />
+  <TabExamples />
 </post-tabs>
+</div>

@@ -140,6 +140,7 @@ export class StoryLinksComponent extends LitElement {
     // Show simple link if there is just one snapshot
     if (snapshots.length === 1) {
       return html`<a class="btn btn-secondary" href="${getHref(snapshots[0])}">
+        <post-icon name="camerapicture"></post-icon>
         Snapshot
         <span class="visually-hidden"> for ${componentName}</span>
         <post-icon name="arrowright"></post-icon>

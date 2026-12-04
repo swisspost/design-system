@@ -1,3 +1,5 @@
+@use '@swisspost/design-system-styles/core' as post;
+
 // Building blocks for full-width documentation pages (see `src/shared/docs-page/`).
 
 // A page containing `.docs-band` elements spans the full docs width; each band provides its own `.container`.
@@ -24,6 +26,20 @@
 
   > :last-child {
     margin-block-end: 0;
+  }
+
+  // styles for new component page design
+
+  &.lightgray {
+    --docs-section-bg: #{post.$sandgray-2};
+    --docs-table-header-bg: #{post.$gray};
+    background-color: var(--docs-section-bg);
+  }
+
+  &.gray {
+    --docs-section-bg: #{post.$gray};
+    --docs-table-header-bg: #{post.$sandgray-2};
+    background-color: var(--docs-section-bg);
   }
 }
 
@@ -61,4 +77,8 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.docs-autolink > a {
+  margin-inline-start: 1rem;
 }

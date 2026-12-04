@@ -24,14 +24,14 @@ tokens.$default-map: utilities.$post-spacing;
     border-radius: tokens.get('utility-gap-4');
     margin-inline: 0;
     padding: 0 tokens.get('utility-gap-12') tokens.get('utility-gap-12');
-    background-color: post.$gray;
-    color: post.$gray-80;
+    background-color: var(--docs-section-bg, #{post.$gray});
+    color: post.$sandgray-100;
 
     thead th {
       padding: tokens.get('utility-gap-8') tokens.get('utility-gap-12');
       font-family: post.$font-family-sans-serif;
       font-size: 0.8125rem;
-      font-weight: normal;
+      font-weight: 700;
       color: post.$gray-60;
       text-align: start;
 
@@ -79,14 +79,17 @@ tokens.$default-map: utilities.$post-spacing;
           border: 0 none;
           padding: tokens.get('utility-gap-16') tokens.get('utility-gap-12');
           font-family: post.$font-family-monospace;
-          font-size: 0.875rem;
-          color: post.$gray-80;
+          font-size: 1rem;
+          color: post.$sandgray-100;
           vertical-align: top;
 
           // description
           &:nth-child(2) {
             min-width: 160px;
             font-size: 0.8125rem;
+            span {
+              border-color: rgb(204, 204, 204);
+            }
           }
 
           span,
@@ -129,7 +132,7 @@ tokens.$default-map: utilities.$post-spacing;
         // category headers; Storybook sets their background with !important
         &[title] > td,
         &[title]:hover > td {
-          background: post.$gray !important;
+          background: var(--docs-table-header-bg, #{post.$sandgray-2}) !important;
           box-shadow: none;
           padding-block: tokens.get('utility-gap-6');
           font-family: post.$font-family-sans-serif;
@@ -137,7 +140,7 @@ tokens.$default-map: utilities.$post-spacing;
           font-weight: post.$font-weight-bold;
           letter-spacing: normal;
           text-transform: none;
-          color: post.$gray-80;
+          color: post.$black;
         }
       }
 
@@ -160,7 +163,7 @@ tokens.$default-map: utilities.$post-spacing;
           font-family: post.$font-family-sans-serif;
           font-size: 1rem !important;
           font-weight: normal;
-          color: post.$gray-80;
+          color: post.$sandgray-100;
 
           &:first-of-type {
             order: 0;
@@ -208,14 +211,14 @@ tokens.$default-map: utilities.$post-spacing;
         width: 100%;
         min-height: tokens.get('utility-gap-48');
         padding-inline: tokens.get('utility-gap-12');
-        border: tokens.get('utility-gap-2') solid post.$gray-80;
+        border: tokens.get('utility-gap-2') solid post.$sandgray-100;
         border-radius: tokens.get('utility-gap-4');
         background-color: post.$white;
         box-shadow: none;
         font-family: post.$font-family-sans-serif;
-        font-size: 0.8125rem !important;
+        font-size: 0.8125 !important;
         font-weight: normal;
-        color: post.$gray-80;
+        color: ç;
       }
 
       textarea {
