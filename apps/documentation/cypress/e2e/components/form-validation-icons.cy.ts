@@ -37,7 +37,10 @@ describe('Form validation icons', () => {
   });
 
   describe('File input without floating label', () => {
-    const sizes: Record<string, number> = {};
+    const iconToken: Record<string, string> = {
+      '': '--post-device-sizing-notification-1',
+      'form-control-sm': '--post-device-sizing-notification-5',
+    };
 
     ['', 'form-control-sm'].forEach(sizeClass => {
       ['is-valid', 'is-invalid'].forEach(state => {
@@ -45,24 +48,22 @@ describe('Form validation icons', () => {
           cy.document().then(doc => {
             doc.body.insertAdjacentHTML(
               'beforeend',
-              `<input type="file" id="test-file" class="form-control ${sizeClass} ${state}" />`,
+              `<input type="file" id="test-file" class="form-control ${sizeClass} ${state}" />` +
+                `<div id="test-icon-size" style="width: var(${iconToken[sizeClass]})"></div>`,
             );
           });
 
           cy.get('#test-file').should($input => {
             const button = getComputedStyle($input[0], '::file-selector-button');
+            const expectedSize = getComputedStyle(Cypress.$('#test-icon-size')[0]).width;
 
             expect(button.backgroundImage).to.contain('data:image/svg+xml');
-            sizes[sizeClass] = parseFloat(button.backgroundSize);
+            expect(button.backgroundSize).to.equal(`${expectedSize} ${expectedSize}`);
           });
 
-          cy.get('#test-file').then($input => $input.remove());
+          cy.get('#test-file, #test-icon-size').then($els => $els.remove());
         });
       });
-    });
-
-    it('uses a smaller icon for the small variant', () => {
-      expect(sizes['form-control-sm']).to.be.lessThan(sizes['']);
     });
   });
 });
