@@ -366,7 +366,7 @@ export namespace Components {
          */
         "name"?: string;
         /**
-          * Selects the language option programmatically.
+          * Selects the language option programmatically. If postChange is canceled, the option is not activated.
          */
         "select": () => Promise<void>;
         /**
