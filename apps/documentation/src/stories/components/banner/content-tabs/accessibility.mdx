@@ -1,13 +1,39 @@
+import { Source } from '@storybook/addon-docs/blocks';
+import BannerRoleSample from '../banner-role.sample.html?raw';
+
 <post-tab-panel for="accessibility" class="pt-24">
 
 ## Default role
 
 The banner sets a default `role` based on its `type`, so screen readers announce it when it is added to the page.
 
-| Type                                  | Default role | Announcement                                                |
-| ------------------------------------- | ------------ | ----------------------------------------------------------- |
-| `error`                               | `alert`      | Right away, interrupting what the screen reader is reading. |
-| `info`, `success`, `warning`, `grief` | `status`     | Politely, once the screen reader has finished reading.      |
+<div className="table-responsive text-start">
+  <table className="table">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+        <th scope="col">Default role</th>
+        <th scope="col">Announcement</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>`error`</td>
+        <td>`alert`</td>
+        <td>Right away, interrupting what the screen reader is reading.</td>
+      </tr>
+      <tr>
+        <td>`info`, `success`, `warning`, `grief`</td>
+        <td>`status`</td>
+        <td>Politely, once the screen reader has finished reading.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+## Examples
+
+<Source code={BannerRoleSample} language="html" />
 
 ## Choosing a different role
 
@@ -16,7 +42,8 @@ You can set your own `role` on the `<post-banner>` and the component will keep i
 
 - Use `role="alert"` only for important, time-sensitive messages that need the user's attention right away, for example a session that is about to expire. Interruptions are disruptive, especially for people with visual and cognitive disabilities, so use it sparingly.
 - Use `role="status"` for messages that are useful but not urgent.
+- Banners that are already on the page when it loads are not announced, whatever their role. If such a banner should be easy to find, consider `role="region"` with an `aria-label` instead.
 
-For more information, see the [WAI-ARIA Alert Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/alert/), the [mdn web docs on the alert role](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/alert_role) and the [mdn web docs on the status role](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/status_role).
+For more information, see the [MDN documentation for the alert role](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/alert_role) and the [MDN documentation for the status role](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/status_role).
 
 </post-tab-panel>
