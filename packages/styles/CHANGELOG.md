@@ -1,5 +1,20 @@
 # @swisspost/design-system-styles
 
+## 10.11.0
+
+### Patch Changes
+
+- Added support for segmented button segments that combine an icon and a label. (by [@leagrdv](https://github.com/leagrdv) with [#8875](https://github.com/swisspost/design-system/pull/8875))
+
+- Fixed styles of disabled fieldsets containing radio buttons or checkboxes. (by [@leagrdv](https://github.com/leagrdv) with [#8721](https://github.com/swisspost/design-system/pull/8721))
+
+- Reduce compressed CSS sizes by using percent-encoded SVG data URLs instead of base64. Decoded SVG content and icon rendering remain unchanged. (by [@gfellerph](https://github.com/gfellerph) and [@Copilot](https://github.com/Copilot) with [#8865](https://github.com/swisspost/design-system/pull/8865))
+
+- Added a scroll margin for hash-references (www.example.com#hash-reference) so the targeted element is not hidden by the sticky header. (by [@gfellerph](https://github.com/gfellerph) and [@Copilot](https://github.com/Copilot) with [#8982](https://github.com/swisspost/design-system/pull/8982))
+- Updated dependencies:
+  - @swisspost/design-system-icons@10.11.0
+  - @swisspost/design-system-tokens@10.11.0
+
 ## 10.10.0
 
 ### Minor Changes

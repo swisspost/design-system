@@ -1,5 +1,21 @@
 # @swisspost/design-system-components
 
+## 10.11.0
+
+### Minor Changes
+
+- Enabled client-side routing in the `post-logo` and `post-language-menu-item` components by allowing a routing-aware `<a>` (e.g. a Next.js `Link`) to be slotted inside instead of using the `url` property, so navigation no longer triggers a full page reload. (by [@leagrdv](https://github.com/leagrdv) with [#8565](https://github.com/swisspost/design-system/pull/8565))
+
+- Added the `.post-tabs-container` wrapper class so page tabs size according to their nearest container. (by [@myrtasakellariou](https://github.com/myrtasakellariou) with [#8647](https://github.com/swisspost/design-system/pull/8647))
+
+### Patch Changes
+
+- Fixed `post-breadcrumbs` rendering a duplicated `id` for its overflow `post-menu`, caused by the off-screen measurement clone of the navigation.  
+  Documented the `id` attribute for `post-breadcrumbs`, including how it determines the overflow menu's `id` and when to set a stable, unique value. (by [@oliverschuerch](https://github.com/oliverschuerch) with [#8961](https://github.com/swisspost/design-system/pull/8961))
+- Updated dependencies:
+  - @swisspost/design-system-styles@10.11.0
+  - @swisspost/design-system-icons@10.11.0
+
 ## 10.10.0
 
 ### Minor Changes
