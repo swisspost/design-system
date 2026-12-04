@@ -126,18 +126,18 @@ describe('popover', { baseUrl: null, includeShadowDom: true }, () => {
       cy.get('@content').should('not.be.visible');
       cy.get(POPOVER_OPEN_SELECTOR).should('not.exist');
 
-      Promise.all([cy.get('@triggerButton'), cy.get('@content')])
-        .then(
-          ([$trigger, $popover]: [JQuery<HTMLButtonElement>, JQuery<HTMLPostPopoverElement>]) => [
-            $trigger.get(0),
-            $popover.get(0),
-          ],
-        )
-        .then(([trigger, popover]: [HTMLButtonElement, HTMLPostPopoverElement]) => {
-          const t = trigger.getBoundingClientRect();
-          const p = popover.getBoundingClientRect();
+      // The trigger sits at the top of the page, so there is no room above it and the popover flips
+      // below the trigger. The popover has to be open to measure its position.
+      cy.get('@triggerButton').click();
+      cy.get('@content').should('be.visible');
+
+      cy.get('@triggerButton').then($trigger => {
+        cy.get('@content').should($content => {
+          const t = $trigger[0].getBoundingClientRect();
+          const p = $content[0].getBoundingClientRect();
           expect(t.top).to.be.lessThan(p.top);
         });
+      });
     });
 
     it('should log an error if there is a for reference set but no popover in the DOM with this ID', () => {
@@ -181,27 +181,26 @@ describe('popover', { baseUrl: null, includeShadowDom: true }, () => {
     it('should Open and Close with the API', () => {
       cy.get('@content').should('not.be.visible');
       cy.get(POPOVER_OPEN_SELECTOR).should('not.exist');
-      Promise.all([cy.get('@triggerButton'), cy.get('@popover')])
-        .then(
-          ([$trigger, $popover]: [JQuery<HTMLButtonElement>, JQuery<HTMLPostPopoverElement>]) => [
-            $trigger.get(0),
-            $popover.get(0),
-          ],
-        )
-        .then(async ([trigger, popover]: [HTMLButtonElement, HTMLPostPopoverElement]) => {
-          await popover.show(trigger);
-          cy.get('@content').should('be.visible');
-          cy.get(POPOVER_OPEN_SELECTOR).should('exist');
-          await popover.hide();
-          cy.get('@content').should('not.be.visible');
-          cy.get(POPOVER_OPEN_SELECTOR).should('not.exist');
-          await popover.toggle(trigger);
-          cy.get('@content').should('be.visible');
-          cy.get(POPOVER_OPEN_SELECTOR).should('exist');
-          await popover.toggle(trigger);
-          cy.get('@content').should('not.be.visible');
-          cy.get(POPOVER_OPEN_SELECTOR).should('not.exist');
-        });
+      let trigger: HTMLButtonElement;
+      let popover: HTMLPostPopoverElement;
+      cy.get<HTMLButtonElement>('@triggerButton').then($trigger => (trigger = $trigger[0]));
+      cy.get<HTMLPostPopoverElement>('@popover').then($popover => (popover = $popover[0]));
+
+      cy.then(() => popover.show(trigger));
+      cy.get('@content').should('be.visible');
+      cy.get(POPOVER_OPEN_SELECTOR).should('exist');
+
+      cy.then(() => popover.hide());
+      cy.get('@content').should('not.be.visible');
+      cy.get(POPOVER_OPEN_SELECTOR).should('not.exist');
+
+      cy.then(() => popover.toggle(trigger));
+      cy.get('@content').should('be.visible');
+      cy.get(POPOVER_OPEN_SELECTOR).should('exist');
+
+      cy.then(() => popover.toggle(trigger));
+      cy.get('@content').should('not.be.visible');
+      cy.get(POPOVER_OPEN_SELECTOR).should('not.exist');
     });
   });
 
