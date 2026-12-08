@@ -16,7 +16,7 @@ const meta: MetaComponent = {
         inline: false,
       },
       source: {
-        code: `<post-back-to-top text-back-to-top="Back to top" />`,
+        code: `<post-back-to-top text-back-to-top="Back to top"></post-back-to-top>`,
         language: 'html',
       },
     },
