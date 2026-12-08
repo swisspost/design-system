@@ -7,6 +7,7 @@ const LINKS_PER_CELL = [6, 8, 8, 5];
 const meta: MetaComponent = {
   id: 'd97528b3-a9ef-4201-bf28-9caf6e8997dc',
   title: 'Components/Footer/Self-Managed',
+  excludeStories: ['render'],
   component: 'post-footer',
   tags: ['package:WebComponents', 'status:New'],
   parameters: {
@@ -91,7 +92,7 @@ export default meta;
 
 type Story = StoryObj;
 
-function render(args: Args) {
+export function render(args: Args) {
   return html`<post-footer text-footer=${args.textFooter}>
     ${args.prefooter
       ? html`

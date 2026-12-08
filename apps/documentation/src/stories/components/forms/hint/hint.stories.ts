@@ -42,10 +42,10 @@ export function renderHint(args: Args, context: StoryContext, id: string = 'exam
         id="${id}"
         class="form-control"
         type="text"
-        placeholder="Placeholder"
+        placeholder="${args.placeholder ?? 'Placeholder'}"
         aria-describedby="form-hint-${id}"
       />
-      <label class="form-label" for="${id}">Label</label>
+      <label class="form-label" for="${id}">${args.label ?? 'Label'}</label>
       <p id="form-hint-${id}" class="form-hint">${args.hint}</p>
     </div>
   `;

@@ -79,7 +79,9 @@ export const Default: Story = {
                       aria-hidden="true"
                     ></post-icon>`
                   : nothing}
-                ${showText ? label : html`<span class="visually-hidden">${label}</span>`}
+                ${showText
+                  ? html`<span>${label}</span>`
+                  : html`<span class="visually-hidden">${label}</span>`}
               </label>
             `;
           })}

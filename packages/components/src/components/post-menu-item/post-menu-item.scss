@@ -1,5 +1,6 @@
 @use '@swisspost/design-system-styles/mixins/button';
 @use '@swisspost/design-system-styles/mixins/media';
+@use '@swisspost/design-system-styles/mixins/utilities';
 @use './mixins';
 
 post-menu-item {
@@ -8,6 +9,7 @@ post-menu-item {
     // Buttons have intrinsic sizing, so they may not stretch to the full menu-item width.
     // Force full-width to match <a> items and ensure hover/focus styles cover the whole row.
     width: 100%;
+    @include utilities.word-break;
   }
 
   button,

@@ -1,5 +1,6 @@
 @use '../tokens/components';
 @use '../functions/tokens';
+@use '../mixins/utilities';
 
 tokens.$default-map: components.$post-blockquote;
 
@@ -26,6 +27,7 @@ figure:has(.blockquote) {
     border-width: 0;
     border-style: none;
     border-color: transparent;
+    @include utilities.word-break;
 
     q {
       quotes: '\00ab' '\00bb' '\2039' '\203A';
@@ -43,6 +45,7 @@ figure:has(.blockquote) {
 figcaption.blockquote-footer {
   margin-top: tokens.get('post-blockquote-gap-inline');
   font-style: italic;
+  @include utilities.word-break;
 
   cite {
     font-style: inherit;

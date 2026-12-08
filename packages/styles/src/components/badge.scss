@@ -4,11 +4,12 @@
 tokens.$default-map: components.$post-badge;
 
 .badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: inline-block;
+  align-content: center;
+  text-align: center;
   height: tokens.get('badge-large-height');
   min-width: tokens.get('badge-large-height');
+  max-width: 100%;
   padding-inline: tokens.get('badge-large-padding-inline');
   border-radius: tokens.get('badge-border-radius');
   border: tokens.get('badge-large-border-width') solid tokens.get('badge-stroke');
@@ -16,6 +17,9 @@ tokens.$default-map: components.$post-badge;
   font-weight: tokens.get('badge-font-weight');
   background-color: tokens.get('badge-bg');
   color: tokens.get('badge-fg');
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 
   &.badge-sm {
     height: tokens.get('badge-small-height');

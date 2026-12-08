@@ -150,11 +150,11 @@ class RenderHelper {
     return `${id}_validation_message`;
   }
 
-  public validationMessage(id: string, val: string) {
+  public validationMessage(id: string, val: string, text?: string) {
     if (val === 'is-valid') {
-      return html`<p class="valid-feedback" id="${id}">Great success!</p>`;
+      return html`<p class="valid-feedback" id="${id}">${text ?? 'Great success!'}</p>`;
     } else if (val === 'is-invalid') {
-      return html`<p class="invalid-feedback" id="${id}">An error occurred!</p>`;
+      return html`<p class="invalid-feedback" id="${id}">${text ?? 'An error occurred!'}</p>`;
     }
   }
 }
@@ -216,7 +216,9 @@ function RenderComponent(args: Args, context: StoryContext, groupValidationId?: 
       <label for=${id}>${args.label}</label>
       ${icon()} ${description()} ${customContent()}
     </post-linkarea>
-    ${args.groupName ? nothing : _.validationMessage(validationId, args.validation)}`;
+    ${args.groupName
+      ? nothing
+      : _.validationMessage(validationId, args.validation, args.validationText)}`;
 }
 
 // STORIES

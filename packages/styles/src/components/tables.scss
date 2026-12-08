@@ -1,8 +1,8 @@
 @use './../variables/color';
 @use './../variables/commons';
-
 @use './../functions/tokens';
 @use './../tokens/utilities';
+@use '../mixins/utilities' as utilities-mx;
 
 tokens.$default-map: utilities.$post-spacing;
 
@@ -54,6 +54,7 @@ tokens.$default-map: utilities.$post-spacing;
 
 .table > caption {
   text-align: left;
+  @include utilities-mx.word-break();
 }
 
 .table-group-divider {
@@ -105,6 +106,11 @@ tokens.$default-map: utilities.$post-spacing;
   -webkit-overflow-scrolling: touch;
 }
 
+.table td,
+.table th {
+  @include utilities-mx.word-break();
+}
+
 .table-mono {
   // Set all border color
   > thead,
@@ -147,7 +153,9 @@ tokens.$default-map: utilities.$post-spacing;
     }
   }
 
-  > tbody > tr {
-    background-color: color-mix(in srgb, var(--post-current-fg), transparent 90%);
+  > tbody {
+    > tr {
+      background-color: color-mix(in srgb, var(--post-current-fg), transparent 90%);
+    }
   }
 }

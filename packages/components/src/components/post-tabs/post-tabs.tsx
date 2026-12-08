@@ -546,7 +546,11 @@ export class PostTabs {
     const style = getComputedStyle(container);
     const paddingStart = Number.parseFloat(style.paddingInlineStart) || 0;
     const paddingEnd = Number.parseFloat(style.paddingInlineEnd) || 0;
-    const tabLeft = tab.offsetLeft;
+    const tabLeft =
+      tab.getBoundingClientRect().left -
+      container.getBoundingClientRect().left -
+      container.clientLeft +
+      container.scrollLeft;
     const tabRight = tabLeft + tab.offsetWidth;
     const containerLeft = container.scrollLeft + paddingStart;
     const containerRight = containerLeft + container.clientWidth - paddingStart - paddingEnd;
@@ -554,7 +558,9 @@ export class PostTabs {
     // Only aligning the tab to the right edge depends on the container width
     this.pendingScroll = undefined;
 
-    if (tabLeft < containerLeft) {
+    const visibleWidth = container.clientWidth - paddingStart - paddingEnd;
+
+    if (tab.offsetWidth > visibleWidth || tabLeft < containerLeft) {
       container.scrollTo({ left: tabLeft - paddingStart, behavior });
     } else if (tabRight > containerRight) {
       this.pendingScroll = () => this.scrollTabIntoView(tab, behavior);

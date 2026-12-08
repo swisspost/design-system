@@ -6,6 +6,7 @@ import { MetaComponent } from '@root/types';
 const meta: MetaComponent = {
   id: 'd6f8b5c7-4e2a-4f3a-9d3a-1a2b3c4d5e6f',
   title: 'Components/Pagination',
+  excludeStories: ['RenderPagination'],
   component: 'post-pagination',
   tags: ['package:WebComponents', 'status:New'],
   parameters: {
@@ -88,7 +89,7 @@ export default meta;
 
 type Story = StoryObj;
 
-function RenderPagination(args: Args) {
+export function RenderPagination(args: Args) {
   const [, updateArgs] = useArgs();
   return html`
     <post-pagination

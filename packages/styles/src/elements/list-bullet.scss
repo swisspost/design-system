@@ -1,6 +1,7 @@
 @use '../functions/tokens';
 @use '../tokens/elements';
 @use '../mixins/list' as list-mx;
+@use '../mixins/utilities' as utilities;
 
 tokens.$default-map: elements.$post-listbullet;
 
@@ -20,6 +21,8 @@ ul {
   );
 
   > li {
+    @include utilities.word-break();
+
     &::marker {
       line-height: 1;
     }
