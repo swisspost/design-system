@@ -42,7 +42,7 @@ const meta: MetaComponent = {
     hiddenLabel: {
       name: 'Hidden Label',
       description:
-        'Renders the component with or without a visible label.<post-banner data-size="sm"><p>There are accessibility concerns with hidden labels.<br/>Please read our <a href="/?path=/docs/13fb5dfe-6c96-4246-aa6a-6df9569f143f--docs">form labels guidelines</a>.</p></post-banner>',
+        'Renders the component with or without a visible label.<div class="inline-notification inline-notification-info"><p>There are accessibility concerns with hidden labels.<br/>Please read our <a href="/?path=/docs/13fb5dfe-6c96-4246-aa6a-6df9569f143f--docs">form labels guidelines</a>.</p></div>',
       control: { type: 'boolean' },
       table: { category: 'General' },
     },
@@ -65,14 +65,14 @@ const meta: MetaComponent = {
     disabled: {
       name: 'Disabled',
       description:
-        'When set to `true`, disables the component\'s functionality and places it in a disabled state.<post-banner data-size="sm"><p>There are accessibility concerns with the disabled state.<br/>Please read our <a href="/?path=/docs/cb34361c-7d3f-4c21-bb9c-874c73e82578--docs">disabled elements guidelines</a>.</p></post-banner>',
+        'When set to `true`, disables the component\'s functionality and places it in a disabled state.<div class="inline-notification inline-notification-info"><p>There are accessibility concerns with the disabled state.<br/>Please read our <a href="/?path=/docs/cb34361c-7d3f-4c21-bb9c-874c73e82578--docs">disabled elements guidelines</a>.</p></div>',
       control: { type: 'boolean' },
       table: { category: 'States' },
     },
     validation: {
       name: 'Validation',
       description:
-        'Defines the validation state of the radio button and controls the display of the corresponding return message. <post-banner data-size="sm"><p>Please read our <a href="/?path=/docs/1aa900d9-aa65-4ae0-b8cd-e6cca6cc3472--docs#radio-button">validation guidelines here</a>.</p></post-banner> ',
+        'Defines the validation state of the radio button and controls the display of the corresponding return message. <div class="inline-notification inline-notification-info"><p>Please read our <a href="/?path=/docs/1aa900d9-aa65-4ae0-b8cd-e6cca6cc3472--docs#radio-button">validation guidelines here</a>.</p></div> ',
       control: {
         type: 'radio',
         labels: { 'null': 'Default', 'is-valid': 'Valid', 'is-invalid': 'Invalid' },
@@ -116,9 +116,9 @@ function Render(args: Args, context: StoryContext) {
       ?disabled="${args.disabled}"
       aria-label="${useAriaLabel ? args.label : nothing}"
       ?aria-invalid="${VALIDATION_STATE_MAP[args.validation]}"
-      aria-describedby="${
-        args.validation != 'null' ? `${args.validation}-id-${context.id}` : nothing
-      }"
+      aria-describedby="${args.validation != 'null'
+        ? `${args.validation}-id-${context.id}`
+        : nothing}"
       @change="${(e: Event) => updateArgs({ checked: (e.target as HTMLInputElement).checked })}"
       ?required="${args.requiredOptional === 'required'}"
     />
@@ -161,7 +161,7 @@ export function RenderGroup(args: Args, context: Partial<StoryContext>) {
     .join(' ');
 
   return html`
-    <fieldset>
+    <fieldset ?disabled="${args.disabled}">
       <legend class="${args.hiddenLegend ? 'visually-hidden' : nothing}">Legend</legend>
       ${Array.from({ length: 4 }, (_, i) => {
         return html`
@@ -186,7 +186,7 @@ export const Grouped: Story = {
   render: RenderGroup,
   parameters: {
     controls: {
-      include: ['Size', 'Hidden Legend'],
+      include: ['Size', 'Hidden Legend', 'Disabled'],
     },
   },
   args: {
@@ -205,7 +205,7 @@ export const Inline: Story = {
   render: RenderGroup,
   parameters: {
     controls: {
-      include: ['Size', 'Hidden Legend'],
+      include: ['Size', 'Hidden Legend', 'Disabled'],
     },
   },
   args: {

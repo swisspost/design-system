@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import {
   PostAccordion,
   PostAccordionItem,
@@ -10,9 +11,12 @@ import {
   PostCollapsibleTrigger,
   PostDatePicker,
   PostIcon,
+  PostLanguageMenu,
+  PostLanguageMenuItem,
   PostLinkarea,
   PostListbox,
   PostListboxOption,
+  PostLogo,
   PostMenu,
   PostMenuItem,
   PostMenuTrigger,
@@ -32,6 +36,7 @@ import {
   PostTooltip,
   PostTooltipTrigger,
 } from '@swisspost/design-system-components-angular';
+import { ToastService } from '../../toast/toast.service';
 
 @Component({
   selector: 'home-page',
@@ -48,9 +53,12 @@ import {
     PostCollapsibleTrigger,
     PostDatePicker,
     PostIcon,
+    PostLanguageMenu,
+    PostLanguageMenuItem,
     PostLinkarea,
     PostListbox,
     PostListboxOption,
+    PostLogo,
     PostMenu,
     PostMenuItem,
     PostMenuTrigger,
@@ -69,8 +77,10 @@ import {
     PostTogglebutton,
     PostTooltip,
     PostTooltipTrigger,
+    RouterLink,
   ],
 })
 export class Home {
+  readonly toastService = inject(ToastService);
   isCollapsed = false;
 }

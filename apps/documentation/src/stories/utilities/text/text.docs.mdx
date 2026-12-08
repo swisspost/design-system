@@ -5,7 +5,12 @@ import './text.styles.scss';
 
 <Meta of={TextStories} />
 
-# Text
+<div className="docs-title">
+  # Text
+
+<story-links of={JSON.stringify(TextStories)}></story-links>
+
+</div>
 
 <div className="lead">
   Use text utilities to control font family, size, alignment, wrapping, and more.
@@ -30,10 +35,10 @@ The font sizes are responsive and will adapt with the viewport.
 
 The font sizes `.fs-1` to `.fs-5` are equivalent to ones defined for the headings elements (h1 to h5), while `.fs-6` is equivalent to the default body text.
 
-<post-banner type="warning" data-size="sm">
+<div className="inline-notification inline-notification-warning">
   Please be cautious when using the smallest font sizes utilities, as they might be hard to read for
   some users.
-</post-banner>
+</div>
 <Canvas of={TextStories.FontSize} sourceState="shown" />
 
 Use the `.small` utility class to reduce the font size to 80% of the parent element.
@@ -80,9 +85,9 @@ Easily realign text to components with text alignment classes.
 #### Responsive Alignment
 
 For `start`, `end`, and `center` alignment, responsive classes are available that use the same viewport breakpoints as the grid system.
-The responsive alignment classes have the following format: `text-{breakpoint}-{alighment}`.
+The responsive alignment classes have the following format: `text-{breakpoint}-{alignment}`.
 
-For more detailed informations about breakpoints read our [layout docs](/?path=/docs/20af6e2b-32b1-42ef-a187-b026aea7fe13--docs).
+For more detailed information about breakpoints read our [layout docs](/?path=/docs/20af6e2b-32b1-42ef-a187-b026aea7fe13--docs).
 
 ### Wrapping
 

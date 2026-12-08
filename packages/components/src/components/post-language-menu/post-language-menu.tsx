@@ -1,6 +1,17 @@
 import { EventFrom, nanoid, OneOf, Pattern, Required, Type } from '@/utils';
 import { version } from '@root/package.json';
-import { Component, Element, EventEmitter, h, Host, Event, Listen, Prop, State, Watch } from '@stencil/core';
+import {
+  Component,
+  Element,
+  EventEmitter,
+  h,
+  Host,
+  Event,
+  Listen,
+  Prop,
+  State,
+  Watch,
+} from '@stencil/core';
 import { SWITCH_VARIANTS, SwitchVariant } from './switch-variants';
 
 @Component({
@@ -19,7 +30,10 @@ export class PostLanguageMenu {
   }
 
   @Element() host: HTMLPostLanguageMenuElement;
-  
+
+  /**
+   * An event emitted when the active language changes. The payload is the ISO 639 code of the newly active language.
+   */
   @Event() postChange: EventEmitter<string>;
 
   /**
@@ -59,10 +73,7 @@ export class PostLanguageMenu {
   /* The complete accessible description */
   private get description(): string | undefined {
     const activeLanguage =
-      this.activeLang &&
-      document.querySelector<HTMLPostLanguageMenuItemElement>(
-        `post-language-menu-item[code="${this.activeLang}"]`,
-      );
+      this.activeLang && this.languageOptions.find(item => item.code === this.activeLang);
 
     if (!activeLanguage) return undefined;
 
@@ -73,7 +84,7 @@ export class PostLanguageMenu {
 
   componentDidLoad() {
     // Initially set variants and active language
-    // Handles cases where the language-menu is rendered after the language-options have been rendered
+    // Handles cases where the language-menu is rendered after the language-menu-items have been rendered
     this.updateChildrenVariant();
   }
 

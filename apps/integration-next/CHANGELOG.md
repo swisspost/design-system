@@ -1,5 +1,53 @@
 # @swisspost/design-system-integration-next
 
+## 10.10.0
+
+### Patch Changes
+
+- Updated dependencies:
+  - @swisspost/design-system-styles@10.10.0
+  - @swisspost/design-system-components-react@10.10.0
+
+## 10.9.0
+
+### Patch Changes
+
+- Updated dependencies:
+  - @swisspost/design-system-styles@10.9.0
+  - @swisspost/design-system-components-react@10.9.0
+
+## 10.8.0
+
+### Patch Changes
+
+- Updated dependencies:
+  - @swisspost/design-system-styles@10.8.0
+  - @swisspost/design-system-components-react@10.8.0
+
+## 10.7.0
+
+### Patch Changes
+
+- Updated dependencies:
+  - @swisspost/design-system-styles@10.7.0
+  - @swisspost/design-system-components-react@10.7.0
+
+## 10.6.0
+
+### Patch Changes
+
+- Updated dependencies:
+  - @swisspost/design-system-styles@10.6.0
+  - @swisspost/design-system-components-react@10.6.0
+
+## 10.5.0
+
+### Patch Changes
+
+- Updated dependencies:
+  - @swisspost/design-system-styles@10.5.0
+  - @swisspost/design-system-components-react@10.5.0
+
 ## 10.4.0
 
 ### Patch Changes

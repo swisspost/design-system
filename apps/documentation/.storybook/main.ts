@@ -1,5 +1,6 @@
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
+import { fileURLToPath, URL } from 'node:url';
 import type { StorybookConfig } from '@storybook/web-components-vite';
 import type { InlineConfig } from 'vite';
 import pkg from '@/../package.json';
@@ -8,6 +9,9 @@ import rehypeSlug from 'rehype-slug';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 
 const require = createRequire(import.meta.url);
+
+// Resolve node_modules from apps/documentation (one level up from .storybook/)
+const docsNodeModules = join(fileURLToPath(new URL('..', import.meta.url)), 'node_modules');
 
 const config: StorybookConfig = {
   logLevel: 'info',
@@ -21,7 +25,12 @@ const config: StorybookConfig = {
     options: {},
   },
 
-  stories: ['../src/stories/**/*.mdx', '../src/stories/**/*.stories.@(ts|tsx)'],
+  // MDX files inside `content-tabs/` folders are tab panel partials imported by a docs page, so they must not be indexed.
+  stories: [
+    '../src/stories/*.mdx',
+    '../src/stories/**/!(content-tabs)/*.mdx',
+    '../src/stories/**/*.stories.@(ts|tsx)',
+  ],
 
   addons: [
     {
@@ -40,7 +49,7 @@ const config: StorybookConfig = {
                     properties: { name: 'link' },
                   },
                   headingProperties: { className: 'docs-autolink' },
-                  behavior: 'append',
+                  behavior: 'wrap',
                 },
               ],
             ],
@@ -86,6 +95,11 @@ const config: StorybookConfig = {
     return mergeConfig(config, {
       css: {
         devSourcemap: true,
+        preprocessorOptions: {
+          scss: {
+            loadPaths: [docsNodeModules],
+          },
+        },
       },
     });
   },

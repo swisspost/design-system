@@ -26,6 +26,7 @@ tokens.$default-map: components.$post-select;
   border-radius: tokens.get('select-border-radius');
   color: tokens.get('select-color-enabled-fg');
   background-image: forms-fx.select-arrow-icon('enabled');
+  font-size: tokens.get('select-font-size');
 
   &.form-select-sm {
     min-height: tokens.get('select-small-sizing-height');
@@ -51,7 +52,10 @@ tokens.$default-map: components.$post-select;
       background-color: tokens.get('select-color-selected-bg');
       color: tokens.get('select-color-selected-fg');
       border-color: tokens.get('select-color-selected-border');
-      background-image: forms-fx.select-arrow-icon('selected');
+
+      &:not([multiple]) {
+        background-image: forms-fx.select-arrow-icon('selected');
+      }
 
       @include utilities.focus-style;
 
@@ -180,16 +184,18 @@ tokens.$default-map: components.$post-select;
   }
 }
 
-.form-label:has(+ select.form-select[disabled]) {
+.form-label:has(+ select.form-select[disabled]),
+.form-label:has(+ .form-grid-control select.form-select[disabled]) {
   color: tokens.get('select-color-disabled-fg');
 }
 
-.form-label:has(+ select.form-select-sm) {
+.form-label:has(+ select.form-select-sm),
+.form-label:has(+ .form-grid-control select.form-select-sm) {
   display: block;
   padding-inline: tokens.get('select-non-floating-small-label-padding-inline');
   padding-block: tokens.get('select-non-floating-small-label-padding-block');
   font-weight: tokens.get('select-non-floating-small-label-font-weight');
-  font-size: tokens.get('select-non-floating-small-font-size');
+  font-size: tokens.get('select-non-floating-small-label-font-size');
 }
 
 .form-floating {
@@ -217,9 +223,9 @@ tokens.$default-map: components.$post-select;
       color: tokens.get('select-color-enabled-fg');
       max-width: calc(
         100% -
-        (#{tokens.get('select-border-width')} * 2) - tokens.get(
-          'select-label-empty-padding-inline-end'
-        )
+          (#{tokens.get('select-border-width')} * 2) - tokens.get(
+            'select-label-empty-padding-inline-end'
+          )
       );
       background-color: tokens.get('select-color-enabled-bg');
       white-space: nowrap;
@@ -240,17 +246,20 @@ tokens.$default-map: components.$post-select;
       background-color: tokens.get('select-color-disabled-bg');
     }
 
-    &:has(option[value='']:checked:empty),
-    &:has(option:not([value]):checked:empty),
+    &:has(option[value='']:checked:empty):not([multiple]),
+    &:has(option:not([value]):checked:empty):not([multiple]),
     // deprecated
     &.form-select-empty {
       ~ label {
         padding-block-start: tokens.get('select-label-empty-padding-block-start');
-        font-size: unset;
+        font-size: tokens.get('select-font-size');
       }
     }
 
     &[multiple] {
+      padding-block-start: calc(
+        tokens.get('select-border-width') + tokens.get('select-padding-block-start')
+      );
       padding-block-end: 0;
       height: auto;
 
@@ -272,7 +281,7 @@ tokens.$default-map: components.$post-select;
           padding-block: tokens.get('select-standalone-padding-block');
           width: calc(
             100% - (#{tokens.get('select-border-width')} * 2) -
-            #{tokens.get('select-label-empty-padding-inline-start')}
+              #{tokens.get('select-label-empty-padding-inline-start')}
           );
         }
       }
@@ -299,26 +308,32 @@ tokens.$default-map: components.$post-select;
     }
 
     &.is-valid:not(:disabled) {
-      background-image: forms-fx.select-arrow-icon('enabled', 'dark'), var(--post-signal-icon-success);
+      background-image:
+        forms-fx.select-arrow-icon('enabled', 'dark'), var(--post-signal-icon-success);
 
       &:focus {
-        background-image: forms-fx.select-arrow-icon('selected', 'dark'), var(--post-signal-icon-success);
+        background-image:
+          forms-fx.select-arrow-icon('selected', 'dark'), var(--post-signal-icon-success);
       }
 
       &:hover {
-        background-image: forms-fx.select-arrow-icon('hover', 'dark'), var(--post-signal-icon-success);
+        background-image:
+          forms-fx.select-arrow-icon('hover', 'dark'), var(--post-signal-icon-success);
       }
     }
 
     &.is-invalid:not(:disabled) {
-      background-image: forms-fx.select-arrow-icon('enabled', 'dark'), var(--post-signal-icon-error);
+      background-image:
+        forms-fx.select-arrow-icon('enabled', 'dark'), var(--post-signal-icon-error);
 
       &:focus {
-        background-image: forms-fx.select-arrow-icon('selected', 'dark'), var(--post-signal-icon-error);
+        background-image:
+          forms-fx.select-arrow-icon('selected', 'dark'), var(--post-signal-icon-error);
       }
 
       &:hover {
-        background-image: forms-fx.select-arrow-icon('hover', 'dark'), var(--post-signal-icon-error);
+        background-image:
+          forms-fx.select-arrow-icon('hover', 'dark'), var(--post-signal-icon-error);
       }
     }
   }

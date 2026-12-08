@@ -4,7 +4,7 @@ import {
 } from '../../src/components/post-date-picker/constants';
 import { UNICODE_BIDI } from '../../src/utils/locales';
 import { LOCALES_MAP } from './helper/date-picker';
-import { getPopoverOpenSelector } from './helper/popovercontainer';
+import { POPOVER_OPEN_SELECTOR } from './helper/popovercontainer';
 
 const DATEPICKER_ID = 'eb77cd02-48b2-42e1-a3e4-cd8a973d431e';
 
@@ -21,7 +21,6 @@ const LABEL_PROPERTIES = [
 
 describe('date-picker', { includeShadowDom: true }, () => {
   describe('default', () => {
-    const selector = getPopoverOpenSelector();
     beforeEach(() => {
       cy.getComponent('date-picker', DATEPICKER_ID);
       cy.get('@date-picker').find('input').as('input');
@@ -72,9 +71,9 @@ describe('date-picker', { includeShadowDom: true }, () => {
 
     describe('popover behavior', () => {
       it('should open calendar popover on button click', () => {
-        cy.get(selector).should('not.exist');
+        cy.get(POPOVER_OPEN_SELECTOR).should('not.exist');
         cy.get('@toggle').click().wait(500);
-        cy.get(selector).should('exist');
+        cy.get(POPOVER_OPEN_SELECTOR).should('exist');
       });
 
       it('should have correct order in navigation', () => {
@@ -100,6 +99,54 @@ describe('date-picker', { includeShadowDom: true }, () => {
         cy.get('@date-picker').find('.air-datepicker-body.-days-').should('have.class', '-hidden-');
       });
 
+      it('should display the year view in complete rows of four', () => {
+        cy.get('@toggle').click().wait(500);
+
+        cy.get('@navigation').find('.air-datepicker-nav--title button').click();
+
+        // Every row is filled with exactly four year cells (no partial/orphan row).
+        cy.get('@date-picker')
+          .find('.air-datepicker-body.-years- .air-datepicker-body--cells.-years- .a11y-row')
+          .each($row => {
+            expect($row.find('.air-datepicker-cell.-year-').length).to.equal(4);
+          });
+
+        // The first year of the decade starts in the second column, after the hidden previous-decade year.
+        cy.get('@date-picker')
+          .find('.air-datepicker-body.-years- .a11y-row')
+          .first()
+          .find('.air-datepicker-cell.-year-')
+          .then($cells => {
+            expect($cells.eq(0)).to.have.class('-other-decade-');
+            expect($cells.eq(1)).not.to.have.class('-other-decade-');
+            expect(Number($cells.eq(1).attr('data-year')) % 10).to.equal(0);
+          });
+
+        cy.get('@date-picker')
+          .find('.air-datepicker-body.-years- .air-datepicker-cell.-year-.-other-decade-')
+          .should('have.length.greaterThan', 0)
+          .each($cell => {
+            expect($cell.css('visibility')).to.equal('hidden');
+          });
+      });
+
+      it('should not focus a hidden adjacent-decade year', () => {
+        cy.get('@input').then($input => {
+          ($input[0] as HTMLInputElement).value = '2030-06-15';
+        });
+
+        cy.get('@toggle').click().wait(500);
+        cy.get('@navigation').find('.air-datepicker-nav--title button').click();
+
+        // In the 2020s, the selected year 2030 is rendered as a hidden adjacent-decade cell
+        cy.get('@navigation').find('[data-action="prev"] button').click();
+
+        cy.get('@date-picker')
+          .find('.air-datepicker-cell.-year-[tabindex="0"]')
+          .should('not.have.class', '-other-decade-')
+          .and('be.visible');
+      });
+
       it('should return focus to the input on Escape', () => {
         cy.get('@toggle').click();
 
@@ -111,6 +158,44 @@ describe('date-picker', { includeShadowDom: true }, () => {
           .wait(500);
 
         cy.focused().should('have.prop', 'tagName', 'INPUT');
+      });
+
+      it('should move focus to a nav button tabbing forward from the active grid cell, and back on shift+tab', () => {
+        cy.get('@toggle').click().wait(500);
+
+        cy.focused().should('have.attr', 'role', 'gridcell');
+        cy.focused().trigger('keydown', { key: 'Tab' });
+        cy.focused().should('match', '[data-action] button, .air-datepicker-nav--title button');
+
+        cy.focused().trigger('keydown', { key: 'Tab', shiftKey: true });
+        cy.focused().should('have.attr', 'role', 'gridcell');
+      });
+
+      it('should keep focus trapped in the popover container after clicking a navigation button with the mouse', () => {
+        cy.get('@toggle').click().wait(500);
+
+        cy.get('@container').find('[data-action="next"] button').click();
+        cy.focused().trigger('keydown', { key: 'Tab' });
+
+        cy.focused().should($el => {
+          const el = $el[0];
+          const isTrapped =
+            el.matches('[data-action] button, .air-datepicker-nav--title button') ||
+            el.getAttribute('role') === 'gridcell';
+          expect(isTrapped).to.equal(true);
+        });
+      });
+    });
+
+    describe('input focus behavior', () => {
+      it('should place the cursor at the start of the input when focused via keyboard navigation', () => {
+        cy.get('@input').focus();
+
+        cy.get('@input').should($input => {
+          const input = $input[0] as HTMLInputElement;
+          expect(input.selectionStart).to.equal(0);
+          expect(input.selectionEnd).to.equal(0);
+        });
       });
     });
   });

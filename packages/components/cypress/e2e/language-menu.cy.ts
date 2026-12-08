@@ -1,14 +1,12 @@
-import { getPopoverOpenSelector } from './helper/popovercontainer';
+import { POPOVER_OPEN_SELECTOR } from './helper/popovercontainer';
 
-const LANGUAGE_SWITCH_ID = 'decbb10c-2b39-4f47-b67d-337d8111a3ae';
+const LANGUAGE_MENU_ID = 'decbb10c-2b39-4f47-b67d-337d8111a3ae';
 const LANGUAGE_OPTION_ID = '3753ab83-a659-47b5-a2f2-ac452ec97916';
-
-const POPOVER_OPEN_SELECTOR = getPopoverOpenSelector();
 
 describe('post-language-menu', () => {
   describe('list variant', () => {
     beforeEach(() => {
-      cy.getComponent('language-menu', LANGUAGE_SWITCH_ID);
+      cy.getComponent('language-menu', LANGUAGE_MENU_ID);
     });
 
     it('should render', () => {
@@ -67,7 +65,7 @@ describe('post-language-menu', () => {
 
   describe('menu variant', () => {
     beforeEach(() => {
-      cy.getComponent('language-menu', LANGUAGE_SWITCH_ID);
+      cy.getComponent('language-menu', LANGUAGE_MENU_ID);
       cy.get('@language-menu').invoke('prop', 'variant', 'menu');
       // Wait for post-menu-trigger to be fully hydrated after the variant re-render.
       // aria-expanded is set in componentDidLoad of post-menu-trigger — its presence
@@ -171,22 +169,75 @@ describe('post-language-menu', () => {
           .and('have.attr', 'hrefLang', 'en')
           .and('have.attr', 'lang', 'en');
       });
+
+      it('should replace its own anchor with an anchor slotted after load', () => {
+        cy.get('@language-menu-item').then($languageOption => {
+          const anchor = $languageOption[0].ownerDocument.createElement('a');
+          anchor.href = '/en';
+          anchor.textContent = 'EN';
+          $languageOption[0].append(anchor);
+        });
+
+        cy.get('@language-menu-item')
+          .find('a[data-post-language-menu-item-internal]')
+          .should('not.exist');
+        cy.get('@language-menu-item')
+          .find('a')
+          .should('have.length', 1)
+          .and('have.attr', 'href', '/en');
+      });
+    });
+
+    describe('client-side routing (slotted anchor)', () => {
+      beforeEach(() => {
+        cy.getComponent('language-menu-item', LANGUAGE_OPTION_ID, 'client-side-routing');
+      });
+
+      it('should not render an internal button', () => {
+        cy.get('@language-menu-item').find('button').should('not.exist');
+      });
+
+      it('should emit postChange when the slotted anchor is clicked', () => {
+        cy.get('@language-menu-item').then($languageOption => {
+          $languageOption.on('postChange', cy.spy().as('postChangeSpy'));
+        });
+        cy.get('@language-menu-item').children('a').trigger('click');
+        cy.get('@postChangeSpy').should(spy => {
+          expect(spy).to.have.callCount(1);
+          expect(spy.firstCall.args[0].detail).to.eq('en');
+        });
+      });
+
+      it('should not emit postChange when the slotted anchor is opened in a new tab', () => {
+        cy.get('@language-menu-item').then($languageOption => {
+          $languageOption.on('postChange', cy.spy().as('postChangeSpy'));
+        });
+        cy.get('@language-menu-item').children('a').trigger('click', { ctrlKey: true });
+        cy.get('@language-menu-item').children('a').trigger('click', { metaKey: true });
+        cy.get('@postChangeSpy').should('not.have.been.called');
+      });
+
+      it('should render its own button when the slotted anchor is removed', () => {
+        cy.get('@language-menu-item').find('a').invoke('remove');
+
+        cy.get('@language-menu-item').find('button').should('exist');
+      });
     });
   });
 
   describe('Accessibility', () => {
     it('Has no detectable a11y violations for all variants', () => {
-      cy.getComponent('language-menu', LANGUAGE_SWITCH_ID);
-      cy.checkA11y('#root-inner', undefined, (violations) => {
+      cy.getComponent('language-menu', LANGUAGE_MENU_ID);
+      cy.checkA11y('#root-inner', undefined, violations => {
         expect(violations).to.have.length(0);
       });
-      cy.getComponent('language-menu', LANGUAGE_SWITCH_ID);
+      cy.getComponent('language-menu', LANGUAGE_MENU_ID);
       cy.get('post-language-menu').invoke('prop', 'variant', 'menu');
       cy.get('post-language-menu[data-hydrated]')
         .find('post-menu-trigger')
         .find('button')
         .should('have.attr', 'aria-expanded', 'false');
-      cy.checkA11y('#root-inner', undefined, (violations) => {
+      cy.checkA11y('#root-inner', undefined, violations => {
         expect(violations).to.have.length(0);
       });
     });

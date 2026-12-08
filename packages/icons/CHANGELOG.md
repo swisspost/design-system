@@ -1,5 +1,175 @@
 # @swisspost/design-system-icons
 
+## 10.10.0
+
+### Minor Changes
+
+- Added icons: `2808` (by [@swisspost-bot](https://github.com/swisspost-bot) and [@oliverschuerch](https://github.com/oliverschuerch) with [#8940](https://github.com/swisspost/design-system/pull/8940))
+
+- Added icons:
+  - `adressalternative` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `adressdatabase` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `bicycletransportrestricted` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `carrental` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `collectionnote` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `constructionlogisticshub` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `customsdocuments` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `epost` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `expenditurecontrol` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `kickbag` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `outage` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `promopostcalculator` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `pushbombing` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `searchservices` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `shipmentbrokenoverview` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `submarine` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `submitenquiries` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `systemoutage` (line & solid): 16, 24, 32, 40, 48 and 64px (by [@swisspost-bot](https://github.com/swisspost-bot) and [@oliverschuerch](https://github.com/oliverschuerch) with [#8940](https://github.com/swisspost/design-system/pull/8940))
+
+## 10.9.0
+
+### Minor Changes
+
+- Added icons: `2804`, `2805`, `2806` and `2807` (by [@swisspost-bot](https://github.com/swisspost-bot) with [#8742](https://github.com/swisspost/design-system/pull/8742))
+
+- Added icons:
+  - `bicyclereservationmandatory` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `datadelete` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `dataprocessing` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `datarequest` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `hackademy` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `privacypolicy` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `seatreservationmandatory` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `seatreservationpossible` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `transporterelectric` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `truckelectric` (line & solid): 16, 24, 32, 40, 48 and 64px (by [@swisspost-bot](https://github.com/swisspost-bot) with [#8782](https://github.com/swisspost/design-system/pull/8782))
+
+- Added icons:
+  - `camerasecurity` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `community` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `costreduction` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `internationalforewarding` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `municipality` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `parceltlsdropoff` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `parceltlspickup` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `trainwagon` (line & solid): 16, 24, 32, 40, 48 and 64px (by [@swisspost-bot](https://github.com/swisspost-bot) with [#8822](https://github.com/swisspost/design-system/pull/8822))
+
+### Patch Changes
+
+- Updated icons: `2742` (by [@swisspost-bot](https://github.com/swisspost-bot) with [#8822](https://github.com/swisspost/design-system/pull/8822))
+
+## 10.8.0
+
+### Minor Changes
+
+- Added icons:
+  - `bicyclereservation` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `documentadd` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `requirement` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `taxi` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `ticketsbb` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `zipdownload` (line & solid): 16, 24, 32, 40, 48 and 64px (by [@swisspost-bot](https://github.com/swisspost-bot) and [@alionazherdetska](https://github.com/alionazherdetska) with [#8628](https://github.com/swisspost/design-system/pull/8628))
+
+- Added icons: `2802` (by [@swisspost-bot](https://github.com/swisspost-bot) and [@myrtasakellariou](https://github.com/myrtasakellariou) with [#8663](https://github.com/swisspost/design-system/pull/8663))
+
+- Added icons:
+  - `bandage` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `injury` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `relapse` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `transporterbatteryloaded` (line & solid): 16, 24, 32, 40, 48 and 64px (by [@swisspost-bot](https://github.com/swisspost-bot) and [@myrtasakellariou](https://github.com/myrtasakellariou) with [#8663](https://github.com/swisspost/design-system/pull/8663))
+
+- Added icons: `2803` (by [@swisspost-bot](https://github.com/swisspost-bot) with [#8688](https://github.com/swisspost/design-system/pull/8688))
+
+- Added icons:
+  - `icon` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `vinolog` (line & solid): 16, 24, 32, 40, 48 and 64px (by [@swisspost-bot](https://github.com/swisspost-bot) with [#8688](https://github.com/swisspost/design-system/pull/8688))
+
+### Patch Changes
+
+- Updated icons: `1021`, `1022`, `1023` and `1024` (by [@swisspost-bot](https://github.com/swisspost-bot) with [#8639](https://github.com/swisspost/design-system/pull/8639))
+
+- Updated icons: `1021`, `1022`, `1023` and `1024` (by [@swisspost-bot](https://github.com/swisspost-bot) and [@myrtasakellariou](https://github.com/myrtasakellariou) with [#8663](https://github.com/swisspost/design-system/pull/8663))
+
+## 10.7.0
+
+### Minor Changes
+
+- Added icons:
+  - `arrowascentdescent` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `assignednot` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `assigned` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `building` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `carelectric` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `carinsurance` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `carsharing` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `coins` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `counterbusinesscustomers` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `creditworthiness` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `directdeliverys` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `displaydesktopbanner` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `documentlegal` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `emergencynumber` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `enterkey` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `heartratemonitor` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `liechtensteinpost` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `locationmultiple` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `meetingpoint` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `mobilevideo` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `mypost24migros` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `mypost24not` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `paymenttransactions` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `philatelyoffice` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `photocopy` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `posttv` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `products` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `questionmark` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `recipientservices` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `relax` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `residentialoffers` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `resourceplaning` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `response` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `selfservicemachine` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `signpost` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `simulation` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `socialmediaimpressions` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `socialmediavisitors` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `sustainabilitycircle` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `sustainabledelivery` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `targetline` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `teenager` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `timetable` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `touch` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `waitingroom` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `webpagevisitors` (line & solid): 16, 24, 32, 40, 48 and 64px (by [@swisspost-bot](https://github.com/swisspost-bot) and [@alionazherdetska](https://github.com/alionazherdetska) with [#8584](https://github.com/swisspost/design-system/pull/8584))
+
+### Patch Changes
+
+- Updated icons:
+  - `circularlogistics` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `convenience` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `speedpredictability` (line & solid): 16, 24, 32, 40, 48 and 64px (by [@swisspost-bot](https://github.com/swisspost-bot) and [@alionazherdetska](https://github.com/alionazherdetska) with [#8584](https://github.com/swisspost/design-system/pull/8584))
+
+## 10.6.0
+
+### Minor Changes
+
+- Added icons:
+  - `blog` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `circularlogistics` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `convenience` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `financinginsurance` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `hacker` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `managementreport` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `netzero` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `posthorn` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `rssfeed` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `slideshare` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `speedpredictability` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `wheelchairnoinfo` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `wheelchairno` (line & solid): 16, 24, 32, 40, 48 and 64px (by [@swisspost-bot](https://github.com/swisspost-bot) with [#8524](https://github.com/swisspost/design-system/pull/8524))
+
+## 10.5.0
+
 ## 10.4.0
 
 ### Minor Changes

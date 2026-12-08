@@ -206,7 +206,7 @@ describe('Icon', () => {
       cy.get('@inner').should(
         'have.css',
         'mask-image',
-        `url("https://unpkg.com/@swisspost/design-system-icons@${Cypress.env(
+        `url("https://unpkg.com/@swisspost/design-system-icons@${Cypress.expose(
           'PACKAGE_VERSION',
         )}/public/post-icons/1000.svg")`,
       );
@@ -232,7 +232,7 @@ describe('Icon', () => {
   describe('Accessibility', () => {
     it('Has no detectable a11y violations on load for all variants', () => {
       cy.getSnapshots('icon');
-      cy.checkA11y('#root-inner', undefined, (violations) => {
+      cy.checkA11y('#root-inner', undefined, violations => {
         expect(violations).to.have.length(0);
       });
     });

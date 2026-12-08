@@ -1,5 +1,105 @@
 # @swisspost/design-system-styles
 
+## 10.10.0
+
+### Minor Changes
+
+- Introduced the `form-grid` and `form-grid-control` classes to align complex forms in internal applications. (by [@leagrdv](https://github.com/leagrdv) with [#8720](https://github.com/swisspost/design-system/pull/8720))
+
+### Patch Changes
+
+- Fixed signal icons showing the wrong colour variant in Safari when the page colour scheme differed from the OS preference. (by [@yomonom](https://github.com/yomonom) with [#8786](https://github.com/swisspost/design-system/pull/8786))
+
+- Fixed an issue where the `post-header` logo and global header shrank on scroll when only global header slots were used. The header now stays expanded when no local header area is present. (by [@oliverschuerch](https://github.com/oliverschuerch) and [@Copilot](https://github.com/Copilot) with [#8902](https://github.com/swisspost/design-system/pull/8902))
+- Updated dependencies:
+  - @swisspost/design-system-icons@10.10.0
+  - @swisspost/design-system-tokens@10.10.0
+
+## 10.9.0
+
+### Patch Changes
+
+- Updated the blockquote author and source to use the italic font style instead of the regular one. (by [@alionazherdetska](https://github.com/alionazherdetska) with [#8741](https://github.com/swisspost/design-system/pull/8741))
+
+- Fixed the color value of the disabled time picker input. (by [@leagrdv](https://github.com/leagrdv) with [#8725](https://github.com/swisspost/design-system/pull/8725))
+
+- Improved the scroll performance of the `post-header`. The internal `--post-header-scroll-top` custom property now stops updating once the header is fully reduced, so it no longer reflects the page scroll position. (by [@alionazherdetska](https://github.com/alionazherdetska) and [@Copilot](https://github.com/Copilot) with [#8681](https://github.com/swisspost/design-system/pull/8681))
+- Updated dependencies:
+  - @swisspost/design-system-icons@10.9.0
+  - @swisspost/design-system-tokens@10.9.0
+
+## 10.8.0
+
+### Minor Changes
+
+- Added single-line inline notifications using the `.inline-notification-singleline` class and support for paragraph-only content when headings are unnecessary. (by [@leagrdv](https://github.com/leagrdv) with [#8573](https://github.com/swisspost/design-system/pull/8573))
+
+- Added appearance 'condensed' for information-rich interfaces. (by [@yomonom](https://github.com/yomonom) with [#8550](https://github.com/swisspost/design-system/pull/8550))
+
+### Patch Changes
+
+- Fixed button text wrapping into multiple lines instead of being cut off when content is too long. (by [@AndrinAAF](https://github.com/AndrinAAF) and [@alionazherdetska](https://github.com/alionazherdetska) with [#8354](https://github.com/swisspost/design-system/pull/8354))
+
+- Updated `post-tooltip`, `post-popover`, and `post-menu` so they flip to the opposite side, or to a side on the other axis, when there isn't enough space for their preferred `placement`. (by [@yomonom](https://github.com/yomonom) with [#8495](https://github.com/swisspost/design-system/pull/8495))
+
+- Fixed disabled button links having no visual indication in dark mode. (by [@alionazherdetska](https://github.com/alionazherdetska) with [#8631](https://github.com/swisspost/design-system/pull/8631))
+
+- Reduced the size of the compiled CSS by outputting the colour scheme fallback variables only once. Also fixed the status tags, notification variants, selection card, and `post-popover` close button showing incorrect colours in browsers without `light-dark()` support. (by [@yomonom](https://github.com/yomonom) with [#8616](https://github.com/swisspost/design-system/pull/8616))
+
+- Updated `post-menu` and `post-popover` to no longer extend past the edge of the screen.  
+  They are now both limited to the available space in the viewport and will scroll internally if they no longer fit, ensuring their contents remain accessible.
+  Menus also now automatically close once their trigger is scrolled out of view. (by [@yomonom](https://github.com/yomonom) with [#8495](https://github.com/swisspost/design-system/pull/8495))
+
+- Increased the font size of text inputs, text areas, selects and number inputs to `16px` on mobile to prevent iOS from automatically zooming in when a field is focused, which forced users to zoom back out to restore the page. (by [@leagrdv](https://github.com/leagrdv) with [#8613](https://github.com/swisspost/design-system/pull/8613))
+
+- Fix english quotation marks for blockquotes to match branding guidelines. We're now using inverted commas. (by [@gfellerph](https://github.com/gfellerph) with [#8683](https://github.com/swisspost/design-system/pull/8683))
+- Updated dependencies:
+  - @swisspost/design-system-icons@10.8.0
+  - @swisspost/design-system-tokens@10.8.0
+
+## 10.7.0
+
+### Patch Changes
+
+- Updated the `post-side-navigation` to always fill the entire viewport height on desktop, ensuring that no blank space appears above or below the header when rubber band scrolling. (by [@yomonom](https://github.com/yomonom) with [#8557](https://github.com/swisspost/design-system/pull/8557))
+
+- Added safe area insets to components that are anchored to the bottom edge of the viewport, ensuring their content clears the display cutout of devices such as the home indicator. This affects the footer base, the burger menu footer, the megadropdown on tablet and mobile, the side navigation, toasts and the bottom sheet variant of the dialog. (by [@yomonom](https://github.com/yomonom) with [#8534](https://github.com/swisspost/design-system/pull/8534))
+- Updated dependencies:
+  - @swisspost/design-system-icons@10.7.0
+  - @swisspost/design-system-tokens@10.7.0
+
+## 10.6.0
+
+### Minor Changes
+
+- Added different page templates for the following errors: 400, 401, 403, 404, 451, 500, 503 and 504.  
+  The previous 404 error page template is now deprecated. (by [@leagrdv](https://github.com/leagrdv) with [#8405](https://github.com/swisspost/design-system/pull/8405))
+
+### Patch Changes
+
+- Fixed an issue with dev dependencies accidentally installed as dependencies. gulp-sourcemaps is no longer a dependency of the styles packages. (by [@gfellerph](https://github.com/gfellerph) with [#8496](https://github.com/swisspost/design-system/pull/8496))
+
+- Fix select[multiple] when an empty option is present. The floating label no longer covers the empty option. (by [@gfellerph](https://github.com/gfellerph) with [#7948](https://github.com/swisspost/design-system/pull/7948))
+- Updated dependencies:
+  - @swisspost/design-system-icons@10.6.0
+  - @swisspost/design-system-tokens@10.6.0
+
+## 10.5.0
+
+### Minor Changes
+
+- Added definitions for italic font styles for Swiss Post Sans. Italicised text will now use the real font instead of slanting the regular one. (by [@gfellerph](https://github.com/gfellerph) with [#8340](https://github.com/swisspost/design-system/pull/8340))
+
+- Added the inline notification component. (by [@hugomslv](https://github.com/hugomslv), [@alizedebray](https://github.com/alizedebray) and [@alionazherdetska](https://github.com/alionazherdetska) with [#7400](https://github.com/swisspost/design-system/pull/7400))
+
+### Patch Changes
+
+- Switched the direction of the stacked toasts in the `.toast-container` to have the newest toasts be always on top. (by [@leagrdv](https://github.com/leagrdv) with [#8395](https://github.com/swisspost/design-system/pull/8395))
+
+- Centered dialog icon with first line of dialog title across devices. (by [@myrtasakellariou](https://github.com/myrtasakellariou) with [#8372](https://github.com/swisspost/design-system/pull/8372))
+- Updated dependencies:
+  - @swisspost/design-system-icons@10.5.0
+
 ## 10.4.0
 
 ### Patch Changes

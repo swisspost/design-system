@@ -24,6 +24,7 @@ textarea.form-control {
   padding-block: tokens.get('textarea-standalone-padding-block');
   min-height: tokens.get('textarea-sizing-min-height');
   resize: vertical;
+  font-size: tokens.get('textarea-font-size');
   @include utilities.focus-style;
   @include forms-mx.textarea-resizer-svg(#050400);
 
@@ -101,16 +102,18 @@ textarea.form-control {
   @include forms-mx.validation-icons;
 }
 
-.form-label:has(+ textarea.form-control[disabled]) {
+.form-label:has(+ textarea.form-control[disabled]),
+.form-label:has(+ .form-grid-control textarea.form-control[disabled]) {
   color: tokens.get('textarea-disabled-fg');
 }
 
-.form-label:has(+ textarea.form-control-sm) {
+.form-label:has(+ textarea.form-control-sm),
+.form-label:has(+ .form-grid-control textarea.form-control-sm) {
   display: block;
   padding-inline: tokens.get('textarea-non-floating-small-label-padding-inline');
   padding-block: tokens.get('textarea-non-floating-small-label-padding-block');
   font-weight: tokens.get('textarea-non-floating-small-label-font-weight');
-  font-size: tokens.get('textarea-non-floating-small-font-size');
+  font-size: tokens.get('textarea-non-floating-small-label-font-size');
 }
 
 .form-floating {
@@ -132,11 +135,12 @@ textarea.form-control {
     padding-block-start: tokens.get('textarea-label-padding-block-start');
     width: calc(
       100% - (#{tokens.get('textarea-border-width')} * 2) -
-      #{tokens.get('textarea-label-padding-inline-end')}
+        #{tokens.get('textarea-label-padding-inline-end')}
     );
     border: 0;
     border-top-left-radius: tokens.get('textarea-border-radius');
     color: tokens.get('textarea-enabled-fg');
+    font-size: tokens.get('textarea-font-size');
     background-color: transparent;
     height: auto;
     white-space: nowrap;
@@ -200,7 +204,7 @@ textarea.form-control {
       ~ label {
         width: calc(
           100% - (#{tokens.get('textarea-border-width')} * 2) -
-          #{tokens.get('textarea-label-validated-padding-inline-end')}
+            #{tokens.get('textarea-label-validated-padding-inline-end')}
         );
       }
     }

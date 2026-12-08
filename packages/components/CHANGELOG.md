@@ -1,5 +1,153 @@
 # @swisspost/design-system-components
 
+## 10.10.0
+
+### Minor Changes
+
+- Introduced the `form-grid` and `form-grid-control` classes to align complex forms in internal applications. (by [@leagrdv](https://github.com/leagrdv) with [#8720](https://github.com/swisspost/design-system/pull/8720))
+
+- Added the `grief` type to the `post-banner` component, a dark banner variant with a candle icon to be used for messages of condolence. (by [@alionazherdetska](https://github.com/alionazherdetska), [@Copilot](https://github.com/Copilot) and [@oliverschuerch](https://github.com/oliverschuerch) with [#8718](https://github.com/swisspost/design-system/pull/8718))
+
+### Patch Changes
+
+- Fixed the `post-language-menu` being displayed as a dropdown instead of a list in the `post-header` burger menu on mobile and tablet when it is added after the initial render. (by [@alionazherdetska](https://github.com/alionazherdetska) with [#8852](https://github.com/swisspost/design-system/pull/8852))
+
+- Fixed `post-header` registering redundant `scroll` listeners on both its scroll parent and `window`. Now attaches to only the one that actually fires. (by [@AndrinAAF](https://github.com/AndrinAAF), [@Copilot](https://github.com/Copilot), [@alionazherdetska](https://github.com/alionazherdetska) and [@oliverschuerch](https://github.com/oliverschuerch) with [#8751](https://github.com/swisspost/design-system/pull/8751))
+
+- Fixed an issue where the `post-header` logo and global header shrank on scroll when only global header slots were used. The header now stays expanded when no local header area is present. (by [@oliverschuerch](https://github.com/oliverschuerch) and [@Copilot](https://github.com/Copilot) with [#8902](https://github.com/swisspost/design-system/pull/8902))
+
+- Fixed the collapsing animation of `post-side-navigation` items in Angular. (by [@alionazherdetska](https://github.com/alionazherdetska) with [#8945](https://github.com/swisspost/design-system/pull/8945))
+- Updated dependencies:
+  - @swisspost/design-system-icons@10.10.0
+  - @swisspost/design-system-styles@10.10.0
+
+## 10.9.0
+
+### Patch Changes
+
+- Fixed `post-footer` sticking to the bottom of the viewport on short pages instead of leaving an empty space below it. (by [@AndrinAAF](https://github.com/AndrinAAF), [@alionazherdetska](https://github.com/alionazherdetska) and [@Copilot](https://github.com/Copilot) with [#8551](https://github.com/swisspost/design-system/pull/8551))
+
+- Fixed a regression in the `post-autocomplete` component that displayed all options on a single line instead of stacking them vertically. (by [@leagrdv](https://github.com/leagrdv) with [#8744](https://github.com/swisspost/design-system/pull/8744))
+
+- Improved the scroll performance of the `post-header`. The internal `--post-header-scroll-top` custom property now stops updating once the header is fully reduced, so it no longer reflects the page scroll position. (by [@alionazherdetska](https://github.com/alionazherdetska) and [@Copilot](https://github.com/Copilot) with [#8681](https://github.com/swisspost/design-system/pull/8681))
+
+- Added hover feedback to the `post-mainnavigation` overflow scroll buttons. (by [@alionazherdetska](https://github.com/alionazherdetska) and [@Copilot](https://github.com/Copilot) with [#8819](https://github.com/swisspost/design-system/pull/8819))
+
+- Fixed the `post-tabs` right scroll button staying visible and covering the last tab item after scrolling to the end. (by [@Ant1Braun](https://github.com/Ant1Braun) and [@myrtasakellariou](https://github.com/myrtasakellariou) with [#8504](https://github.com/swisspost/design-system/pull/8504))
+
+- Fixed an issue where moving the keyboard focus into the `global-header` scrolled the page. (by [@alionazherdetska](https://github.com/alionazherdetska) with [#8810](https://github.com/swisspost/design-system/pull/8810))
+
+- Fixed a double outline appearing on the megadropdown trigger button when focused. (by [@leagrdv](https://github.com/leagrdv) and [@alionazherdetska](https://github.com/alionazherdetska) with [#8619](https://github.com/swisspost/design-system/pull/8619))
+
+- Show the header burger menu on tablet and mobile when main navigation, audience, or secondary navigation contains items. (by [@myrtasakellariou](https://github.com/myrtasakellariou) with [#8821](https://github.com/swisspost/design-system/pull/8821))
+
+- Fixed the alignment in the year view of the `post-date-picker`. (by [@alionazherdetska](https://github.com/alionazherdetska) with [#8684](https://github.com/swisspost/design-system/pull/8684))
+- Updated dependencies:
+  - @swisspost/design-system-icons@10.9.0
+  - @swisspost/design-system-styles@10.9.0
+
+## 10.8.0
+
+### Patch Changes
+
+- Fixed the header background and weekday colors of the `post-date-picker` calendar popover in the dark color scheme. (by [@alionazherdetska](https://github.com/alionazherdetska) with [#8629](https://github.com/swisspost/design-system/pull/8629))
+
+- Updated `post-tooltip`, `post-popover`, and `post-menu` so they flip to the opposite side, or to a side on the other axis, when there isn't enough space for their preferred `placement`. (by [@yomonom](https://github.com/yomonom) with [#8495](https://github.com/swisspost/design-system/pull/8495))
+
+- Reduced the size of the compiled CSS by outputting the colour scheme fallback variables only once. Also fixed the status tags, notification variants, selection card, and `post-popover` close button showing incorrect colours in browsers without `light-dark()` support. (by [@yomonom](https://github.com/yomonom) with [#8616](https://github.com/swisspost/design-system/pull/8616))
+
+- Fixed `post-megadropdown` flickering on close. (by [@alionazherdetska](https://github.com/alionazherdetska) with [#8569](https://github.com/swisspost/design-system/pull/8569))
+
+- Improved `post-side-navigation` styling for section transition borders and first-level split collapsible trigger padding. (by [@leagrdv](https://github.com/leagrdv) with [#8424](https://github.com/swisspost/design-system/pull/8424))
+
+- Fixed `post-date-picker` placing the cursor at the end of the input (after `mm/dd/yyyy`) when tabbing into it with the keyboard. Previously, users had to press the arrow keys to move back to the start before typing. (by [@alionazherdetska](https://github.com/alionazherdetska) with [#8617](https://github.com/swisspost/design-system/pull/8617))
+
+- Updated `post-menu` and `post-popover` to no longer extend past the edge of the screen.  
+  They are now both limited to the available space in the viewport and will scroll internally if they no longer fit, ensuring their contents remain accessible.
+  Menus also now automatically close once their trigger is scrolled out of view. (by [@yomonom](https://github.com/yomonom) with [#8495](https://github.com/swisspost/design-system/pull/8495))
+
+- Fixed `post-avatar` to display slotted images hosted on a different origin, by relying on the image `load` and `error` events instead of fetching the image. (by [@leagrdv](https://github.com/leagrdv) with [#8498](https://github.com/swisspost/design-system/pull/8498))
+
+- Fixed the focus ring of `post-banner` action buttons being cut off. (by [@alionazherdetska](https://github.com/alionazherdetska) with [#8622](https://github.com/swisspost/design-system/pull/8622))
+
+- Removed the scroll buttons of the `post-tabs` component from the keyboard tab sequence. (by [@alionazherdetska](https://github.com/alionazherdetska) with [#8621](https://github.com/swisspost/design-system/pull/8621))
+
+- Fixed a conflict between keyboard and mouse interaction in the `post-header` that caused the header to collapse and ignore clicks after it was expanded via keyboard navigation. (by [@alionazherdetska](https://github.com/alionazherdetska) and [@Copilot](https://github.com/Copilot) with [#8625](https://github.com/swisspost/design-system/pull/8625))
+
+- Fixed a bug where `post-side-navigation` moved focus to the first navigation item when opened by mouse or touch on mobile, now focus only moves into the navigation on keyboard interaction as intended. (by [@alionazherdetska](https://github.com/alionazherdetska) with [#8586](https://github.com/swisspost/design-system/pull/8586))
+
+- Increased the font size of text inputs, text areas, selects and number inputs to `16px` on mobile to prevent iOS from automatically zooming in when a field is focused, which forced users to zoom back out to restore the page. (by [@leagrdv](https://github.com/leagrdv) with [#8613](https://github.com/swisspost/design-system/pull/8613))
+
+- Fixed an inconsistency in the `post-megadropdown` keyboard navigation, it now closes on Enter or Space instead of on trigger focus. (by [@alionazherdetska](https://github.com/alionazherdetska) with [#8569](https://github.com/swisspost/design-system/pull/8569))
+- Updated dependencies:
+  - @swisspost/design-system-icons@10.8.0
+  - @swisspost/design-system-styles@10.8.0
+
+## 10.7.0
+
+### Patch Changes
+
+- Fixed `post-date-picker` not trapping focus reliably inside the calendar popover. (by [@alionazherdetska](https://github.com/alionazherdetska) with [#8543](https://github.com/swisspost/design-system/pull/8543))
+
+- Added safe area insets to components that are anchored to the bottom edge of the viewport, ensuring their content clears the display cutout of devices such as the home indicator. This affects the footer base, the burger menu footer, the megadropdown on tablet and mobile, the side navigation, toasts and the bottom sheet variant of the dialog. (by [@yomonom](https://github.com/yomonom) with [#8534](https://github.com/swisspost/design-system/pull/8534))
+
+- Fixed the `post-header` component collapsing and expanding inconsistently when navigating it with the keyboard on a scrolled page. (by [@alionazherdetska](https://github.com/alionazherdetska) with [#8553](https://github.com/swisspost/design-system/pull/8553))
+- Updated dependencies:
+  - @swisspost/design-system-icons@10.7.0
+  - @swisspost/design-system-styles@10.7.0
+
+## 10.6.0
+
+### Minor Changes
+
+- Added a `home-text-only` property to `<post-breadcrumbs>` for segment specific breadcrumbs, displaying `text-home` as visible text instead of the home icon. The home item's own overflow menu is labelled via the new `text-expand-home` property. (by [@alionazherdetska](https://github.com/alionazherdetska), [@Copilot](https://github.com/Copilot) and [@myrtasakellariou](https://github.com/myrtasakellariou) with [#8427](https://github.com/swisspost/design-system/pull/8427))
+
+- Enabled client-side routing in the `post-breadcrumbs` component by allowing a routing-aware `<a>` (e.g. a Next.js `Link`) to be slotted into `post-breadcrumb-item` and the home item, instead of relying on the `url`/`home-url` props, so navigation no longer triggers a full page reload. (by [@alionazherdetska](https://github.com/alionazherdetska), [@Copilot](https://github.com/Copilot) and [@myrtasakellariou](https://github.com/myrtasakellariou) with [#8427](https://github.com/swisspost/design-system/pull/8427))
+
+### Patch Changes
+
+- Fixed `post-tabs` component creating horizontal page overflow on desktop when used inside a wrapper with a `.container` class. (by [@alionazherdetska](https://github.com/alionazherdetska) with [#8396](https://github.com/swisspost/design-system/pull/8396))
+
+- Hid visible space between side navigation and header when scrolling. (by [@leagrdv](https://github.com/leagrdv) with [#8397](https://github.com/swisspost/design-system/pull/8397))
+- Updated dependencies:
+  - @swisspost/design-system-icons@10.6.0
+  - @swisspost/design-system-styles@10.6.0
+
+## 10.5.0
+
+### Minor Changes
+
+- The `<post-closebutton>` component now automatically detects and closes the nearest closable ancestor when clicked, with no explicit wiring required from the consumer.  
+  It supports the following closable ancestors:
+  - An element with a `popover` attribute
+  - `<dialog>`
+  - `<post-collapsible>`
+  - `<post-accordion-item>`
+  - `<post-popover>`
+  - `<post-popovercontainer>`
+  - `<post-banner>` (by [@hugomslv](https://github.com/hugomslv), [@Copilot](https://github.com/Copilot) and [@alizedebray](https://github.com/alizedebray) with [#8154](https://github.com/swisspost/design-system/pull/8154))
+
+- Implemented tokens for the `post-side-navigation` component. (by [@leagrdv](https://github.com/leagrdv) with [#8376](https://github.com/swisspost/design-system/pull/8376))
+
+### Patch Changes
+
+- Updated the `post-popover` to automatically hide when it is outside of view. (by [@yomonom](https://github.com/yomonom) with [#8326](https://github.com/swisspost/design-system/pull/8326))
+
+- Fixed a bug where `post-menu` items showed a focus ring when opened by mouse or touch, now the ring only appears on keyboard interaction as intended. (by [@alionazherdetska](https://github.com/alionazherdetska) with [#8385](https://github.com/swisspost/design-system/pull/8385))
+
+- Updated the `post-breadcrumbs` component so that breadcrumb items now dynamically collapse to fit the available space. (by [@yomonom](https://github.com/yomonom) with [#8363](https://github.com/swisspost/design-system/pull/8363))
+
+- Fixed `post-header` intermittently missing the mobile menu button on mobile and tablet viewports. (by [@alionazherdetska](https://github.com/alionazherdetska) with [#8357](https://github.com/swisspost/design-system/pull/8357))
+
+- Fixed the `<post-back-to-top>` component staying interactive and overlaying other page content even when it should have been hidden. (by [@alionazherdetska](https://github.com/alionazherdetska) with [#8347](https://github.com/swisspost/design-system/pull/8347))
+
+- Updated the color scheme of the popover’s close button. (by [@alizedebray](https://github.com/alizedebray) with [#8328](https://github.com/swisspost/design-system/pull/8328))
+
+- Fixed a visual glitch in the `post-side-navigation` component where the chevron icon briefly showed the wrong orientation on initial render in an SSR environment. (by [@alionazherdetska](https://github.com/alionazherdetska) with [#8394](https://github.com/swisspost/design-system/pull/8394))
+- Updated dependencies:
+  - @swisspost/design-system-styles@10.5.0
+  - @swisspost/design-system-icons@10.5.0
+
 ## 10.4.0
 
 ### Patch Changes

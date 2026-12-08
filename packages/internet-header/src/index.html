@@ -1,11 +1,11 @@
-<!DOCTYPE html>
+<!doctype html>
 <html dir="ltr" lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="connect-src 'self' https://int.preview.post.ch https://preview.post.ch 
+      content="connect-src 'self' https://int.site.post.ch https://site.post.ch 
       https://int.post.ch https://www.post.ch https://n.account.post.ch"
     />
     <title>Common Web Frontend Internet Header</title>
@@ -14,6 +14,7 @@
     <script type="module" src="/build/swisspost-internet-header.esm.js"></script>
     <script nomodule src="/build/swisspost-internet-header.js"></script>
   </head>
+
   <body style="--header-z-index: 10; overflow-x: hidden">
     <swisspost-internet-header
       project="design-system"

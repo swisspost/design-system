@@ -1,7 +1,6 @@
 import type { Args, StoryContext, StoryFn, StoryObj } from '@storybook/web-components-vite';
 import { html, unsafeStatic } from 'lit/static-html.js';
 import { spread } from '@open-wc/lit-helpers';
-import { repeat } from 'lit/directives/repeat.js';
 import { MetaComponent } from '@root/types';
 
 const meta: MetaComponent = {
@@ -132,11 +131,7 @@ const meta: MetaComponent = {
     icon: {
       name: 'Icon',
       description:
-        'Defines a custom icon.' +
-        '<post-banner data-size="sm"><p>' +
-        '<span>To use a custom icon, you must first ' +
-        '<a href="/?path=/docs/40ed323b-9c1a-42ab-91ed-15f97f214608--docs">set up the icons in your project</a>' +
-        '.</span></p></post-banner>',
+        'Defines a custom icon. <div class="inline-notification inline-notification-info"><p>To use a custom icon, you must first <a href="/?path=/docs/40ed323b-9c1a-42ab-91ed-15f97f214608--docs">set up the icons in your project</a>.</p></div>',
       if: {
         arg: 'tag',
         neq: 'input',
@@ -183,7 +178,7 @@ const meta: MetaComponent = {
     disabled: {
       name: 'Disabled',
       description:
-        'When set to `true`, makes the component appear inactive and disables its functionality.<post-banner data-size="sm"><p>There are accessibility concerns with the disabled state.<br/>Please read our <a href="/?path=/docs/cb34361c-7d3f-4c21-bb9c-874c73e82578--docs">disabled elements guidelines</a>.</p></post-banner>',
+        'When set to `true`, makes the component appear inactive and disables its functionality.<div class="inline-notification inline-notification-info"><p>There are accessibility concerns with the disabled state.<br/>Please read our <a href="/?path=/docs/cb34361c-7d3f-4c21-bb9c-874c73e82578--docs">disabled elements guidelines</a>.</p></div>',
       if: {
         arg: 'tag',
         neq: 'a',
@@ -264,19 +259,12 @@ export const FullWidth: Story = {
       <div class="d-flex gap-12 flex-wrap">${story(context.args, context)}</div>
     `,
   ],
-  render: (args: Args) => html`
-    ${repeat(args.variants, (variant: string) =>
-      Template.render({
-        ...args,
-        text: variant.replace(/^btn-(.)/g, (_m: string, g: string) => g.toUpperCase()),
-        variant,
-      }),
-    )}
+  render: () => html`
+    <button class="btn btn-primary w-full w-md-auto">
+      <post-icon name="search"></post-icon>Primary
+    </button>
+    <button class="btn btn-primary w-full"><post-icon name="search"></post-icon>Primary</button>
   `,
-  args: {
-    variants: ['btn-primary'],
-    additionalClasses: ['w-sm-full', 'w-md-auto'],
-  },
 };
 
 export const Align: Story = {

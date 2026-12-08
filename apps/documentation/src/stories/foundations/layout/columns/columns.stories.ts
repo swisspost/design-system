@@ -43,7 +43,7 @@ const meta: MetaExtended = {
       options: ['no self alignment', 'align-self-start', 'align-self-center', 'align-self-end'],
     },
     justifyContent: {
-      name: 'Horizontal Alignement',
+      name: 'Horizontal Alignment',
       description: 'Aligns the Items horizontally.',
       control: {
         type: 'select',
@@ -163,7 +163,7 @@ export const VerticalExample: Story = {
 export const HorizontalExample: Story = {
   parameters: {
     controls: {
-      include: ['Horizontal Alignement'],
+      include: ['Horizontal Alignment'],
     },
   },
   render: (args: Args) => html`
@@ -196,9 +196,9 @@ export const OrderExample: Story = {
           Second in DOM
         </div>
         <div
-          class="col${
-            args.ColumnThreeOrder === 'no order class' ? '' : ` ${args.ColumnThreeOrder}`
-          }"
+          class="col${args.ColumnThreeOrder === 'no order class'
+            ? ''
+            : ` ${args.ColumnThreeOrder}`}"
         >
           Third in DOM
         </div>
@@ -242,14 +242,12 @@ export const ColumnBreakExample: Story = {
     <div class="row">
       <div class="col-3">.col-3</div>
       <div class="col-3">.col-3</div>
-      ${
-        args.renderBreakingElement
-          ? html`
-              <!-- Force next columns to break to new line -->
-              <div class="w-full"></div>
-            `
-          : nothing
-      }
+      ${args.renderBreakingElement
+        ? html`
+            <!-- Force next columns to break to new line -->
+            <div class="w-full"></div>
+          `
+        : nothing}
       <div class="col-3">.col-3</div>
       <div class="col-3">.col-3</div>
     </div>

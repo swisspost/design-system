@@ -1,5 +1,70 @@
 # @swisspost/internet-header
 
+## 10.10.0
+
+### Patch Changes
+
+- Updated dependencies:
+  - @swisspost/design-system-components@10.10.0
+  - @swisspost/design-system-styles@10.10.0
+
+## 10.9.0
+
+### Minor Changes
+
+- Added the `hide-login` prop to the `post-internet-header`, which hides the `post-login` slot entirely when set to `true`. Defaults to `false`. (by [@oliverschuerch](https://github.com/oliverschuerch) and [@gfellerph](https://github.com/gfellerph) with [#8818](https://github.com/swisspost/design-system/pull/8818))
+
+### Patch Changes
+
+- Fixed `post-footer` sticking to the bottom of the viewport on short pages instead of leaving an empty space below it. (by [@AndrinAAF](https://github.com/AndrinAAF), [@alionazherdetska](https://github.com/alionazherdetska) and [@Copilot](https://github.com/Copilot) with [#8551](https://github.com/swisspost/design-system/pull/8551))
+
+- Fixed the `swisspost-internet-footer` rendering empty link lists when the config contains no links for a section. (by [@alionazherdetska](https://github.com/alionazherdetska) with [#8687](https://github.com/swisspost/design-system/pull/8687))
+- Updated dependencies:
+  - @swisspost/design-system-styles@10.9.0
+  - @swisspost/design-system-components@10.9.0
+
+## 10.8.0
+
+### Patch Changes
+
+- Updated the account and company context-switch links in the user menu to use KLP's expected `changeCompanyTargetURL` parameter instead of `returnURL`. (by [@oliverschuerch](https://github.com/oliverschuerch) with [#8676](https://github.com/swisspost/design-system/pull/8676))
+
+- Aligned the user menu to the right edge of the avatar button in the `<post-header>` component. (by [@alionazherdetska](https://github.com/alionazherdetska) with [#8558](https://github.com/swisspost/design-system/pull/8558))
+- Updated dependencies:
+  - @swisspost/design-system-styles@10.8.0
+  - @swisspost/design-system-components@10.8.0
+
+## 10.7.0
+
+### Patch Changes
+
+- Updated the header API origins to support the upcoming migration. The API is currently available at `int.post.ch` in INT and `site.post.ch` in PROD. In the coming months, the PROD API is expected to move from `site.post.ch` to `www.post.ch`.
+
+  This change supports a seamless transition between the PROD hosts, while INT will stay as is. Until the API is available at `www.post.ch`, requests to that host will fail and may produce a console error before the fallback to `site.post.ch` succeeds. (by [@oliverschuerch](https://github.com/oliverschuerch) with [#8583](https://github.com/swisspost/design-system/pull/8583))
+
+- Updated dependencies:
+  - @swisspost/design-system-styles@10.7.0
+  - @swisspost/design-system-components@10.7.0
+
+## 10.6.0
+
+### Patch Changes
+
+- Fixed the implemented header api origin, so the header config can be loaded also from outside the company network. (by [@oliverschuerch](https://github.com/oliverschuerch) with [#8546](https://github.com/swisspost/design-system/pull/8546))
+
+- Updated URL mapping for KLP subscribe calls for different environments. Testing on int should no longer cause CORS issues. (by [@gfellerph](https://github.com/gfellerph) with [#8483](https://github.com/swisspost/design-system/pull/8483))
+- Updated dependencies:
+  - @swisspost/design-system-components@10.6.0
+  - @swisspost/design-system-styles@10.6.0
+
+## 10.5.0
+
+### Patch Changes
+
+- Updated dependencies:
+  - @swisspost/design-system-styles@10.5.0
+  - @swisspost/design-system-components@10.5.0
+
 ## 10.4.0
 
 ### Patch Changes

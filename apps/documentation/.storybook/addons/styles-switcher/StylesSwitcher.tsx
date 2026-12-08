@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { IconButton, WithTooltip } from 'storybook/internal/components';
+import { STYLE_SWITCHER_EVENT } from './constants';
 
 const THEMES = ['Post', 'Cargo'] as const;
-const APPEARANCE = ['Default', 'Compact'] as const;
+const APPEARANCE = ['Default', 'Compact', 'Condensed'] as const;
 const SCHEMES = ['Light', 'Dark'] as const;
 
 /*
@@ -22,7 +23,7 @@ const STORAGE_KEY_PREFIX = 'swisspost-documentation';
 const store = (key: string, value: string) => {
   return localStorage.setItem(`${STORAGE_KEY_PREFIX}-${key}`, value);
 };
-const stored = (key: string): string => {
+const stored = (key: string): string | null => {
   return localStorage.getItem(`${STORAGE_KEY_PREFIX}-${key}`);
 };
 
@@ -30,9 +31,9 @@ const stored = (key: string): string => {
  * Helpers
  */
 const debounce = <T extends unknown[]>(callback: (...args: T) => void, timeout: number) => {
-  let timer;
+  let timer: ReturnType<typeof setTimeout> | undefined;
   return (...args: T) => {
-    clearTimeout(timer);
+    if (timer) clearTimeout(timer);
     timer = setTimeout(() => {
       callback(...args);
     }, timeout);
@@ -61,7 +62,8 @@ function StylesSwitcher() {
     if (!previewIFrame) return;
 
     previewIFrame.addEventListener('load', () => {
-      setPreview((previewIFrame as HTMLIFrameElement).contentWindow.document);
+      const previewWindow = (previewIFrame as HTMLIFrameElement).contentWindow;
+      if (previewWindow) setPreview(previewWindow.document);
     });
   }, []);
 
@@ -75,7 +77,7 @@ function StylesSwitcher() {
       debounce(() => {
         const storySelectors = [
           // Story in fullscreen mode (standalone)
-          'body.sb-main-padded',
+          'body:is(.sb-main-padded, .sb-main-fullscreen, .sb-main-centered):has(> #storybook-docs[hidden])',
           // Story on docs page (nested)
           'div.sbdocs-preview',
         ];
@@ -89,21 +91,57 @@ function StylesSwitcher() {
   }, [preview]);
 
   /**
-   * Sets the expected stylesheet in the preview head when the theme or appearance changes
+   * Sets the expected stylesheet in the preview head when the theme or appearance changes.
+   * The previous stylesheet is only removed once the new one has loaded,
+   * so that the page is never shown without styles.
    */
   useEffect(() => {
     if (!preview) return;
 
-    possibleStylesheets.forEach(stylesheet => {
-      const stylesheetLink = preview.head.querySelector(`link[href="${stylesheet}"]`);
-      if (stylesheetLink) stylesheetLink.remove();
-    });
+    const href = getStylesheetUrl(currentTheme, currentAppearance);
+    const removePreviousStylesheets = () => {
+      possibleStylesheets
+        .filter(stylesheet => stylesheet !== href)
+        .forEach(stylesheet => {
+          preview.head
+            .querySelectorAll(`link[href="${stylesheet}"]`)
+            .forEach(stylesheetLink => stylesheetLink.remove());
+        });
+    };
 
-    preview.head.insertAdjacentHTML(
-      'beforeend',
-      `<link rel="stylesheet" href="${getStylesheetUrl(currentTheme, currentAppearance)}" />`,
-    );
+    const existingLink = preview.head.querySelector<HTMLLinkElement>(`link[href="${href}"]`);
+    const link = existingLink ?? preview.createElement('link');
+    let loaded = Boolean(existingLink);
+
+    if (existingLink) {
+      removePreviousStylesheets();
+    } else {
+      link.rel = 'stylesheet';
+      link.href = href;
+      link.addEventListener(
+        'load',
+        () => {
+          loaded = true;
+          removePreviousStylesheets();
+        },
+        { once: true },
+      );
+      preview.head.append(link);
+    }
+
+    // Drops the new stylesheet if another one is selected before it has loaded
+    return () => {
+      if (!loaded) link.remove();
+    };
   }, [preview, currentTheme, currentAppearance]);
+
+  useEffect(() => {
+    preview?.defaultView?.dispatchEvent(
+      new CustomEvent(STYLE_SWITCHER_EVENT, {
+        detail: { theme: currentTheme, appearance: currentAppearance },
+      }),
+    );
+  }, [preview, currentTheme, currentAppearance, stylesCodeBlocks]);
 
   /**
    * Sets the design system styles import SCSS file to the correct theme and appearance file
@@ -154,6 +192,11 @@ function StylesSwitcher() {
 
     const scheme = currentScheme.toLowerCase();
 
+    // The preview body is reused when navigating from a standalone story to a docs page
+    if (preview && !Array.from(stories).includes(preview.body)) {
+      preview.body.removeAttribute('data-color-scheme');
+    }
+
     stories.forEach(story => {
       story.setAttribute('data-color-scheme', scheme);
       story.querySelector('.docs-story')?.classList.add('palette', 'palette-default');
@@ -163,7 +206,7 @@ function StylesSwitcher() {
         .querySelector('iframe')
         ?.contentDocument?.documentElement?.setAttribute('data-color-scheme', scheme);
     });
-  }, [stories, currentScheme]);
+  }, [preview, stories, currentScheme]);
 
   /**
    * Applies selected theme and registers it to the local storage
