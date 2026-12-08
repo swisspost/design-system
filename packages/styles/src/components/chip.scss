@@ -74,6 +74,7 @@ button.chip-dismissible {
 // Filter / Selectable
 .chip-selectable {
   display: inline-block;
+  vertical-align: top;
   border-radius: tokens.get('chip-border-radius');
   @include utilities.focus-style();
 
@@ -114,6 +115,7 @@ button.chip-dismissible {
           tokens.get('chip-selectable-padding-inline') + tokens.get('chip-selectable-icon') +
             tokens.get('chip-selectable-gap-inline-selected-icon')
         );
+
         post-icon {
           display: none;
         }
