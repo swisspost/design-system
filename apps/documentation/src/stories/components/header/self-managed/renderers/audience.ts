@@ -6,7 +6,9 @@ export function renderAudience(args: Args) {
     <!-- Audience -->
     <ul slot="audience">
       <li>
-        <a href="#" aria-current=${args.jobs ? nothing : 'location'}>Private customers</a>
+        <a href="#" aria-current=${args.jobs ? nothing : 'location'}
+          >${args.privateCustomersText ?? 'Private customers'}</a
+        >
       </li>
       <li>
         <a href="#">Business customers</a>

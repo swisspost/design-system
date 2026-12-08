@@ -111,7 +111,7 @@ function renderTag(args: Args) {
   return html`
     <div class="${classes}">
       ${args.showIcon ? unsafeHTML(`<post-icon name="${args.icon}"></post-icon>`) : nothing}
-      ${unsafeHTML(args.markup)}
+      <span class="tag-text">${unsafeHTML(args.markup)}</span>
     </div>
   `;
 }

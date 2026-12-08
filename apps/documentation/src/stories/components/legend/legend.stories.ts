@@ -35,7 +35,7 @@ const meta: MetaComponent = {
   },
   render: args => html`
     <fieldset>
-      <legend class=${args.size === 'large' ? 'large' : nothing}>Legend</legend>
+      <legend class=${args.size === 'large' ? 'large' : nothing}>${args.text ?? 'Legend'}</legend>
     </fieldset>
   `,
 };

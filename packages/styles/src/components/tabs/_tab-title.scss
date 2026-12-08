@@ -13,6 +13,10 @@ $adjusted-border-radius: calc(
   tokens.get('focus-border-radius', helpers.$post-focus) - $tabs-outline-offset
 );
 
+post-tab-panel {
+  @include utilities-mx.word-break();
+}
+
 // Common for all variants
 post-tab-item.tab-title,
 post-tab-item.nav-item a {

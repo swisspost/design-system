@@ -11,6 +11,7 @@ export interface PostLinkarea {
 const meta: MetaComponent<PostLinkarea> = {
   id: '1d52b794-768b-464e-90eb-4fd15774aa90',
   title: 'Components/Link Area',
+  excludeStories: ['renderLinkarea'],
   tags: ['package:WebComponents', 'status:New'],
   render: renderLinkarea,
   component: 'post-linkarea',
@@ -36,7 +37,7 @@ const meta: MetaComponent<PostLinkarea> = {
 
 export default meta;
 
-function renderLinkarea(args: Args) {
+export function renderLinkarea(args: Args) {
   return html`
     <post-linkarea class="palette palette-alternate p-32 rounded-8">
       <h5>My clickable element</h5>

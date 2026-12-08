@@ -1,9 +1,19 @@
 import { html, nothing } from 'lit';
 
 export function renderMainnavigation(
-  options: { showMegadropdown?: boolean; showActiveLink?: boolean } = {},
+  options: {
+    showMegadropdown?: boolean;
+    showActiveLink?: boolean;
+    lettersText?: string;
+    lettersDropdown?: { overview?: string; heading?: string; link?: string };
+  } = {},
 ) {
-  const { showMegadropdown = true, showActiveLink = false } = options;
+  const {
+    showMegadropdown = true,
+    showActiveLink = false,
+    lettersText = 'Letters',
+    lettersDropdown = {},
+  } = options;
 
   const textMainComment = showMegadropdown
     ? html` <!-- textMain best practice: Don't include "navigation", screen readers add it automatically.
@@ -20,7 +30,7 @@ export function renderMainnavigation(
       <ul>
         ${linkOnlyComment}
         <li>
-          <a href="/letters">Letters</a>
+          <a href="/letters">${lettersText}</a>
         </li>
         <li>
           ${activeLinkComment}
@@ -31,16 +41,20 @@ export function renderMainnavigation(
           ? html`
               <!-- Level 1 with megadropdown -->
               <li>
-                <post-megadropdown-trigger for="letters">Letters</post-megadropdown-trigger>
+                <post-megadropdown-trigger for="letters">${lettersText}</post-megadropdown-trigger>
                 <post-megadropdown id="letters" text-close="Close" text-back="Back">
-                  <a class="post-megadropdown-overview" href="/letters">Overview Letters</a>
+                  <a class="post-megadropdown-overview" href="/letters"
+                    >${lettersDropdown.overview ?? 'Overview Letters'}</a
+                  >
 
                   <div class="post-megadropdown-grid">
                     <div>
-                      <p class="post-megadropdown-list-title" id="send-letters">Send letters</p>
+                      <p class="post-megadropdown-list-title" id="send-letters">
+                        ${lettersDropdown.heading ?? 'Send letters'}
+                      </p>
                       <ul class="post-megadropdown-list" aria-labelledby="send-letters">
                         <li>
-                          <a href="/sch">Letters Switzerland</a>
+                          <a href="/sch">${lettersDropdown.link ?? 'Letters Switzerland'}</a>
                         </li>
                         <li>
                           <a href="/kl">Small items abroad</a>

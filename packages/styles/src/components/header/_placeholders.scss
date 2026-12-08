@@ -1,5 +1,6 @@
 @use '../../mixins/list';
 @use '../../mixins/media';
+@use '../../mixins/utilities';
 
 @use './mixins' as *;
 
@@ -25,6 +26,20 @@
   @extend %header-control;
   @include nav-item-block-layout;
   height: 100%;
+
+  @include media.max(desktop) {
+    white-space: normal;
+    text-align: start;
+    @include utilities.word-break;
+
+    > span {
+      min-width: 0;
+    }
+
+    > post-icon {
+      flex-shrink: 0;
+    }
+  }
 
   @include media.only(desktop) {
     padding: 16px 12px;

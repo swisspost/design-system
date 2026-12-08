@@ -80,7 +80,7 @@ function render(args: Args, context: StoryContext) {
         placeholder="${args.placeholder}"
         value="${args.value}"
       />
-      <label class="form-label" for="${id}">Label</label>
+      <label class="form-label" for="${id}">${args.label ?? 'Label'}</label>
       ${args.showDeleteButton
         ? html`
             <button

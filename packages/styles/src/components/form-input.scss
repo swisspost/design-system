@@ -342,8 +342,14 @@ input.form-control {
 }
 
 // Only adds validation icons as background-image on none floating elements
-*:not(.form-floating) > input.form-control {
-  @include forms-mx.validation-icons;
+*:not(.form-floating) {
+  > .form-label {
+    @include utilities.word-break;
+  }
+
+  > input.form-control {
+    @include forms-mx.validation-icons;
+  }
 }
 
 .form-label:has(+ input.form-control[disabled]),

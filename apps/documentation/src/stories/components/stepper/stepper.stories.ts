@@ -5,6 +5,7 @@ import { MetaComponent } from '@root/types';
 const meta: MetaComponent = {
   id: '7dc546d9-e248-4d06-befe-3ad62fcd310f',
   title: 'Components/Stepper',
+  excludeStories: ['render'],
   tags: ['package:WebComponents', 'status:New'],
   component: 'post-stepper',
   render,
@@ -81,7 +82,7 @@ const meta: MetaComponent = {
 };
 export default meta;
 
-function render(args: Args) {
+export function render(args: Args) {
   return html`
     <post-stepper
       text-completed-step="${args.textCompletedStep}"
