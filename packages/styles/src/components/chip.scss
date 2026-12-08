@@ -51,13 +51,24 @@ button.chip-dismissible {
     @include icons-mx.mask-image('closex');
   }
 
-  &:hover::after {
+  &:not(:disabled):hover {
     color: tokens.get('chip-hovered-fg');
+    background-color: tokens.get('chip-hovered-bg');
+    border-color: tokens.get('chip-hovered-stroke');
+
+    @include utilities.high-contrast-mode() {
+      border-color: Highlight;
+    }
   }
 
   // set the focus ring on the close button only
   @include utilities.focus-style('::before');
   @include utilities.disabled-style();
+
+  post-icon {
+    width: tokens.get('chip-selectable-icon');
+    height: tokens.get('chip-selectable-icon');
+  }
 }
 
 // Filter / Selectable
@@ -69,7 +80,13 @@ button.chip-dismissible {
   label {
     cursor: pointer;
     padding-inline: tokens.get('chip-selectable-padding-inline');
+    gap: tokens.get('chip-selectable-gap-inline-selected-icon');
     @include chip-mx.chip-styles();
+
+    post-icon {
+      width: tokens.get('chip-selectable-icon');
+      height: tokens.get('chip-selectable-icon');
+    }
 
     .badge {
       box-sizing: border-box;
@@ -97,6 +114,9 @@ button.chip-dismissible {
           tokens.get('chip-selectable-padding-inline') + tokens.get('chip-selectable-icon') +
             tokens.get('chip-selectable-gap-inline-selected-icon')
         );
+        post-icon {
+          display: none;
+        }
 
         @include utilities.high-contrast-mode() {
           border-color: Highlight;
