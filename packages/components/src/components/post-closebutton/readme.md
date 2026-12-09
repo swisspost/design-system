@@ -14,9 +14,9 @@
 
 ## Slots
 
-| Slot        | Description                                                 |
-| ----------- | ----------------------------------------------------------- |
-| `"default"` | Slot for placing visually hidden label in the close button. |
+| Slot | Description                                                 |
+| ---- | ----------------------------------------------------------- |
+|      | Slot for placing visually hidden label in the close button. |
 
 
 ## Dependencies

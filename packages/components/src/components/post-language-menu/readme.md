@@ -19,6 +19,13 @@
 | `postChange` | An event emitted when the active language changes. The payload is the ISO 639 code of the newly active language. | `CustomEvent<string>` |
 
 
+## Slots
+
+| Slot | Description                                          |
+| ---- | ---------------------------------------------------- |
+|      | Slot for placing `post-language-menu-item` elements. |
+
+
 ## Dependencies
 
 ### Depends on

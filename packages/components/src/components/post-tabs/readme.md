@@ -43,10 +43,10 @@ Type: `Promise<void>`
 
 ## Slots
 
-| Slot        | Description                                                                       |
-| ----------- | --------------------------------------------------------------------------------- |
-| `"default"` | Slot for placing tab items. Each tab item should be a <post-tab-item> element.    |
-| `"panels"`  | Slot for placing tab panels. Each tab panel should be a <post-tab-panel> element. |
+| Slot       | Description                                                                       |
+| ---------- | --------------------------------------------------------------------------------- |
+|            | Slot for placing tab items. Each tab item should be a <post-tab-item> element.    |
+| `"panels"` | Slot for placing tab panels. Each tab panel should be a <post-tab-panel> element. |
 
 
 ## Shadow Parts

@@ -3,6 +3,13 @@
 <!-- Auto Generated Below -->
 
 
+## Slots
+
+| Slot | Description                                           |
+| ---- | ----------------------------------------------------- |
+|      | Slot for placing the native number `<input>` element. |
+
+
 ## Dependencies
 
 ### Depends on

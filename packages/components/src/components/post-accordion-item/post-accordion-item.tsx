@@ -7,7 +7,7 @@ import { Component, Element, h, Host, Listen, Method, Prop, State } from '@stenc
  * @part post-accordion-body - The element that holds the accordion item's content.
  * @slot logo - Slot for placing a logo in the accordion item’s header, before the content.
  * @slot header - Slot for placing custom content within the accordion item's header.
- * @slot default - Slot for placing content within the accordion item's body.
+ * @slot - Slot for placing content within the accordion item's body.
  */
 
 @Component({

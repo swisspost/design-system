@@ -55,9 +55,9 @@ Type: `Promise<void>`
 
 ## Slots
 
-| Slot        | Description                                      |
-| ----------- | ------------------------------------------------ |
-| `"default"` | Slot for placing post-accordion-item components. |
+| Slot | Description                                      |
+| ---- | ------------------------------------------------ |
+|      | Slot for placing post-accordion-item components. |
 
 
 ## Dependencies

@@ -2,6 +2,9 @@ import { EventFrom } from '@/utils';
 import { version } from '@root/package.json';
 import { Component, Element, Event, EventEmitter, h, Host, Listen, Method } from '@stencil/core';
 
+/**
+ * @slot - Slot for placing `post-listbox-option` elements.
+ */
 @Component({
   tag: 'post-listbox',
   styleUrl: 'post-listbox.scss',

@@ -86,6 +86,14 @@ Type: `Promise<void>`
 
 
 
+## Slots
+
+| Slot            | Description                                      |
+| --------------- | ------------------------------------------------ |
+|                 | Slot for placing `post-listbox-option` elements. |
+| `"blank-slate"` |                                                  |
+
+
 ## Dependencies
 
 ### Depends on

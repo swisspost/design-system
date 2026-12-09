@@ -12,9 +12,9 @@
 
 ## Slots
 
-| Slot        | Description                         |
-| ----------- | ----------------------------------- |
-| `"default"` | Slot for the content of the button. |
+| Slot | Description                         |
+| ---- | ----------------------------------- |
+|      | Slot for the content of the button. |
 
 
 ## Dependencies

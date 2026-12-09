@@ -5,6 +5,9 @@ import { Component, Element, h, Host, Listen, Prop, State } from '@stencil/core'
 const SCROLL_REPEAT_INTERVAL = 100; // Interval for repeated scrolling when holding down scroll button
 const NAVBAR_DISABLE_DURATION = 400; // Duration to temporarily disable navbar interactions during scrolling
 
+/**
+ * @slot - Slot for placing the main navigation items.
+ */
 @Component({
   tag: 'post-mainnavigation',
   styleUrl: './post-mainnavigation.scss',

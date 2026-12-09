@@ -16,6 +16,9 @@ import {
   State,
 } from '@stencil/core';
 
+/**
+ * @slot - Slot for placing the content of the megadropdown.
+ */
 @Component({
   tag: 'post-megadropdown',
   styleUrl: 'post-megadropdown.scss',

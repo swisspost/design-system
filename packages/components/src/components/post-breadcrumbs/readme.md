@@ -16,9 +16,12 @@
 
 ## Slots
 
-| Slot     | Description                                                                                                                                                                 |
-| -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `"home"` | The content of the root (home) breadcrumb item. Can contain an `<a>` element, so consumers can slot their own routing-aware link instead of relying on the `home-url` prop. |
+| Slot         | Description                                                                                                                                                                 |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|              | Slot for placing the breadcrumb items (`post-breadcrumb-item`).                                                                                                             |
+| `"home"`     | The content of the root (home) breadcrumb item. Can contain an `<a>` element, so consumers can slot their own routing-aware link instead of relying on the `home-url` prop. |
+| `"menu"`     |                                                                                                                                                                             |
+| `"selected"` |                                                                                                                                                                             |
 
 
 ## Dependencies

@@ -3,7 +3,7 @@ import { version } from '@root/package.json';
 import { Component, Element, Event, EventEmitter, h, Host, Prop, State } from '@stencil/core';
 
 /**
- * @slot default - Slot for placing post-autocomplete-item components.
+ * @slot - Slot for placing post-autocomplete-item components.
  */
 
 @Component({

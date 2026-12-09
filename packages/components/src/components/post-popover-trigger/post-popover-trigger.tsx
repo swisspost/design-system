@@ -3,6 +3,9 @@ import { version } from '@root/package.json';
 import { Component, Element, h, Host, Prop, State, Watch } from '@stencil/core';
 import isFocusable from 'ally.js/is/focusable';
 
+/**
+ * @slot - Slot for the focusable element that toggles the popover, usually a `<button>`.
+ */
 @Component({
   tag: 'post-popover-trigger',
   styleUrl: 'post-popover-trigger.scss',
@@ -57,9 +60,15 @@ export class PostPopoverTrigger {
 
   // Gets the associated to the trigger popover element
   private get popover(): HTMLPostPopoverElement | null {
+    return this.findPopover(true);
+  }
+
+  private findPopover(logError: boolean): HTMLPostPopoverElement | null {
     const ref = this.host.querySelector('post-popover') ?? document.getElementById(this.for);
 
     if (!ref) {
+      if (!logError) return null;
+
       const target = this.for ? `with ID: ${this.for}` : 'inside the <post-popover-trigger>';
       console.error(`No post-popover found ${target}.`);
       return null;
@@ -143,7 +152,8 @@ export class PostPopoverTrigger {
   disconnectedCallback() {
     this.trigger?.removeEventListener('click', this.boundHandleToggle);
     this.trigger?.removeEventListener('keydown', this.boundHandleKeyDown);
-    this.popover?.removeEventListener('postToggle', this.boundHandlePostToggle);
+    // The popover may already be removed when the trigger gets disconnected, so don't log an error
+    this.findPopover(false)?.removeEventListener('postToggle', this.boundHandlePostToggle);
   }
 
   render() {

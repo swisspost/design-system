@@ -23,6 +23,13 @@ Type: `Promise<void>`
 
 
 
+## Slots
+
+| Slot | Description                                                                        |
+| ---- | ---------------------------------------------------------------------------------- |
+|      | Slot for the focusable element that toggles the collapsible, usually a `<button>`. |
+
+
 ## Dependencies
 
 ### Used by

@@ -10,6 +10,13 @@
 | `for` _(required)_ | `for`     | ID of the menu element that this trigger is linked to. Used to open and close the specified menu. | `string` | `undefined` |
 
 
+## Slots
+
+| Slot | Description                                                                 |
+| ---- | --------------------------------------------------------------------------- |
+|      | Slot for the focusable element that toggles the menu, usually a `<button>`. |
+
+
 ## Dependencies
 
 ### Used by

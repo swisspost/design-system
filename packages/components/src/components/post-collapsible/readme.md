@@ -40,9 +40,9 @@ Type: `Promise<boolean>`
 
 ## Slots
 
-| Slot        | Description                                              |
-| ----------- | -------------------------------------------------------- |
-| `"default"` | Slot for placing content within the collapsible element. |
+| Slot | Description                                              |
+| ---- | -------------------------------------------------------- |
+|      | Slot for placing content within the collapsible element. |
 
 
 ## Dependencies

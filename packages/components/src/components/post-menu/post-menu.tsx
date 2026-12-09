@@ -24,6 +24,7 @@ import {
 
 /**
  * @part post-menu - The container element that holds the list of menu items.
+ * @slot - Slot for placing the menu items.
  * @slot header - Holds the header part of the menu.
  */
 

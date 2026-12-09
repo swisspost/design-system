@@ -4,7 +4,7 @@ import { AttachInternals, Component, Element, h, Host, Prop } from '@stencil/cor
 import { BUTTON_TYPES, ButtonType, Placement, PLACEMENT, SIZE, Size } from './types';
 
 /**
- * @slot default - Slot for placing visually hidden label in the close button.
+ * @slot - Slot for placing visually hidden label in the close button.
  */
 @Component({
   tag: 'post-closebutton',
