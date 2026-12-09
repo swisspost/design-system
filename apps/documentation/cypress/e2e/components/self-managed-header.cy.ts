@@ -57,3 +57,29 @@ describe('Self-managed Header docs', () => {
     cy.get('@source').should('contain.text', '<p slot="title">[Application Title]</p>');
   });
 });
+
+describe('Self-managed Header without global slots', () => {
+  const STORY_ID = 'snapshots-header--microsite-without-global-slots';
+
+  // The logo is compared with the appearance token, so a regression is also caught in the default appearance
+  [1400, 400].forEach(viewportWidth => {
+    it(`should use the initial global header height with main-nav and title at ${viewportWidth}px`, () => {
+      cy.viewport(viewportWidth, 900);
+      cy.visit(`/iframe.html?id=${STORY_ID}&viewMode=story`);
+      cy.get('post-header[data-hydrated]').should('exist');
+
+      cy.document().then(doc => {
+        const view = doc.defaultView as Window;
+        const rootFontSize = parseFloat(view.getComputedStyle(doc.documentElement).fontSize);
+        const initialHeight = view
+          .getComputedStyle(doc.documentElement)
+          .getPropertyValue('--_post-initial-global-header-height');
+
+        expect(initialHeight, 'initial global header height token').to.match(/rem$/);
+        cy.get('post-logo')
+          .invoke('outerHeight')
+          .should('eq', parseFloat(initialHeight) * rootFontSize);
+      });
+    });
+  });
+});
