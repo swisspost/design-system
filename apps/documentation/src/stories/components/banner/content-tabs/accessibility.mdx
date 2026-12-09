@@ -1,0 +1,48 @@
+import { Source } from '@storybook/addon-docs/blocks';
+import BannerRoleSample from '../banner-role.sample.html?raw';
+
+<post-tab-panel for="accessibility" class="pt-24">
+
+## Default role
+
+The banner sets a default `role` based on its `type`, so screen readers announce it when it is added to the page.
+
+<div className="table-responsive text-start">
+  <table className="table">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+        <th scope="col">Default role</th>
+        <th scope="col">Announcement</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>`error`</td>
+        <td>`alert`</td>
+        <td>Right away, interrupting what the screen reader is reading.</td>
+      </tr>
+      <tr>
+        <td>`info`, `success`, `warning`, `grief`</td>
+        <td>`status`</td>
+        <td>Politely, once the screen reader has finished reading.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+## Choosing a different role
+
+The default is a starting point, not a rule. Whether a banner should interrupt depends on its message, not on its type.
+You can set your own `role` on the `<post-banner>` and the component will keep it.
+
+- Use `role="alert"` only for important, time-sensitive messages that need the user's attention right away, for example a session that is about to expire. Interruptions are disruptive, especially for people with visual and cognitive disabilities, so use it sparingly.
+- Use `role="status"` for messages that are useful but not urgent.
+
+## Examples
+
+<Source code={BannerRoleSample} language="html" />
+
+For more information, see the [MDN documentation for the alert role](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/alert_role) and the [MDN documentation for the status role](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/status_role).
+
+</post-tab-panel>
