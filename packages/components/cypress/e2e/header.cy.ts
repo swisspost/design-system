@@ -507,3 +507,66 @@ describe('header', () => {
     });
   });
 });
+
+describe('header without global slots', () => {
+  // Without any global header slot (audience, global-nav-primary, global-nav-secondary, language-menu, post-login),
+  // the global header and the logo have the initial height of the appearance, whatever local header variant is used
+  const CONFIGS: Record<string, string> = {
+    'microsite': 'microsite&args=languageMenu:false',
+    'one-pager': 'one-pager&args=languageMenu:false',
+    'application': 'application',
+    'application-with-side-navigation': 'application-with-side-navigation',
+  };
+  const APPEARANCES = ['default', 'compact', 'condensed'];
+
+  // Some stories force an appearance, the stylesheet in use is replaced to test every appearance with every story
+  function useAppearance(appearance: string) {
+    cy.document().then(
+      doc =>
+        new Cypress.Promise<void>(resolve => {
+          const link = Array.from(
+            doc.head.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]'),
+          ).find(l => /post-(default|compact|condensed)\.css/.test(l.href));
+          const href = link!.href.replace(
+            /post-(default|compact|condensed)\.css/,
+            `post-${appearance}.css`,
+          );
+
+          if (link!.href === href && link!.sheet) return resolve();
+
+          link!.addEventListener('load', () => resolve(), { once: true });
+          link!.href = href;
+        }),
+    );
+  }
+
+  Object.entries(CONFIGS).forEach(([config, story]) => {
+    describe(config.replace('-', ' '), () => {
+      APPEARANCES.forEach(appearance => {
+        describe(`${appearance} appearance`, () => {
+          Object.entries(VIEWPORTS).forEach(([viewportName, viewportPreset]) => {
+            it(`should have the initial global header height on ${viewportName}`, () => {
+              cy.viewport(viewportPreset);
+              cy.visit(`/iframe.html?id=${HEADER_ID}--${story}`);
+              cy.get('post-header').as('header').should('have.attr', 'data-hydrated');
+              useAppearance(appearance);
+
+              cy.document().then(doc => {
+                const view = doc.defaultView as Window;
+                const rootStyles = view.getComputedStyle(doc.documentElement);
+                const initialHeight = rootStyles.getPropertyValue(
+                  '--_post-initial-global-header-height',
+                );
+
+                expect(initialHeight, 'initial global header height').to.match(/rem$/);
+                cy.get('post-logo')
+                  .invoke('outerHeight')
+                  .should('eq', parseFloat(initialHeight) * parseFloat(rootStyles.fontSize));
+              });
+            });
+          });
+        });
+      });
+    });
+  });
+});
