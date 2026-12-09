@@ -12,10 +12,16 @@ export default {
 
 type Story = StoryObj;
 
-export const Skiplinks: Story = {
-  render: () => {
-    return schemes(() => html`<div class="skiplinks-container">${renderSkiplinks()}</div> `, {
-      filter: scheme => scheme === COLOR_SCHEMES.light,
-    });
-  },
+// the skiplinks use fixed ids, so each color scheme needs its own story (one render per page)
+const renderScheme = (colorScheme: string) =>
+  schemes(() => html`<div class="skiplinks-container">${renderSkiplinks()}</div> `, {
+    filter: scheme => scheme === colorScheme,
+  });
+
+export const SkiplinksLight: Story = {
+  render: () => renderScheme(COLOR_SCHEMES.light),
+};
+
+export const SkiplinksDark: Story = {
+  render: () => renderScheme(COLOR_SCHEMES.dark),
 };
