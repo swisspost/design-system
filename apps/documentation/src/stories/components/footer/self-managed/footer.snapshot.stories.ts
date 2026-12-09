@@ -41,10 +41,6 @@ export const Footer: Story = {
               html`<div class="my-48">${meta.render?.({ ...meta.args, ...args }, context)}</div>`,
           )}
       `,
-      {
-        // dark mode is not yet implemented correctly
-        filter: scheme => scheme === 'light',
-      },
     );
   },
 };
