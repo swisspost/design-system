@@ -136,6 +136,115 @@ describe('post-tooltip', { baseUrl: null, includeShadowDom: true }, () => {
     });
   });
 
+  describe('wrapped tooltip', () => {
+    beforeEach(() => {
+      cy.visit('./cypress/fixtures/post-tooltip.test.html', {
+        onBeforeLoad(win) {
+          cy.spy(win.console, 'error').as('consoleError');
+        },
+      });
+      cy.get('post-tooltip-trigger[data-hydrated][data-cy-id="trigger-wrapped"]').as('trigger');
+      cy.get('@trigger').find('post-tooltip').as('wrappedTooltip');
+      cy.get('@wrappedTooltip').find('post-popovercontainer[popover]').as('tooltip');
+      cy.get('#wrapped-trigger').as('target');
+    });
+
+    it('should not require an id on the wrapped tooltip', () => {
+      cy.get('@consoleError').should('not.be.calledWithMatch', /No id set/);
+      cy.get('@consoleError').should('not.be.calledWithMatch', /No tooltip linked/);
+    });
+
+    it('should link the trigger to the wrapped tooltip with a generated id', () => {
+      cy.get('@wrappedTooltip')
+        .invoke('attr', 'id')
+        .should('match', /^tooltip-/)
+        .then(id => {
+          cy.get('@target').should('have.attr', 'aria-describedby', id);
+        });
+    });
+
+    it('should keep an existing id on the wrapped tooltip', () => {
+      cy.get('#wrapped-first-trigger').should(
+        'have.attr',
+        'aria-describedby',
+        'tooltip-wrapped-first',
+      );
+    });
+
+    it('should use the first element that is not the tooltip as trigger', () => {
+      cy.get('#tooltip-wrapped-first').should('not.have.attr', 'tabindex');
+      cy.get('#tooltip-wrapped-first').should('not.have.attr', 'aria-describedby');
+      cy.get('#wrapped-first-trigger').focus();
+      cy.get('#tooltip-wrapped-first').should('have.attr', 'open');
+    });
+
+    it('should show the tooltip on focus and hide it on blur', () => {
+      cy.get('@tooltip').should('not.be.visible');
+      cy.get('@target').focus();
+      cy.get('@wrappedTooltip').should('have.attr', 'open');
+      cy.get(POPOVER_OPEN_SELECTOR).should('exist');
+      cy.get('@target').blur();
+      cy.get('@tooltip').should('not.be.visible');
+    });
+
+    it('should show the tooltip on hover and hide it on pointerleave', () => {
+      cy.get('@trigger').trigger('pointerenter');
+      cy.get('@wrappedTooltip').should('have.attr', 'open');
+      cy.get('@trigger').trigger('pointerleave');
+      cy.get('@tooltip').should('not.be.visible');
+    });
+
+    it('should stay open when the pointer moves from the tooltip back to a child of the trigger', () => {
+      cy.get('@trigger').trigger('pointerenter');
+      cy.get('@wrappedTooltip').should('have.attr', 'open');
+
+      cy.get('#wrapped-trigger-child').then($child => {
+        cy.get('@wrappedTooltip').trigger('pointerleave', {
+          eventConstructor: 'PointerEvent',
+          relatedTarget: $child[0],
+        });
+      });
+
+      cy.get('@wrappedTooltip').should('have.attr', 'open');
+    });
+
+    it('should link a tooltip that is added to the trigger later', () => {
+      cy.document().then(doc => {
+        const trigger = doc.createElement('post-tooltip-trigger');
+        const btn = doc.createElement('button');
+        btn.id = 'wrapped-added-later';
+        btn.textContent = 'added after the fact';
+        trigger.append(btn);
+        doc.body.append(trigger);
+      });
+
+      cy.get('#wrapped-added-later').should('not.have.attr', 'aria-describedby');
+
+      cy.document().then(doc => {
+        const tooltip = doc.createElement('post-tooltip');
+        tooltip.id = 'tooltip-added-later';
+        tooltip.textContent = 'Tooltip added later';
+        doc.getElementById('wrapped-added-later').after(tooltip);
+      });
+
+      cy.get('#wrapped-added-later').should('have.attr', 'aria-describedby', 'tooltip-added-later');
+      cy.get('#wrapped-added-later').focus();
+      cy.get('#tooltip-added-later').should('have.attr', 'open');
+    });
+
+    it('should log an error if there is neither a for reference nor a wrapped tooltip', () => {
+      cy.document().then(doc => {
+        const trigger = doc.createElement('post-tooltip-trigger');
+        const btn = doc.createElement('button');
+        btn.textContent = 'no tooltip';
+        trigger.append(btn);
+        doc.body.append(trigger);
+      });
+
+      cy.get('@consoleError').should('be.calledWithMatch', /No tooltip linked/);
+    });
+  });
+
   describe('placement prop', () => {
     beforeEach(() => {
       cy.viewport(1400, 900);
