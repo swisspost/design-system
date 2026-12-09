@@ -77,8 +77,8 @@ export default function PackageTag(props: Props) {
       <p>
         <small>
           The <code>basics</code> file does not work on its own. It always needs one of the{' '}
-          <code>(post|cargo)-tokens-(default|compact|condensed).scss</code> files, which provide the
-          design tokens (CSS custom properties) used by all styles.
+          <code>post-tokens-*.scss</code> or <code>cargo-tokens-*.scss</code> files, which provide
+          the design tokens (CSS custom properties) used by all styles.
         </small>
       </p>
     </>

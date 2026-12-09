@@ -24,7 +24,7 @@ export interface Props {
   componentsCss?: boolean;
 }
 
-export const COMPONENTS_STYLES_IMPORT = `// required by every web component to avoid a flash of unstyled content
+export const COMPONENTS_STYLES_IMPORT = `// global component styles (web-, react- and angular-components)
 @use '@swisspost/design-system-components/post-components.css';`;
 
 export function getComponentStyleImports(props: Props, tokens: string) {
@@ -39,14 +39,17 @@ export function getComponentStyleImports(props: Props, tokens: string) {
     })
     .join('\n');
 
-  return [
-    `${generateImport(tokens)}\n${generateImport('basics')}`,
-    components,
-    required,
+  const general = [
+    generateImport(tokens),
+    generateImport('basics'),
     props.componentsCss ? COMPONENTS_STYLES_IMPORT : '',
   ]
     .filter(Boolean)
     .join('\n');
+
+  const specific = [components, required].filter(Boolean).join('\n');
+
+  return specific ? `${general}\n\n// component specific imports\n${specific}` : general;
 }
 
 export function getStyleImportsText(props: Props): string {
