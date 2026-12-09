@@ -1,6 +1,6 @@
 import { nanoid, Type } from '@/utils';
 import { version } from '@root/package.json';
-import { Build, Component, Element, h, Host, Prop } from '@stencil/core';
+import { Build, Component, Element, h, Host, Prop, Watch } from '@stencil/core';
 
 const TRIGGER_EVENTS = ['pointerenter', 'pointerleave', 'focusin', 'focusout'];
 let isFocusable: ((element: HTMLElement) => boolean) | undefined;
@@ -24,6 +24,11 @@ export class PostTooltipTrigger {
   @Type('string')
   for?: string;
 
+  @Watch('for')
+  onForChange() {
+    if (this.isLoaded) this.refresh();
+  }
+
   /**
    * Delay (in milliseconds) before the tooltip is shown.
    */
@@ -46,6 +51,11 @@ export class PostTooltipTrigger {
   private listenedTooltip: HTMLPostTooltipElement | null = null;
 
   /**
+   * Whether the component has loaded, used to restore the trigger when the host is reconnected.
+   */
+  private isLoaded = false;
+
+  /**
    * Timeout ID for the delay.
    */
   private delayTimeout: ReturnType<typeof globalThis.setTimeout> | null = null;
@@ -65,7 +75,9 @@ export class PostTooltipTrigger {
    * Tooltip placed directly inside the trigger, if any.
    */
   private get wrappedTooltip(): HTMLPostTooltipElement | null {
-    return this.host.querySelector(':scope > post-tooltip');
+    // `children` instead of `:scope > post-tooltip`, which the SSR mock document does not support
+    const wrapped = Array.from(this.host.children).find(el => el.localName === 'post-tooltip');
+    return (wrapped as HTMLPostTooltipElement) ?? null;
   }
 
   /**
@@ -93,10 +105,28 @@ export class PostTooltipTrigger {
     }
   }
 
+  connectedCallback() {
+    // componentDidLoad only runs once: restore the trigger when the host is moved in the DOM
+    if (this.isLoaded) {
+      this.attachListeners();
+      this.refresh();
+    }
+  }
+
   componentDidLoad() {
-    this.setupTrigger();
+    this.isLoaded = true;
     this.attachListeners();
-    this.attachTooltipListeners();
+    this.refresh();
+
+    if (!this.trigger) {
+      console.warn(
+        'No content found in the post-tooltip-trigger slot. Please insert a focusable element or content that can receive focus.',
+      );
+    } else if (!this.describedById) {
+      console.error(
+        'No tooltip linked to the <post-tooltip-trigger>. Either set its `for` property to the ID of a <post-tooltip>, or place the <post-tooltip> inside the <post-tooltip-trigger>.',
+      );
+    }
   }
 
   disconnectedCallback() {
@@ -110,11 +140,12 @@ export class PostTooltipTrigger {
     }
   }
 
-  private handleSlotChange() {
+  /**
+   * Re-links the trigger and the tooltip, e.g. after the slotted content or the `for` property changed.
+   */
+  private refresh() {
     this.cleanupTrigger();
     this.setupTrigger();
-
-    // A wrapped tooltip may have been added, removed or replaced
     this.attachTooltipListeners();
   }
 
@@ -145,12 +176,7 @@ export class PostTooltipTrigger {
       (Array.from(this.host.children).find(el => el.localName !== 'post-tooltip') as HTMLElement) ??
       null;
 
-    if (!this.trigger) {
-      console.warn(
-        'No content found in the post-tooltip-trigger slot. Please insert a focusable element or content that can receive focus.',
-      );
-      return;
-    }
+    if (!this.trigger) return;
 
     if (!isFocusable?.(this.trigger)) {
       this.trigger.setAttribute('tabindex', '0');
@@ -177,12 +203,7 @@ export class PostTooltipTrigger {
       return wrapped.id;
     }
 
-    if (this.for) return this.for;
-
-    console.error(
-      'No tooltip linked to the <post-tooltip-trigger>. Either set its `for` property to the ID of a <post-tooltip>, or place the <post-tooltip> inside the <post-tooltip-trigger>.',
-    );
-    return null;
+    return this.for || null;
   }
 
   private attachListeners() {
@@ -291,7 +312,7 @@ export class PostTooltipTrigger {
   render() {
     return (
       <Host data-version={version}>
-        <slot onSlotchange={() => this.handleSlotChange()}></slot>
+        <slot onSlotchange={() => this.refresh()}></slot>
       </Host>
     );
   }

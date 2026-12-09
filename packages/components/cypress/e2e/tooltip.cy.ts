@@ -245,6 +245,41 @@ describe('post-tooltip', { baseUrl: null, includeShadowDom: true }, () => {
     });
   });
 
+  describe('dynamic changes', () => {
+    beforeEach(() => {
+      cy.visit('./cypress/fixtures/post-tooltip.test.html');
+      cy.get('post-tooltip-trigger[data-hydrated][data-cy-id="trigger-wrapped"]').as('trigger');
+      cy.get('@trigger').find('post-tooltip').as('wrappedTooltip');
+    });
+
+    it('should keep working after the trigger is moved in the DOM', () => {
+      cy.get('@trigger').then($trigger => {
+        $trigger[0].ownerDocument.body.prepend($trigger[0]);
+      });
+
+      cy.get('@wrappedTooltip')
+        .invoke('attr', 'id')
+        .then(id => {
+          cy.get('#wrapped-trigger').should('have.attr', 'aria-describedby', id);
+        });
+      cy.get('#wrapped-trigger').focus();
+      cy.get('@wrappedTooltip').should('have.attr', 'open');
+    });
+
+    it('should link the new tooltip when the for property changes', () => {
+      cy.get('post-tooltip-trigger[data-hydrated][for="tooltip-arrow"]').invoke(
+        'attr',
+        'for',
+        'tooltip-methods',
+      );
+
+      cy.get('#arrow-trigger').should('have.attr', 'aria-describedby', 'tooltip-methods');
+      cy.get('#arrow-trigger').focus();
+      cy.get('#tooltip-methods').should('have.attr', 'open');
+      cy.get('#tooltip-arrow').should('not.have.attr', 'open');
+    });
+  });
+
   describe('placement prop', () => {
     beforeEach(() => {
       cy.viewport(1400, 900);
