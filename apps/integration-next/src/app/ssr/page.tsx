@@ -188,8 +188,8 @@ export default function Home() {
           <h4>Default</h4>
           <PostLanguageMenu
             variant="list"
-            text-change-language="Change the language"
-            text-current-language="The currently selected language is {name}."
+            textChangeLanguage="Change the language"
+            textCurrentLanguage="The currently selected language is {name}."
           >
             <PostLanguageMenuItem url="/de" code="de" name="German">
               de
@@ -207,8 +207,8 @@ export default function Home() {
           <h4>Client-side routing</h4>
           <PostLanguageMenu
             variant="list"
-            text-change-language="Change the language"
-            text-current-language="The currently selected language is {name}."
+            textChangeLanguage="Change the language"
+            textCurrentLanguage="The currently selected language is {name}."
           >
             <PostLanguageMenuItem code="de" name="German">
               <Link href="/csr?lang=de" hrefLang="de" lang="de">
@@ -236,8 +236,8 @@ export default function Home() {
           <h4>Default</h4>
           <PostLanguageMenu
             variant="menu"
-            text-change-language="Change the language"
-            text-current-language="The currently selected language is {name}."
+            textChangeLanguage="Change the language"
+            textCurrentLanguage="The currently selected language is {name}."
           >
             <PostLanguageMenuItem url="/de" code="de" name="German">
               de
@@ -255,8 +255,8 @@ export default function Home() {
           <h4>Client-side routing</h4>
           <PostLanguageMenu
             variant="menu"
-            text-change-language="Change the language"
-            text-current-language="The currently selected language is {name}."
+            textChangeLanguage="Change the language"
+            textCurrentLanguage="The currently selected language is {name}."
           >
             <PostLanguageMenuItem code="de" name="German">
               <Link href="/csr?lang=de" hrefLang="de" lang="de">
