@@ -4,7 +4,7 @@ packages:
   - 'tooling/*'
 
 catalog:
-  '@playwright/test': 1.65.1
+  '@playwright/test': 1.65.2
   'eslint': 9.39.5
   'prettier': 3.6.2
   'stylelint': 17.16.0
@@ -18,7 +18,7 @@ catalogs:
     'cypress-real-events': 1.15.1
     'cypress-storybook': 1.0.0
   node:
-    '@types/node': 26.6.6
+    '@types/node': 26.6.11
     'ts-node': 10.9.2
   jest:
     '@types/jest': 30.0.0
