@@ -1,4 +1,4 @@
-import { Type } from '@/utils';
+import { nanoid, Type } from '@/utils';
 import { version } from '@root/package.json';
 import { Build, Component, Element, h, Host, Prop } from '@stencil/core';
 
@@ -173,7 +173,7 @@ export class PostTooltipTrigger {
   private getTooltipId(): string | null {
     const wrapped = this.wrappedTooltip;
     if (wrapped) {
-      wrapped.id ||= `tooltip-${crypto.randomUUID()}`;
+      wrapped.id ||= `tooltip-${nanoid(6)}`;
       return wrapped.id;
     }
 
