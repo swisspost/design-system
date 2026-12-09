@@ -199,9 +199,11 @@ describe('post-tooltip', { baseUrl: null, includeShadowDom: true }, () => {
       cy.get('@wrappedTooltip').should('have.attr', 'open');
 
       cy.get('#wrapped-trigger-child').then($child => {
+        // the post-tooltip host uses `display: contents`, which Cypress considers not visible
         cy.get('@wrappedTooltip').trigger('pointerleave', {
           eventConstructor: 'PointerEvent',
           relatedTarget: $child[0],
+          force: true,
         });
       });
 
