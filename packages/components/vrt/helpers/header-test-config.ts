@@ -143,26 +143,26 @@ interface VariantConfig {
 /**
  * Shared state groups
  */
-const LOGGED_IN = ['user-menu-open'] as const;
+const LOGGED_IN_STATES = ['user-menu-open'] as const;
 
-const SCROLLED_ONLY = ['scrolled'] as const;
+const SCROLLED_ONLY_STATES = ['scrolled'] as const;
 
-const LANGUAGE_AND_SCROLL = ['language-open', 'scrolled'] as const;
+const LANGUAGE_AND_SCROLL_STATES = ['language-open', 'scrolled'] as const;
 
-const DESKTOP_PORTAL_LOGGED_OUT = [
+const PORTAL_DESKTOP_LOGGED_OUT_STATES = [
   'megadropdown-open',
   'language-open',
   'scrolled',
   'scrolled-megadropdown-open',
 ] as const;
 
-const DESKTOP_MICROSITE_LOGGED_OUT = [
+const MICROSITE_DESKTOP_LOGGED_OUT_STATES = [
   'megadropdown-open',
   'scrolled',
   'scrolled-megadropdown-open',
 ] as const;
 
-const BURGER_FLOW = [
+const BURGER_FLOW_STATES = [
   'first-level-opened',
   'second-level-opened',
   'scrolled',
@@ -170,30 +170,36 @@ const BURGER_FLOW = [
   'scrolled-second-level-opened',
 ] as const;
 
-const BURGER_FLOW_NO_SECOND = [
+const BURGER_FLOW_NO_SECOND_LEVEL_STATES = [
   'first-level-opened',
   'scrolled',
   'scrolled-first-level-opened',
 ] as const;
 
-const OVERFLOW_DESKTOP = ['mainnav-overflow-scrolled'] as const;
+const PORTAL_MAINNAV_OVERFLOW_DESKTOP_STATES = ['mainnav-overflow-scrolled'] as const;
 
-const REGRESSION_DESKTOP = [
+const PORTAL_MEGADROPDOWN_REGRESSION_DESKTOP_STATES = [
   'megadropdown-open',
   'megadropdown-title-hover',
   'megadropdown-link-focus',
 ] as const;
 
-const REGRESSION_TABLET = ['second-level-opened', 'language-list-focus'] as const;
+const PORTAL_BURGER_REGRESSION_TABLET_STATES = [
+  'second-level-opened',
+  'language-list-focus',
+] as const;
 
 // The megadropdown content only overflows on mobile, on tablet it fits without scrolling
-const REGRESSION_MOBILE = [...REGRESSION_TABLET, 'megadropdown-inner-scrolled'] as const;
+const PORTAL_BURGER_REGRESSION_MOBILE_STATES = [
+  ...PORTAL_BURGER_REGRESSION_TABLET_STATES,
+  'megadropdown-inner-scrolled',
+] as const;
 
-const DESKTOP_ONLINE_SERVICE = ['megadropdown-open', 'user-menu-open'] as const;
+const ONLINE_SERVICE_DESKTOP_STATES = ['megadropdown-open', 'user-menu-open'] as const;
 
-const BURGER_ONLINE_SERVICE = ['first-level-opened', 'user-menu-open'] as const;
+const ONLINE_SERVICE_BURGER_STATES = ['first-level-opened', 'user-menu-open'] as const;
 
-const SIDE_NAV = ['side-nav-open'] as const;
+const APPLICATION_SIDENAV_STATES = ['side-nav-open'] as const;
 
 /**
  * Helper for composing state configurations across breakpoints
@@ -212,18 +218,25 @@ const stateComposeHelper = (
  * Test configuration
  */
 export const TEST_MATRIX: Record<string, VariantConfig> = {
-  'portal-loggedout': stateComposeHelper(DESKTOP_PORTAL_LOGGED_OUT, BURGER_FLOW),
-  'portal-loggedin': stateComposeHelper(LOGGED_IN),
-  'microsite-loggedout': stateComposeHelper(DESKTOP_MICROSITE_LOGGED_OUT, BURGER_FLOW),
-  'microsite-loggedin': stateComposeHelper(LOGGED_IN),
-  'jobs-loggedout': stateComposeHelper(SCROLLED_ONLY, BURGER_FLOW_NO_SECOND),
-  'jobs-loggedin': stateComposeHelper(LOGGED_IN),
-  'onepager': stateComposeHelper(SCROLLED_ONLY, LANGUAGE_AND_SCROLL),
-  'application-compact': stateComposeHelper(SCROLLED_ONLY, LANGUAGE_AND_SCROLL),
-  'application-condensed': stateComposeHelper(SCROLLED_ONLY, LANGUAGE_AND_SCROLL),
-  'portal-overflow': stateComposeHelper(OVERFLOW_DESKTOP, [], []),
-  'portal-regression': stateComposeHelper(REGRESSION_DESKTOP, REGRESSION_TABLET, REGRESSION_MOBILE),
-  'online-service': stateComposeHelper(DESKTOP_ONLINE_SERVICE, BURGER_ONLINE_SERVICE),
-  'application-sidenav': stateComposeHelper([], SIDE_NAV),
+  'portal-loggedout': stateComposeHelper(PORTAL_DESKTOP_LOGGED_OUT_STATES, BURGER_FLOW_STATES),
+  'portal-loggedin': stateComposeHelper(LOGGED_IN_STATES),
+  'microsite-loggedout': stateComposeHelper(
+    MICROSITE_DESKTOP_LOGGED_OUT_STATES,
+    BURGER_FLOW_STATES,
+  ),
+  'microsite-loggedin': stateComposeHelper(LOGGED_IN_STATES),
+  'jobs-loggedout': stateComposeHelper(SCROLLED_ONLY_STATES, BURGER_FLOW_NO_SECOND_LEVEL_STATES),
+  'jobs-loggedin': stateComposeHelper(LOGGED_IN_STATES),
+  'onepager': stateComposeHelper(SCROLLED_ONLY_STATES, LANGUAGE_AND_SCROLL_STATES),
+  'application-compact': stateComposeHelper(SCROLLED_ONLY_STATES, LANGUAGE_AND_SCROLL_STATES),
+  'application-condensed': stateComposeHelper(SCROLLED_ONLY_STATES, LANGUAGE_AND_SCROLL_STATES),
+  'portal-overflow': stateComposeHelper(PORTAL_MAINNAV_OVERFLOW_DESKTOP_STATES, [], []),
+  'portal-regression': stateComposeHelper(
+    PORTAL_MEGADROPDOWN_REGRESSION_DESKTOP_STATES,
+    PORTAL_BURGER_REGRESSION_TABLET_STATES,
+    PORTAL_BURGER_REGRESSION_MOBILE_STATES,
+  ),
+  'online-service': stateComposeHelper(ONLINE_SERVICE_DESKTOP_STATES, ONLINE_SERVICE_BURGER_STATES),
+  'application-sidenav': stateComposeHelper([], APPLICATION_SIDENAV_STATES),
   'slots-minimal': stateComposeHelper([]),
 };
