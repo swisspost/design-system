@@ -52,7 +52,7 @@
     "typescript": ">=5.0.0"
   },
   "devDependencies": {
-    "@swisspost/design-system-prettier-config": "workspace:10.10.0",
+    "@swisspost/design-system-prettier-config": "workspace:*",
     "eslint": "catalog:",
     "prettier": "catalog:",
     "typescript": "catalog:"
