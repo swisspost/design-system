@@ -942,9 +942,11 @@ export class PostDatePicker {
       this.inputMask.value = this.formatDatesForMask(dates);
 
       if (this.dpInstance) {
-        this.dpInstance.clear({ silent: true });
-        this.dpInstance.selectDate(this.range ? dates : dates[0], { silent: true });
-        this.setViewDateWithoutFocus(dates[0]);
+        this.updateGridWithoutFocus(() => {
+          this.dpInstance.clear({ silent: true });
+          this.dpInstance.selectDate(this.range ? dates : dates[0], { silent: true });
+          this.dpInstance.setViewDate(dates[0]);
+        });
         this.updateCellsSelectedState();
       }
     } finally {
@@ -1124,22 +1126,26 @@ export class PostDatePicker {
       // The date is already in the input (e.g. initial value), the user did not pick it.
       // `silent: true` keeps AirDatepicker from calling onSelect, which would move focus to the
       // toggle button. Because onSelect is skipped, the cells' aria-selected is updated here.
-      this.dpInstance.selectDate(this.range ? dates : dates[0], { silent: true });
-      this.setViewDateWithoutFocus(dates[0]);
+      this.updateGridWithoutFocus(() => {
+        this.dpInstance.selectDate(this.range ? dates : dates[0], { silent: true });
+        this.dpInstance.setViewDate(dates[0]);
+      });
       this.updateCellsSelectedState();
     }
   }
 
   /**
-   * Show the month of a date that was set from code, without moving focus into the calendar.
-   * AirDatepicker redraws the grid synchronously, and only when the visible month/year/decade changes.
-   * gridObserver reacts to that redraw by focusing a cell, so it is told to skip focus for this redraw.
+   * Run a change made from code (select a date, show its month) without moving focus into the calendar.
+   * AirDatepicker redraws the grid synchronously when the visible month/year/decade changes,
+   * and `selectDate` already switches to the selected date's month (`moveToOtherMonthsOnSelect`),
+   * so the whole update is checked, not only `setViewDate`.
+   * gridObserver reacts to a redraw by focusing a cell, so it is told to skip focus for this redraw.
    */
-  private setViewDateWithoutFocus(date: Date) {
+  private updateGridWithoutFocus(update: () => void) {
     const body = this.getGridBody();
     const firstChildBefore = body?.firstElementChild;
 
-    this.dpInstance.setViewDate(date);
+    update();
 
     // Only set the flag if the grid really redrew and gridObserver is there to see it (not on first load),
     // otherwise the flag would stay set and skip the focus on the user's next navigation
