@@ -33,9 +33,9 @@
     "dotenv": "17.2.3"
   },
   "devDependencies": {
-    "@swisspost/design-system-eslint-config": "workspace:10.10.0",
-    "@swisspost/design-system-prettier-config": "workspace:10.10.0",
-    "@swisspost/design-system-tsconfig": "workspace:10.10.0",
+    "@swisspost/design-system-eslint-config": "workspace:*",
+    "@swisspost/design-system-prettier-config": "workspace:*",
+    "@swisspost/design-system-tsconfig": "workspace:*",
     "eslint": "catalog:",
     "prettier": "catalog:",
     "rimraf": "6.1.4",
