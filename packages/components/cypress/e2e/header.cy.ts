@@ -53,7 +53,7 @@ describe('header', () => {
   }
 
   HEADER_CONFIGS.forEach(config => {
-    describe(config.replace('-', ' '), () => {
+    describe(config.replaceAll('-', ' '), () => {
       beforeEach(() => {
         // keeps the header unhydrated until the content position was measured
         cy.intercept('**/post-header.entry.js', req =>
