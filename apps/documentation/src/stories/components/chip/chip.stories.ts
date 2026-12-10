@@ -23,7 +23,7 @@ const meta: MetaComponent = {
     dismissed: false,
     number: 1,
     radio: false,
-    additionalIcon: false,
+    icon: false,
   },
   argTypes: {
     text: {
@@ -92,14 +92,14 @@ const meta: MetaComponent = {
         category: 'General',
       },
     },
-    additionalIcon: {
-      name: 'Additional Icon',
+    icon: {
+      name: 'Icon',
       description: 'If `true`, an additional icon is displayed inside the chip.',
       control: {
         type: 'boolean',
       },
       table: {
-        category: 'General',
+        category: 'Content',
       },
     },
   },
@@ -158,9 +158,7 @@ function getSelectableChip(
         @change="${handleChange}"
       />
       <label for="${inputId}">
-        ${args.additionalIcon
-          ? html`<post-icon aria-hidden="true" name="component"></post-icon>`
-          : nothing}
+        ${args.icon ? html`<post-icon aria-hidden="true" name="component"></post-icon>` : nothing}
         <span class="chip-text">${args.text}</span>
         ${args.badge ? html` <span class="badge">${args.number}</span> ` : nothing}
       </label>
@@ -284,15 +282,15 @@ export const Dismissible: Story = {
   },
 };
 
-export const AdditionalIcon: Story = {
+export const Icon: Story = {
   decorators: [ExternalControl],
   args: {
-    additionalIcon: true,
+    icon: true,
   },
   parameters: {
     docs: {
       controls: {
-        include: ['Additional Icon', 'Type'],
+        include: ['Icon', 'Type'],
       },
     },
   },

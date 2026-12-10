@@ -111,30 +111,9 @@ button.chip-dismissible {
         color: tokens.get('chip-selectable-selected-enabled-fg');
         background-color: tokens.get('chip-selectable-selected-enabled-bg');
         border-color: tokens.get('chip-selectable-selected-enabled-stroke');
-        padding-left: calc(
-          tokens.get('chip-selectable-padding-inline') + tokens.get('chip-selectable-icon') +
-            tokens.get('chip-selectable-gap-inline-selected-icon')
-        );
-
-        post-icon {
-          display: none;
-        }
 
         @include utilities.high-contrast-mode() {
           border-color: Highlight;
-        }
-
-        &::before {
-          content: '';
-          position: absolute;
-          left: tokens.get('chip-selectable-padding-inline');
-
-          @include utilities.high-contrast-mode() {
-            background-color: Highlight;
-          }
-          width: tokens.get('chip-selectable-icon');
-          height: tokens.get('chip-selectable-icon');
-          @include icons-mx.mask-image('checkmark');
         }
 
         .badge {
