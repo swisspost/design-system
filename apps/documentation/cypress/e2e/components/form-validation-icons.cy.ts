@@ -37,31 +37,27 @@ describe('Form validation icons', () => {
   });
 
   describe('File input without floating label', () => {
-    const iconToken: Record<string, string> = {
-      '': '--post-device-sizing-notification-1',
-      'form-control-sm': '--post-device-sizing-notification-5',
-    };
-
     ['', 'form-control-sm'].forEach(sizeClass => {
       ['is-valid', 'is-invalid'].forEach(state => {
         it(`draws the validation icon on the button (${sizeClass || 'default'} ${state})`, () => {
+          // The icon must have the same size as the one of a text input with the same size and state
           cy.document().then(doc => {
             doc.body.insertAdjacentHTML(
               'beforeend',
               `<input type="file" id="test-file" class="form-control ${sizeClass} ${state}" />` +
-                `<div id="test-icon-size" style="width: var(${iconToken[sizeClass]})"></div>`,
+                `<input type="text" id="test-text" class="form-control ${sizeClass} ${state}" />`,
             );
           });
 
           cy.get('#test-file').should($input => {
             const button = getComputedStyle($input[0], '::file-selector-button');
-            const expectedSize = getComputedStyle(Cypress.$('#test-icon-size')[0]).width;
+            const textInput = getComputedStyle(Cypress.$('#test-text')[0]);
 
             expect(button.backgroundImage).to.contain('data:image/svg+xml');
-            expect(button.backgroundSize).to.equal(`${expectedSize} ${expectedSize}`);
+            expect(button.backgroundSize).to.equal(textInput.backgroundSize);
           });
 
-          cy.get('#test-file, #test-icon-size').then($els => $els.remove());
+          cy.get('#test-file, #test-text').then($els => $els.remove());
         });
       });
     });
