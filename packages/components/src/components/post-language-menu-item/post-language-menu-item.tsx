@@ -9,6 +9,7 @@ import {
   Host,
   Method,
   Prop,
+  Watch,
   State,
 } from '@stencil/core';
 import { SWITCH_VARIANTS, SwitchVariant } from '../post-language-menu/switch-variants';
@@ -47,6 +48,11 @@ export class PostLanguageMenuItem {
    * If set to `true`, the language option is considered the current language for the page.
    */
   @Prop({ mutable: true, reflect: true }) active?: boolean;
+
+  @Watch('active')
+  handleActiveChange(isActive: boolean) {
+    if (isActive) this.postLanguageMenuItemSelected.emit(this.code);
+  }
 
   /**
    * To communicate the variant prop from the parent (post-language-menu) component to the child (post-language-menu-item) component. See parent docs for a description about the property itself.
@@ -99,9 +105,15 @@ export class PostLanguageMenuItem {
   }
 
   /**
-   * An event emitted when the language option is clicked. The payload is the ISO 639 code of the language.
+   * An event emitted when the language option is clicked.
+   * Call `preventDefault()` to keep the language menu's active language unchanged and prevent navigation.
    */
-  @Event() postChange: EventEmitter<string>;
+  @Event({ cancelable: true }) postChange: EventEmitter<string>;
+
+  /**
+   * An event emitted when the language option becomes active. Used internally by post-language-menu.
+   */
+  @Event() postLanguageMenuItemSelected: EventEmitter<string>;
 
   /**
    * An event emitted when the language option is initially active. The payload is the ISO 639 code of the language.
@@ -109,20 +121,25 @@ export class PostLanguageMenuItem {
   @Event() postLanguageMenuItemInitiallyActive: EventEmitter<string>;
 
   /**
-   * Selects the language option programmatically.
+   * Selects the language option programmatically. If postChange is canceled, the option is not activated.
    */
   @Method()
   async select() {
-    this.active = true;
     this.emitChange();
   }
 
-  private emitChange() {
-    this.postChange.emit(this.code);
+  /**
+   * Returns `false` if `postChange` was canceled, so the caller can also cancel native navigation.
+   */
+  private emitChange(): boolean {
+    if (this.postChange.emit(this.code).defaultPrevented) return false;
+    this.active = true;
+    return true;
   }
 
   private emitChangeOnLinkActivation(e: MouseEvent) {
-    if (!opensLinkElsewhere(e)) this.emitChange();
+    if (opensLinkElsewhere(e)) return;
+    if (!this.emitChange()) e.preventDefault();
   }
 
   private isNameRequired(): boolean {
@@ -182,19 +199,25 @@ export class PostLanguageMenuItem {
 
   render() {
     const interactiveElement = this.renderInteractiveElement();
-    const onHostClick = this.hasSlottedAnchor
+    // Captured, so the click is handled before the slotted anchor (and any router listening on it)
+    const onHostClickCapture = this.hasSlottedAnchor
       ? (e: MouseEvent) => {
           const anchor = (e.target as Element).closest('a');
-          if (anchor && this.host.contains(anchor)) this.emitChangeOnLinkActivation(e);
+          if (!anchor || !this.host.contains(anchor) || opensLinkElsewhere(e)) return;
+
+          if (!this.emitChange()) {
+            e.preventDefault();
+            e.stopPropagation(); // Keeps the slotted anchor's router from navigating
+          }
         }
       : undefined;
 
     return this.variant === 'list' ? (
-      <Host data-version={version} role="listitem" onClick={onHostClick}>
+      <Host data-version={version} role="listitem" onClickCapture={onHostClickCapture}>
         {interactiveElement}
       </Host>
     ) : (
-      <Host data-version={version} onClick={onHostClick}>
+      <Host data-version={version} onClickCapture={onHostClickCapture}>
         <post-menu-item>{interactiveElement}</post-menu-item>
       </Host>
     );

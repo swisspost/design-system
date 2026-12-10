@@ -32,9 +32,10 @@ export class PostLanguageMenu {
   @Element() host: HTMLPostLanguageMenuElement;
 
   /**
-   * An event emitted when the active language changes. The payload is the ISO 639 code of the newly active language.
+   * An event emitted when the user selects a language. The payload is the ISO 639 code of the language.
+   * Call `preventDefault()` to keep the active language unchanged and to prevent link navigation.
    */
-  @Event() postChange: EventEmitter<string>;
+  @Event({ cancelable: true }) postChange: EventEmitter<string>;
 
   /**
    * A title for the list of language options
@@ -93,7 +94,17 @@ export class PostLanguageMenu {
    */
   @Listen('postChange')
   @EventFrom('post-language-menu-item')
-  handlePostChange(event: CustomEvent<string>) {
+  handlePostChange() {
+    // Hides the dropdown when an option has been clicked
+    if (this.variant === 'menu') {
+      const menu = this.host.shadowRoot.querySelector<HTMLPostMenuElement>('post-menu');
+      menu.hide();
+    }
+  }
+
+  @Listen('postLanguageMenuItemSelected')
+  @EventFrom('post-language-menu-item')
+  handleItemSelected(event: CustomEvent<string>) {
     this.activeLang = event.detail;
 
     // Update the active state in the children post-language-menu-item components
@@ -104,12 +115,6 @@ export class PostLanguageMenu {
         lang.removeAttribute('active');
       }
     });
-
-    // Hides the dropdown when an option has been clicked
-    if (this.variant === 'menu') {
-      const menu = this.host.shadowRoot.querySelector<HTMLPostMenuElement>('post-menu');
-      menu.hide();
-    }
   }
 
   @Listen('scroll', { target: 'document', capture: true })
