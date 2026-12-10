@@ -67,8 +67,8 @@ export class PostCollapsible {
     const isExpanded = this.isExpanded;
 
     if (Build.isBrowser) {
-      const animation = isExpanded ? expand(this.host) : collapse(this.host);
       if (shouldExpand) this.contentElement?.removeAttribute('hidden');
+      const animation = isExpanded ? expand(this.host) : collapse(this.host);
       this.postToggle.emit(isExpanded);
 
       this.host.toggleAttribute('data-animating', true);
