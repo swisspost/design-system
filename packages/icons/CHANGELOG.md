@@ -1,5 +1,18 @@
 # @swisspost/design-system-icons
 
+## 10.11.0
+
+### Minor Changes
+
+- Added icons: `2809` (by [@swisspost-bot](https://github.com/swisspost-bot) with [#9074](https://github.com/swisspost/design-system/pull/9074))
+
+- Added icons:
+  - `publicar` (line & solid): 16, 24, 32, 40, 48 and 64px (by [@swisspost-bot](https://github.com/swisspost-bot) with [#9074](https://github.com/swisspost/design-system/pull/9074))
+
+### Patch Changes
+
+- Reduce compressed CSS sizes by using percent-encoded SVG data URLs instead of base64. Decoded SVG content and icon rendering remain unchanged. (by [@gfellerph](https://github.com/gfellerph) and [@Copilot](https://github.com/Copilot) with [#8865](https://github.com/swisspost/design-system/pull/8865))
+
 ## 10.10.0
 
 ### Minor Changes
