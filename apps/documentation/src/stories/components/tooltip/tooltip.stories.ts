@@ -79,6 +79,17 @@ function Render(args: Args) {
 export default meta;
 export const Default: StoryObj = {};
 
+export const Wrapped: StoryObj = {
+  render: () => {
+    return html`
+      <post-tooltip-trigger>
+        <button class="btn btn-secondary btn-large">Button</button>
+        <post-tooltip placement="top">Hi there 👋</post-tooltip>
+      </post-tooltip-trigger>
+    `;
+  },
+};
+
 export const NonFocusable: StoryObj = {
   args: {
     id: 'tooltip-non-focusable',

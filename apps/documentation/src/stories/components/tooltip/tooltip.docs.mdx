@@ -36,6 +36,12 @@ import StylesPackageImport from '@/shared/styles-package-import';
 
 <Controls of={TooltipStories.Default} />
 
+## Wrapped Tooltip
+
+The `<post-tooltip>` can be nested within the `<post-tooltip-trigger>` to establish the trigger–tooltip relationship, eliminating the need for an explicit id reference.
+
+<Canvas sourceState="shown" of={TooltipStories.Wrapped} />
+
 <ComponentsPackageInstall component="<post-tooltip>" />
 
 <StylesPackageImport components={[]} componentsCss />
