@@ -1,6 +1,6 @@
 {
   "name": "@swisspost/design-system-integration-angular",
-  "version": "10.9.0",
+  "version": "10.10.0",
   "description": "Angular integration test app for the Swiss Post Design System",
   "author": "Swiss Post <design-system@post.ch>",
   "license": "Apache-2.0",
@@ -40,7 +40,6 @@
     "@swisspost/design-system-icons": "workspace:*",
     "@swisspost/design-system-styles": "workspace:*",
     "@swisspost/design-system-styles-primeng": "workspace:*",
-    "@swisspost/internet-header": "workspace:*",
     "primeng": "21.1.10",
     "rxjs": "catalog:angular",
     "tslib": "catalog:angular",

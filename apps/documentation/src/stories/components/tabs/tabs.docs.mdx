@@ -4,6 +4,7 @@ import SampleTabChange from './tabs-tab-change.sample?raw';
 import SampleCustomTrigger from './tabs-custom-trigger.sample?raw';
 import StoryTags from '@/shared/story-tags';
 import ComponentsPackageInstall from '@/shared/components-package-install.mdx';
+import StylesPackageImport from '@/shared/styles-package-import';
 
 <Meta of={TabStories} />
 
@@ -28,6 +29,8 @@ import ComponentsPackageInstall from '@/shared/components-package-install.mdx';
 
 <ComponentsPackageInstall component="<post-tabs>" />
 
+<StylesPackageImport components={['tabs/index']} componentsCss />
+
 ## Unavailable Tabs
 
 Tabs should not be disabled. If a tab's content is currently unavailable, do not render the tab.
@@ -48,6 +51,12 @@ This attribute must be manually added to the anchor element that represents the 
 <Canvas of={TabStories.ActivePagesItem} />
 
 Navigation is handled by your application's router. When users click a tab, they navigate to the URL specified in the anchor's `href` attribute.
+
+### Page Tabs with Side Navigation
+
+Use the `.post-tabs-container` wrapper class when page tabs are placed inside a constrained layout, for example next to the side navigation.
+
+<Canvas sourceState="shown" of={TabStories.TabsWithSideNavigation} />
 
 ## Content Tabs
 
