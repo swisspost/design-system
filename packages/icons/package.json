@@ -38,9 +38,9 @@
     "fetchSVGs": "ts-node src/fetch.ts"
   },
   "devDependencies": {
-    "@swisspost/design-system-eslint-config": "workspace:10.10.0",
-    "@swisspost/design-system-prettier-config": "workspace:10.10.0",
-    "@swisspost/design-system-tsconfig": "workspace:10.10.0",
+    "@swisspost/design-system-eslint-config": "workspace:*",
+    "@swisspost/design-system-prettier-config": "workspace:*",
+    "@swisspost/design-system-tsconfig": "workspace:*",
     "@types/jest": "catalog:jest",
     "@types/node": "catalog:node",
     "dotenv": "17.2.3",

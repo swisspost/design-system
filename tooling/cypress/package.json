@@ -36,9 +36,9 @@
     "cypress": ">=16.0.0"
   },
   "devDependencies": {
-    "@swisspost/design-system-eslint-config": "workspace:10.10.0",
-    "@swisspost/design-system-prettier-config": "workspace:10.10.0",
-    "@swisspost/design-system-tsconfig": "workspace:10.10.0",
+    "@swisspost/design-system-eslint-config": "workspace:*",
+    "@swisspost/design-system-prettier-config": "workspace:*",
+    "@swisspost/design-system-tsconfig": "workspace:*",
     "@types/node": "catalog:node",
     "cypress": "catalog:cypress",
     "eslint": "catalog:",
