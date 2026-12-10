@@ -164,6 +164,11 @@ post-header#{slots.lacks($slot: 'main-nav')} {
   @include media.only(mobile) {
     --post-logo-expanded-offset: 8px;
     --post-logo-reduced-offset: 8px;
+    // Keep the burger button (24px icon) inside a compact global header
+    --post-burger-button-padding: min(
+      10px,
+      calc((var(--post-global-header-expanded-height) - 24px) / 2)
+    );
   }
 }
 
