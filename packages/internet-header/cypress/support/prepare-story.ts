@@ -38,6 +38,14 @@ export const prepare = (
   }
 };
 
+// Waits until the header is hydrated and has completed its first render cycle
+export const waitForHeader = () => {
+  cy.get('swisspost-internet-header[data-hydrated]').then($header => {
+    const header = $header[0] as HTMLElement & { componentOnReady: () => Promise<unknown> };
+    return cy.wrap(header.componentOnReady(), { log: false });
+  });
+};
+
 export const copyConfig = (): LocalizedConfig => {
   return JSON.parse(JSON.stringify(testConfiguration));
 };

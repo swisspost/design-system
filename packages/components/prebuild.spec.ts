@@ -53,7 +53,10 @@ describe('prebuild', () => {
   it('should skip excluded component folders', async () => {
     await createComponentNameOutput([{ excludedComponentNames: ['post-avatar'] }]);
 
-    const componentNamesJson = memfs.readFileSync('src/_generated/component-names.json', 'utf8');
+    const componentNamesJson = memfs.readFileSync(
+      path.resolve('src/_generated/component-names.json'),
+      'utf8',
+    );
 
     expect(componentNamesJson).not.toContain('post-avatar');
     expect(componentNamesJson).toContain('post-accordion');
