@@ -25,6 +25,7 @@ export const Chip: Story = {
             selected: [false, true],
             disabled: [false, true],
             dismissed: [false],
+            additionalIcon: [false, true],
           })
             .filter(args => !(args.type !== 'selectable' && args.selected === true))
             .filter(args => !(args.type !== 'selectable' && args.badge === true))

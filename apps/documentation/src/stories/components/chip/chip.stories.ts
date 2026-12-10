@@ -23,6 +23,7 @@ const meta: MetaComponent = {
     dismissed: false,
     number: 1,
     radio: false,
+    icon: false,
   },
   argTypes: {
     text: {
@@ -91,6 +92,16 @@ const meta: MetaComponent = {
         category: 'General',
       },
     },
+    icon: {
+      name: 'Icon',
+      description: 'If `true`, an additional icon is displayed inside the chip.',
+      control: {
+        type: 'boolean',
+      },
+      table: {
+        category: 'Content',
+      },
+    },
   },
 };
 
@@ -147,6 +158,7 @@ function getSelectableChip(
         @change="${handleChange}"
       />
       <label for="${inputId}">
+        ${args.icon ? html`<post-icon aria-hidden="true" name="component"></post-icon>` : nothing}
         <span class="chip-text">${args.text}</span>
         ${args.badge ? html` <span class="badge">${args.number}</span> ` : nothing}
       </label>
@@ -161,6 +173,9 @@ function getDismissibleChip(args: Args, updateArgs: (args: Args) => void) {
       @click="${() => updateArgs({ dismissed: true })}"
       ?disabled="${args.disabled}"
     >
+      ${args.additionalIcon
+        ? html`<post-icon aria-hidden="true" name="component"></post-icon>`
+        : nothing}
       <span class="chip-text">${args.text}</span>
       <span class="visually-hidden">Dismiss</span>
     </button>
@@ -264,5 +279,19 @@ export const Dismissible: Story = {
   `,
   args: {
     type: 'dismissible',
+  },
+};
+
+export const Icon: Story = {
+  decorators: [ExternalControl],
+  args: {
+    icon: true,
+  },
+  parameters: {
+    docs: {
+      controls: {
+        include: ['Icon', 'Type'],
+      },
+    },
   },
 };
