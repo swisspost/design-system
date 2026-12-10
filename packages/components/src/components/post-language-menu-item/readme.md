@@ -38,9 +38,9 @@ Type: `Promise<void>`
 
 ## Slots
 
-| Slot        | Description                                               |
-| ----------- | --------------------------------------------------------- |
-| `"default"` | Slot for placing the content inside the anchor or button. |
+| Slot | Description                                               |
+| ---- | --------------------------------------------------------- |
+|      | Slot for placing the content inside the anchor or button. |
 
 
 ## Dependencies

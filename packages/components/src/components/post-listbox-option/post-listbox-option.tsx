@@ -1,6 +1,9 @@
 import { version } from '@root/package.json';
 import { Component, Event, EventEmitter, h, Host, Prop } from '@stencil/core';
 
+/**
+ * @slot - Slot for placing the description of the option.
+ */
 @Component({
   tag: 'post-listbox-option',
   styleUrl: 'post-listbox-option.scss',

@@ -22,9 +22,9 @@
 
 ## Slots
 
-| Slot        | Description                                         |
-| ----------- | --------------------------------------------------- |
-| `"default"` | Slot for placing post-autocomplete-item components. |
+| Slot | Description                                         |
+| ---- | --------------------------------------------------- |
+|      | Slot for placing post-autocomplete-item components. |
 
 
 ## Dependencies

@@ -6,7 +6,7 @@ const TRIGGER_EVENTS = ['pointerenter', 'pointerleave', 'focusin', 'focusout'];
 let isFocusable: ((element: HTMLElement) => boolean) | undefined;
 
 /**
- * @slot default - Content to trigger the tooltip. Can contain any focusable element or will be made focusable automatically.
+ * @slot - Content to trigger the tooltip. Can contain any focusable element or will be made focusable automatically.
  */
 @Component({
   tag: 'post-tooltip-trigger',

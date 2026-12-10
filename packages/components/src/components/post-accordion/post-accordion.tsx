@@ -4,7 +4,7 @@ import { version } from '@root/package.json';
 import { Component, Element, h, Host, Listen, Method, Prop, Watch } from '@stencil/core';
 
 /**
- * @slot default - Slot for placing post-accordion-item components.
+ * @slot - Slot for placing post-accordion-item components.
  */
 
 @Component({

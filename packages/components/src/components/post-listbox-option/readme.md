@@ -19,6 +19,13 @@
 | `postOptionSelected` | Fires when this option was selected. Bubbles up. | `CustomEvent<string>` |
 
 
+## Slots
+
+| Slot | Description                                     |
+| ---- | ----------------------------------------------- |
+|      | Slot for placing the description of the option. |
+
+
 ## Dependencies
 
 ### Depends on

@@ -16,6 +16,9 @@ function compare(
   return value !== undefined && bound !== undefined && comparator(value, bound);
 }
 
+/**
+ * @slot - Slot for placing the native number `<input>` element.
+ */
 @Component({
   tag: 'post-number-input',
   styleUrl: 'post-number-input.scss',

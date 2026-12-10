@@ -5,6 +5,9 @@ import type { Placement } from '@floating-ui/dom';
 import { version } from '@root/package.json';
 import { Component, Element, h, Host, Method, Prop } from '@stencil/core';
 
+/**
+ * @slot - Slot for placing the content of the tooltip.
+ */
 @Component({
   tag: 'post-tooltip',
   styleUrl: 'post-tooltip.scss',

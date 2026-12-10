@@ -3,7 +3,7 @@ import { version } from '@root/package.json';
 import { EventFrom, getRoot, Required, Type } from '@/utils';
 
 /**
- * @slot default - Slot for the `<button>` that toggles the navigation.
+ * @slot - Slot for the `<button>` that toggles the navigation.
  */
 @Component({
   tag: 'post-side-navigation-trigger',

@@ -2,7 +2,7 @@ import { version } from '@root/package.json';
 import { Component, Element, h, Host, Prop } from '@stencil/core';
 
 /**
- * @slot default - Slot for the content of the button.
+ * @slot - Slot for the content of the button.
  */
 
 @Component({

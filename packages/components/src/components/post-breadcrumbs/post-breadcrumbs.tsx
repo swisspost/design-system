@@ -8,6 +8,7 @@ const MAX_VISIBLE_ITEMS = 6;
 const MEASUREMENT_DEBOUNCE_MS = 50;
 
 /**
+ * @slot - Slot for placing the breadcrumb items (`post-breadcrumb-item`).
  * @slot home - The content of the root (home) breadcrumb item. Can contain an `<a>` element, so consumers can slot their own routing-aware link instead of relying on the `home-url` prop.
  */
 @Component({

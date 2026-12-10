@@ -15,9 +15,9 @@
 
 ## Slots
 
-| Slot        | Description                                  |
-| ----------- | -------------------------------------------- |
-| `"default"` | Slot for inserting a custom image as avatar. |
+| Slot | Description                                  |
+| ---- | -------------------------------------------- |
+|      | Slot for inserting a custom image as avatar. |
 
 
 ----------------------------------------------

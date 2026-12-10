@@ -69,6 +69,7 @@ Type: `Promise<void>`
 
 | Slot       | Description                        |
 | ---------- | ---------------------------------- |
+|            | Slot for placing the menu items.   |
 | `"header"` | Holds the header part of the menu. |
 
 

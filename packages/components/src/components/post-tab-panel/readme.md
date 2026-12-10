@@ -12,9 +12,9 @@
 
 ## Slots
 
-| Slot        | Description                                    |
-| ----------- | ---------------------------------------------- |
-| `"default"` | Slot for placing the content of the tab panel. |
+| Slot | Description                                    |
+| ---- | ---------------------------------------------- |
+|      | Slot for placing the content of the tab panel. |
 
 
 ----------------------------------------------
