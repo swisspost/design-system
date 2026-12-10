@@ -3,4 +3,4 @@
 '@swisspost/design-system-styles': minor
 ---
 
-Added support for an additional icon in selectable and dismissible chips.
+Added icon support to selectable and dismissible chips, and removed the checkmark from selectable chips to align with the new design.
