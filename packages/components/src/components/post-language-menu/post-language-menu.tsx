@@ -1,4 +1,4 @@
-import { EventFrom, nanoid, OneOf, Pattern, Required, Type } from '@/utils';
+import { EventFrom, OneOf, Pattern, Required, Type } from '@/utils';
 import { version } from '@root/package.json';
 import {
   Component,
@@ -20,8 +20,9 @@ import { SWITCH_VARIANTS, SwitchVariant } from './switch-variants';
   shadow: true,
 })
 export class PostLanguageMenu {
-  private readonly menuId = `p${nanoid(11)}`;
-  private readonly listSpanId = `list-span-${nanoid(11)}`;
+  // static ids are unique, as they are scoped to the shadow root, and keep the SSR output deterministic
+  private readonly menuId = 'menu';
+  private readonly listSpanId = 'list-description';
   private menu: HTMLPostMenuElement;
   private get languageOptions(): HTMLPostLanguageMenuItemElement[] {
     return Array.from(

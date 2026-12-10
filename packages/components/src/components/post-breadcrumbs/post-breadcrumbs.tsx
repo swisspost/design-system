@@ -1,4 +1,4 @@
-import { componentOnReady, nanoid, Required, Type, Url } from '@/utils';
+import { componentOnReady, Required, Type, Url } from '@/utils';
 import { version } from '@root/package.json';
 import { Component, Element, h, Host, Prop, State } from '@stencil/core';
 import type { HTMLStencilElement } from '@stencil/core/internal';
@@ -20,7 +20,8 @@ export class PostBreadcrumbs {
 
   private readonly mutationObserver = this.effects.createMutationObserver(this.updateAfterMutation);
   private readonly idObserver = this.effects.createMutationObserver(this.updateId);
-  private readonly fallbackId = `b${nanoid(6)}`;
+  // a static id is unique, as it is scoped to the shadow root, and keeps the SSR output deterministic
+  private readonly fallbackId = 'breadcrumbs';
   private readonly resizeObserver = this.effects.createResizeObserver(
     this.effects.throttle(this.updateCollapsedItems, MEASUREMENT_DEBOUNCE_MS),
   );

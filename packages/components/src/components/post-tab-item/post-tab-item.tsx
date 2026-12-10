@@ -40,7 +40,8 @@ export class PostTabItem {
   }
 
   componentWillLoad() {
-    this.tabId = `tab-${this.host.id || nanoid(6)}`;
+    // skip the random id on the server to keep the SSR output deterministic, the client generates it on hydration
+    if (this.host.id || !Build.isServer) this.tabId = `tab-${this.host.id || nanoid(6)}`;
     this.checkPagesVariant();
   }
 

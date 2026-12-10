@@ -1,5 +1,5 @@
 import { version } from '@root/package.json';
-import { Component, Event, EventEmitter, h, Host, Prop } from '@stencil/core';
+import { Build, Component, Event, EventEmitter, h, Host, Prop } from '@stencil/core';
 
 @Component({
   tag: 'post-listbox-option',
@@ -7,7 +7,8 @@ import { Component, Event, EventEmitter, h, Host, Prop } from '@stencil/core';
   shadow: true,
 })
 export class PostListboxOption {
-  private readonly optionId = crypto.randomUUID();
+  // skip the random id on the server to keep the SSR output deterministic, the client generates it on hydration
+  private readonly optionId = Build.isServer ? null : crypto.randomUUID();
   /** A value string, similar to <option value="Value 1">Value 1 description</option> */
   @Prop({ reflect: true }) readonly value!: string;
 
@@ -30,7 +31,7 @@ export class PostListboxOption {
         /* Prevent focus change from triggering onblur event in post-autocomplete */
         onPointerDown={(e: PointerEvent) => e.preventDefault()}
         onClick={() => this.postOptionSelected.emit(this.value)}
-        id={`post-listbox-option-${this.optionId}`}
+        id={this.optionId ? `post-listbox-option-${this.optionId}` : undefined}
       >
         <span class="option-content">
           {this.value}

@@ -26,7 +26,8 @@ export class PostTabPanel {
 
   componentWillLoad() {
     // get the id set on the host element or use a random id by default
-    this.panelId = `panel-${this.host.id || nanoid(6)}`;
+    // skip the random id on the server to keep the SSR output deterministic, the client generates it on hydration
+    if (this.host.id || !Build.isServer) this.panelId = `panel-${this.host.id || nanoid(6)}`;
   }
 
   render() {
