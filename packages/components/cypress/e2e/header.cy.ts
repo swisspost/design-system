@@ -561,7 +561,10 @@ describe('header without global slots', () => {
                 expect(initialHeight, 'initial global header height').to.match(/rem$/);
                 cy.get('post-logo')
                   .invoke('outerHeight')
-                  .should('eq', parseFloat(initialHeight) * parseFloat(rootStyles.fontSize));
+                  .should(
+                    'eq',
+                    Number.parseFloat(initialHeight) * Number.parseFloat(rootStyles.fontSize),
+                  );
               });
             });
           });
