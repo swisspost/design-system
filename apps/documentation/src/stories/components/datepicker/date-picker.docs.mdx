@@ -1,4 +1,6 @@
 import StoryTags from '@/shared/story-tags';
+import ComponentsPackageInstall from '@/shared/components-package-install.mdx';
+import StylesPackageImport from '@/shared/styles-package-import';
 import { Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks';
 import DatePickerDisableSample from './date-picker-disable.sample?raw';
 import meta, * as DatePickerStories from './date-picker.stories';
@@ -25,6 +27,14 @@ It is built on top of the AirDatepicker library and provides full keyboard navig
 <div className="hide-col-default">
   <Controls of={DatePickerStories.Default} />
 </div>
+
+<ComponentsPackageInstall component="<post-date-picker>" />
+
+<StylesPackageImport
+  components={['form-input']}
+  required={{ 'form-hint': true, validation: true }}
+  componentsCss
+/>
 
 ## Examples
 
