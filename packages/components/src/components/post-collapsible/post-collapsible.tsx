@@ -25,6 +25,7 @@ type InlineStyles = { [key: string]: string };
 })
 export class PostCollapsible {
   @Element() host: HTMLPostCollapsibleElement;
+  private contentElement: HTMLDivElement;
 
   /**
    * If `true`, the element is collapsed otherwise it is displayed.
@@ -46,6 +47,7 @@ export class PostCollapsible {
 
   componentDidLoad() {
     this.updateTriggers();
+    if (Build.isBrowser) this.contentElement?.toggleAttribute('hidden', this.collapsed);
   }
 
   /**
@@ -65,6 +67,7 @@ export class PostCollapsible {
     const isExpanded = this.isExpanded;
 
     if (Build.isBrowser) {
+      if (shouldExpand) this.contentElement?.removeAttribute('hidden');
       const animation = isExpanded ? expand(this.host) : collapse(this.host);
       this.postToggle.emit(isExpanded);
 
@@ -73,6 +76,7 @@ export class PostCollapsible {
         await animation.finished;
         animation.commitStyles();
       } finally {
+        if (this.collapsed) this.contentElement?.setAttribute('hidden', '');
         this.host.toggleAttribute('data-animating', false);
       }
 
@@ -112,7 +116,10 @@ export class PostCollapsible {
         tabindex={this.collapsed ? -1 : undefined}
         style={this.collapsed ? (collapsedKeyframe as InlineStyles) : undefined}
       >
-        <slot />
+        {/* Set initial hidden state on the server only, client side hidden state is handled in toggle and componentDidLoad */}
+        <div ref={el => (this.contentElement = el)} hidden={Build.isServer && this.collapsed}>
+          <slot />
+        </div>
       </Host>
     );
   }
