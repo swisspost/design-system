@@ -49,7 +49,6 @@ describe('collapsible', () => {
       cy.get('@trigger').dblclick();
       cy.get('@trigger').should('have.attr', 'aria-expanded', 'true');
     });
-
   });
 
   describe('initially collapsed', () => {
