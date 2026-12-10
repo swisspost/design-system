@@ -481,6 +481,9 @@ importers:
       '@swisspost/design-system-styles-primeng':
         specifier: workspace:*
         version: link:../../packages/styles-primeng
+      '@swisspost/internet-header':
+        specifier: workspace:*
+        version: link:../../packages/internet-header
       primeng:
         specifier: 21.1.10
         version: 21.1.10(34877f4e3e6d1d9ddb6b1ecef5986476)
@@ -539,6 +542,9 @@ importers:
       '@swisspost/design-system-styles':
         specifier: workspace:*
         version: link:../../packages/styles/dist
+      '@swisspost/internet-header':
+        specifier: workspace:*
+        version: link:../../packages/internet-header
       next:
         specifier: 16.4.6
         version: 16.4.6(@babel/core@8.0.5)(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.104.0)

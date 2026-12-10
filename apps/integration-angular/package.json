@@ -40,6 +40,7 @@
     "@swisspost/design-system-icons": "workspace:*",
     "@swisspost/design-system-styles": "workspace:*",
     "@swisspost/design-system-styles-primeng": "workspace:*",
+    "@swisspost/internet-header": "workspace:*",
     "primeng": "21.1.10",
     "rxjs": "catalog:angular",
     "tslib": "catalog:angular",
