@@ -231,4 +231,11 @@ post-header#{slots.lacks($slot: 'main-nav')} {
       var(--post-global-header-expanded-height) + var(--post-local-header-expanded-height)
     );
   }
+
+  // The opt-out on the root alone does not cover absolutely positioned elements without
+  // a positioned ancestor (e.g. .visually-hidden). They can still become the scroll anchor
+  // and make the header collapse and expand in a loop on slow scroll.
+  body {
+    overflow-anchor: none;
+  }
 }
