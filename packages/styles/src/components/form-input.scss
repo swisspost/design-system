@@ -414,8 +414,14 @@ input.form-control {
 }
 
 // Only adds validation icons as background-image on none floating elements
-*:not(.form-floating) > input.form-control {
-  @include forms-mx.validation-icons;
+*:not(.form-floating) {
+  > .form-label {
+    @include utilities.word-break;
+  }
+
+  > input.form-control {
+    @include forms-mx.validation-icons;
+  }
 }
 
 // The native file name text is top-aligned, so the line box fills the content area to center it vertically

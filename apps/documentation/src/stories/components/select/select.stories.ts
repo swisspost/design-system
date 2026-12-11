@@ -237,7 +237,7 @@ function RenderSelect(args: Args, context: StoryContext) {
       id="${context.id}"
       class="${classes}"
       ?multiple="${args.multiple}"
-      size="${args.multipleSize ?? nothing}"
+      size="${args.multiple ? (args.multipleSize ?? nothing) : nothing}"
       ?disabled="${args.disabled}"
       aria-label="${useAriaLabel ? args.label : nothing}"
       aria-invalid="${ifDefined(VALIDATION_STATE_MAP[args.validation])}"

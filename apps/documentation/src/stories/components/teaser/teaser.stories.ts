@@ -73,7 +73,7 @@ type Story = StoryObj;
 
 export function renderTeaserCard(args: Args) {
   return html`<post-linkarea class="card teaser-card${args.size === 'lg' ? ' teaser-card-lg' : ''}">
-      <img src="https://picsum.photos/id/38/500/400" alt="My placeholder image">
+      <img src="${args.imageSrc ?? 'https://picsum.photos/id/38/500/400'}" alt="My placeholder image">
       <div>
         <div>
           <h3>${args.title}</h3>

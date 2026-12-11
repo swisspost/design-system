@@ -20,11 +20,13 @@ export function getLabelText({ label, requiredOptional }: Args) {
 export function getValidationMessages(args: Args, context: StoryContext, withHint = true) {
   return [
     args.validation === 'is-valid'
-      ? html`<p class="valid-feedback" id="${args.validation}-id-${context.id}">Great success!</p>`
+      ? html`<p class="valid-feedback" id="${args.validation}-id-${context.id}">
+          ${args.validationText ?? 'Great success!'}
+        </p>`
       : null,
     args.validation === 'is-invalid'
       ? html`<p class="invalid-feedback" id="${args.validation}-id-${context.id}">
-          An error occurred!
+          ${args.validationText ?? 'An error occurred!'}
         </p>`
       : null,
     args.hint !== '' && withHint

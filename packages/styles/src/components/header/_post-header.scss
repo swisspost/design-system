@@ -1,4 +1,5 @@
 @use '../../mixins/media';
+@use '../../mixins/utilities';
 @use '../../functions/tokens';
 @use '../../tokens/components';
 
@@ -97,8 +98,12 @@ post-header {
       @include interactive-elements {
         flex-direction: row-reverse;
         @include nav-item-block-layout;
+        white-space: normal;
+        text-align: start;
+        @include utilities.word-break;
 
         > post-icon {
+          flex-shrink: 0;
           margin: unset;
         }
       }

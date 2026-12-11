@@ -332,6 +332,7 @@
   }
 
   > label {
+    @include utility-mx.word-break();
     transition: color #{animation.$transition-base-timing};
     flex: 1;
 

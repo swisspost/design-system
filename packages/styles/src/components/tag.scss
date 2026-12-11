@@ -13,6 +13,7 @@ tokens.$default-map: components.$post-tag;
   gap: tokens.get('tag-large-gap-inline');
   padding-inline: tokens.get('tag-large-padding-inline');
   height: tokens.get('tag-large-height');
+  max-width: 100%;
   background-color: transparent;
   border-radius: tokens.get('tag-border-radius');
   font-size: tokens.get('tag-large-font-size');
@@ -20,6 +21,12 @@ tokens.$default-map: components.$post-tag;
   color: tokens.get('tag-neutral-color-fg');
   font-weight: tokens.get('body-font-weight', elements.$post-body);
   vertical-align: top;
+
+  > .tag-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 
   img,
   svg {
@@ -31,6 +38,7 @@ tokens.$default-map: components.$post-tag;
   img,
   svg,
   &:not(.tag-sm, :has(post-icon))::before {
+    flex-shrink: 0;
     width: tokens.get('tag-large-icon-size');
     height: tokens.get('tag-large-icon-size');
   }
