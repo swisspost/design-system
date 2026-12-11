@@ -3,13 +3,14 @@ import meta, * as BackToTopStories from './back-to-top.stories';
 import BackToTop from './back-to-top.sample.html?raw';
 import StoryTags from '@/shared/story-tags';
 import ComponentsPackageInstall from '@/shared/components-package-install.mdx';
+import StylesPackageImport from '@/shared/styles-package-import';
 
 <Meta of={BackToTopStories} />
 
 <div className="docs-title">
  # Back To Top
 
-<link-design of={JSON.stringify(BackToTopStories)}></link-design>
+<story-links of={JSON.stringify(BackToTopStories)}></story-links>
 
 </div>
 
@@ -22,12 +23,14 @@ import ComponentsPackageInstall from '@/shared/components-package-install.mdx';
 
 <Source code={BackToTop} language="html" />
 
-<post-banner>
+<div className="inline-notification inline-notification-info">
   The `text-back-to-top` property is essential for accessibility and must provide a clear,
   descriptive text for the Back to Top button.
-</post-banner>
+</div>
 
 <ComponentsPackageInstall component="<post-back-to-top>" />
+
+<StylesPackageImport components={[]} componentsCss />
 
 ## Examples
 

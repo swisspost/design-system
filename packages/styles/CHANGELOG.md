@@ -1,5 +1,56 @@
 # @swisspost/design-system-styles
 
+## 10.11.0
+
+### Patch Changes
+
+- Added support for segmented button segments that combine an icon and a label. (by [@leagrdv](https://github.com/leagrdv) with [#8875](https://github.com/swisspost/design-system/pull/8875))
+
+- Fixed the global header and `post-logo` being too tall (64/72px instead of 32px) in the `compact` and `condensed` bundles, when a `post-header` has a `main-nav` and a `title` but none of the other global header slots. (by [@oliverschuerch](https://github.com/oliverschuerch) and [@Copilot](https://github.com/Copilot) with [#9070](https://github.com/swisspost/design-system/pull/9070))
+
+- Fixed styles of disabled fieldsets containing radio buttons or checkboxes. (by [@leagrdv](https://github.com/leagrdv) with [#8721](https://github.com/swisspost/design-system/pull/8721))
+
+- Reduce compressed CSS sizes by using percent-encoded SVG data URLs instead of base64. Decoded SVG content and icon rendering remain unchanged. (by [@gfellerph](https://github.com/gfellerph) and [@Copilot](https://github.com/Copilot) with [#8865](https://github.com/swisspost/design-system/pull/8865))
+
+- Fixed the validation icon position and the stray native button text of the validated `input[type="file"]` on Safari. (by [@oliverschuerch](https://github.com/oliverschuerch), [@Copilot](https://github.com/Copilot) and [@yomonom](https://github.com/yomonom) with [#8983](https://github.com/swisspost/design-system/pull/8983))
+
+- Added a scroll margin for hash-references (www.example.com#hash-reference) so the targeted element is not hidden by the sticky header. (by [@gfellerph](https://github.com/gfellerph) and [@Copilot](https://github.com/Copilot) with [#8982](https://github.com/swisspost/design-system/pull/8982))
+
+- Fixed the documented style imports (tokens file required with `basics`, non-existing component files) and added them to the component pages that depend on global styles. Added the fonts import to `basics`, so components use the correct font without importing it separately. (by [@leagrdv](https://github.com/leagrdv), [@oliverschuerch](https://github.com/oliverschuerch) and [@Copilot](https://github.com/Copilot) with [#8768](https://github.com/swisspost/design-system/pull/8768))
+
+- Fixed the validation icons of the `select` element being rendered tiny on iOS (all browsers) and Safari versions prior to 18. (by [@oliverschuerch](https://github.com/oliverschuerch), [@Copilot](https://github.com/Copilot) and [@yomonom](https://github.com/yomonom) with [#8983](https://github.com/swisspost/design-system/pull/8983))
+- Updated dependencies:
+  - @swisspost/design-system-icons@10.11.0
+  - @swisspost/design-system-tokens@10.11.0
+
+## 10.10.0
+
+### Minor Changes
+
+- Introduced the `form-grid` and `form-grid-control` classes to align complex forms in internal applications. (by [@leagrdv](https://github.com/leagrdv) with [#8720](https://github.com/swisspost/design-system/pull/8720))
+
+### Patch Changes
+
+- Fixed signal icons showing the wrong colour variant in Safari when the page colour scheme differed from the OS preference. (by [@yomonom](https://github.com/yomonom) with [#8786](https://github.com/swisspost/design-system/pull/8786))
+
+- Fixed an issue where the `post-header` logo and global header shrank on scroll when only global header slots were used. The header now stays expanded when no local header area is present. (by [@oliverschuerch](https://github.com/oliverschuerch) and [@Copilot](https://github.com/Copilot) with [#8902](https://github.com/swisspost/design-system/pull/8902))
+- Updated dependencies:
+  - @swisspost/design-system-icons@10.10.0
+  - @swisspost/design-system-tokens@10.10.0
+
+## 10.9.0
+
+### Patch Changes
+
+- Updated the blockquote author and source to use the italic font style instead of the regular one. (by [@alionazherdetska](https://github.com/alionazherdetska) with [#8741](https://github.com/swisspost/design-system/pull/8741))
+
+- Fixed the color value of the disabled time picker input. (by [@leagrdv](https://github.com/leagrdv) with [#8725](https://github.com/swisspost/design-system/pull/8725))
+
+- Improved the scroll performance of the `post-header`. The internal `--post-header-scroll-top` custom property now stops updating once the header is fully reduced, so it no longer reflects the page scroll position. (by [@alionazherdetska](https://github.com/alionazherdetska) and [@Copilot](https://github.com/Copilot) with [#8681](https://github.com/swisspost/design-system/pull/8681))
+- Updated dependencies:
+  - @swisspost/design-system-icons@10.9.0
+  - @swisspost/design-system-tokens@10.9.0
+
 ## 10.8.0
 
 ### Minor Changes

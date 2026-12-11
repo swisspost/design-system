@@ -5,25 +5,31 @@ import SampleListInline from './list-inline.sample.scss?raw';
 import SampleListUnstyled from './list-unstyled.sample.scss?raw';
 import SampleListNumber from './list-number.sample.scss?raw';
 import StoryTags from '@/shared/story-tags';
+import StylesPackageImport from '@/shared/styles-package-import';
 
 <Meta of={ListStories} />
 
 <div className="docs-title">
   # List
 
-<link-design of={JSON.stringify(ListStories)}></link-design>
+<story-links of={JSON.stringify(ListStories)}></story-links>
 
 </div>
 
 <StoryTags meta={meta} />
 
 <div className="lead">
-  The list consists of related content grouped together and organized vertically. Use it to group
-  a collection of related items.
+  The list consists of related content grouped together and organized vertically. Use it to group a
+  collection of related items.
 </div>
 
 There are three types of HTML lists: unordered lists, ordered lists, and description lists.
 Utility classes allow you to style each of these lists in different ways.
+
+<StylesPackageImport
+  components={['list-check']}
+  importText="To import only the styles required for lists (list-check is only needed for check lists):"
+/>
 
 ## Unordered List
 
@@ -48,9 +54,9 @@ Remove a list’s bullets.
 
 ## Unstyled List
 
-<post-banner>
+<div className="inline-notification inline-notification-info">
   Can be used with both, unordered and ordered lists.
-</post-banner>
+</div>
 Remove all the styles on a list and make it appear as if it is made out of `<div>` elements.
 
 <Canvas of={ListStories.UnstyledList} sourceState="shown" />

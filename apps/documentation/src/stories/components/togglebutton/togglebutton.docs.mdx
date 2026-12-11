@@ -2,16 +2,22 @@ import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
 import meta, * as toggleButtonStories from './togglebutton.stories';
 import StoryTags from '@/shared/story-tags';
 import ComponentsPackageInstall from '@/shared/components-package-install.mdx';
+import StylesPackageImport from '@/shared/styles-package-import';
 
 <Meta of={toggleButtonStories} />
 
-# Button Toggle
+<div className="docs-title">
+  # Button Toggle
+
+<story-links of={JSON.stringify(toggleButtonStories)}></story-links>
+
+</div>
 
 <StoryTags meta={meta} />
 
 <div className="lead">
-  The toggle button switches between two states, displaying different content 
-  depending on which state is currently active.
+  The toggle button switches between two states, displaying different content depending on which
+  state is currently active.
 </div>
 
 <Canvas sourceState="shown" of={toggleButtonStories.Default} />
@@ -20,6 +26,8 @@ import ComponentsPackageInstall from '@/shared/components-package-install.mdx';
 </div>
 
 <ComponentsPackageInstall component="<post-togglebutton>" />
+
+<StylesPackageImport components={['button']} componentsCss />
 
 ## Examples
 

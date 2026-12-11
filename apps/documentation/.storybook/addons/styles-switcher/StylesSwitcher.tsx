@@ -77,7 +77,7 @@ function StylesSwitcher() {
       debounce(() => {
         const storySelectors = [
           // Story in fullscreen mode (standalone)
-          'body.sb-main-padded',
+          'body:is(.sb-main-padded, .sb-main-fullscreen, .sb-main-centered):has(> #storybook-docs[hidden])',
           // Story on docs page (nested)
           'div.sbdocs-preview',
         ];
@@ -91,20 +91,48 @@ function StylesSwitcher() {
   }, [preview]);
 
   /**
-   * Sets the expected stylesheet in the preview head when the theme or appearance changes
+   * Sets the expected stylesheet in the preview head when the theme or appearance changes.
+   * The previous stylesheet is only removed once the new one has loaded,
+   * so that the page is never shown without styles.
    */
   useEffect(() => {
     if (!preview) return;
 
-    possibleStylesheets.forEach(stylesheet => {
-      const stylesheetLink = preview.head.querySelector(`link[href="${stylesheet}"]`);
-      if (stylesheetLink) stylesheetLink.remove();
-    });
+    const href = getStylesheetUrl(currentTheme, currentAppearance);
+    const removePreviousStylesheets = () => {
+      possibleStylesheets
+        .filter(stylesheet => stylesheet !== href)
+        .forEach(stylesheet => {
+          preview.head
+            .querySelectorAll(`link[href="${stylesheet}"]`)
+            .forEach(stylesheetLink => stylesheetLink.remove());
+        });
+    };
 
-    preview.head.insertAdjacentHTML(
-      'beforeend',
-      `<link rel="stylesheet" href="${getStylesheetUrl(currentTheme, currentAppearance)}" />`,
-    );
+    const existingLink = preview.head.querySelector<HTMLLinkElement>(`link[href="${href}"]`);
+    const link = existingLink ?? preview.createElement('link');
+    let loaded = Boolean(existingLink);
+
+    if (existingLink) {
+      removePreviousStylesheets();
+    } else {
+      link.rel = 'stylesheet';
+      link.href = href;
+      link.addEventListener(
+        'load',
+        () => {
+          loaded = true;
+          removePreviousStylesheets();
+        },
+        { once: true },
+      );
+      preview.head.append(link);
+    }
+
+    // Drops the new stylesheet if another one is selected before it has loaded
+    return () => {
+      if (!loaded) link.remove();
+    };
   }, [preview, currentTheme, currentAppearance]);
 
   useEffect(() => {
@@ -129,6 +157,9 @@ function StylesSwitcher() {
       const sourceArray = Array.from(stylesCodeBlock.querySelectorAll('.token.string'));
       sourceArray.forEach((s, i) => {
         let source = s.innerHTML;
+        // Only handle imports of the styles package (e.g. not the components package)
+        if (!source.includes(packageName)) return;
+
         // Remove the packageName from the source to make sure we don't override it
         source = source.replace(packageName, '');
 
@@ -164,6 +195,11 @@ function StylesSwitcher() {
 
     const scheme = currentScheme.toLowerCase();
 
+    // The preview body is reused when navigating from a standalone story to a docs page
+    if (preview && !Array.from(stories).includes(preview.body)) {
+      preview.body.removeAttribute('data-color-scheme');
+    }
+
     stories.forEach(story => {
       story.setAttribute('data-color-scheme', scheme);
       story.querySelector('.docs-story')?.classList.add('palette', 'palette-default');
@@ -173,7 +209,7 @@ function StylesSwitcher() {
         .querySelector('iframe')
         ?.contentDocument?.documentElement?.setAttribute('data-color-scheme', scheme);
     });
-  }, [stories, currentScheme]);
+  }, [preview, stories, currentScheme]);
 
   /**
    * Applies selected theme and registers it to the local storage

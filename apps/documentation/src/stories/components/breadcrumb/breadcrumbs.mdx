@@ -1,4 +1,5 @@
 import ComponentsPackageInstall from '@/shared/components-package-install.mdx';
+import StylesPackageImport from '@/shared/styles-package-import';
 import StoryTags from '@/shared/story-tags';
 import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
 import * as BreadcrumbItemStories from './breadcrumb-item.stories';
@@ -9,7 +10,7 @@ import meta, * as BreadcrumbsStories from './breadcrumbs.stories';
 <div className="docs-title">
   # Post Breadcrumbs
 
-<link-design of={JSON.stringify(BreadcrumbsStories)}></link-design>
+<story-links of={JSON.stringify(BreadcrumbsStories)}></story-links>
 
 </div>
 
@@ -32,7 +33,19 @@ The `<post-breadcrumbs>` is a container for `<post-breadcrumb-item>` components,
 
 <Controls of={BreadcrumbItemStories.Default} />
 
+## Element ID
+
+The overflow menu of `<post-breadcrumbs>` needs an `id` to be linked to its trigger button. The component builds it from the `id` of the host element (`<host id>-menu`). If no `id` is set, a random one is generated instead.
+
+Set a stable `id` on `<post-breadcrumbs>` when you need predictable ids, for example in tests or when the page is rendered on the server. If you set one, make sure it is unique within the page, as the component can not guarantee that for you.
+
+```html
+<post-breadcrumbs id="main-breadcrumbs" …>…</post-breadcrumbs>
+```
+
 <ComponentsPackageInstall component="<post-breadcrumbs>" />
+
+<StylesPackageImport components={[]} componentsCss />
 
 ## Examples
 
@@ -58,21 +71,31 @@ libraries such as Next.js and Angular Router. Use the default slot for regular
 The component detects the slotted link and leaves it unchanged, allowing the routing library to
 handle navigation. The `url` and `home-url` properties are ignored when a slotted link is used.
 
-<post-banner type="info">
-  <ul className="list-bullet"><li>
+<div className="inline-notification inline-notification-info">
+  <p>
     For regular breadcrumb items, the slotted link must be a direct child of
     `<post-breadcrumb-item>`. For the root breadcrumb, the slotted link must be a direct child of
-    `<post-breadcrumbs>` and use the `home` slot. In both cases, if the link is wrapped in another element, it won't be
-    detected and the component will fall back to rendering its own internal link.
-  </li>
+    `<post-breadcrumbs>` and use the `home` slot. In both cases, if the link is wrapped in another
+    element, it won't be detected and the component will fall back to rendering its own internal
+    link.
+  </p>
+</div>
+
+<div className="inline-notification inline-notification-warning">
+  <p>
+    <b>Accessibility Note:</b> When using client-side routing, the accessibility attributes are no
+    longer applied by the component and need to be added manually to the slotted `<a>`:
+  </p>
+  <ul>
+    <li>an accessible name, through the link's text content or `aria-label`</li>
+    <li>`aria-current="page"` on the current page, kept up to date when the route changes</li>
+    <li>`aria-description`, if a description is needed</li>
     <li>
-      When a link is slotted, the component does not automatically apply the `label`, `description`,
-      or `aria-current` attributes. To make the link accessible:
-      (a) give it an accessible name through its text content or `aria-label` and (b) add
-      `aria-current="page"` if it represents the current page.
+      for the home link with an icon only: a visually hidden text (e.g. in a
+      `<span class="visually-hidden">`) and `aria-hidden="true"` on the icon
     </li>
   </ul>
-</post-banner>
+</div>
 
 <Canvas of={BreadcrumbsStories.ClientSideRouting} sourceState="shown" />
 

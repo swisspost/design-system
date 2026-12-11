@@ -29,12 +29,64 @@ describe('banner', () => {
       cy.get('@banner').should('not.exist');
     });
   });
+
+  describe('role', () => {
+    const ROLES = {
+      info: 'status',
+      success: 'status',
+      warning: 'status',
+      error: 'alert',
+      grief: 'status',
+    };
+
+    beforeEach(() => {
+      cy.getComponent('banner', BANNER_ID);
+    });
+
+    Object.entries(ROLES).forEach(([type, role]) => {
+      it(`should have role="${role}" on the ${type} banner`, () => {
+        cy.get('@banner').invoke('attr', 'type', type);
+        cy.get('@banner').should('have.attr', 'role', role);
+      });
+    });
+
+    it('should keep a role set by the user when the type changes', () => {
+      cy.get('@banner').invoke('attr', 'role', 'alert');
+      cy.get('@banner').invoke('attr', 'type', 'warning');
+      cy.get('@banner').should('have.attr', 'role', 'alert');
+    });
+  });
+
+  describe('color scheme', () => {
+    const CONTENT_SCHEMES = {
+      info: 'light',
+      success: 'light',
+      warning: 'light',
+      error: 'light',
+      grief: 'dark',
+    };
+
+    beforeEach(() => {
+      cy.getComponent('banner', BANNER_ID);
+    });
+
+    Object.entries(CONTENT_SCHEMES).forEach(([type, scheme]) => {
+      it(`should apply the ${scheme} scheme to the content of the ${type} banner, not to the host`, () => {
+        cy.get('@banner').invoke('attr', 'type', type);
+        cy.get('@banner').should('have.css', 'color-scheme', 'light');
+        cy.get('@banner')
+          .shadow()
+          .find('.post-banner-content')
+          .should('have.css', 'color-scheme', scheme);
+      });
+    });
+  });
 });
 
 describe('Accessibility', () => {
   it('Has no detectable a11y violations on load for all variants', () => {
     cy.getSnapshots('banner');
-    cy.checkA11y('#root-inner', undefined, (violations) => {
+    cy.checkA11y('#root-inner', undefined, violations => {
       expect(violations).to.have.length(0);
     });
   });

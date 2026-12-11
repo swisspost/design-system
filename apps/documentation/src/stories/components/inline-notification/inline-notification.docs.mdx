@@ -8,7 +8,7 @@ import StoryTags from '@/shared/story-tags';
 <div className="docs-title">
   # Inline notification
 
-<link-design of={JSON.stringify(InlineNotificationStories)}></link-design>
+<story-links of={JSON.stringify(InlineNotificationStories)}></story-links>
 
 </div>
 
@@ -27,7 +27,7 @@ Use an inline notification when the message relates to the current task, require
   <Controls of={InlineNotificationStories.Default} />
 </div>
 
-<StylesPackageImport components={['inline-notification']} />
+<StylesPackageImport components={['inline-notification']} required={{ 'signal-icons': true }} />
 
 ## Variant options
 

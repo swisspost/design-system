@@ -1,5 +1,26 @@
 # @swisspost/design-system-components-react
 
+## 10.11.0
+
+### Patch Changes
+
+- Updated dependencies:
+  - @swisspost/design-system-components@10.11.0
+
+## 10.10.0
+
+### Patch Changes
+
+- Updated dependencies:
+  - @swisspost/design-system-components@10.10.0
+
+## 10.9.0
+
+### Patch Changes
+
+- Updated dependencies:
+  - @swisspost/design-system-components@10.9.0
+
 ## 10.8.0
 
 ### Patch Changes

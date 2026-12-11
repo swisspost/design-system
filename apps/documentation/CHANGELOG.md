@@ -1,5 +1,100 @@
 # @swisspost/design-system-documentation
 
+## 6.10.0
+
+### Minor Changes
+
+- Added an Accessibility Quick Check section to the About page, explaining what a quick check covers and how to order one. (by [@alionazherdetska](https://github.com/alionazherdetska) with [#9016](https://github.com/swisspost/design-system/pull/9016))
+
+- Added the About page, which replaces the Mission and Design Principles pages. (by [@alionazherdetska](https://github.com/alionazherdetska) with [#8990](https://github.com/swisspost/design-system/pull/8990))
+
+- Enabled client-side routing in the `post-logo` and `post-language-menu-item` components by allowing a routing-aware `<a>` (e.g. a Next.js `Link`) to be slotted inside instead of using the `url` property, so navigation no longer triggers a full page reload. (by [@leagrdv](https://github.com/leagrdv) with [#8565](https://github.com/swisspost/design-system/pull/8565))
+
+- Added the `.post-tabs-container` wrapper class so page tabs size according to their nearest container. (by [@myrtasakellariou](https://github.com/myrtasakellariou) with [#8647](https://github.com/swisspost/design-system/pull/8647))
+
+### Patch Changes
+
+- Fixed `post-banner` always using `role="alert"`, which made screen readers interrupt the user for every banner. Only error banners now use `role="alert"`, all other types use `role="status"` and are announced politely. (by [@alionazherdetska](https://github.com/alionazherdetska) with [#9050](https://github.com/swisspost/design-system/pull/9050))
+
+- Fixed the documentation pages that did not adapt to the Cargo theme. (by [@alionazherdetska](https://github.com/alionazherdetska) with [#8994](https://github.com/swisspost/design-system/pull/8994))
+
+- Fixed the heading anchor link in the documentation being hidden behind the heading text instead of displaying next to it. (by [@AndrinAAF](https://github.com/AndrinAAF) with [#8835](https://github.com/swisspost/design-system/pull/8835))
+
+- Fixed the documented style imports (tokens file required with `basics`, non-existing component files) and added them to the component pages that depend on global styles. Added the fonts import to `basics`, so components use the correct font without importing it separately. (by [@leagrdv](https://github.com/leagrdv), [@oliverschuerch](https://github.com/oliverschuerch) and [@Copilot](https://github.com/Copilot) with [#8768](https://github.com/swisspost/design-system/pull/8768))
+- Updated dependencies:
+  - @swisspost/design-system-icons@10.11.0
+  - @swisspost/design-system-components@10.11.0
+  - @swisspost/design-system-styles@10.11.0
+  - @swisspost/design-system-components-react@10.11.0
+  - @swisspost/internet-header@10.11.0
+  - @swisspost/design-system-styles-primeng@10.11.0
+  - @swisspost/design-system-theme-ag-grid@10.11.0
+  - @swisspost/design-system-tokens@10.11.0
+
+## 6.9.0
+
+### Minor Changes
+
+- Introduced the `form-grid` and `form-grid-control` classes to align complex forms in internal applications. (by [@leagrdv](https://github.com/leagrdv) with [#8720](https://github.com/swisspost/design-system/pull/8720))
+
+### Patch Changes
+
+- Added the dark mode on the fullscreen previews. (by [@leagrdv](https://github.com/leagrdv) with [#8873](https://github.com/swisspost/design-system/pull/8873))
+
+- Added an option to the Tabs documentation to show Tab items with only text, only icons and with text and icons (by [@AndrinAAF](https://github.com/AndrinAAF), [@Copilot](https://github.com/Copilot) and [@alionazherdetska](https://github.com/alionazherdetska) with [#8804](https://github.com/swisspost/design-system/pull/8804))
+
+- Updated the docs with inline notifications instead of banners. (by [@leagrdv](https://github.com/leagrdv) with [#8888](https://github.com/swisspost/design-system/pull/8888))
+
+- Fixed the controls on the `post-side-navigation` documentation page not updating the demo. (by [@alionazherdetska](https://github.com/alionazherdetska) with [#8752](https://github.com/swisspost/design-system/pull/8752))
+
+- Changed the icon search to the new design. (by [@leagrdv](https://github.com/leagrdv) with [#8779](https://github.com/swisspost/design-system/pull/8779))
+
+- Moved the legend documentation from `Typography` to `Components/Legend`. (by [@leagrdv](https://github.com/leagrdv) with [#8843](https://github.com/swisspost/design-system/pull/8843))
+
+- Fixed the `post-header` demo on the documentation page reflecting the device layout of the page width instead of the demo width. (by [@alionazherdetska](https://github.com/alionazherdetska) with [#8847](https://github.com/swisspost/design-system/pull/8847))
+- Updated dependencies:
+  - @swisspost/design-system-icons@10.10.0
+  - @swisspost/design-system-components@10.10.0
+  - @swisspost/design-system-styles@10.10.0
+  - @swisspost/design-system-components-react@10.10.0
+  - @swisspost/internet-header@10.10.0
+  - @swisspost/design-system-styles-primeng@10.10.0
+  - @swisspost/design-system-theme-ag-grid@10.10.0
+  - @swisspost/design-system-tokens@10.10.0
+
+## 6.8.0
+
+### Minor Changes
+
+- Documented the usage of the `@swisspost/design-system-components-angular` package with standalone components. (by [@leagrdv](https://github.com/leagrdv) with [#8870](https://github.com/swisspost/design-system/pull/8870))
+
+- Updated the home page of the design system documentation to the new design. (by [@leagrdv](https://github.com/leagrdv) with [#8838](https://github.com/swisspost/design-system/pull/8838))
+
+- Updated the footer examples with a revised selection of social icons as per the new Figma design. (by [@myrtasakellariou](https://github.com/myrtasakellariou) with [#8790](https://github.com/swisspost/design-system/pull/8790))
+
+### Patch Changes
+
+- Added an Accessibility tab to the Footer, Side Navigation and Toast documentation pages. (by [@alionazherdetska](https://github.com/alionazherdetska) and [@Copilot](https://github.com/Copilot) with [#8770](https://github.com/swisspost/design-system/pull/8770))
+
+- Added a Header Selection Guide page to the header documentation, with a decision tree that helps choose the right header variant for a project. (by [@alionazherdetska](https://github.com/alionazherdetska) with [#8820](https://github.com/swisspost/design-system/pull/8820))
+
+- Fixed the heading link in the documentation overlapping the heading text when the heading wraps over multiple lines. (by [@Ant1Braun](https://github.com/Ant1Braun) with [#8547](https://github.com/swisspost/design-system/pull/8547))
+
+- Redesigned the migration guide and added accordions for each section to make it easier to navigate. (by [@leagrdv](https://github.com/leagrdv) with [#8703](https://github.com/swisspost/design-system/pull/8703))
+
+- Fixed an example in the header documentation showing a wrong code snippet for the user menu. (by [@leagrdv](https://github.com/leagrdv) with [#8722](https://github.com/swisspost/design-system/pull/8722))
+
+- Put back the missing figma links on each component. (by [@leagrdv](https://github.com/leagrdv) with [#8723](https://github.com/swisspost/design-system/pull/8723))
+- Updated dependencies:
+  - @swisspost/design-system-icons@10.9.0
+  - @swisspost/design-system-styles@10.9.0
+  - @swisspost/design-system-components@10.9.0
+  - @swisspost/internet-header@10.9.0
+  - @swisspost/design-system-components-react@10.9.0
+  - @swisspost/design-system-styles-primeng@10.9.0
+  - @swisspost/design-system-theme-ag-grid@10.9.0
+  - @swisspost/design-system-tokens@10.9.0
+
 ## 6.7.0
 
 ### Minor Changes

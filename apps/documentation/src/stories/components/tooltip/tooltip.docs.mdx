@@ -5,12 +5,13 @@ import * as PopoverStories from '../popover/popover.stories';
 import StoryTags from '@/shared/story-tags';
 
 import ComponentsPackageInstall from '@/shared/components-package-install.mdx';
+import StylesPackageImport from '@/shared/styles-package-import';
 
 <Meta of={TooltipStories} />
 
 <div className="docs-title">
   # Tooltip
-  <link-design of={JSON.stringify(TooltipStories)}></link-design>
+  <story-links of={JSON.stringify(TooltipStories)}></story-links>
 </div>
 
 <StoryTags meta={meta} />
@@ -20,20 +21,24 @@ import ComponentsPackageInstall from '@/shared/components-package-install.mdx';
   component. It is used to provide helpful but non-essential, plaintext information.
 </div>
 
-<post-banner type="warning" className="my-16">
-  **Limited accessibility on touch devices:** Tooltips currently have limited accessibility on touch
+<div className="inline-notification inline-notification-warning my-16">
+  <p><strong>Limited accessibility on touch devices:</strong></p>
+
+  Tooltips currently have limited accessibility on touch
   devices, because the long-press event used to trigger them conflicts with native gestures in
   mobile browsers (such as text selection or the context menu). Touch users may therefore be unable
   to reveal tooltip content reliably. If the information is essential, use the [accessible
   alternative](/?path=/docs/cd684d90-e7a7-41a9-8923-b1b72ad9b384--docs#accessible-alternative-for-essential-content)
   below instead.
-</post-banner>
+</div>
 
 <Canvas sourceState="shown" of={TooltipStories.Default} />
 
 <Controls of={TooltipStories.Default} />
 
 <ComponentsPackageInstall component="<post-tooltip>" />
+
+<StylesPackageImport components={[]} componentsCss />
 
 ## `<post-tooltip-trigger>`
 
@@ -55,10 +60,6 @@ interactive element such as a button or link. If you need to add essential infor
 that already triggers an action, place the information icon button next to it instead of inside it.
 
 <Canvas sourceState="shown" of={PopoverStories.InfoIcon} />
-
-## Installation
-
-The `<post-tooltip>` and `<post-tooltip-trigger>` elements are part of the `@swisspost/design-system-components` package. For more information, read the [getting started with components guide](/?path=/docs/edfb619b-fda1-4570-bf25-20830303d483--docs).
 
 ## Examples
 

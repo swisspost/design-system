@@ -113,6 +113,50 @@ input.form-control {
       border-left: inherit;
     }
 
+    &.is-valid,
+    &.is-invalid {
+      &::file-selector-button {
+        padding-inline-end: calc(
+          #{tokens.get('input-padding-inline-end')} +
+            #{tokens.get('input-validation-icon-position-inline-end')} +
+            #{tokens.get('input-sizing-icon')}
+        );
+      }
+    }
+
+    // Safari draws the icon on the custom ::after button instead (see below)
+    /* stylelint-disable-next-line */
+    @supports not (background: -webkit-named-image(i)) {
+      // The custom button covers the input background, so the icon is drawn on the button itself.
+      // With floating labels, the icon is already drawn by the .form-floating::after element.
+      &.is-valid,
+      &.is-invalid {
+        &::file-selector-button {
+          background-repeat: no-repeat;
+          background-size: tokens.get('input-sizing-icon') tokens.get('input-sizing-icon');
+          background-position: center right tokens.get('input-validation-icon-position-inline-end');
+        }
+
+        &.form-control-sm::file-selector-button {
+          padding-inline-end: calc(
+            #{tokens.get('input-padding-inline-end')} +
+              #{tokens.get('input-validation-icon-position-inline-end')} +
+              #{tokens.get('input-small-sizing-icon')}
+          );
+          background-size: tokens.get('input-small-sizing-icon')
+            tokens.get('input-small-sizing-icon');
+        }
+      }
+
+      :not(.form-floating) > &.is-valid:not(:disabled)::file-selector-button {
+        background-image: var(--post-signal-icon-success);
+      }
+
+      :not(.form-floating) > &.is-invalid:not(:disabled)::file-selector-button {
+        background-image: var(--post-signal-icon-error);
+      }
+    }
+
     // Fix Safari cutoff when change the initial position of the selector button.
     /* stylelint-disable-next-line */
     @supports (background: -webkit-named-image(i)) {
@@ -165,16 +209,44 @@ input.form-control {
           }
         }
       }
-    }
 
-    &.is-valid,
-    &.is-invalid {
-      &::file-selector-button {
-        padding-inline-end: calc(
-          #{tokens.get('input-padding-inline-end')} +
-          #{tokens.get('input-validation-icon-position-inline-end')} +
-          #{tokens.get('input-sizing-icon')}
-        );
+      // The custom button replaces the native one, so it has to reserve the space of the validation icon
+      &.is-valid,
+      &.is-invalid {
+        &::file-selector-button {
+          padding-inline-end: 0;
+        }
+
+        &::after {
+          padding-inline-end: calc(
+            #{tokens.get('input-padding-inline-end')} +
+              #{tokens.get('input-validation-icon-position-inline-end')} +
+              #{tokens.get('input-sizing-icon')}
+          );
+          background-repeat: no-repeat;
+          background-size: tokens.get('input-sizing-icon') tokens.get('input-sizing-icon');
+          background-position: center right tokens.get('input-validation-icon-position-inline-end');
+        }
+
+        &.form-control-sm::after {
+          padding-inline-end: calc(
+            #{tokens.get('input-padding-inline-end')} +
+              #{tokens.get('input-validation-icon-position-inline-end')} +
+              #{tokens.get('input-small-sizing-icon')}
+          );
+          background-size: tokens.get('input-small-sizing-icon')
+            tokens.get('input-small-sizing-icon');
+        }
+      }
+
+      // The input background is covered by the custom button, so the icon is drawn on the button itself.
+      // With floating labels, the icon is already drawn by the .form-floating::after element.
+      :not(.form-floating) > &.is-valid:not(:disabled)::after {
+        background-image: var(--post-signal-icon-success);
+      }
+
+      :not(.form-floating) > &.is-invalid:not(:disabled)::after {
+        background-image: var(--post-signal-icon-error);
       }
     }
 
@@ -186,8 +258,8 @@ input.form-control {
   &[type='time'] {
     padding-inline-end: calc(
       #{tokens.get('input-padding-inline-end')} +
-      #{tokens.get('input-validation-icon-position-inline-end')} +
-      #{tokens.get('input-sizing-icon')}
+        #{tokens.get('input-validation-icon-position-inline-end')} +
+        #{tokens.get('input-sizing-icon')}
     );
 
     &::-webkit-date-and-time-value {
@@ -232,14 +304,14 @@ input.form-control {
       &:not(:disabled) {
         padding-inline-end: calc(
           #{tokens.get('input-validation-icon-position-inline-end')} +
-          #{tokens.get('post-datepicker-input-icons-gap-inline', components.$post-datepicker)} +
-          #{tokens.get('input-sizing-icon')} * 2 + #{tokens.get('input-padding-inline-end')}
+            #{tokens.get('post-datepicker-input-icons-gap-inline', components.$post-datepicker)} +
+            #{tokens.get('input-sizing-icon')} * 2 + #{tokens.get('input-padding-inline-end')}
         );
         background-position: top 50% right
           calc(
             #{tokens.get('input-validation-icon-position-inline-end')} +
-            #{tokens.get('post-datepicker-input-icons-gap-inline', components.$post-datepicker)} +
-            #{tokens.get('input-sizing-icon')}
+              #{tokens.get('post-datepicker-input-icons-gap-inline', components.$post-datepicker)} +
+              #{tokens.get('input-sizing-icon')}
           );
       }
     }
@@ -258,15 +330,30 @@ input.form-control {
   &[type='month'],
   &[type='week'],
   &[type='time'] {
-    &::-webkit-datetime-edit-day-field:not(:focus),
-    &::-webkit-datetime-edit-month-field:not(:focus),
-    &::-webkit-datetime-edit-year-field:not(:focus),
-    &::-webkit-datetime-edit-hour-field:not(:focus),
-    &::-webkit-datetime-edit-minute-field:not(:focus),
-    &::-webkit-datetime-edit-second-field:not(:focus),
-    &::-webkit-datetime-edit-ampm-field:not(:focus),
-    &::-webkit-datetime-edit-meridiem-field:not(:focus) {
-      -webkit-text-fill-color: tokens.get('input-color-enabled-fg') !important;
+    &:not(:disabled) {
+      &::-webkit-datetime-edit-day-field:not(:focus),
+      &::-webkit-datetime-edit-month-field:not(:focus),
+      &::-webkit-datetime-edit-year-field:not(:focus),
+      &::-webkit-datetime-edit-hour-field:not(:focus),
+      &::-webkit-datetime-edit-minute-field:not(:focus),
+      &::-webkit-datetime-edit-second-field:not(:focus),
+      &::-webkit-datetime-edit-ampm-field:not(:focus),
+      &::-webkit-datetime-edit-meridiem-field:not(:focus) {
+        -webkit-text-fill-color: tokens.get('input-color-enabled-fg') !important;
+      }
+    }
+
+    &:disabled {
+      &::-webkit-datetime-edit-day-field,
+      &::-webkit-datetime-edit-month-field,
+      &::-webkit-datetime-edit-year-field,
+      &::-webkit-datetime-edit-hour-field,
+      &::-webkit-datetime-edit-minute-field,
+      &::-webkit-datetime-edit-second-field,
+      &::-webkit-datetime-edit-ampm-field,
+      &::-webkit-datetime-edit-meridiem-field {
+        -webkit-text-fill-color: tokens.get('input-color-disabled-fg') !important;
+      }
     }
 
     // Safari-specific: Override default selection styles where background and text colors
@@ -310,16 +397,16 @@ input.form-control {
       background-repeat: no-repeat;
       padding-inline-end: calc(
         #{tokens.get('input-padding-inline-end')} +
-        #{tokens.get('input-validation-icon-position-inline-end')} +
-        #{tokens.get('input-sizing-icon')}
+          #{tokens.get('input-validation-icon-position-inline-end')} +
+          #{tokens.get('input-sizing-icon')}
       );
 
       &.form-control-sm {
         background-size: tokens.get('input-small-sizing-icon') tokens.get('input-small-sizing-icon');
         padding-inline-end: calc(
           #{tokens.get('input-padding-inline-end')} +
-          #{tokens.get('input-validation-icon-position-inline-end')} +
-          #{tokens.get('input-small-sizing-icon')}
+            #{tokens.get('input-validation-icon-position-inline-end')} +
+            #{tokens.get('input-small-sizing-icon')}
         );
       }
     }
@@ -331,11 +418,21 @@ input.form-control {
   @include forms-mx.validation-icons;
 }
 
-.form-label:has(+ input.form-control[disabled]) {
+// The native file name text is top-aligned, so the line box fills the content area to center it vertically
+*:not(.form-floating) > input.form-control[type='file']:not(.form-control-sm) {
+  line-height: calc(
+    #{tokens.get('input-sizing-height')} - 2 * #{tokens.get('input-standalone-padding-block')} - 2 *
+      #{tokens.get('input-border-width')}
+  );
+}
+
+.form-label:has(+ input.form-control[disabled]),
+.form-label:has(+ .form-grid-control input.form-control[disabled]) {
   color: tokens.get('input-color-disabled-fg');
 }
 
-.form-label:has(+ input.form-control-sm) {
+.form-label:has(+ input.form-control-sm),
+.form-label:has(+ .form-grid-control input.form-control-sm) {
   display: block;
   padding-inline: tokens.get('input-non-floating-small-label-padding-inline');
   padding-block: tokens.get('input-non-floating-small-label-padding-block');
@@ -382,7 +479,7 @@ input.form-control {
       --post-form-floating-validation-icon-inline-end,
       #{tokens.get('input-validation-icon-position-inline-end')}
     );
-    z-index: 1;
+    z-index: 2;
     pointer-events: none;
     background-image: var(--post-signal-icon-error);
   }
@@ -393,8 +490,8 @@ input.form-control {
   &:has(> input.form-control[type='time']:-webkit-autofill.is-invalid)::after {
     inset-inline-end: calc(
       #{tokens.get('input-validation-icon-position-inline-end')} +
-      #{tokens.get('post-datepicker-input-icons-gap-inline', components.$post-datepicker)} +
-      #{tokens.get('input-sizing-icon')}
+        #{tokens.get('post-datepicker-input-icons-gap-inline', components.$post-datepicker)} +
+        #{tokens.get('input-sizing-icon')}
     );
   }
 

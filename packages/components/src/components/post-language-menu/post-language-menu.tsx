@@ -1,6 +1,17 @@
 import { EventFrom, nanoid, OneOf, Pattern, Required, Type } from '@/utils';
 import { version } from '@root/package.json';
-import { Component, Element, EventEmitter, h, Host, Event, Listen, Prop, State, Watch } from '@stencil/core';
+import {
+  Component,
+  Element,
+  EventEmitter,
+  h,
+  Host,
+  Event,
+  Listen,
+  Prop,
+  State,
+  Watch,
+} from '@stencil/core';
 import { SWITCH_VARIANTS, SwitchVariant } from './switch-variants';
 
 @Component({
@@ -62,10 +73,7 @@ export class PostLanguageMenu {
   /* The complete accessible description */
   private get description(): string | undefined {
     const activeLanguage =
-      this.activeLang &&
-      document.querySelector<HTMLPostLanguageMenuItemElement>(
-        `post-language-menu-item[code="${this.activeLang}"]`,
-      );
+      this.activeLang && this.languageOptions.find(item => item.code === this.activeLang);
 
     if (!activeLanguage) return undefined;
 

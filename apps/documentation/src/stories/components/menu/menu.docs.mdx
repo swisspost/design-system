@@ -2,13 +2,14 @@ import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
 import meta, * as MenuStories from './menu.stories';
 import StoryTags from '@/shared/story-tags';
 import ComponentsPackageInstall from '@/shared/components-package-install.mdx';
+import StylesPackageImport from '@/shared/styles-package-import';
 
 <Meta of={MenuStories} />
 
 <div className="docs-title">
   # Menu
 
-<link-design of={JSON.stringify(MenuStories)}></link-design>
+<story-links of={JSON.stringify(MenuStories)}></story-links>
 
 </div>
 
@@ -23,6 +24,8 @@ import ComponentsPackageInstall from '@/shared/components-package-install.mdx';
 <Controls of={MenuStories.Default} />
 
 <ComponentsPackageInstall component="<post-menu>" />
+
+<StylesPackageImport components={[]} componentsCss />
 
 ## Examples
 

@@ -1,16 +1,13 @@
 import { Canvas, Controls, Source } from '@storybook/addon-docs/blocks';
 import * as SideNavigationStories from '../side-navigation.stories';
-import StylesPackageImport from '@/shared/styles-package-import';
 import ComponentsPackageInstall from '@/shared/components-package-install.mdx';
+import StylesPackageImport from '@/shared/styles-package-import';
 
 <post-tab-panel for="overview" class="pt-24">
 
 <div className="main-story">
   <Canvas sourceState="shown" of={SideNavigationStories.Default} />
 </div>
-<post-banner type="info" className="my-16">
-  Due to `<iframe>` restrictions, the controls below will not update the side-navigation shown above. Use the table as a reference for the component API. The demo intentionally mixes different types of links (icons, collapsible, combined link and collapsible) to demonstrate what's possible. In a project, choose the link type that is most appropriate for your information architecture and use it consistently.
-</post-banner>
 
 <div className="hide-col-default">
   <Controls of={SideNavigationStories.Default} />
@@ -18,7 +15,7 @@ import ComponentsPackageInstall from '@/shared/components-package-install.mdx';
 
 <ComponentsPackageInstall component="<post-side-navigation>" />
 
-<StylesPackageImport components={['side-navigation', 'list']} />
+<StylesPackageImport components={[]} componentsCss />
 
 ## Adding the trigger to the header
 
