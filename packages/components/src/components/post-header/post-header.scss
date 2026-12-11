@@ -184,7 +184,7 @@ header,
 
   @include media-mx.only(mobile) {
     @include header-mx.nav-item-icon-only;
-    padding: 10px;
+    padding: var(--post-burger-button-padding, 10px);
   }
 
   @include media-mx.only(desktop) {
