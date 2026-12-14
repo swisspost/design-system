@@ -29,8 +29,20 @@ export class PostMegadropdownTrigger {
   @Type('string')
   for!: string;
 
-  componentWillRender() {
-    this.handleSlottedContentChanges();
+  componentWillLoad() {
+    // Runs on the server, so that the bold sizing copy is part of the SSR markup
+    this.cloneSlottedButton();
+  }
+
+  componentDidLoad() {
+    if (!Build.isBrowser) return;
+
+    this.mutationObserver = new MutationObserver(this.cloneSlottedButton.bind(this));
+    this.mutationObserver.observe(this.host, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+    });
   }
 
   disconnectedCallback() {
@@ -65,15 +77,6 @@ export class PostMegadropdownTrigger {
     return ref as HTMLPostMegadropdownElement;
   }
 
-  private handleSlottedContentChanges() {
-    if (Build.isServer) return;
-
-    this.cloneSlottedButton();
-
-    this.mutationObserver = new MutationObserver(this.cloneSlottedButton.bind(this));
-    this.mutationObserver.observe(this.host, { childList: true, subtree: true });
-  }
-
   private cloneSlottedButton() {
     this.slottedContent = this.host.innerHTML;
   }
@@ -105,10 +108,10 @@ export class PostMegadropdownTrigger {
           class={{ active: this.active }}
         >
           <span>
-            <span innerHTML={this.slottedContent}></span>
-            <span aria-hidden="true">
+            <span>
               <slot></slot>
             </span>
+            <span aria-hidden="true" innerHTML={this.slottedContent}></span>
           </span>
           <post-icon name="chevrondown"></post-icon>
         </button>
