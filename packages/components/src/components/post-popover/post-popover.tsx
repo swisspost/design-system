@@ -79,7 +79,7 @@ export class PostPopover {
   };
 
   connectedCallback() {
-    breakpoint.start();
+    breakpoint.observe();
     globalThis.addEventListener('postBreakpoint:device', this.breakpointChange);
   }
 
