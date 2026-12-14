@@ -5,6 +5,47 @@ import {
   assertNoComponentErrors,
 } from '../support/component-error-filter';
 
+// Stencil hydration ids (`s-id`, `c-id` and comment markers) come from a counter of the hydrate runner,
+// which is not reset between renders, and the Next.js flight data changes on every request,
+// so they are excluded from the comparison.
+const normalizeHtml = (html: string) =>
+  html
+    .replaceAll(/\b(s-id|c-id)="[^"]*"/g, '$1')
+    .replaceAll(/<!--([rtcos])\.[\d.]+-->/g, '<!--$1-->')
+    .replaceAll(/\\"(s-id|c-id)\\":\\"[^"\\]*\\"/g, '\\"$1\\":\\"\\"')
+    .replaceAll(/<script>self\.__next_f[^<]*<\/script>/g, '')
+    .replaceAll(/<script id="_R_">[^<]*<\/script>/g, '');
+
+test.describe('SSR determinism', () => {
+  test('should render the same html on every request', async ({ request }) => {
+    const fetchHtml = async () => normalizeHtml(await (await request.get('/ssr')).text());
+
+    const first = await fetchHtml();
+    const second = await fetchHtml();
+
+    expect(second).toBe(first);
+  });
+
+  test('should not render empty or dangling aria references', async ({ request }) => {
+    const html = await (await request.get('/ssr')).text();
+    const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]));
+    const problems: string[] = [];
+
+    for (const [, tag, attribute, value] of html.matchAll(
+      /<([a-z][\w-]*)\b[^>]*?\s(aria-controls|aria-labelledby)="([^"]*)"/g,
+    )) {
+      const tokens = value.split(/\s+/).filter(Boolean);
+      if (tokens.length === 0) problems.push(`<${tag}> has an empty ${attribute}`);
+      for (const token of tokens) {
+        if (!ids.has(token))
+          problems.push(`<${tag}> ${attribute} references missing id "${token}"`);
+      }
+    }
+
+    expect(problems).toEqual([]);
+  });
+});
+
 test.describe('SSR compatibility', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/ssr');
