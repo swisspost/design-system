@@ -1,6 +1,6 @@
 import { Type } from '@/utils';
 import { version } from '@root/package.json';
-import { Component, Element, h, Host, Prop, State, Watch } from '@stencil/core';
+import { Build, Component, Element, h, Host, Prop, State, Watch } from '@stencil/core';
 import isFocusable from 'ally.js/is/focusable';
 
 @Component({
@@ -136,6 +136,9 @@ export class PostPopoverTrigger {
   }
 
   componentDidLoad() {
+    // the trigger setup (incl. a generated popover id) only runs in the browser, to keep the server output deterministic
+    if (Build.isServer) return;
+
     this.setupTrigger();
     this.popover?.addEventListener('postToggle', this.boundHandlePostToggle);
   }

@@ -417,6 +417,16 @@ export default function Home() {
         </PostTabPanel>
       </PostTabs>
 
+      <h2>Tabs - Panel Variant (with id)</h2>
+
+      <PostTabs id="tabs-with-id">
+        <PostTabItem name="one">One</PostTabItem>
+        <PostTabItem name="two">Two</PostTabItem>
+
+        <PostTabPanel for="one">Content of the first tab.</PostTabPanel>
+        <PostTabPanel for="two">Content of the second tab.</PostTabPanel>
+      </PostTabs>
+
       <h2>Tabs - Navigation Variant</h2>
       <div className="post-tabs-container">
         <PostTabs label="Tabs navigation">

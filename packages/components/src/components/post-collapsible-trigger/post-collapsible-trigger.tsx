@@ -1,6 +1,6 @@
 import { EventFrom, getRoot, Type } from '@/utils';
 import { version } from '@root/package.json';
-import { Component, Element, h, Host, Method, Prop } from '@stencil/core';
+import { Build, Component, Element, h, Host, Method, Prop } from '@stencil/core';
 
 @Component({
   tag: 'post-collapsible-trigger',
@@ -76,17 +76,20 @@ export class PostCollapsibleTrigger {
     if (!this.trigger || !collapsible) return;
 
     // a nested collapsible may have no id, but aria-controls needs one to reference
-    collapsible.id ||= `collapsible-${crypto.randomUUID()}`;
+    // it is only generated in the browser, to keep the server output deterministic
+    if (!collapsible.id && !Build.isServer) collapsible.id = `collapsible-${crypto.randomUUID()}`;
 
     const collapsibleId = collapsible.id;
 
-    // add the controlled collapsible's id to the aria-controls list
-    const ariaControls = this.trigger.getAttribute('aria-controls');
-    const tokens = ariaControls ? ariaControls.split(/\s+/) : [];
+    if (collapsibleId) {
+      // add the controlled collapsible's id to the aria-controls list
+      const ariaControls = this.trigger.getAttribute('aria-controls');
+      const tokens = ariaControls ? ariaControls.split(/\s+/) : [];
 
-    if (!tokens.includes(collapsibleId)) {
-      tokens.push(collapsibleId);
-      this.trigger.setAttribute('aria-controls', tokens.join(' '));
+      if (!tokens.includes(collapsibleId)) {
+        tokens.push(collapsibleId);
+        this.trigger.setAttribute('aria-controls', tokens.join(' '));
+      }
     }
 
     // set aria-expanded to `true` if expanded, `false` if collapsed (collapsed defaults to false)

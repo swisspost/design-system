@@ -1199,6 +1199,9 @@ export class PostDatePicker {
   }
 
   async componentDidLoad() {
+    // the calendar depends on the current date, so it is only created in the browser to keep the server output deterministic
+    if (Build.isServer) return;
+
     await this.configDatePicker();
     this.setupGridObserver();
     this.setupNavObserver();

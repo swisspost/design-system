@@ -131,6 +131,8 @@ export class PostListbox {
     const activeOption = this.visibleOptions[this.highlightedIndex];
     activeOption.scrollIntoView({ behavior: 'smooth', block: 'end' });
     activeOption.highlighted = true;
+    // aria-activedescendant needs an id to reference, generated on demand to keep the server output deterministic
+    activeOption.id ||= `post-listbox-option-${crypto.randomUUID()}`;
     this.postOptionActive.emit(activeOption.id);
   }
 
