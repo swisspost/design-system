@@ -340,6 +340,12 @@ tokens.$default-map: utilities.$post-spacing;
   }
 }
 
+// Keeps some space above the anchors scrolled to, like the sidebar does. Only on docs pages: in the
+// story view, stories such as the header set their own scroll padding.
+:root:has(> body > #storybook-docs:not([hidden])) {
+  scroll-padding-block: 96px;
+}
+
 #storybook-docs {
   overflow-x: hidden;
   // Overrides Storybook's overflow-x: auto on the argstable wrapper, which on iOS Safari
