@@ -33,7 +33,7 @@ export function startApplyingDeepLinks(): void {
  * The story segment of a story id, e.g. `default` for
  * `components-button--default`.
  */
-export function toStorySlug(storyId: string): string {
+function toStorySlug(storyId: string): string {
   return storyId.split('--').at(-1) ?? storyId;
 }
 
@@ -49,7 +49,9 @@ function applyDeepLink(channel: Channel) {
   const args = params.get('args');
   if (!story || !args) return;
 
-  const storyId = getPageStoryIds().find(id => matchesStory(id, story));
+  // An exact id wins over a story that merely shares the name of another.
+  const storyIds = getPageStoryIds();
+  const storyId = storyIds.includes(story) ? story : storyIds.find(id => matchesStory(id, story));
   if (storyId) updateStoryArgs(channel, storyId, parseArgs(args));
 }
 
@@ -95,8 +97,11 @@ function updateStoryArgs(channel: Channel, storyId: string, updatedArgs: Args) {
   }
 }
 
-// Older links name the story, e.g. `story=Default`.
+// Links name the story by its id. Older links name it by its slug or name,
+// e.g. `story=Default`.
 function matchesStory(storyId: string, wanted: string): boolean {
+  if (storyId === wanted) return true;
+
   const simplify = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, '');
   const target = simplify(wanted);
   const name = getStoryRecord(storyId)?.name;

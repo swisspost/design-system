@@ -3,7 +3,7 @@ import { bookmarkUrl } from '@shared/urls';
 import { getShellOrigin } from '@preview/integration/bridge/storybook-adapter';
 import { globalsHost } from '@preview/integration/globals/globals-host';
 import { storyUrl, stringifyArgs } from './story-urls';
-import { getPageStoryIds, STORY_ANCHOR_PREFIX, toStorySlug } from './deep-links';
+import { getPageStoryIds, STORY_ANCHOR_PREFIX } from './deep-links';
 import { getStoryRecord, type StoryRecord } from './story-records';
 
 const COPIED_TEXT = 'Copied!';
@@ -45,7 +45,7 @@ export function copyDeepLink(event: Event): void {
     hash: STORY_ANCHOR_PREFIX + id,
     globals: filterGlobals(globalsHost.current, DEEP_LINK_GLOBALS_FILTER),
     params: {
-      story: toStorySlug(id),
+      story: id,
       args: record ? stringifyArgs(record.args, record.initialArgs) : null,
     },
   });
