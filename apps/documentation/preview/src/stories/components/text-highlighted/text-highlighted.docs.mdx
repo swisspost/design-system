@@ -1,6 +1,6 @@
 import { Meta, Canvas } from '@storybook/addon-docs/blocks';
 import meta, * as TextHighlightedStories from './text-highlighted.stories';
-import StylesPackageImport from '@preview/authoring/blocks/styles-package-import';
+import StyleImports from '@preview/authoring/blocks/style-imports';
 import StoryTags from '@preview/authoring/blocks/story-tags';
 
 <Meta of={TextHighlightedStories} />
@@ -20,4 +20,4 @@ import StoryTags from '@preview/authoring/blocks/story-tags';
 </div>
 
 <Canvas of={TextHighlightedStories.Default} sourceState="shown" />
-<StylesPackageImport components={['text-highlight']} />
+<StyleImports stylesheets={['text-highlight']} />

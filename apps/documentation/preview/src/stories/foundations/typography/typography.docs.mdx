@@ -3,7 +3,7 @@ import meta, * as TypographyStories from './typography.stories';
 import { FontFace, FontFaceWrapper } from './typography.blocks';
 import './typography.scss';
 import SampleStandalone from './typography-standalone.sample.css?raw';
-import StylesPackageImport from '@preview/authoring/blocks/styles-package-import';
+import StyleImports from '@preview/authoring/blocks/style-imports';
 import StoryTags from '@preview/authoring/blocks/story-tags';
 
 <Meta of={TypographyStories} />
@@ -90,7 +90,7 @@ Use links to navigate users to another location, such as a different site, resou
 
 <Canvas of={TypographyStories.Inline} sourceState="shown" />
 
-<StylesPackageImport
-  components={['lead']}
-  importText="To import only the styles required for typography elements:"
+<StyleImports
+  stylesheets={['lead']}
+  customEntryIntro="To import only the styles required for typography elements:"
 />

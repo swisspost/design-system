@@ -1,7 +1,7 @@
 import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
 import meta, * as AppStoreBadgeStories from './app-store-badge.stories';
 import StoryTags from '@preview/authoring/blocks/story-tags';
-import StylesPackageImport from '@preview/authoring/blocks/styles-package-import';
+import StyleImports from '@preview/authoring/blocks/style-imports';
 
 <Meta of={AppStoreBadgeStories} />
 
@@ -25,7 +25,7 @@ import StylesPackageImport from '@preview/authoring/blocks/styles-package-import
   <Controls of={AppStoreBadgeStories.Default} />
 </div>
 
-<StylesPackageImport components={['appstore-badge']} />
+<StyleImports stylesheets={['appstore-badge']} />
 
 ## Resources
 

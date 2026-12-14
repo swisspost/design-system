@@ -2,7 +2,7 @@ import { Canvas, Controls, Source } from '@storybook/addon-docs/blocks';
 import * as BannerStories from '../banner.stories';
 import BannerDismissSample from '../banner-dismiss.sample?raw';
 import ComponentsPackageInstall from '@preview/authoring/blocks/components-package-install.mdx';
-import StylesPackageImport from '@preview/authoring/blocks/styles-package-import';
+import StyleImports from '@preview/authoring/blocks/style-imports';
 
 <post-tab-panel for="overview" class="pt-24">
 
@@ -12,7 +12,7 @@ import StylesPackageImport from '@preview/authoring/blocks/styles-package-import
 
 <ComponentsPackageInstall component="<post-banner>" />
 
-<StylesPackageImport components={[]} required={{ 'signal-icons': true }} componentsCss />
+<StyleImports features={['signal-icons']} webComponents />
 
 ## Usage
 

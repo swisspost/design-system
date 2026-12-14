@@ -5,7 +5,7 @@ import { POST_ICONS_COUNT, UI_ICONS_COUNT, Search } from './search/search-icons.
 import './icon.scss';
 import StoryTags from '@preview/authoring/blocks/story-tags';
 import ComponentsPackageInstall from '@preview/authoring/blocks/components-package-install.mdx';
-import StylesPackageImport from '@preview/authoring/blocks/styles-package-import';
+import StyleImports from '@preview/authoring/blocks/style-imports';
 import { ORDER_ICON_LINK } from '@preview/authoring/data/links';
 
 <Meta of={IconStories} />
@@ -39,7 +39,7 @@ import { ORDER_ICON_LINK } from '@preview/authoring/data/links';
 
     <ComponentsPackageInstall subtitle="Icon Component" component="<post-icon>" />
 
-    <StylesPackageImport components={[]} componentsCss />
+    <StyleImports webComponents />
 
     ### Icon SVGs
 

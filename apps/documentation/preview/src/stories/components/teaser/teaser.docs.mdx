@@ -1,7 +1,7 @@
 import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
 import meta, * as TeaserStories from './teaser.stories';
 import StoryTags from '@preview/authoring/blocks/story-tags';
-import StylesPackageImport from '@preview/authoring/blocks/styles-package-import';
+import StyleImports from '@preview/authoring/blocks/style-imports';
 
 <Meta of={TeaserStories} />
 
@@ -25,7 +25,7 @@ import StylesPackageImport from '@preview/authoring/blocks/styles-package-import
   <Controls of={TeaserStories.Default} />
 </div>
 
-<StylesPackageImport components={['card', 'teaser', 'button']} />
+<StyleImports stylesheets={['card', 'teaser', 'button']} />
 
 ## Teaser section
 

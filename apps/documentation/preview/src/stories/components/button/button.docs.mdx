@@ -1,6 +1,6 @@
 import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
 import meta, * as ButtonStories from './button.stories';
-import StylesPackageImport from '@preview/authoring/blocks/styles-package-import';
+import StyleImports from '@preview/authoring/blocks/style-imports';
 import StoryTags from '@preview/authoring/blocks/story-tags';
 
 <Meta of={ButtonStories} />
@@ -26,7 +26,7 @@ Use our custom button styles for actions in forms, dialogs, and more with suppor
   <Controls of={ButtonStories.Default} />
 </div>
 
-<StylesPackageImport components={['button']} required={{ 'icon-button': true }} />
+<StyleImports stylesheets={['button']} features={['icon-button']} />
 
 ## Concrete Examples of Application
 

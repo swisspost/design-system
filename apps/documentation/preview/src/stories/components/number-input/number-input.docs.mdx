@@ -2,7 +2,7 @@ import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
 import meta, * as NumberInputStories from './number-input.stories';
 import StoryTags from '@preview/authoring/blocks/story-tags';
 import ComponentsPackageInstall from '@preview/authoring/blocks/components-package-install.mdx';
-import StylesPackageImport from '@preview/authoring/blocks/styles-package-import';
+import StyleImports from '@preview/authoring/blocks/style-imports';
 
 <Meta of={NumberInputStories} />
 
@@ -25,10 +25,10 @@ import StylesPackageImport from '@preview/authoring/blocks/styles-package-import
 
 <ComponentsPackageInstall component="<post-number-input>" />
 
-<StylesPackageImport
-  components={['form-input']}
-  required={{ 'form-hint': true, validation: true }}
-  componentsCss
+<StyleImports
+  stylesheets={['form-input']}
+  features={['form-hint', 'validation']}
+  webComponents
 />
 
 ## Examples

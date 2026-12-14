@@ -1,7 +1,7 @@
 import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
 import meta, * as ValidationStories from './validation.stories';
 import StoryTags from '@preview/authoring/blocks/story-tags';
-import StylesPackageImport from '@preview/authoring/blocks/styles-package-import';
+import StyleImports from '@preview/authoring/blocks/style-imports';
 
 <Meta of={ValidationStories} />
 
@@ -25,7 +25,7 @@ Alternatively, `.is-invalid` and `.is-valid` classes may be used instead of the 
 
 These classes control the display of corresponding feedback messages that should be placed under the component: `<p className="valid-feedback">...</p>` or `<p className="invalid-feedback">...</p>`.
 
-<StylesPackageImport components={['validation']} required={{ 'signal-icons': true }} />
+<StyleImports stylesheets={['validation']} features={['signal-icons']} />
 
 ## Examples
 

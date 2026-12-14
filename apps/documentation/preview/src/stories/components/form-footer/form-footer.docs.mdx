@@ -1,7 +1,7 @@
 import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
 import meta, * as FormFooterStories from './form-footer.stories';
 import StoryTags from '@preview/authoring/blocks/story-tags';
-import StylesPackageImport from '@preview/authoring/blocks/styles-package-import';
+import StyleImports from '@preview/authoring/blocks/style-imports';
 
 <Meta of={FormFooterStories} />
 
@@ -24,4 +24,4 @@ import StylesPackageImport from '@preview/authoring/blocks/styles-package-import
   <Controls of={FormFooterStories.Default} />
 </div>
 
-<StylesPackageImport components={['form-footer', 'button']} />
+<StyleImports stylesheets={['form-footer', 'button']} />

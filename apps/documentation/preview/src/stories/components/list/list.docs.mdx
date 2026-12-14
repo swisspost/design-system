@@ -5,7 +5,7 @@ import SampleListInline from './list-inline.sample.scss?raw';
 import SampleListUnstyled from './list-unstyled.sample.scss?raw';
 import SampleListNumber from './list-number.sample.scss?raw';
 import StoryTags from '@preview/authoring/blocks/story-tags';
-import StylesPackageImport from '@preview/authoring/blocks/styles-package-import';
+import StyleImports from '@preview/authoring/blocks/style-imports';
 
 <Meta of={ListStories} />
 
@@ -26,9 +26,9 @@ import StylesPackageImport from '@preview/authoring/blocks/styles-package-import
 There are three types of HTML lists: unordered lists, ordered lists, and description lists.
 Utility classes allow you to style each of these lists in different ways.
 
-<StylesPackageImport
-  components={['list-check']}
-  importText="To import only the styles required for lists (list-check is only needed for check lists):"
+<StyleImports
+  stylesheets={['list-check']}
+  customEntryIntro="To import only the styles required for lists (list-check is only needed for check lists):"
 />
 
 ## Unordered List

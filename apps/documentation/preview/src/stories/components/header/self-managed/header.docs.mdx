@@ -1,6 +1,6 @@
 import ComponentsPackageInstall from '@preview/authoring/blocks/components-package-install.mdx';
 import StoryTags from '@preview/authoring/blocks/story-tags';
-import StylesPackageImport from '@preview/authoring/blocks/styles-package-import';
+import StyleImports from '@preview/authoring/blocks/style-imports';
 import { Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks';
 import LandmarkCorrect from './landmark-placement.sample.html?raw';
 import meta, * as HeaderStories from './header.stories';
@@ -148,7 +148,7 @@ The Application header can be paired with a [Side Navigation](/bookmark?page=9f2
 
 <ComponentsPackageInstall component="<post-header>" />
 
-<StylesPackageImport components={['header/index', 'button']} componentsCss />
+<StyleImports stylesheets={['header/index', 'button']} webComponents />
 
 ## CSS Properties
 

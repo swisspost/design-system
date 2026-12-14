@@ -1,6 +1,6 @@
 import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
 import meta, * as SelectStories from './select.stories';
-import StylesPackageImport from '@preview/authoring/blocks/styles-package-import';
+import StyleImports from '@preview/authoring/blocks/style-imports';
 import StoryTags from '@preview/authoring/blocks/story-tags';
 
 <Meta of={SelectStories} />
@@ -27,9 +27,9 @@ Custom `<select>` menus need only the class `.form-select` to apply the custom s
   <Controls of={SelectStories.Default} />
 </div>
 
-<StylesPackageImport
-  components={['form-select']}
-  required={{ 'form-hint': true, validation: true }}
+<StyleImports
+  stylesheets={['form-select']}
+  features={['form-hint', 'validation']}
 />
 
 ## Concrete Examples of Application

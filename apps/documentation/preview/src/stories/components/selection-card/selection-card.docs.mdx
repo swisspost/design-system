@@ -1,6 +1,6 @@
 import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
 import * as SelectionCardStories from './selection-card.stories';
-import StylesPackageImport from '@preview/authoring/blocks/styles-package-import';
+import StyleImports from '@preview/authoring/blocks/style-imports';
 
 <Meta of={SelectionCardStories} />
 
@@ -71,4 +71,4 @@ To align them, simply add the class `.h-full` to all of them.
 
 <Canvas of={SelectionCardStories.Lineup} />
 
-<StylesPackageImport components={['selection-card']} required={{ validation: true }} />
+<StyleImports stylesheets={['selection-card']} features={['validation']} />

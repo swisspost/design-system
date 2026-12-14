@@ -1,6 +1,6 @@
 import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
 import meta, * as RadioStories from './radio.stories';
-import StylesPackageImport from '@preview/authoring/blocks/styles-package-import';
+import StyleImports from '@preview/authoring/blocks/style-imports';
 import StoryTags from '@preview/authoring/blocks/story-tags';
 
 <Meta of={RadioStories} />
@@ -24,7 +24,7 @@ consistent across browsers and devices. Custom icons indicate the checked state.
   <Controls of={RadioStories.Default} />
 </div>
 
-<StylesPackageImport components={['radio-button']} required={{ validation: true }} />
+<StyleImports stylesheets={['radio-button']} features={['validation']} />
 
 ## Concrete Examples of Application
 

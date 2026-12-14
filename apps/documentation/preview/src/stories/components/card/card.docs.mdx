@@ -1,6 +1,6 @@
 import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
 import meta, * as CardStories from './card.stories';
-import StylesPackageImport from '@preview/authoring/blocks/styles-package-import';
+import StyleImports from '@preview/authoring/blocks/style-imports';
 import StoryTags from '@preview/authoring/blocks/story-tags';
 
 <Meta of={CardStories} />
@@ -28,7 +28,7 @@ This is easily customizable using the grid for example. For more details on that
   <Controls of={CardStories.Default} />
 </div>
 
-<StylesPackageImport components={['card']} />
+<StyleImports stylesheets={['card']} />
 
 ## Interactivity
 

@@ -3,7 +3,7 @@ import meta, * as AvatarPictureStories from './avatar.stories';
 import AvatarSample from './avatar.sample.scss?raw';
 import StoryTags from '@preview/authoring/blocks/story-tags';
 import ComponentsPackageInstall from '@preview/authoring/blocks/components-package-install.mdx';
-import StylesPackageImport from '@preview/authoring/blocks/styles-package-import';
+import StyleImports from '@preview/authoring/blocks/style-imports';
 
 <Meta of={AvatarPictureStories} />
 
@@ -25,7 +25,7 @@ import StylesPackageImport from '@preview/authoring/blocks/styles-package-import
 
 <ComponentsPackageInstall component="<post-avatar>" />
 
-<StylesPackageImport components={['avatar']} componentsCss />
+<StyleImports stylesheets={['avatar']} webComponents />
 
 ## Interactive Wrapper Element
 
