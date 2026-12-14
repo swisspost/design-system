@@ -69,8 +69,8 @@ export default function Layout({ children }: { readonly children: React.ReactNod
 
         {/* Language switch */}
         <PostLanguageMenu
-          textChangeLanguage="Change the language"
-          textCurrentLanguage="The currently selected language is {name}."
+          text-change-language="Change the language"
+          text-current-language="The currently selected language is {name}."
           slot="language-menu"
         >
           <PostLanguageMenuItem code="de" name="German">
@@ -93,7 +93,7 @@ export default function Layout({ children }: { readonly children: React.ReactNod
           <PostIcon name="login" />
         </a>
         {/* Main navigation */}
-        <PostMainnavigation slot="main-nav" textMain="Main">
+        <PostMainnavigation slot="main-nav" text-main="Main">
           <ul>
             {/* Link only level 1 */}
             <li>
@@ -106,7 +106,7 @@ export default function Layout({ children }: { readonly children: React.ReactNod
             {/* Level 1 with megadropdown - Letters */}
             <li>
               <PostMegadropdownTrigger for="letters">Letters</PostMegadropdownTrigger>
-              <PostMegadropdown id="letters" textClose="Close" textBack="Back">
+              <PostMegadropdown id="letters" text-close="Close" text-back="Back">
                 <a className="post-megadropdown-overview" href="/letters">
                   Overview Letters
                 </a>
@@ -160,7 +160,7 @@ export default function Layout({ children }: { readonly children: React.ReactNod
             {/* Level 1 with megadropdown - Packages */}
             <li>
               <PostMegadropdownTrigger for="packages">Packages</PostMegadropdownTrigger>
-              <PostMegadropdown id="packages" textClose="Close" textBack="Back">
+              <PostMegadropdown id="packages" text-close="Close" text-back="Back">
                 <a className="post-megadropdown-overview" href="/packages">
                   Overview Packages
                 </a>
@@ -270,10 +270,10 @@ export default function Layout({ children }: { readonly children: React.ReactNod
       <div className="main-container">
         <main className="container py-36">
           <PostBreadcrumbs
-            homeUrl="/"
-            textHome="Home"
-            textBreadcrumbs="Breadcrumbs"
-            textMoreItems="More items"
+            home-url="/"
+            text-home="Home"
+            text-breadcrumbs="Breadcrumbs"
+            text-more-items="More items"
           >
             <PostBreadcrumbItem url="/section1">Section 1</PostBreadcrumbItem>
             <PostBreadcrumbItem url="/section2">Section 2</PostBreadcrumbItem>
@@ -285,7 +285,7 @@ export default function Layout({ children }: { readonly children: React.ReactNod
           {children}
         </main>
 
-        <PostFooter textFooter="Footer">
+        <PostFooter text-footer="Footer">
           <div slot="prefooter">
             <h3 id="prefooter">Service name</h3>
             <ul aria-labelledby="prefooter">
@@ -590,7 +590,7 @@ export default function Layout({ children }: { readonly children: React.ReactNod
           <span slot="copyright">All rights reserved.</span>
         </PostFooter>
 
-        <PostBackToTop textBackToTop="Back to top" />
+        <PostBackToTop text-back-to-top="Back to top" />
       </div>
     </>
   );
