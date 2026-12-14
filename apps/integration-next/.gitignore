@@ -42,3 +42,6 @@ jspm_packages
 /playwright-report/
 /playwright/.cache/
 /playwright/results/
+
+# Vitest output (reports, attachments, blobs since v5)
+.vitest
