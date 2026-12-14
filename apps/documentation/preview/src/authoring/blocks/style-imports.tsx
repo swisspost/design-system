@@ -93,7 +93,7 @@ export default function StyleImports(props: Props) {
 
   return (
     <>
-      <h2 id="style-imports" className="post-docs-autolink">
+      <h2 id="style-imports" className="post-docs-heading-link">
         <a href="#style-imports">
           Style Imports
           <PostIcon name="link"></PostIcon>

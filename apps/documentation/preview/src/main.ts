@@ -44,7 +44,7 @@ const config: StorybookConfig = {
                     tagName: 'post-icon',
                     properties: { name: 'link' },
                   },
-                  headingProperties: { className: 'post-docs-autolink' },
+                  headingProperties: { className: 'post-docs-heading-link' },
                   behavior: 'wrap',
                 },
               ],
