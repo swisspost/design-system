@@ -88,10 +88,10 @@ Type: `Promise<void>`
 
 ## Slots
 
-| Slot            | Description                                      |
-| --------------- | ------------------------------------------------ |
-|                 | Slot for placing `post-listbox-option` elements. |
-| `"blank-slate"` |                                                  |
+| Slot            | Description                                                                                            |
+| --------------- | ------------------------------------------------------------------------------------------------------ |
+|                 | Slot for placing `post-listbox-option` elements.                                                       |
+| `"blank-slate"` | Slot for placing the content that is displayed when no option is visible, e.g. a "no results" message. |
 
 
 ## Dependencies

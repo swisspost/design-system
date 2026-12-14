@@ -20,8 +20,8 @@
 | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 |              | Slot for placing the breadcrumb items (`post-breadcrumb-item`).                                                                                                             |
 | `"home"`     | The content of the root (home) breadcrumb item. Can contain an `<a>` element, so consumers can slot their own routing-aware link instead of relying on the `home-url` prop. |
-| `"menu"`     |                                                                                                                                                                             |
-| `"selected"` |                                                                                                                                                                             |
+| `"menu"`     | Internal slot, assigned automatically by collapsed `post-breadcrumb-item` elements. Not meant to be used by consumers.                                                      |
+| `"selected"` | Internal slot, assigned automatically by the selected `post-breadcrumb-item`. Not meant to be used by consumers.                                                            |
 
 
 ## Dependencies
