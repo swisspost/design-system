@@ -147,6 +147,7 @@ tokens.$default-map: utilities.$post-spacing;
 
     .post-docs-container {
       padding-top: 4rem;
+      margin-bottom: tokens.get('utility-gap-64');
     }
   }
 
