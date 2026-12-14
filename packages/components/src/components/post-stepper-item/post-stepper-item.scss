@@ -255,7 +255,31 @@ $checkIconSize: calc(
   }
 
   .label {
-    display: none;
+    @include utilities.visuallyhidden(); // The label remains accessible to screen readers
+  }
+
+  // Steps with a link or button: the label is laid invisibly over the step indicator
+  :host(.stepper-item-interactive) .label {
+    width: tokens.get('stepper-indicator');
+    height: tokens.get('stepper-indicator');
+    margin: 0;
+    clip: auto;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    z-index: 2;
+    color: transparent;
+  }
+
+  ::slotted(a),
+  ::slotted(button) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: tokens.get('stepper-border-radius-round') !important;
+    background: transparent;
+    color: transparent !important;
   }
 }
 

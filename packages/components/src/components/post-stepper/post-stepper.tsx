@@ -145,6 +145,7 @@ export class PostStepper {
       el.classList.toggle('stepper-item-selected', this.selectedIndex === i);
       el.classList.toggle('stepper-item-inactive', this.currentIndex < i);
       el.classList.toggle('stepper-item-after-current', i === this.currentIndex + 1);
+      el.classList.toggle('stepper-item-interactive', this.hasFocusableContent(el));
 
       // Update accessibility label depending on status (Completed/Current/-)
       const hiddenLabel = el.shadowRoot?.querySelector('.step-hidden-label');
