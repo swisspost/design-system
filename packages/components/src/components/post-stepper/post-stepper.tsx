@@ -1,6 +1,7 @@
 import { Pattern, Required, Type } from '@/utils';
 import { version } from '@root/package.json';
 import { Component, Element, h, Host, Prop, State, Watch } from '@stencil/core';
+import { focusableSelector, focusDisablingSelector } from '@/utils';
 
 @Component({
   tag: 'post-stepper',
@@ -21,6 +22,12 @@ export class PostStepper {
    * Active step name is for visual purposes on mobile only
    */
   @State() mobileActiveStepName: string;
+
+  /**
+   * Whether the mobile step name is plain text (the step contains a link or button)
+   * or the markup of the step label.
+   */
+  @State() mobileActiveStepIsText = false;
 
   /**
    * "Current step" label for accessibility
@@ -127,7 +134,9 @@ export class PostStepper {
       el.style.setProperty('--step-number', `"${i + 1}"`);
 
       if (this.selectedIndex === i) {
-        this.mobileActiveStepName = el.innerHTML;
+        // A copy of a link or button inside the aria-hidden label would stay focusable
+        this.mobileActiveStepIsText = this.hasFocusableContent(el);
+        this.mobileActiveStepName = this.mobileActiveStepIsText ? el.textContent : el.innerHTML;
       }
 
       // Update "post-stepper-item" classes to show correct status
@@ -174,6 +183,11 @@ export class PostStepper {
     }
   }
 
+  private hasFocusableContent(el: Element) {
+    // No visibility check: on mobile the real label is display: none, which would hide the link
+    return !!el.querySelector(`${focusableSelector}:not(${focusDisablingSelector})`);
+  }
+
   render() {
     return (
       <Host data-version={version}>
@@ -182,7 +196,11 @@ export class PostStepper {
         </ol>
         <div class="active-step" aria-hidden="true">
           <span class="active-step-label">{this.mobileActiveStepLabel}</span>
-          <span innerHTML={this.mobileActiveStepName}></span>
+          {this.mobileActiveStepIsText ? (
+            <span>{this.mobileActiveStepName}</span>
+          ) : (
+            <span innerHTML={this.mobileActiveStepName}></span>
+          )}
         </div>
       </Host>
     );

@@ -66,7 +66,7 @@ tokens.$default-map: components.$post-stepper;
   -webkit-line-clamp: 2;
   position: relative;
   z-index: 2;
-  overflow: hidden;
+  overflow: clip; // set to clip instead of hidden to avoid text scrolling up on focus
   text-decoration: none;
   color: tokens.get('stepper-text-disabled-fg');
   width: fit-content;
@@ -212,6 +212,18 @@ $checkIconSize: calc(
       (tokens.get('stepper-indicator') - tokens.get('stepper-icon-current-size')) / 2
     );
   }
+}
+
+// Slotted links and buttons: room for an inset focus ring, as the label clips an outer one.
+// !important is needed to win over the global !important focus outline of links and buttons.
+::slotted(a),
+::slotted(button) {
+  padding: 2px 3px;
+}
+
+::slotted(a:focus-visible),
+::slotted(button:focus-visible) {
+  outline-offset: -2px !important;
 }
 
 // smaller screens
