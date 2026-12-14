@@ -810,9 +810,9 @@ export namespace Components {
          */
         "delay": number;
         /**
-          * ID of the tooltip element that this trigger is linked to.
+          * ID of the tooltip element that this trigger is linked to. Not needed if the `<post-tooltip>` is placed inside the `<post-tooltip-trigger>`.
          */
-        "for": string;
+        "for"?: string;
     }
 }
 export interface PostAutocompleteCustomEvent<T> extends CustomEvent<T> {
@@ -2073,9 +2073,9 @@ declare namespace LocalJSX {
          */
         "delay"?: number;
         /**
-          * ID of the tooltip element that this trigger is linked to.
+          * ID of the tooltip element that this trigger is linked to. Not needed if the `<post-tooltip>` is placed inside the `<post-tooltip-trigger>`.
          */
-        "for": string;
+        "for"?: string;
     }
 
     interface PostAccordionAttributes {
@@ -2324,7 +2324,7 @@ declare namespace LocalJSX {
         "post-tabs": Omit<PostTabs, keyof PostTabsAttributes> & { [K in keyof PostTabs & keyof PostTabsAttributes]?: PostTabs[K] } & { [K in keyof PostTabs & keyof PostTabsAttributes as `attr:${K}`]?: PostTabsAttributes[K] } & { [K in keyof PostTabs & keyof PostTabsAttributes as `prop:${K}`]?: PostTabs[K] };
         "post-togglebutton": Omit<PostTogglebutton, keyof PostTogglebuttonAttributes> & { [K in keyof PostTogglebutton & keyof PostTogglebuttonAttributes]?: PostTogglebutton[K] } & { [K in keyof PostTogglebutton & keyof PostTogglebuttonAttributes as `attr:${K}`]?: PostTogglebuttonAttributes[K] } & { [K in keyof PostTogglebutton & keyof PostTogglebuttonAttributes as `prop:${K}`]?: PostTogglebutton[K] };
         "post-tooltip": Omit<PostTooltip, keyof PostTooltipAttributes> & { [K in keyof PostTooltip & keyof PostTooltipAttributes]?: PostTooltip[K] } & { [K in keyof PostTooltip & keyof PostTooltipAttributes as `attr:${K}`]?: PostTooltipAttributes[K] } & { [K in keyof PostTooltip & keyof PostTooltipAttributes as `prop:${K}`]?: PostTooltip[K] };
-        "post-tooltip-trigger": Omit<PostTooltipTrigger, keyof PostTooltipTriggerAttributes> & { [K in keyof PostTooltipTrigger & keyof PostTooltipTriggerAttributes]?: PostTooltipTrigger[K] } & { [K in keyof PostTooltipTrigger & keyof PostTooltipTriggerAttributes as `attr:${K}`]?: PostTooltipTriggerAttributes[K] } & { [K in keyof PostTooltipTrigger & keyof PostTooltipTriggerAttributes as `prop:${K}`]?: PostTooltipTrigger[K] } & OneOf<"for", PostTooltipTrigger["for"], PostTooltipTriggerAttributes["for"]>;
+        "post-tooltip-trigger": Omit<PostTooltipTrigger, keyof PostTooltipTriggerAttributes> & { [K in keyof PostTooltipTrigger & keyof PostTooltipTriggerAttributes]?: PostTooltipTrigger[K] } & { [K in keyof PostTooltipTrigger & keyof PostTooltipTriggerAttributes as `attr:${K}`]?: PostTooltipTriggerAttributes[K] } & { [K in keyof PostTooltipTrigger & keyof PostTooltipTriggerAttributes as `prop:${K}`]?: PostTooltipTrigger[K] };
     }
 }
 export { LocalJSX as JSX };

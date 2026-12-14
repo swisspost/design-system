@@ -5,3 +5,8 @@ post-tooltip-trigger {
 :host {
   cursor: pointer;
 }
+
+// a wrapped tooltip must not inherit the pointer cursor of the trigger
+::slotted(post-tooltip) {
+  cursor: auto;
+}

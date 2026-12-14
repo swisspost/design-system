@@ -1,12 +1,12 @@
-import { Required, Type } from '@/utils';
+import { nanoid, Type } from '@/utils';
 import { version } from '@root/package.json';
-import { Build, Component, Element, h, Host, Prop } from '@stencil/core';
+import { Build, Component, Element, h, Host, Prop, Watch } from '@stencil/core';
 
 const TRIGGER_EVENTS = ['pointerenter', 'pointerleave', 'focusin', 'focusout'];
 let isFocusable: ((element: HTMLElement) => boolean) | undefined;
 
 /**
- * @slot default - Content to trigger the tooltip. Can contain any focusable element or will be made focusable automatically.
+ * @slot default - Content to trigger the tooltip. Can contain any focusable element or will be made focusable automatically. A `<post-tooltip>` can also be placed here, in which case the `for` property is not needed.
  */
 @Component({
   tag: 'post-tooltip-trigger',
@@ -18,11 +18,16 @@ export class PostTooltipTrigger {
 
   /**
    * ID of the tooltip element that this trigger is linked to.
+   * Not needed if the `<post-tooltip>` is placed inside the `<post-tooltip-trigger>`.
    */
   @Prop({ reflect: true })
-  @Required()
   @Type('string')
-  for!: string;
+  for?: string;
+
+  @Watch('for')
+  onForChange() {
+    if (this.isLoaded) this.refresh();
+  }
 
   /**
    * Delay (in milliseconds) before the tooltip is shown.
@@ -33,6 +38,22 @@ export class PostTooltipTrigger {
    * Reference to the element inside the host that will act as the trigger.
    */
   private trigger: HTMLElement | null = null;
+
+  /**
+   * ID that was added to the `aria-describedby` attribute of the trigger,
+   * kept so that exactly this ID can be removed again.
+   */
+  private describedById: string | null = null;
+
+  /**
+   * Tooltip on which the pointer listeners are currently registered.
+   */
+  private listenedTooltip: HTMLPostTooltipElement | null = null;
+
+  /**
+   * Whether the component has loaded, used to restore the trigger when the host is reconnected.
+   */
+  private isLoaded = false;
 
   /**
    * Timeout ID for the delay.
@@ -50,8 +71,25 @@ export class PostTooltipTrigger {
     this.boundTooltipHandler = this.handleTooltipEvent.bind(this);
   }
 
+  /**
+   * Tooltip placed directly inside the trigger, if any.
+   */
+  private get wrappedTooltip(): HTMLPostTooltipElement | null {
+    // `children` instead of `:scope > post-tooltip`, which the SSR mock document does not support
+    const wrapped = Array.from(this.host.children).find(el => el.localName === 'post-tooltip');
+    return (wrapped as HTMLPostTooltipElement) ?? null;
+  }
+
+  /**
+   * Tooltip linked to the trigger: a wrapped tooltip takes precedence over the `for` reference.
+   */
   private get tooltip(): HTMLPostTooltipElement | null {
     if (Build.isServer) return null;
+
+    const wrapped = this.wrappedTooltip;
+    if (wrapped) return wrapped;
+
+    if (!this.for) return null;
 
     const ref = document.getElementById(this.for);
     return ref?.localName === 'post-tooltip' ? (ref as HTMLPostTooltipElement) : null;
@@ -67,10 +105,28 @@ export class PostTooltipTrigger {
     }
   }
 
+  connectedCallback() {
+    // componentDidLoad only runs once: restore the trigger when the host is moved in the DOM
+    if (this.isLoaded) {
+      this.attachListeners();
+      this.refresh();
+    }
+  }
+
   componentDidLoad() {
-    this.setupTrigger();
+    this.isLoaded = true;
     this.attachListeners();
-    this.attachTooltipListeners();
+    this.refresh();
+
+    if (!this.trigger) {
+      console.warn(
+        'No content found in the post-tooltip-trigger slot. Please insert a focusable element or content that can receive focus.',
+      );
+    } else if (!this.describedById) {
+      console.error(
+        'No tooltip linked to the <post-tooltip-trigger>. Either set its `for` property to the ID of a <post-tooltip>, or place the <post-tooltip> inside the <post-tooltip-trigger>.',
+      );
+    }
   }
 
   disconnectedCallback() {
@@ -84,19 +140,21 @@ export class PostTooltipTrigger {
     }
   }
 
-  private handleSlotChange() {
+  /**
+   * Re-links the trigger and the tooltip, e.g. after the slotted content or the `for` property changed.
+   */
+  private refresh() {
     this.cleanupTrigger();
-
     this.setupTrigger();
+    this.attachTooltipListeners();
   }
 
   private cleanupTrigger() {
     if (this.trigger) {
-      const describedBy = this.trigger.getAttribute('aria-describedby') || '';
-      if (describedBy.includes(this.for)) {
-        const newDescribedBy = describedBy
-          .split(' ')
-          .filter(id => id !== this.for)
+      if (this.describedById) {
+        const newDescribedBy = (this.trigger.getAttribute('aria-describedby') || '')
+          .split(/\s+/)
+          .filter(id => id && id !== this.describedById)
           .join(' ');
 
         if (newDescribedBy) {
@@ -108,25 +166,44 @@ export class PostTooltipTrigger {
 
       this.trigger = null;
     }
+
+    this.describedById = null;
   }
 
   private setupTrigger() {
-    this.trigger = this.host.querySelector('*');
+    // The first slotted element that is not the wrapped tooltip acts as the trigger
+    this.trigger =
+      (Array.from(this.host.children).find(el => el.localName !== 'post-tooltip') as HTMLElement) ??
+      null;
 
-    if (this.trigger) {
-      if (!isFocusable?.(this.trigger)) {
-        this.trigger.setAttribute('tabindex', '0');
-      }
+    if (!this.trigger) return;
 
-      const describedBy = this.trigger.getAttribute('aria-describedby') || '';
-      if (!describedBy.includes(this.for)) {
-        this.trigger.setAttribute('aria-describedby', `${describedBy} ${this.for}`.trim());
-      }
-    } else {
-      console.warn(
-        'No content found in the post-tooltip-trigger slot. Please insert a focusable element or content that can receive focus.',
-      );
+    if (!isFocusable?.(this.trigger)) {
+      this.trigger.setAttribute('tabindex', '0');
     }
+
+    const tooltipId = this.getTooltipId();
+    if (!tooltipId) return;
+
+    const describedBy = this.trigger.getAttribute('aria-describedby') || '';
+    if (!describedBy.split(/\s+/).includes(tooltipId)) {
+      this.trigger.setAttribute('aria-describedby', `${describedBy} ${tooltipId}`.trim());
+    }
+    this.describedById = tooltipId;
+  }
+
+  /**
+   * Returns the ID used to reference the tooltip from the trigger's `aria-describedby`.
+   * A wrapped tooltip without an ID gets a generated one.
+   */
+  private getTooltipId(): string | null {
+    const wrapped = this.wrappedTooltip;
+    if (wrapped) {
+      wrapped.id ||= `tooltip-${nanoid(6)}`;
+      return wrapped.id;
+    }
+
+    return this.for || null;
   }
 
   private attachListeners() {
@@ -142,17 +219,23 @@ export class PostTooltipTrigger {
   }
 
   private attachTooltipListeners() {
-    if (this.tooltip) {
-      this.tooltip.addEventListener('pointerenter', this.boundTooltipHandler);
-      this.tooltip.addEventListener('pointerleave', this.boundTooltipHandler);
-    }
+    const tooltip = this.tooltip;
+    if (tooltip === this.listenedTooltip) return;
+
+    this.removeTooltipListeners();
+    if (!tooltip) return;
+
+    tooltip.addEventListener('pointerenter', this.boundTooltipHandler);
+    tooltip.addEventListener('pointerleave', this.boundTooltipHandler);
+    this.listenedTooltip = tooltip;
   }
 
   private removeTooltipListeners() {
-    if (this.tooltip) {
-      this.tooltip.removeEventListener('pointerenter', this.boundTooltipHandler);
-      this.tooltip.removeEventListener('pointerleave', this.boundTooltipHandler);
-    }
+    if (!this.listenedTooltip) return;
+
+    this.listenedTooltip.removeEventListener('pointerenter', this.boundTooltipHandler);
+    this.listenedTooltip.removeEventListener('pointerleave', this.boundTooltipHandler);
+    this.listenedTooltip = null;
   }
 
   private handleTriggerEvent(event: Event) {
@@ -190,10 +273,14 @@ export class PostTooltipTrigger {
 
   private handleLeave(event: PointerEvent) {
     const newTarget = event.relatedTarget as HTMLElement | null;
+    const tooltip = this.tooltip;
 
+    // Keep the tooltip open while the pointer moves between the tooltip and the trigger
+    // (including the trigger's child elements: with a wrapped tooltip, the host does not
+    // receive a new `pointerenter` when the pointer comes back from the tooltip).
     if (
-      (this.tooltip && newTarget && this.tooltip.contains(newTarget)) ||
-      newTarget === this.trigger
+      newTarget &&
+      ((tooltip && tooltip.contains(newTarget)) || this.trigger?.contains(newTarget))
     ) {
       return;
     }
@@ -225,7 +312,7 @@ export class PostTooltipTrigger {
   render() {
     return (
       <Host data-version={version}>
-        <slot onSlotchange={() => this.handleSlotChange()}></slot>
+        <slot onSlotchange={() => this.refresh()}></slot>
       </Host>
     );
   }
