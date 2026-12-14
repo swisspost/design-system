@@ -79,6 +79,7 @@ export class PostPopover {
   };
 
   connectedCallback() {
+    // The breakpoint util does not observe the viewport by default, so we start it here to get the `postBreakpoint:device` events
     breakpoint.observe();
     globalThis.addEventListener('postBreakpoint:device', this.breakpointChange);
   }
