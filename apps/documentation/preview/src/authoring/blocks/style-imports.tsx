@@ -47,37 +47,41 @@ function getUseRule(stylesheet: string): string {
 }
 
 function getBundleImportsSnippet(props: Props, bundle: string): string {
-  let snippet = getUseRule(bundle);
-  if (props.webComponents) snippet += `\n${WEB_COMPONENTS_IMPORT}`;
+  const lines = [getUseRule(bundle)];
+  if (props.webComponents) lines.push(WEB_COMPONENTS_IMPORT);
 
-  return snippet;
+  return lines.join('\n');
 }
 
 function getCustomEntryImportsSnippet(props: Props, tokens: string): string {
-  let snippet = `${getUseRule(tokens)}\n${getUseRule('basics')}`;
-  if (props.webComponents) snippet += `\n${WEB_COMPONENTS_IMPORT}`;
+  const commonLines = [getUseRule(tokens), getUseRule('basics')];
+  const componentSpecificLines = [];
 
-  let componentSpecificImports = '';
+  if (props.webComponents) {
+    commonLines.push(WEB_COMPONENTS_IMPORT);
+  }
 
   if (props.stylesheets) {
     for (const stylesheet of props.stylesheets) {
-      componentSpecificImports += `\n${getUseRule(`components/${stylesheet}`)}`;
+      componentSpecificLines.push(getUseRule(`components/${stylesheet}`));
     }
   }
 
   if (props.features) {
     for (const feature of props.features) {
       const definition = FEATURE_DEFINITIONS[feature];
-      componentSpecificImports += `\n// ${definition.description}`;
+      componentSpecificLines.push(`// ${definition.description}`);
 
       for (const stylesheet of definition.stylesheets) {
-        componentSpecificImports += `\n${getUseRule(stylesheet)}`;
+        componentSpecificLines.push(getUseRule(stylesheet));
       }
     }
   }
 
-  if (componentSpecificImports) {
-    snippet += `\n\n// component specific imports${componentSpecificImports}`;
+  let snippet = commonLines.join('\n');
+
+  if (componentSpecificLines.length > 0) {
+    snippet += '\n\n// component specific imports\n' + componentSpecificLines.join('\n');
   }
 
   return snippet;
