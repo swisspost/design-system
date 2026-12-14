@@ -1,7 +1,6 @@
-import { Pattern, Required, Type } from '@/utils';
+import { Pattern, Required, Type, focusableSelector, focusDisablingSelector } from '@/utils';
 import { version } from '@root/package.json';
 import { Component, Element, h, Host, Prop, State, Watch } from '@stencil/core';
-import { focusableSelector, focusDisablingSelector } from '@/utils';
 
 @Component({
   tag: 'post-stepper',
