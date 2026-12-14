@@ -28,24 +28,25 @@ export type NavigationSection =
  * Groups the listed pages into sections, in the order of the catalog.
  */
 export function buildNavigation(catalog: Catalog, devMode: boolean): NavigationSection[] {
-  const sections: NavigationSection[] = [];
-  const sectionsByRoot = new Map<string, NavigationSection>();
+  // A map keeps the insertion order, so the sections stay in catalog order.
+  const sections = new Map<string, NavigationSection>();
 
   for (const page of catalog.pages) {
     if (!isListed(page, devMode)) continue;
 
     const root = page.segments[0];
-    let section = sectionsByRoot.get(root);
+    const layout = getRootDefinition(root).layout;
+    // The roots with the home layout (e.g. "Introduction" and "About") share a
+    // single "Home" section.
+    const sectionKey = layout === 'home' ? 'home' : root;
+    let section = sections.get(sectionKey);
 
     if (!section) {
-      const layout = getRootDefinition(root).layout;
-
       if (layout === 'home') section = { type: 'home', label: 'Home', nodes: [] };
       else if (layout === 'flat') section = { type: 'flat', nodes: [] };
       else section = { type: 'collapsible', key: toKey([root]), label: root, nodes: [] };
 
-      sectionsByRoot.set(root, section);
-      sections.push(section);
+      sections.set(sectionKey, section);
     }
 
     // A page titled with its root only (e.g. "Introduction") is listed with the
@@ -54,7 +55,7 @@ export function buildNavigation(catalog: Catalog, devMode: boolean): NavigationS
     insert(section.nodes, segments, [root], page, catalog.canonicalURL(page));
   }
 
-  return sections;
+  return [...sections.values()];
 }
 
 /**
