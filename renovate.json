@@ -78,6 +78,11 @@
       "matchUpdateTypes": ["patch"]
     },
     {
+      "description": "From 1.6.0 on, required props become mandatory in the React wrapper types, which is a breaking change for consumers.",
+      "matchPackageNames": ["@stencil/react-output-target"],
+      "allowedVersions": "<1.6.0"
+    },
+    {
       "groupName": "Stencil",
       "matchPackageNames": ["@stencil/*"],
       "matchUpdateTypes": ["digest", "patch", "minor", "major"]
