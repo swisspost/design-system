@@ -24,9 +24,12 @@ class Breakpoint {
 
   private resizeObserver: ResizeObserver | null = null;
 
-  // Started on first use instead of at module load, so the module stays free of side effects
-  // and bundlers can tree-shake it when no component needs it.
-  private observe() {
+  /**
+   * Starts observing the viewport and dispatching the `postBreakpoint:*` events on `window`.
+   * It is not started on module load, so the module stays free of side effects and can be
+   * tree-shaken. Calling it more than once has no effect.
+   */
+  public start() {
     if (this.resizeObserver || !globalThis.ResizeObserver || !globalThis.document?.body) return;
 
     this.updateCurrentBreakpoint({ emitEvents: false });
@@ -61,7 +64,7 @@ class Breakpoint {
   }
 
   public get<T extends BreakpointProperty>(property: T): BreakpointDefinition[T] {
-    this.observe();
+    this.start();
     this.updateCurrentBreakpoint({ emitEvents: false });
     return this.currentBreakpoint[property];
   }

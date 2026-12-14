@@ -83,6 +83,7 @@ describe('breakpoints', () => {
       mockMatchMedia();
       breakpoint.get('device');
       breakpoint.get('key');
+      breakpoint.start();
       expect(observeCalls).toBe(1);
     });
   });
