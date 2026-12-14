@@ -1137,7 +1137,7 @@
       "type": "picture.pictogram.",
       "typeFilter": "pictograms",
       "meta": {
-        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/352107/storage/MzU0NzI3LzAvbWFzdGVyLy8vMTIxMzg2OTkz",
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/352107/storage/MzU0NzI3LzAvbWFzdGVyLy8vMTI3MTE1ODYw",
         "businessfield": [
           "kommunikation"
         ],
@@ -1259,7 +1259,7 @@
       "type": "picture.pictogram.",
       "typeFilter": "pictograms",
       "meta": {
-        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/352109/storage/MzU0NzI5LzAvbWFzdGVyLy8vMTIxMzg3MDAx",
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/352109/storage/MzU0NzI5LzAvbWFzdGVyLy8vMTI3MTE1ODcx",
         "businessfield": [
           "kommunikation"
         ],
@@ -2717,7 +2717,7 @@
       "type": "picture.pictogram.",
       "typeFilter": "pictograms",
       "meta": {
-        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/352137/storage/MzU0NzYwLzAvbWFzdGVyLy8vMTIxMzg3MDA5",
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/352137/storage/MzU0NzYwLzAvbWFzdGVyLy8vMTI3MTE1ODc5",
         "businessfield": [
           "kommunikation"
         ],
@@ -3844,7 +3844,7 @@
       "type": "picture.pictogram.",
       "typeFilter": "pictograms",
       "meta": {
-        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/352160/storage/MzU0NzgzLzAvbWFzdGVyLy8vMTIxMzg3MDE3",
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/352160/storage/MzU0NzgzLzAvbWFzdGVyLy8vMTI3MTE1ODg3",
         "businessfield": [
           "kommunikation"
         ],
@@ -27227,7 +27227,8 @@
           "Pochoir",
           "Maschine",
           "Machine",
-          "Macchina"
+          "Macchina",
+          "payment collection"
         ]
       },
       "file": {
@@ -27551,9 +27552,6 @@
           "Avisierung My Post 24",
           "Notification My Post 24",
           "Avviso My Post 24",
-          "My Post Notice 24",
-          "My Post 24-Meldung",
-          "Avis My Post 24",
           "Benachrichtigung My Post 24",
           "Ma notification Post 24",
           "Notifica My Post 24"
@@ -29166,7 +29164,7 @@
         }
       },
       "createdAt": "2024-12-04T13:49:22.000Z",
-      "modifiedAt": "2024-12-06T09:22:04.000Z"
+      "modifiedAt": "2026-11-29T10:29:59.000Z"
     },
     {
       "uuid": "036635d0-b3b4-11ef-97b1-005056873709",
@@ -29808,6 +29806,33 @@
       "modifiedAt": "2025-04-08T14:14:52.000Z"
     },
     {
+      "uuid": "c1d0f1a0-1484-11f0-990c-005056873709",
+      "id": 3037251,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/3037251/storage/MzAzNzI1MC8wL21hc3Rlci8vLzM5OTExMzA1",
+        "keywords": [
+          "Cibersecurity",
+          "Cybersécurité",
+          "Cybersecurity"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "2660.svg",
+        "basename": "2660",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2025-04-08T14:21:26.000Z",
+      "modifiedAt": "2026-11-29T10:28:52.000Z"
+    },
+    {
       "uuid": "ede79030-14fe-11f0-990c-005056873709",
       "id": 3064104,
       "type": "picture.pictogram.",
@@ -29869,7 +29894,7 @@
       "type": "picture.pictogram.",
       "typeFilter": "pictograms",
       "meta": {
-        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/3064345/storage/MzA2NDM0NC8wL21hc3Rlci8vLzQwMDgyODU1",
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/3064345/storage/MDAzMDY0MzQ0LzAvbWFzdGVyLy8vMTI3MTE1Nzk1",
         "keywords": [
           "Cibersecurity",
           "Cybersécurité",
@@ -32390,6 +32415,35 @@
       "modifiedAt": "2026-11-06T04:00:24.000Z"
     },
     {
+      "uuid": "228e1420-c126-11f0-b1fa-0050568d2654",
+      "id": 7352012,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/7352012/storage/MDA3MzUyMDExLzAvbWFzdGVyLy8vMTIxMzc5MzQz",
+        "keywords": [
+          "AmiGo",
+          "gelbe Flotte",
+          "Flotte jaune",
+          "flotta gialla",
+          "yellow fleet"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "2743.svg",
+        "basename": "2743",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2025-11-14T06:49:58.000Z",
+      "modifiedAt": "2026-11-29T10:32:18.000Z"
+    },
+    {
       "uuid": "ab24a972-c126-11f0-b1fa-0050568d2654",
       "id": 7352046,
       "type": "picture.pictogram.",
@@ -34385,7 +34439,7 @@
       "type": "picture.pictogram.",
       "typeFilter": "pictograms",
       "meta": {
-        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12069345/storage/MDEyMDY5MzQ0LzAvbWFzdGVyLy8vMTIyNTk4MjUw",
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12069345/storage/MDEyMDY5MzQ0LzAvbWFzdGVyLy8vMTI3MTE1ODAz",
         "keywords": [
           "unterscheiben",
           "sign",
@@ -40528,7 +40582,7 @@
       "type": "picture.pictogram.",
       "typeFilter": "pictograms",
       "meta": {
-        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/352382/storage/MzU0ODg4LzAvbWFzdGVyLy8vMTIxMzg3MDMz",
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/352382/storage/MzU0ODg4LzAvbWFzdGVyLy8vMTI3MTE1ODMz",
         "businessfield": [
           "kommunikation"
         ],
@@ -40571,7 +40625,7 @@
       "type": "picture.pictogram.",
       "typeFilter": "pictograms",
       "meta": {
-        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/352383/storage/MzU0ODg5LzAvbWFzdGVyLy8vMTIxMzg3MDQx",
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/352383/storage/MzU0ODg5LzAvbWFzdGVyLy8vMTI3MTE1ODQx",
         "businessfield": [
           "kommunikation"
         ],
@@ -42041,7 +42095,7 @@
       "type": "picture.pictogram.",
       "typeFilter": "pictograms",
       "meta": {
-        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/352412/storage/MzU0OTE3LzAvbWFzdGVyLy8vMTIxMzg3MDQ5",
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/352412/storage/MzU0OTE3LzAvbWFzdGVyLy8vMTI3MTE1ODUy",
         "businessfield": [
           "kommunikation"
         ],
@@ -42268,7 +42322,7 @@
       "type": "picture.pictogram.",
       "typeFilter": "pictograms",
       "meta": {
-        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/352416/storage/MzU0OTIxLzAvbWFzdGVyLy8vMTIxMzg3MDU3",
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/352416/storage/MzU0OTIxLzAvbWFzdGVyLy8vMTI3MTE1ODE0",
         "businessfield": [
           "kommunikation"
         ],
@@ -44211,7 +44265,7 @@
       "type": "picture.pictogram.",
       "typeFilter": "pictograms",
       "meta": {
-        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/352460/storage/MzU0OTQ2LzAvbWFzdGVyLy8vMTIxMzg3MDY1",
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/352460/storage/MzU0OTQ2LzAvbWFzdGVyLy8vMTI3MTE1ODIy",
         "businessfield": [
           "kommunikation"
         ],
@@ -46826,37 +46880,6 @@
   "wrongViewBox": [],
   "noKeywords": [
     {
-      "uuid": "717dc650-c5ff-11e7-a943-005056a94f4a",
-      "id": 352314,
-      "type": "picture.pictogram.",
-      "typeFilter": "pictograms",
-      "meta": {
-        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/352314/storage/MDUzNzIyNC8wL21hc3Rlci8vLzE4MDY0MDY3",
-        "businessfield": [
-          "kommunikation"
-        ],
-        "keywords": [
-          ""
-        ],
-        "year": [
-          "2017"
-        ]
-      },
-      "file": {
-        "mime": "image/svg+xml",
-        "name": "3073.svg",
-        "basename": "3073",
-        "ext": ".svg",
-        "size": {
-          "width": 0,
-          "dpi": 72,
-          "height": 0
-        }
-      },
-      "createdAt": "2017-11-10T10:11:07.000Z",
-      "modifiedAt": "2024-11-29T13:53:43.000Z"
-    },
-    {
       "uuid": "711a4990-c5ff-11e7-a943-005056a94f4a",
       "id": 352299,
       "type": "picture.pictogram.",
@@ -46886,6 +46909,37 @@
       },
       "createdAt": "2017-11-10T10:11:07.000Z",
       "modifiedAt": "2024-11-29T13:53:42.000Z"
+    },
+    {
+      "uuid": "717dc650-c5ff-11e7-a943-005056a94f4a",
+      "id": 352314,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/352314/storage/MDUzNzIyNC8wL21hc3Rlci8vLzE4MDY0MDY3",
+        "businessfield": [
+          "kommunikation"
+        ],
+        "keywords": [
+          ""
+        ],
+        "year": [
+          "2017"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "3073.svg",
+        "basename": "3073",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2017-11-10T10:11:07.000Z",
+      "modifiedAt": "2024-11-29T13:53:43.000Z"
     },
     {
       "uuid": "6b09bf30-9901-11eb-935b-005056873709",
@@ -46999,11 +47053,11 @@
   ],
   "noSVG": [],
   "errored": [],
-  "created": "2026-11-22T00:50:16.473Z",
+  "created": "2026-12-06T00:50:13.112Z",
   "stats": {
     "errors": 0,
     "notFound": 0,
-    "success": 1138
+    "success": 1140
   },
   "version": "9.16.0"
 }

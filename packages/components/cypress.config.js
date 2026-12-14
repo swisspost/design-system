@@ -8,9 +8,9 @@ module.exports = defineConfig({
     includeShadowDom: true,
     viewportWidth: 1024,
     viewportHeight: 576,
-  },
-  env: {
-    PACKAGE_VERSION: version,
+    expose: {
+      PACKAGE_VERSION: version,
+    },
   },
   includeShadowDom: true,
   retries: {
