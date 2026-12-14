@@ -1,5 +1,5 @@
 import { PLACEMENT_TYPES } from '@/types';
-import { getDeepFocusableChildren, OneOf, Required, Type } from '@/utils';
+import { breakpoint, getDeepFocusableChildren, OneOf, Required, Type } from '@/utils';
 import { Placement } from '@floating-ui/dom';
 import { version } from '@root/package.json';
 import { Component, Element, h, Host, Method, Prop, State } from '@stencil/core';
@@ -79,6 +79,8 @@ export class PostPopover {
   };
 
   connectedCallback() {
+    // Starts the breakpoint observer, which dispatches the `postBreakpoint:device` event
+    breakpoint.get('device');
     globalThis.addEventListener('postBreakpoint:device', this.breakpointChange);
   }
 
