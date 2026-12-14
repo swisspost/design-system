@@ -184,7 +184,6 @@ export class PostStepper {
   }
 
   private hasFocusableContent(el: Element) {
-    // No visibility check: on mobile the real label is display: none, which would hide the link
     return !!el.querySelector(`${focusableSelector}:not(${focusDisablingSelector})`);
   }
 
