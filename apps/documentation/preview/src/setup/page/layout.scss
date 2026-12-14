@@ -19,11 +19,11 @@
     z-index: -1;
     background-color: currentColor;
     opacity: 0.35;
-    mask: url('/assets/images/griddy.svg') no-repeat center left 150px / auto 100%;
+    mask: url('/assets/images/griddy.svg') no-repeat 150px center / auto 100%;
     pointer-events: none;
 
     @include post.min(sm) {
-      mask-position: center left 280px;
+      mask-position: 280px center;
     }
 
     @include post.min(md) {
