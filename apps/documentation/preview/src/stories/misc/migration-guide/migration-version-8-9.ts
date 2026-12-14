@@ -146,8 +146,7 @@ export class MigrationV89Component extends LitElement {
                   ? html`<p>
                       Any ng-bootstrap components will be replaced by web components and available
                       for Angular users with the
-                      <a
-                        href="https://design-system.post.ch/?path=/docs/833ef689-a573-40f5-a6a6-30a999b94733--docs"
+                      <a href="/bookmark?page=833ef689-a573-40f5-a6a6-30a999b94733"
                         >@swisspost/design-system-components-angular</a
                       >
                       package. With this change, we will limit our dependency on Angular to the
