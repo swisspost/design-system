@@ -396,6 +396,7 @@ export class PostTabs {
     if (this.host.id && name) {
       el.id = `${this.host.id}-${kind}-${name.trim().replaceAll(/\s+/g, '-')}`;
     } else if (!Build.isServer) {
+      // eslint-disable-next-line no-restricted-syntax -- browser only
       el.id = `${kind}-${nanoid(6)}`;
     }
   }

@@ -81,6 +81,7 @@ export class PostAutocomplete {
     if (this.inputElement.id) {
       el.id = `${this.inputElement.id}-${suffix}`;
     } else if (!Build.isServer) {
+      // eslint-disable-next-line no-restricted-syntax -- browser only
       el.id = crypto.randomUUID();
     }
   }

@@ -197,8 +197,11 @@ export class PostDatePicker {
   textToggleCalendar?: string;
 
   @State() inputDisabled = false;
+  // The dates are not rendered on the server, the calendar is browser only (see componentDidLoad)
+  /* eslint-disable no-restricted-syntax */
   @State() today = new Date();
   @State() startDate = new Date();
+  /* eslint-enable no-restricted-syntax */
 
   /**
    * Displays the popover calendar, focusing the first calendar item.

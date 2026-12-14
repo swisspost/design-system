@@ -98,6 +98,7 @@ export class PostPopoverTrigger {
       if (this.hasAriaControlsElements(this.trigger)) {
         this.trigger.ariaControlsElements = [popover];
       } else {
+        // eslint-disable-next-line no-restricted-syntax -- browser only, componentDidLoad skips the server
         popover.id ||= `popover-${crypto.randomUUID()}`;
         this.trigger.setAttribute('aria-controls', popover.id);
       }

@@ -77,6 +77,7 @@ export class PostCollapsibleTrigger {
 
     // a nested collapsible may have no id, but aria-controls needs one to reference
     // it is only generated in the browser, to keep the server output deterministic
+    // eslint-disable-next-line no-restricted-syntax -- browser only
     if (!collapsible.id && !Build.isServer) collapsible.id = `collapsible-${crypto.randomUUID()}`;
 
     const collapsibleId = collapsible.id;
