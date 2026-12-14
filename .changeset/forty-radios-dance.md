@@ -2,4 +2,4 @@
 '@swisspost/design-system-components': patch
 ---
 
-Fixed the step labels of the `post-stepper` component not being announced by screen readers on mobile.
+Enabled screen readers to announce the step labels of the post-stepper component on mobile.
