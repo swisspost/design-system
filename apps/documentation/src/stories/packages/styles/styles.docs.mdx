@@ -18,60 +18,118 @@ import { PackageShields } from '@root/src/shared/package-shields';
 <Source code={`npm install @swisspost/design-system-styles`} language="bash" />
 
 <div className="inline-notification inline-notification-info mb-16">
-The `scss` files in our styling package make use of the latest Sass features.
-If you are planning to compile the `.scss` files in your project, make sure you use an up-to-date version of [Dart Sass](https://sass-lang.com/dart-sass). LibSass or Ruby Sass are not supported.
-If you can not meet this prerequisite, you can still use the precompiled CSS files.
+  The `scss` files in our styling package make use of the latest Sass features. If you are planning
+  to compile the `.scss` files in your project, make sure you use an up-to-date version of [Dart
+  Sass](https://sass-lang.com/dart-sass). LibSass or Ruby Sass are not supported. If you can not
+  meet this prerequisite, you can still use the precompiled CSS files.
 </div>
 
 ## Usage
 
 Import one of our stylesheets into your project:
 
-<Source
-  code={`@use '@swisspost/design-system-styles/<bundle>.<extension>';`}
-  language="scss"
-/>
+<Source code={`@use '@swisspost/design-system-styles/<bundle>.<extension>';`} language="scss" />
 
 ### Available bundles
+
+Each bundle contains the design tokens, the base styles and the styles of all components.
+
+<div className="inline-notification inline-notification-info mb-16">
+  In the tables below, replace `{theme}` with either `post` or `cargo`, depending on the brand your
+  project is built for.
+</div>
 
 <div className="table-responsive text-start">
   <table className="table">
     <thead>
       <tr>
-        <th>&lt;bundle&gt;</th>
+        <th>&lt;file&gt;</th>
         <th>&lt;extension&gt;</th>
         <th>Description</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td>`post-default`</td>
+        <td>`{theme}-default`</td>
         <td>`css`, `scss`</td>
         <td>Full styles for public websites focused on reading and browsing</td>
       </tr>
       <tr>
-        <td>`post-compact`</td>
+        <td>`{theme}-compact`</td>
         <td>`css`, `scss`</td>
         <td>Full styles for public or internal applications</td>
       </tr>
       <tr>
-        <td>`post-condensed`</td>
+        <td>`{theme}-condensed`</td>
         <td>`css`, `scss`</td>
         <td>Full styles for information-dense internal applications</td>
-      </tr>
-      <tr>
-        <td>`basics`</td>
-        <td>`css`, `scss`</td>
-        <td>Base styles for typography, buttons, lists, etc. (excludes components)</td>
-      </tr>
-      <tr>
-        <td>`core`</td>
-        <td>`scss`</td>
-        <td>Core definitions including variables, functions, and mixins (no CSS output)</td>
       </tr>
     </tbody>
   </table>
 </div>
+
+#### Custom entry files
+
+If you do not want the full styles, build your own entry point from the following files.
+
+<div className="table-responsive text-start">
+  <table className="table">
+    <thead>
+      <tr>
+        <th>&lt;file&gt;</th>
+        <th>&lt;extension&gt;</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        {/* prettier-ignore */}
+        <td>`{theme}-tokens-default`<br />`basics`</td>
+        <td>`css`, `scss`</td>
+        <td>Full styles for public websites focused on reading and browsing</td>
+      </tr>
+      <tr>
+        {/* prettier-ignore */}
+        <td>`{theme}-tokens-compact`<br />`basics`</td>
+        <td>`css`, `scss`</td>
+        <td>Full styles for public or internal applications</td>
+      </tr>
+      <tr>
+        {/* prettier-ignore */}
+        <td>`{theme}-tokens-condensed`<br />`basics`</td>
+        <td>`css`, `scss`</td>
+        <td>Full styles for information-dense internal applications</td>
+      </tr>
+      <tr>
+        <td>`core`</td>
+        <td>`scss`</td>
+        <td>
+          Core definitions including variables, functions, and mixins (no CSS output), for usage in
+          your own custom styles
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div className="inline-notification inline-notification-warning mt-16 mb-16">
+  Always use a tokens file together with `basics`. One file without the other won't work as
+  expected.
+  <br />
+  Components located in a folder (e.g. `header`, `footer`, `tabs`) have to be imported through their
+  index file, e.g. `components/header/index.scss`.
+</div>
+
+<Source
+  code={`@use '@swisspost/design-system-styles/post-tokens-default.scss';
+@use '@swisspost/design-system-styles/basics.scss';
+
+// simple component
+@use '@swisspost/design-system-styles/components/button.scss';
+// component with an index file
+@use '@swisspost/design-system-styles/components/header/index.scss';`}
+language="scss"
+/>
 
 ### Variables, functions, and mixins
 

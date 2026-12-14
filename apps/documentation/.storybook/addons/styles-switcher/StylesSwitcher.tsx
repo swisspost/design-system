@@ -157,6 +157,9 @@ function StylesSwitcher() {
       const sourceArray = Array.from(stylesCodeBlock.querySelectorAll('.token.string'));
       sourceArray.forEach((s, i) => {
         let source = s.innerHTML;
+        // Only handle imports of the styles package (e.g. not the components package)
+        if (!source.includes(packageName)) return;
+
         // Remove the packageName from the source to make sure we don't override it
         source = source.replace(packageName, '');
 

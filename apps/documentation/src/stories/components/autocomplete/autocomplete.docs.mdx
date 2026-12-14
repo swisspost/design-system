@@ -4,6 +4,7 @@ import * as ListboxStories from './listbox.stories';
 import * as ListboxOptionStories from './listbox-option.stories';
 import StoryTags from '@/shared/story-tags';
 import ComponentsPackageInstall from '@/shared/components-package-install.mdx';
+import StylesPackageImport from '@/shared/styles-package-import';
 
 <Meta of={AutocompleteStories} />
 
@@ -43,6 +44,8 @@ results asynchronously or apply your own filtering logic, you can listen to the 
 <Controls of={ListboxOptionStories.Default} />
 
 <ComponentsPackageInstall component="<post-autocomplete>" />
+
+<StylesPackageImport components={['form-input']} required={{ validation: true }} componentsCss />
 
 ## Examples
 

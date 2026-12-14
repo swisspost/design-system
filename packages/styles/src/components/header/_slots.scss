@@ -101,7 +101,14 @@ $local-header-slots: 'title', 'main-nav', 'local-nav', 'side-nav';
 /// @param {List} $slots - List of header slot names
 /// @param {String|null} $scope [null] - Element the slots are searched in, set it to `'post-header'` when the selector is used on `:root`
 /// @param {Boolean} $direct [false] - Only match direct children of the `$scope`
-/// @return {String} e.g. `:not(:has(:is([slot='audience'], [slot='post-login'])))`
+/// One `:not(:has())` is chained per slot, a single `:not(:has(:is()))` would only count the specificity of its most specific slot and lose against the variant selectors.
+/// @return {String} e.g. `:not(:has([slot='audience'])):not(:has([slot='post-login']))`
 @function lacks-any($slots, $scope: null, $direct: false) {
-  @return ':not(#{has-selector($slots, $scope, $direct)})';
+  $selector: '';
+
+  @each $slot in $slots {
+    $selector: '#{$selector}#{lacks($slot, $scope, $direct)}';
+  }
+
+  @return $selector;
 }
