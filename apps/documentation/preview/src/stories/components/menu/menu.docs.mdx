@@ -2,6 +2,7 @@ import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
 import meta, * as MenuStories from './menu.stories';
 import StoryTags from '@preview/authoring/blocks/story-tags';
 import ComponentsPackageInstall from '@preview/authoring/blocks/components-package-install.mdx';
+import StylesPackageImport from '@preview/authoring/blocks/styles-package-import';
 
 <Meta of={MenuStories} />
 
@@ -23,6 +24,8 @@ import ComponentsPackageInstall from '@preview/authoring/blocks/components-packa
 <Controls of={MenuStories.Default} />
 
 <ComponentsPackageInstall component="<post-menu>" />
+
+<StylesPackageImport components={[]} componentsCss />
 
 ## Examples
 

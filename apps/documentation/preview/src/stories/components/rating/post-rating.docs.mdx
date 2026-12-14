@@ -3,6 +3,7 @@ import meta, * as RatingStories from './post-rating.stories';
 import SampleEvents from './post-rating.events.sample?raw';
 import StoryTags from '@preview/authoring/blocks/story-tags';
 import ComponentsPackageInstall from '@preview/authoring/blocks/components-package-install.mdx';
+import StylesPackageImport from '@preview/authoring/blocks/styles-package-import';
 
 <Meta of={RatingStories} />
 
@@ -24,6 +25,8 @@ import ComponentsPackageInstall from '@preview/authoring/blocks/components-packa
 <Controls of={RatingStories.Default} />
 
 <ComponentsPackageInstall component="<post-rating>" />
+
+<StylesPackageImport components={[]} componentsCss />
 
 ## Examples
 

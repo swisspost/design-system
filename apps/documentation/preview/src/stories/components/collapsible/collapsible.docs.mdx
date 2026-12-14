@@ -3,6 +3,7 @@ import meta, * as CollapsibleStories from './collapsible.stories';
 import SampleCustomTrigger from './collapsible-custom-trigger.sample?raw';
 import StoryTags from '@preview/authoring/blocks/story-tags';
 import ComponentsPackageInstall from '@preview/authoring/blocks/components-package-install.mdx';
+import StylesPackageImport from '@preview/authoring/blocks/styles-package-import';
 
 <Meta of={CollapsibleStories} />
 
@@ -24,6 +25,8 @@ Collapsing an element will animate the height from its current value to 0.
 <Controls of={CollapsibleStories.Default} />
 
 <ComponentsPackageInstall component="<post-collapsible>" />
+
+<StylesPackageImport components={[]} componentsCss />
 
 ## Examples
 

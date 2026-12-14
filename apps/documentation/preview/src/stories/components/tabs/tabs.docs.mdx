@@ -4,6 +4,7 @@ import SampleTabChange from './tabs-tab-change.sample?raw';
 import SampleCustomTrigger from './tabs-custom-trigger.sample?raw';
 import StoryTags from '@preview/authoring/blocks/story-tags';
 import ComponentsPackageInstall from '@preview/authoring/blocks/components-package-install.mdx';
+import StylesPackageImport from '@preview/authoring/blocks/styles-package-import';
 
 <Meta of={TabStories} />
 
@@ -27,6 +28,8 @@ import ComponentsPackageInstall from '@preview/authoring/blocks/components-packa
 <Controls of={TabStories.Default} />
 
 <ComponentsPackageInstall component="<post-tabs>" />
+
+<StylesPackageImport components={['tabs/index']} componentsCss />
 
 ## Unavailable Tabs
 

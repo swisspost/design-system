@@ -11,8 +11,23 @@ import {
   Method,
   Prop,
   State,
+  Watch,
 } from '@stencil/core';
 import { BANNER_TYPES, BannerType } from './banner-types';
+
+/**
+ * Default role for each banner type.
+ * Only error banners interrupt screen reader users right away (`role="alert"`),
+ * all other banners are announced politely, once the user is idle (`role="status"`).
+ * A `role` set on the host by the user always takes precedence.
+ */
+const BANNER_ROLES: Record<BannerType, 'alert' | 'status'> = {
+  error: 'alert',
+  warning: 'status',
+  info: 'status',
+  success: 'status',
+  grief: 'status',
+};
 
 /**
  * @slot heading - Slot for placing custom content within the banner's heading.
@@ -31,6 +46,11 @@ export class PostBanner {
 
   @Element() host: HTMLPostBannerElement;
 
+  /**
+   * The role last set by the component, used to tell it apart from a role set by the user.
+   */
+  private defaultRole: string;
+
   @State() hasActions = false;
 
   /**
@@ -40,6 +60,17 @@ export class PostBanner {
   @OneOf(BANNER_TYPES)
   readonly type: BannerType = 'info';
 
+  @Watch('type')
+  setDefaultRole() {
+    const currentRole = this.host.getAttribute('role');
+
+    // keep the role if it was set by the user
+    if (currentRole && currentRole !== this.defaultRole) return;
+
+    this.defaultRole = BANNER_ROLES[this.type] ?? 'status';
+    this.host.setAttribute('role', this.defaultRole);
+  }
+
   /**
    * An event emitted when the banner element is dismissed, after the transition.
    * It has no payload and only relevant for dismissible banners.
@@ -47,6 +78,7 @@ export class PostBanner {
   @Event() postDismissed: EventEmitter<void>;
 
   connectedCallback() {
+    this.setDefaultRole();
     this.mutationObserver.observe(this.host, { childList: true });
   }
 
@@ -77,7 +109,7 @@ export class PostBanner {
 
   render() {
     return (
-      <Host data-version={version} role="alert">
+      <Host data-version={version}>
         <slot name="close-button" />
 
         <div class="post-banner-content">

@@ -12,6 +12,7 @@ export const NAVIGATION: NavigationConfig = {
   defaultRoot: { layout: 'collapsible', icon: 'document', weight: 'bold' },
   roots: {
     'Introduction': { layout: 'home', icon: 'document', weight: 'bold' },
+    'About': { layout: 'home', icon: 'document', weight: 'bold' },
     'Getting Started': { layout: 'collapsible', icon: 'arrowright', weight: 'bold' },
     'Packages': { layout: 'collapsible', icon: 'parcel', weight: 'regular' },
     'Foundations': { layout: 'collapsible', icon: 'portal', weight: 'bold' },

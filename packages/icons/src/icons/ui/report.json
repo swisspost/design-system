@@ -232467,6 +232467,306 @@
       "modifiedAt": "2025-03-26T13:27:00.000Z"
     },
     {
+      "uuid": "1ff45b40-f468-11f1-9f27-0050568d2654",
+      "id": 12355955,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12355955/storage/MDEyMzU1OTU1LzAvbWFzdGVyLy8vMTMyMTQwODU3",
+        "keywords": [
+          "PubliCar"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Publicar_Shape_16.svg",
+        "basename": "Publicar_Shape_16",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-10T07:05:47.000Z",
+      "modifiedAt": "2026-12-10T07:08:11.000Z"
+    },
+    {
+      "uuid": "1fe87461-f468-11f1-9f27-0050568d2654",
+      "id": 12355953,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12355953/storage/MDEyMzU1OTUzLzAvbWFzdGVyLy8vMTMyMTQwODQ1",
+        "keywords": [
+          "PubliCar"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Publicar_Shape_24.svg",
+        "basename": "Publicar_Shape_24",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-10T07:05:47.000Z",
+      "modifiedAt": "2026-12-10T07:08:11.000Z"
+    },
+    {
+      "uuid": "1fe985d0-f468-11f1-9f27-0050568d2654",
+      "id": 12355954,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12355954/storage/MDEyMzU1OTU0LzAvbWFzdGVyLy8vMTMyMTQwODQ5",
+        "keywords": [
+          "PubliCar"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Publicar_Shape_32.svg",
+        "basename": "Publicar_Shape_32",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-10T07:05:47.000Z",
+      "modifiedAt": "2026-12-10T07:08:11.000Z"
+    },
+    {
+      "uuid": "1e73d5c0-f468-11f1-9f27-0050568d2654",
+      "id": 12355951,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12355951/storage/MDEyMzU1OTUxLzAvbWFzdGVyLy8vMTMyMTQwODQx",
+        "keywords": [
+          "PubliCar"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Publicar_Shape_40.svg",
+        "basename": "Publicar_Shape_40",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-10T07:05:44.000Z",
+      "modifiedAt": "2026-12-10T07:08:11.000Z"
+    },
+    {
+      "uuid": "1e6fde20-f468-11f1-9f27-0050568d2654",
+      "id": 12355950,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12355950/storage/MDEyMzU1OTUwLzAvbWFzdGVyLy8vMTMyMTQwODM3",
+        "keywords": [
+          "PubliCar"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Publicar_Shape_48.svg",
+        "basename": "Publicar_Shape_48",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-10T07:05:44.000Z",
+      "modifiedAt": "2026-12-10T07:08:11.000Z"
+    },
+    {
+      "uuid": "1e563ba0-f468-11f1-9f27-0050568d2654",
+      "id": 12355949,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12355949/storage/MDEyMzU1OTQ5LzAvbWFzdGVyLy8vMTMyMTM5OTgz",
+        "keywords": [
+          "PubliCar"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Publicar_Shape_64.svg",
+        "basename": "Publicar_Shape_64",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-10T07:05:44.000Z",
+      "modifiedAt": "2026-12-10T07:07:28.000Z"
+    },
+    {
+      "uuid": "1cba17d0-f468-11f1-9f27-0050568d2654",
+      "id": 12355947,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12355947/storage/MDEyMzU1OTQ3LzAvbWFzdGVyLy8vMTMyMTQwODI3",
+        "keywords": [
+          "PubliCar"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Publicar_Solid_Shape_16.svg",
+        "basename": "Publicar_Solid_Shape_16",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-10T07:05:42.000Z",
+      "modifiedAt": "2026-12-10T07:08:11.000Z"
+    },
+    {
+      "uuid": "1cabbff0-f468-11f1-9f27-0050568d2654",
+      "id": 12355946,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12355946/storage/MDEyMzU1OTQ2LzAvbWFzdGVyLy8vMTMyMTQwODIw",
+        "keywords": [
+          "PubliCar"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Publicar_Solid_Shape_24.svg",
+        "basename": "Publicar_Solid_Shape_24",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-10T07:05:41.000Z",
+      "modifiedAt": "2026-12-10T07:08:11.000Z"
+    },
+    {
+      "uuid": "1ca22300-f468-11f1-9f27-0050568d2654",
+      "id": 12355945,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12355945/storage/MDEyMzU1OTQ1LzAvbWFzdGVyLy8vMTMyMTQwODE2",
+        "keywords": [
+          "PubliCar"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Publicar_Solid_Shape_32.svg",
+        "basename": "Publicar_Solid_Shape_32",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-10T07:05:41.000Z",
+      "modifiedAt": "2026-12-10T07:08:11.000Z"
+    },
+    {
+      "uuid": "1b1bd120-f468-11f1-9f27-0050568d2654",
+      "id": 12355940,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12355940/storage/MDEyMzU1OTQwLzAvbWFzdGVyLy8vMTMyMTQwODA4",
+        "keywords": [
+          "PubliCar"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Publicar_Solid_Shape_40.svg",
+        "basename": "Publicar_Solid_Shape_40",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-10T07:05:39.000Z",
+      "modifiedAt": "2026-12-10T07:08:11.000Z"
+    },
+    {
+      "uuid": "1b1c6d60-f468-11f1-9f27-0050568d2654",
+      "id": 12355941,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12355941/storage/MDEyMzU1OTQxLzAvbWFzdGVyLy8vMTMyMTQwODEy",
+        "keywords": [
+          "PubliCar"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Publicar_Solid_Shape_48.svg",
+        "basename": "Publicar_Solid_Shape_48",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-10T07:05:39.000Z",
+      "modifiedAt": "2026-12-10T07:08:11.000Z"
+    },
+    {
+      "uuid": "1b1345a0-f468-11f1-9f27-0050568d2654",
+      "id": 12355939,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12355939/storage/MDEyMzU1OTM5LzAvbWFzdGVyLy8vMTMyMTQwNzk4",
+        "keywords": [
+          "PubliCar"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Publicar_Solid_Shape_64.svg",
+        "basename": "Publicar_Solid_Shape_64",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-10T07:05:39.000Z",
+      "modifiedAt": "2026-12-10T07:08:11.000Z"
+    },
+    {
       "uuid": "1fdcd930-e3e1-11f1-839c-0050568d2654",
       "id": 12095129,
       "type": "picture.pictogram.",
@@ -411380,13 +411680,13 @@
   ],
   "duplicates": [],
   "stats": {
-    "success": 10932,
+    "success": 10944,
     "errors": 0,
     "noSVG": 0,
     "wrongViewBox": 0,
     "noKeywords": 2948,
     "duplicates": 0
   },
-  "created": "2026-11-22T00:40:30.700Z",
-  "version": "10.9.0"
+  "created": "2026-12-10T07:10:57.780Z",
+  "version": "10.10.0"
 }

@@ -5,6 +5,7 @@ import * as PopoverStories from '../popover/popover.stories';
 import StoryTags from '@preview/authoring/blocks/story-tags';
 
 import ComponentsPackageInstall from '@preview/authoring/blocks/components-package-install.mdx';
+import StylesPackageImport from '@preview/authoring/blocks/styles-package-import';
 
 <Meta of={TooltipStories} />
 
@@ -37,6 +38,8 @@ import ComponentsPackageInstall from '@preview/authoring/blocks/components-packa
 
 <ComponentsPackageInstall component="<post-tooltip>" />
 
+<StylesPackageImport components={[]} componentsCss />
+
 ## `<post-tooltip-trigger>`
 
 The `<post-tooltip-trigger>` component enables you to show tooltips with customizable delay.
@@ -57,10 +60,6 @@ interactive element such as a button or link. If you need to add essential infor
 that already triggers an action, place the information icon button next to it instead of inside it.
 
 <Canvas sourceState="shown" of={PopoverStories.InfoIcon} />
-
-## Installation
-
-The `<post-tooltip>` and `<post-tooltip-trigger>` elements are part of the `@swisspost/design-system-components` package. For more information, read the [getting started with components guide](/bookmark?page=edfb619b-fda1-4570-bf25-20830303d483).
 
 ## Examples
 

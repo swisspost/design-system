@@ -91,10 +91,6 @@ function RenderBanner() {
         })}
       </div>
     `,
-    {
-      // dark mode is not yet designed/implemented
-      filter: scheme => scheme === 'light',
-    },
   );
 }
 
