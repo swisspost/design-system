@@ -1,5 +1,13 @@
 # @swisspost/design-system-icons
 
+## 9.17.0
+
+### Minor Changes
+
+- Added icon number 2808. (by [@swisspost-bot](https://github.com/swisspost-bot) with [#8941](https://github.com/swisspost/design-system/pull/8941))
+
+- Added icons number 2660 and 2743. (by [@swisspost-bot](https://github.com/swisspost-bot) with [#9055](https://github.com/swisspost/design-system/pull/9055))
+
 ## 9.16.0
 
 ### Minor Changes
