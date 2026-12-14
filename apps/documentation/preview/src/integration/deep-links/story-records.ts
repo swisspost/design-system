@@ -6,11 +6,13 @@
  * so the docs page reads their records from the iframe's document.
  */
 import type { Args } from '@storybook/web-components-vite';
+import type { StrictArgTypes } from 'storybook/internal/types';
 
 export interface StoryRecord {
   name: string;
   args: Args;
   initialArgs: Args;
+  argTypes: StrictArgTypes;
 }
 
 type StoryRecords = Map<string, StoryRecord>;

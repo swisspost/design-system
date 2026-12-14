@@ -10,6 +10,7 @@ export const withStoryRecords: Decorator = (story, context) => {
     name: context.name,
     args: context.allArgs,
     initialArgs: context.initialArgs,
+    argTypes: context.argTypes,
   });
 
   return story();
