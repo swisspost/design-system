@@ -464,6 +464,52 @@ importers:
         specifier: 6.1.1
         version: 6.1.1(supports-color@8.1.1)(typescript@6.0.3)(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(less@4.9.1(supports-color@8.1.1))(lightningcss@1.33.0)(sass-embedded@1.104.0)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.1))
 
+  apps/integration-ag-grid:
+    dependencies:
+      '@swisspost/design-system-styles':
+        specifier: workspace:10.11.0
+        version: link:../../packages/styles/dist
+      '@swisspost/design-system-theme-ag-grid':
+        specifier: workspace:10.11.0
+        version: link:../../packages/theme-ag-grid
+      ag-grid-community:
+        specifier: 36.3.0
+        version: 36.3.0
+      ag-grid-community-oldest:
+        specifier: npm:ag-grid-community@33.3.2
+        version: ag-grid-community@33.3.2
+    devDependencies:
+      '@playwright/test':
+        specifier: 'catalog:'
+        version: 1.65.2
+      '@swisspost/design-system-eslint-config':
+        specifier: workspace:10.11.0
+        version: link:../../tooling/eslint
+      '@swisspost/design-system-prettier-config':
+        specifier: workspace:10.11.0
+        version: link:../../tooling/prettier
+      '@swisspost/design-system-tsconfig':
+        specifier: workspace:10.11.0
+        version: link:../../tooling/typescript
+      '@types/node':
+        specifier: catalog:node
+        version: 26.6.12
+      eslint:
+        specifier: 'catalog:'
+        version: 9.39.5(jiti@2.7.0)(supports-color@10.2.2)
+      prettier:
+        specifier: 'catalog:'
+        version: 3.6.2
+      rimraf:
+        specifier: 6.1.4
+        version: 6.1.4
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      vite:
+        specifier: 7.3.8
+        version: 7.3.8(@types/node@26.6.12)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.1)
+
   apps/integration-angular:
     dependencies:
       '@angular/common':
@@ -1203,10 +1249,6 @@ importers:
         version: 5.9.3
 
   packages/theme-ag-grid:
-    dependencies:
-      ag-grid-community:
-        specifier: ^33.3.2
-        version: 33.3.2
     devDependencies:
       '@swisspost/design-system-prettier-config':
         specifier: workspace:10.11.0
@@ -1214,6 +1256,9 @@ importers:
       '@swisspost/design-system-tsconfig':
         specifier: workspace:10.11.0
         version: link:../../tooling/typescript
+      ag-grid-community:
+        specifier: 36.3.0
+        version: 36.3.0
       prettier:
         specifier: 'catalog:'
         version: 3.6.2
@@ -5335,8 +5380,17 @@ packages:
   ag-charts-types@14.1.0:
     resolution: {integrity: sha512-mmzkng88c0l+Z9PvCMowMilhVeNgDU/iMuMemcOQD4BG/qO4vbkxWvyQO0iqju8Dx7YOY81PNzC/RmElQNiVkA==}
 
+  ag-charts-types@14.3.0:
+    resolution: {integrity: sha512-6VtzUYBKN5mFY24/Eye3RUn1AAq7s+/B4hEu83ZOK/Pjqx26tHq2MoxiXlBE8F7oQO0VpjV5rZZaw6wxSpMNJg==}
+
   ag-grid-community@33.3.2:
     resolution: {integrity: sha512-9bx0e/+ykOyLvUxHqmdy0cRVANH6JAtv0yZdnBZEXYYqBAwN+G5a4NY+2I1KvoOCYzbk8SnStG7y4hCdVAAWOQ==}
+
+  ag-grid-community@36.3.0:
+    resolution: {integrity: sha512-0JRaIwE82TuOcx+upA3OnTyhDAIUDqrMxLoBib6yVON0SyfICdpOnwD4QdiT0A1lgrC8SkzLBFRst73bTREF6Q==}
+
+  ag-stack@36.3.0:
+    resolution: {integrity: sha512-KbX/b6cM0GIJ4cz6W3jk8YoDG/XpqOC4WurYl8CDuQtER2d4rihjPI4tOLN4LqS0yfVspZ31ED1273kfG+6m0w==}
 
   agent-base@6.0.2:
     resolution: {integrity: sha512-RZNwNclF7+MS/8bDg70amg32dyeZGZxiDuQmZxKLAlQjr3jGyLx+4Kkk58UO7D2QdgFIQCovuSuZESne6RG6XQ==}
@@ -16080,9 +16134,18 @@ snapshots:
 
   ag-charts-types@14.1.0: {}
 
+  ag-charts-types@14.3.0: {}
+
   ag-grid-community@33.3.2:
     dependencies:
       ag-charts-types: 11.3.2
+
+  ag-grid-community@36.3.0:
+    dependencies:
+      ag-charts-types: 14.3.0
+      ag-stack: 36.3.0
+
+  ag-stack@36.3.0: {}
 
   agent-base@6.0.2(supports-color@10.2.2):
     dependencies:
@@ -24229,6 +24292,25 @@ snapshots:
       lightningcss: 1.33.0
       sass: 1.104.1
       sass-embedded: 1.104.0
+      terser: 5.51.2
+      yaml: 2.9.1
+
+  vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.1):
+    dependencies:
+      esbuild: 0.28.2
+      fdir: 6.5.0(picomatch@4.0.7)
+      picomatch: 4.0.7
+      postcss: 8.5.34
+      rollup: 4.68.1
+      tinyglobby: 0.2.17
+    optionalDependencies:
+      '@types/node': 26.6.12
+      fsevents: 2.3.3
+      jiti: 2.7.0
+      less: 4.9.1(supports-color@10.2.2)
+      lightningcss: 1.33.0
+      sass: 1.104.1
+      sass-embedded: 1.104.1
       terser: 5.51.2
       yaml: 2.9.1
 

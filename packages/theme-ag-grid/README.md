@@ -27,3 +27,12 @@ myOptions: GridOptions = {
   theme: swissPostTheme,
 };
 ```
+
+## Compatibility
+
+The theme supports AG Grid (`ag-grid-community`) versions 33 to 36.
+
+If you upgrade to AG Grid 36:
+
+- AG Grid 36 requires TypeScript 5.8.3 or higher.
+- If you have custom CSS that targets AG Grid's classes, check it against the [AG Grid 36 upgrade guide](https://www.ag-grid.com/javascript-data-grid/upgrading-to-ag-grid-36/). Many container classes were renamed, and the theme and RTL classes moved to a parent element, so `.ag-root-wrapper.ag-rtl` becomes `.ag-rtl .ag-root-wrapper`.
