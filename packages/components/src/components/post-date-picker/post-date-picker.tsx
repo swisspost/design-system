@@ -36,6 +36,9 @@ import {
   stringToDate,
 } from './date-utils';
 
+/**
+ * @slot - Slot for placing the native date `<input>` element.
+ */
 @Component({
   tag: 'post-date-picker',
   styleUrl: 'post-date-picker.scss',

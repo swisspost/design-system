@@ -1,6 +1,9 @@
 import { version } from '@root/package.json';
 import { Component, h, Host } from '@stencil/core';
 
+/**
+ * @slot - The label of the step.
+ */
 @Component({
   tag: 'post-stepper-item',
   styleUrl: 'post-stepper-item.scss',
