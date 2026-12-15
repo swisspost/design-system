@@ -5,6 +5,7 @@
  * - deploy-documentation.yaml: reads the config from a build artifact, which can come from a fork,
  *   so its values are untrusted until validated.
  * - release-documentation.yaml: reads the config from the checked out branch.
+ * - deploy-vrt-report.yaml: reads the config from the checked out default branch.
  */
 
 // Netlify site IDs are lowercase, hyphenated UUIDs.
