@@ -2944,7 +2944,7 @@ Menu Text
                                 <span class="info">
                                   <p>
                                     Contact the Post Portal Team at
-                                    <a href="mailto:dm-tec@post.ch">dm-tec@post.ch</a> to request a
+                                    <a href="mailto:devops-pow@post.ch">devops-pow@post.ch</a> to request a
                                     configuration migration. Provide your
                                     <code>serviceId</code> (project ID) and the environments you
                                     need migrated (e.g. <code>int01</code>, <code>int02</code>,
