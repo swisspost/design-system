@@ -3,6 +3,7 @@
   "description": [
     "Renovate is the only bot managing dependency version updates in this repository (npm/pnpm and GitHub Actions). Dependabot version updates are intentionally not configured, to avoid duplicate and conflicting pull requests. Dependabot security alerts remain enabled through the repository settings.",
     "`minimumReleaseAge` must stay greater than or equal to the `minimumReleaseAge` in `pnpm-workspace.yaml`. If Renovate proposed a version younger than pnpm's cooldown, pnpm would refuse to update the lock file and the pull request would fail with an artifact error. Should the two values ever be brought closer together, set `minimumReleaseAgeBuffer` as well, to cover companion packages that are published slightly later than the main package.",
+    "`prHourlyLimit` defaults to 2, which would cap the four-hour Monday window at a handful of pull requests. The limit is lifted so a single run can open the full set of updates; `prConcurrentLimit` still bounds the number of open pull requests.",
     "The `schedule` is written in the `@breejs/later` text syntax and is equivalent to the cron expression `* 0-3 * * 1`, interpreted in the configured `timezone`. Renovate plans to remove the text syntax in a future major release, at which point this needs to be migrated to cron syntax or to the `schedule:earlyMondays` preset."
   ],
   "extends": ["config:best-practices"],
@@ -10,6 +11,7 @@
   "timezone": "Europe/Zurich",
   "schedule": ["* 0-3 * * 1"],
   "minimumReleaseAge": "3 days",
+  "prHourlyLimit": 0,
   "prConcurrentLimit": 30,
   "packageRules": [
     {
