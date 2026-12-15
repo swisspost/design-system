@@ -8,6 +8,7 @@ tokens.$default-map: elements.$post-body;
 .skiplinks {
   @include color-scheme.set(light);
   @include utilities.word-break;
+
   a {
     position: absolute;
     top: 0.5rem;
