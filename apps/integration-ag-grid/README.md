@@ -2,21 +2,15 @@
 
 Test app for [`@swisspost/design-system-theme-ag-grid`](../../packages/theme-ag-grid).
 It renders one grid with the Swiss Post theme and runs Playwright tests against it.
+It uses the theme through its package name, the same way our users do.
 
-## AG Grid versions
+## Scripts
 
-The theme supports several AG Grid majors, so every test runs against the newest and the oldest supported one:
-
-- `pnpm start` runs the app with the newest major (`ag-grid-community`) on port 9230
-- `pnpm start:oldest` runs it with the oldest major (`ag-grid-community-oldest`) on port 9231
-
-In `oldest` mode, Vite replaces every `ag-grid-community` import with the `ag-grid-community-oldest` alias package (see `vite.config.ts`).
-The Playwright projects are named after the installed majors, for example `ag-grid-v36` and `ag-grid-v33`.
-
-When the supported range of `@swisspost/design-system-theme-ag-grid` changes, update:
-
-- the versions of `ag-grid-community` and `ag-grid-community-oldest` in `package.json`
-- the `allowedVersions` cap of the `ag-grid-community-oldest` rule in the root `renovate.json`
+```bash
+pnpm start      # serves the test page on port 9230
+pnpm e2e        # runs the tests
+pnpm e2e:watch  # opens the Playwright UI
+```
 
 ## Test states
 
@@ -26,11 +20,20 @@ Query parameters render the states under test:
 - `?overlay=loading` shows the loading overlay
 - `?overlay=no-rows` shows the no-rows overlay
 
-## Tests
+## Checking another AG Grid version
 
-```bash
-pnpm e2e        # runs all tests against both AG Grid versions
-pnpm e2e:watch  # opens the Playwright UI
-```
+The tests run against the AG Grid version installed in this app, which is the newest one the theme supports.
+When you change the supported range of the theme, check the other versions by hand:
+
+1. Commit or stash your other changes first, because step 4 resets `package.json` and the lockfile
+2. Install the version you want to check in this app, for example `pnpm add ag-grid-community@33`
+3. Run `pnpm e2e` and take screenshots of the test page with `pnpm start`
+4. Undo the change with `git checkout package.json ../../pnpm-lock.yaml` and run `pnpm install`
+5. Add the results to your pull request
+
+The `dedupe` setting in `vite.config.ts` makes sure the theme uses the same AG Grid version as the app during this check.
+
+## Writing tests
 
 The tests use ARIA roles, labels and AG Grid's `col-id` and `row-index` attributes rather than CSS classes, because AG Grid renamed many of its classes in v36.
+This way the same tests also work with older AG Grid versions.

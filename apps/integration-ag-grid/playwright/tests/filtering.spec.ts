@@ -26,7 +26,7 @@ test.describe('filtering', () => {
     await expect(cell(page, 0, 'quantity')).toHaveText('13');
   });
 
-  // v36 changed date filter models to date-only values
+  // Since v36 the date filter only stores the date without a time
   test('filters rows with a date filter', async ({ page }) => {
     await gotoGrid(page);
 

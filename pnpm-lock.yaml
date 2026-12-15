@@ -475,9 +475,6 @@ importers:
       ag-grid-community:
         specifier: 36.3.0
         version: 36.3.0
-      ag-grid-community-oldest:
-        specifier: npm:ag-grid-community@33.3.2
-        version: ag-grid-community@33.3.2
     devDependencies:
       '@playwright/test':
         specifier: 'catalog:'
@@ -5374,17 +5371,11 @@ packages:
     peerDependencies:
       react: ^18.0.0 || ^19.0.0
 
-  ag-charts-types@11.3.2:
-    resolution: {integrity: sha512-trPGqgGYiTeLgtf9nLuztDYOPOFOLbqHn1g2D99phf7QowcwdX0TPx0wfWG8Hm90LjB8IH+G2s3AZe2vrdAtMQ==}
-
   ag-charts-types@14.1.0:
     resolution: {integrity: sha512-mmzkng88c0l+Z9PvCMowMilhVeNgDU/iMuMemcOQD4BG/qO4vbkxWvyQO0iqju8Dx7YOY81PNzC/RmElQNiVkA==}
 
   ag-charts-types@14.3.0:
     resolution: {integrity: sha512-6VtzUYBKN5mFY24/Eye3RUn1AAq7s+/B4hEu83ZOK/Pjqx26tHq2MoxiXlBE8F7oQO0VpjV5rZZaw6wxSpMNJg==}
-
-  ag-grid-community@33.3.2:
-    resolution: {integrity: sha512-9bx0e/+ykOyLvUxHqmdy0cRVANH6JAtv0yZdnBZEXYYqBAwN+G5a4NY+2I1KvoOCYzbk8SnStG7y4hCdVAAWOQ==}
 
   ag-grid-community@36.3.0:
     resolution: {integrity: sha512-0JRaIwE82TuOcx+upA3OnTyhDAIUDqrMxLoBib6yVON0SyfICdpOnwD4QdiT0A1lgrC8SkzLBFRst73bTREF6Q==}
@@ -16130,15 +16121,9 @@ snapshots:
       ag-charts-community: 14.1.0
       react: 19.2.8
 
-  ag-charts-types@11.3.2: {}
-
   ag-charts-types@14.1.0: {}
 
   ag-charts-types@14.3.0: {}
-
-  ag-grid-community@33.3.2:
-    dependencies:
-      ag-charts-types: 11.3.2
 
   ag-grid-community@36.3.0:
     dependencies:

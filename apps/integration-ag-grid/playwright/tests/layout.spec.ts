@@ -31,7 +31,7 @@ test.describe('layout', () => {
   test('renders right to left', async ({ page }) => {
     await gotoGrid(page, '?rtl');
 
-    // The RTL class moved from the grid wrapper to a parent element in v36
+    // Since v36 the RTL class is set on a parent of the grid wrapper, so it is looked up anywhere on the page
     await expect(page.locator('.ag-rtl')).toHaveCount(1);
 
     // Columns are laid out from right to left

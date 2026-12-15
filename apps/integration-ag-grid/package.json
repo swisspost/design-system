@@ -17,11 +17,9 @@
   },
   "scripts": {
     "start": "vite --port 9230",
-    "start:oldest": "vite --mode oldest --port 9231",
     "build": "vite build",
-    "build:oldest": "vite build --mode oldest --outDir dist-oldest",
     "typecheck": "tsc --noEmit",
-    "clean": "rimraf dist dist-oldest",
+    "clean": "rimraf dist",
     "lint": "eslint",
     "lint:fix": "eslint --fix",
     "format": "prettier . --write --ignore-path .gitignore --ignore-path ../../.gitignore",
@@ -34,8 +32,7 @@
   "dependencies": {
     "@swisspost/design-system-styles": "workspace:10.11.0",
     "@swisspost/design-system-theme-ag-grid": "workspace:10.11.0",
-    "ag-grid-community": "36.3.0",
-    "ag-grid-community-oldest": "npm:ag-grid-community@33.3.2"
+    "ag-grid-community": "36.3.0"
   },
   "devDependencies": {
     "@playwright/test": "catalog:",

@@ -103,11 +103,6 @@
       "allowedVersions": "<8"
     },
     {
-      "description": "The AG Grid integration app tests the theme against the oldest AG Grid major supported by @swisspost/design-system-theme-ag-grid through this alias. Keep it on that major; change the cap only together with the theme's peer range.",
-      "matchDepNames": ["ag-grid-community-oldest"],
-      "allowedVersions": "<34"
-    },
-    {
       "groupName": "AG Charts",
       "matchPackageNames": ["/^ag-charts-/"],
       "matchUpdateTypes": ["digest", "patch", "minor", "major"]

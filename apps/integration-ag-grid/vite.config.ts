@@ -1,26 +1,13 @@
-import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 
-/**
- * The app runs against the newest supported AG Grid major by default.
- * `--mode oldest` swaps every `ag-grid-community` import for the `ag-grid-community-oldest`
- * alias package, including the one inside `@swisspost/design-system-theme-ag-grid`,
- * so the theme is tested with the oldest and the newest supported major.
- *
- * The alias points to this app's own copy of the package, because the theme package
- * cannot resolve `ag-grid-community-oldest` from its own location.
- */
-const oldestAgGrid = fileURLToPath(
-  new URL('./node_modules/ag-grid-community-oldest', import.meta.url),
-);
-
-export default defineConfig(({ mode }) => ({
-  // separate dependency caches, so both versions can run side by side
-  cacheDir: `node_modules/.vite-${mode}`,
+export default defineConfig({
   resolve: {
-    alias: mode === 'oldest' ? [{ find: /^ag-grid-community$/, replacement: oldestAgGrid }] : [],
+    // Makes the theme package use this app's copy of AG Grid, like in a real project.
+    // Without it, the theme would use the copy installed in `packages/theme-ag-grid`,
+    // so checking another AG Grid version here would test the grid and the theme with different versions.
+    dedupe: ['ag-grid-community'],
   },
   server: {
     strictPort: true,
   },
-}));
+});

@@ -23,7 +23,7 @@ const categories = ['Letters', 'Parcels', 'Stamps', 'Packaging', 'Services'];
 const statuses = ['Available', 'Low stock', 'Sold out'];
 
 /**
- * Deterministic data, so tests and screenshots are stable.
+ * Fixed data instead of random values, so the tests and screenshots are stable
  */
 export const products: Product[] = Array.from({ length: 45 }, (_, index) => {
   const id = index + 1;

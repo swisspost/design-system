@@ -25,7 +25,7 @@ test.describe('overlays', () => {
   test('shows the no-rows overlay inside the grid', async ({ page }) => {
     const grid = await gotoGrid(page, '?overlay=no-rows');
 
-    // v36 also announces the text in an aria-live region, the overlay is the other element
+    // Since v36 the text is also announced in an aria-live region, so that element is excluded
     const noRows = page.getByText('No Rows To Show').and(page.locator(':not([aria-live])'));
     await expect(noRows).toBeVisible();
     await expectInside(noRows, grid);

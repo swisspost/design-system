@@ -20,12 +20,13 @@ declare global {
   }
 }
 
-// Since v36, ValidationModule is no longer part of AllCommunityModule
+// ValidationModule logs warnings about invalid grid options, which the setup test checks for.
+// Since v36 it is no longer part of AllCommunityModule, so it is registered explicitly.
 ModuleRegistry.registerModules([AllCommunityModule, ValidationModule]);
 
 /**
  * Query parameters to render the different states under test:
- * - `?rtl` renders the grid right-to-left
+ * - `?rtl` renders the grid right to left
  * - `?overlay=loading` shows the loading overlay
  * - `?overlay=no-rows` shows the no-rows overlay
  */
@@ -69,7 +70,7 @@ const gridOptions: GridOptions<Product> = {
   paginationPageSize: 10,
   paginationPageSizeSelector: [10, 20, 50],
   enableRtl: rtl,
-  // no row animations, so the DOM is stable for tests
+  // With animations, old and new rows are in the DOM at the same time, which makes the tests flaky
   animateRows: false,
 };
 
@@ -78,6 +79,5 @@ if (!container) throw new Error('Grid container #grid not found');
 
 document.documentElement.dir = rtl ? 'rtl' : 'ltr';
 document.querySelector('#ag-grid-version')!.textContent = AllCommunityModule.version;
-document.body.dataset.agGridVersion = AllCommunityModule.version;
 
 window.gridApi = createGrid(container, gridOptions);

@@ -1,10 +1,11 @@
-import { expect, type Locator, type Page, type TestInfo } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 
 /**
- * Helpers that only rely on ARIA roles, labels and AG Grid's `col-id` / `row-index` attributes,
- * so the same tests run against every supported AG Grid major (the DOM classes changed in v36).
+ * Helpers based on ARIA roles, labels and AG Grid's `col-id` and `row-index` attributes instead of CSS classes.
+ * AG Grid renamed many classes in v36, so this keeps the tests working with older versions too.
  */
 
+/** Opens the test page and waits until the grid is visible */
 export async function gotoGrid(page: Page, query = ''): Promise<Locator> {
   await page.goto(`/${query}`);
   const grid = page.getByRole('grid');
@@ -12,10 +13,7 @@ export async function gotoGrid(page: Page, query = ''): Promise<Locator> {
   return grid;
 }
 
-export function expectedMajor(testInfo: TestInfo): number {
-  return testInfo.project.metadata.agGridMajor as number;
-}
-
+/** Header cell of the given column */
 export function header(page: Page, colId: string): Locator {
   return page.locator(`[role="columnheader"][col-id="${colId}"]`);
 }

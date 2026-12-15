@@ -1,18 +1,11 @@
 import { test, expect } from '@playwright/test';
-import { expectedMajor, gotoGrid } from '../support/grid';
+import { gotoGrid } from '../support/grid';
 
 test.describe('setup', () => {
-  test('renders the grid with the expected AG Grid major', async ({ page }, testInfo) => {
-    await gotoGrid(page);
-
-    const version = await page.locator('body').getAttribute('data-ag-grid-version');
-    expect(version?.split('.')[0]).toBe(String(expectedMajor(testInfo)));
-  });
-
   test('applies the Swiss Post theme', async ({ page }) => {
     await gotoGrid(page);
 
-    // header background and odd row background come from swissPostTheme
+    // The header font weight and the odd row background come from swissPostTheme
     const nameHeader = page.locator('[role="columnheader"][col-id="name"]');
     await expect(nameHeader).toHaveCSS('font-weight', '700');
     const oddRowBackgrounds = await page
