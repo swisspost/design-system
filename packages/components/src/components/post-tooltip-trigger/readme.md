@@ -13,9 +13,9 @@
 
 ## Slots
 
-| Slot        | Description                                                                                                |
-| ----------- | ---------------------------------------------------------------------------------------------------------- |
-| `"default"` | Content to trigger the tooltip. Can contain any focusable element or will be made focusable automatically. |
+| Slot | Description                                                                                                |
+| ---- | ---------------------------------------------------------------------------------------------------------- |
+|      | Content to trigger the tooltip. Can contain any focusable element or will be made focusable automatically. |
 
 
 ----------------------------------------------

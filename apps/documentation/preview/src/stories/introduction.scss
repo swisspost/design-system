@@ -1,0 +1,61 @@
+@use 'sass:map';
+@use '@swisspost/design-system-styles/tokens/elements';
+@use '@swisspost/design-system-styles/mixins/media';
+
+#storybook-docs {
+  overflow-x: hidden;
+}
+
+.target {
+  flex-wrap: wrap;
+
+  > * {
+    width: 100%;
+  }
+
+  @include media.min(sm) {
+    > * {
+      width: 50%;
+    }
+  }
+}
+
+.quick-links .quick-link,
+.service-cards .service-card {
+  border-radius: 18px;
+  background-size: cover;
+}
+
+.quick-links > div {
+  &:first-child {
+    .quick-link {
+      background-image: url('/assets/images/introduction/blueprint.png');
+    }
+  }
+
+  &:nth-child(2) {
+    .quick-link {
+      background-image: url('/assets/images/introduction/migration.png');
+    }
+  }
+
+  &:last-child {
+    .quick-link {
+      background-image: url('/assets/images/introduction/icons.png');
+    }
+  }
+}
+
+.service-cards > div {
+  &:first-child {
+    .service-card {
+      background-image: url('/assets/images/introduction/service-icon.png');
+    }
+  }
+
+  &:nth-child(2) {
+    .service-card {
+      background-image: url('/assets/images/introduction/service-brand.png');
+    }
+  }
+}

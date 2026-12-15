@@ -14,6 +14,9 @@ import {
 } from '@stencil/core';
 import { SWITCH_VARIANTS, SwitchVariant } from './switch-variants';
 
+/**
+ * @slot - Slot for placing `post-language-menu-item` elements.
+ */
 @Component({
   tag: 'post-language-menu',
   styleUrl: 'post-language-menu.scss',
@@ -73,10 +76,7 @@ export class PostLanguageMenu {
   /* The complete accessible description */
   private get description(): string | undefined {
     const activeLanguage =
-      this.activeLang &&
-      document.querySelector<HTMLPostLanguageMenuItemElement>(
-        `post-language-menu-item[code="${this.activeLang}"]`,
-      );
+      this.activeLang && this.languageOptions.find(item => item.code === this.activeLang);
 
     if (!activeLanguage) return undefined;
 

@@ -362,7 +362,7 @@ export namespace Components {
          */
         "description"?: string;
         /**
-          * The full name of the language. For example, "Deutsch".
+          * The full name of the language. For example, "Deutsch". Required when the language code alone is displayed, unless an anchor is slotted.
          */
         "name"?: string;
         /**
@@ -1347,7 +1347,7 @@ declare global {
     }
 }
 declare namespace LocalJSX {
-    type OneOf<K extends string, PropT, AttrT = PropT> = { [P in K]: PropT } & { [P in `attr:${K}` | `prop:${K}`]?: never } | { [P in `attr:${K}`]: AttrT } & { [P in K | `prop:${K}`]?: never } | { [P in `prop:${K}`]: PropT } & { [P in K | `attr:${K}`]?: never };
+    type OneOf<K extends string, PropT, AttrT = PropT> = { [P in K]: PropT } & { [P in `attr:${K}`]?: never } | { [P in `attr:${K}`]: AttrT } & { [P in K]?: never };
 
     interface PostAccordion {
         /**
@@ -1677,7 +1677,7 @@ declare namespace LocalJSX {
          */
         "description"?: string;
         /**
-          * The full name of the language. For example, "Deutsch".
+          * The full name of the language. For example, "Deutsch". Required when the language code alone is displayed, unless an anchor is slotted.
          */
         "name"?: string;
         /**
