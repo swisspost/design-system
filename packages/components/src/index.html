@@ -17,141 +17,530 @@
 
   <body style="min-height: 200vh">
     <post-header text-menu="Menu">
-      <!-- Logo -->
-      <post-logo slot="post-logo">Homepage</post-logo>
+  <!-- Logo -->
+  <post-logo slot="post-logo" url="/">Homepage</post-logo>
 
-      <!-- Meta navigation -->
-      <ul slot="global-nav-secondary">
-        <li>
-          <a href="">
-            Karriere
-            <post-icon name="rocket" aria-hidden="true"></post-icon>
-          </a>
-        </li>
-        <li>
-          <a href="">
-            Über uns
-            <post-icon name="adduser" aria-hidden="true"></post-icon>
-          </a>
-        </li>
-      </ul>
+  <!-- Audience -->
+  <ul slot="audience">
+    <li>
+      <a href="#" aria-current="location">Private customers</a>
+    </li>
+    <li>
+      <a href="#">Business customers</a>
+    </li>
+  </ul>
 
-      <!-- Language switch -->
-      <post-language-menu
-        text-change-language="Change the language"
-        text-current-language="The currently selected language is {name}."
-        name="language-menu-example"
-        slot="language-menu"
-        variant="menu"
-      >
-        <post-language-menu-item code="de" name="Deutsch">DE</post-language-menu-item>
-        <post-language-menu-item code="fr" name="French">FR</post-language-menu-item>
-        <post-language-menu-item code="it" name="Italiano">IT</post-language-menu-item>
-        <post-language-menu-item active code="en" name="English">EN</post-language-menu-item>
-      </post-language-menu>
+  <!-- Primary global navigation (remains in the global header on tablet & mobile) -->
+  <a href="" slot="global-nav-primary">
+    <span>Search</span>
+    <post-icon aria-hidden="true" name="search"></post-icon>
+  </a>
 
-      <!-- Application title (optional) -->
-      <p slot="title">Application title</p>
+  <!-- Secondary global navigation (moves to the bottom of the burger menu on tablet & mobile) -->
+  <ul slot="global-nav-secondary">
+    <li>
+      <a href="">
+        Career
+        <post-icon name="rocket" aria-hidden="true"></post-icon>
+      </a>
+    </li>
+    <li>
+      <a href="">
+        Create Account
+        <post-icon name="adduser" aria-hidden="true"></post-icon>
+      </a>
+    </li>
+  </ul>
 
-      <!-- Target group -->
-      <ul slot="audience">
-        <li>
-          <a href="#" aria-current="location">Private customers</a>
-        </li>
-        <li>
-          <a href="#">Business customers</a>
-        </li>
-      </ul>
+  <!-- Language menu -->
+  <post-language-menu
+    text-change-language="Change the language"
+    text-current-language="The currently selected language is {name}."
+    name="language-menu-example"
+    slot="language-menu"
+  >
+    <post-language-menu-item code="de" name="German">de</post-language-menu-item>
+    <post-language-menu-item code="fr" name="French">fr</post-language-menu-item>
+    <post-language-menu-item code="it" name="Italian">it</post-language-menu-item>
+    <post-language-menu-item active="true" code="en" name="English">en</post-language-menu-item>
+  </post-language-menu>
 
-      <!-- Local controls (optional) -->
-      <ul slot="local-nav">
-        <li>
-          <a href="#">
-            <span>Search</span>
-            <post-icon aria-hidden="true" name="search"></post-icon>
-          </a>
-        </li>
-        <li>
-          <a href="#">
-            <span>Login</span>
-            <post-icon aria-hidden="true" name="login"></post-icon>
-          </a>
-        </li>
-      </ul>
+  <!-- Global header login link -->
+  <a href="" slot="post-login">
+    <span>Login</span>
+    <post-icon name="login"></post-icon>
+  </a>
 
-      <!-- Main navigation -->
-      <post-mainnavigation slot="main-nav" text-main="Haupt">
-        <ul>
-          <!-- Link only level 1 -->
-          <li><a href="/briefe">Briefe</a></li>
-          <li><a href="/pakete">Pakete</a></li>
+  <!-- Main navigation -->
+  <!-- textMain best practice: Don't include "navigation", screen readers add it automatically.
+         e.g. text-main="Main" → "Main navigation" -->
+  <post-mainnavigation slot="main-nav" text-main="Main">
+    <ul>
+      <!-- Link only level 1 -->
+      <li>
+        <a href="/letters">Letters</a>
+      </li>
+      <li>
+        <a href="/packages">Packages</a>
+      </li>
 
-          <!-- Level 1 with megadropdown -->
-          <li>
-            <post-megadropdown-trigger for="briefe">Briefe</post-megadropdown-trigger>
-            <post-megadropdown id="briefe" text-close="Schliessen" text-back="Back">
-              <a class="post-megadropdown-overview" href="/briefe">Übersicht Briefe</a>
-              <div class="row row-cols-1 row-cols-sm-2">
-                <div class="col">
-                  <p class="post-megadropdown-list-title" id="send-letters">Briefe senden</p>
-                  <ul class="post-megadropdown-list" aria-labelledby="send-letters">
-                    <li><a href="/sch">Briefe Schweiz</a></li>
-                    <li><a href="/kl">Kleinwaren Ausland</a></li>
-                    <li><a href="">Waren Ausland</a></li>
-                    <li><a href="">Express und Kurier</a></li>
-                  </ul>
-                </div>
-                <div class="col">
-                  <a
-                    class="post-megadropdown-list-title"
-                    id="step-by-step-letters"
-                    href="/schritt-für-schritt"
-                    >Schritt für Schritt</a
-                  >
-                  <ul class="post-megadropdown-list" aria-labelledby="step-by-step-letters">
-                    <li><a href="/sch">Pakete Schweiz</a></li>
-                    <li><a href="/kl">Kleinwaren Ausland</a></li>
-                    <li><a href="">Waren Ausland</a></li>
-                    <li><a href="">Express und Kurier</a></li>
-                  </ul>
-                </div>
-              </div>
-            </post-megadropdown>
-          </li>
-          <li>
-            <post-megadropdown-trigger for="pakete">Pakete</post-megadropdown-trigger>
-            <post-megadropdown id="pakete" text-close="Schliessen" text-back="Back">
-              <a class="post-megadropdown-overview" href="/pakete">Übersicht Pakete</a>
-              <div class="row row-cols-1 row-cols-sm-2">
-                <div class="col">
-                  <p class="post-megadropdown-list-title" id="send-packages">Pakete senden</p>
-                  <ul class="post-megadropdown-list" aria-labelledby="send-packages">
-                    <li><a href="/sch">Pakete Schweiz</a></li>
-                    <li><a href="/kl">Kleinwaren Ausland</a></li>
-                    <li><a href="">Waren Ausland</a></li>
-                    <li><a href="">Express und Kurier</a></li>
-                  </ul>
-                </div>
-                <div class="col">
-                  <a
-                    class="post-megadropdown-list-title"
-                    id="step-by-step-packages"
-                    href="/schritt-für-schritt"
-                    >Schritt für Schritt</a
-                  >
-                  <ul class="post-megadropdown-list" aria-labelledby="step-by-step-packages">
-                    <li><a href="/sch">Pakete Schweiz</a></li>
-                    <li><a href="/kl">Kleinwaren Ausland</a></li>
-                    <li><a href="">Waren Ausland</a></li>
-                    <li><a href="">Express und Kurier</a></li>
-                  </ul>
-                </div>
-              </div>
-            </post-megadropdown>
-          </li>
-        </ul>
-      </post-mainnavigation>
-    </post-header>
+      <!-- Level 1 with megadropdown -->
+      <li>
+        <post-megadropdown-trigger for="letters">Letters</post-megadropdown-trigger>
+        <post-megadropdown id="letters" text-close="Close" text-back="Back">
+          <a class="post-megadropdown-overview" href="/letters">Overview Letters</a>
+
+          <div class="post-megadropdown-grid">
+            <div>
+              <p class="post-megadropdown-list-title" id="send-letters">Send letters</p>
+              <ul class="post-megadropdown-list" aria-labelledby="send-letters">
+                <li>
+                  <a href="/sch">Letters Switzerland</a>
+                </li>
+                <li>
+                  <a href="/kl">Small items abroad</a>
+                </li>
+                <li>
+                  <a href="">Goods abroad</a>
+                </li>
+                <li>
+                  <a href="">Express and courier</a>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <a class="post-megadropdown-list-title" id="step-by-step-letters" href="/step-by-step"
+                >Step by step</a
+              >
+              <ul class="post-megadropdown-list" aria-labelledby="step-by-step-letters">
+                <li>
+                  <a href="/sch">Packages Switzerland</a>
+                </li>
+                <li>
+                  <a href="/kl">Small items abroad</a>
+                </li>
+                <li>
+                  <a href="">Goods abroad</a>
+                </li>
+                <li>
+                  <a href="">Express and courier</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </post-megadropdown>
+      </li>
+      <li>
+        <post-megadropdown-trigger for="packages">Packages</post-megadropdown-trigger>
+        <post-megadropdown id="packages" text-close="Close" text-back="Back">
+          <a class="post-megadropdown-overview" href="/packages">Overview Packages</a>
+
+          <div class="post-megadropdown-grid">
+            <div>
+              <p class="post-megadropdown-list-title" id="send-packages">Send packages</p>
+              <ul class="post-megadropdown-list" aria-labelledby="send-packages">
+                <li>
+                  <a href="/sch">Packages Switzerland</a>
+                </li>
+                <li>
+                  <a href="/kl">Small items abroad</a>
+                </li>
+                <li>
+                  <a href="">Goods abroad</a>
+                </li>
+                <li>
+                  <a href="">Express and courier</a>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <a
+                class="post-megadropdown-list-title"
+                id="step-by-step-packages"
+                href="/step-by-step"
+                >Step by step</a
+              >
+              <ul class="post-megadropdown-list" aria-labelledby="step-by-step-packages">
+                <li>
+                  <a href="/sch">Packages Switzerland</a>
+                </li>
+                <li>
+                  <a href="/kl">Small items abroad</a>
+                </li>
+                <li>
+                  <a href="">Goods abroad</a>
+                </li>
+                <li>
+                  <a href="">Express and courier</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </post-megadropdown>
+      </li>
+      <li>
+        <post-megadropdown-trigger for="logistics">Logistics</post-megadropdown-trigger>
+        <post-megadropdown id="logistics" text-close="Close" text-back="Back">
+          <a class="post-megadropdown-overview" href="/logistics">Overview Logistics</a>
+
+          <div class="post-megadropdown-grid">
+            <div>
+              <p class="post-megadropdown-list-title" id="logistics-list">Logistics solutions</p>
+              <ul class="post-megadropdown-list" aria-labelledby="logistics-list">
+                <li>
+                  <a href="">Packages Switzerland</a>
+                </li>
+                <li>
+                  <a href="">Small items abroad</a>
+                </li>
+                <li>
+                  <a href="">Goods abroad</a>
+                </li>
+                <li>
+                  <a href="">Express and courier</a>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <a class="post-megadropdown-list-title" id="step-by-step-logistics" href="/step-by-step"
+                >Step by step</a
+              >
+              <ul class="post-megadropdown-list" aria-labelledby="step-by-step-logistics">
+                <li>
+                  <a href="">Packages Switzerland</a>
+                </li>
+                <li>
+                  <a href="">Small items abroad</a>
+                </li>
+                <li>
+                  <a href="">Goods abroad</a>
+                </li>
+                <li>
+                  <a href="">Express and courier</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </post-megadropdown>
+      </li>
+      <li>
+        <post-megadropdown-trigger for="payments">Payments</post-megadropdown-trigger>
+        <post-megadropdown id="payments" text-close="Close" text-back="Back">
+          <a class="post-megadropdown-overview" href="/payments">Overview Payments</a>
+
+          <div class="post-megadropdown-grid">
+            <div>
+              <p class="post-megadropdown-list-title" id="payments-list">Payment services</p>
+              <ul class="post-megadropdown-list" aria-labelledby="payments-list">
+                <li>
+                  <a href="">Packages Switzerland</a>
+                </li>
+                <li>
+                  <a href="">Small items abroad</a>
+                </li>
+                <li>
+                  <a href="">Goods abroad</a>
+                </li>
+                <li>
+                  <a href="">Express and courier</a>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <a class="post-megadropdown-list-title" id="step-by-step-payments" href="/step-by-step"
+                >Step by step</a
+              >
+              <ul class="post-megadropdown-list" aria-labelledby="step-by-step-payments">
+                <li>
+                  <a href="">Packages Switzerland</a>
+                </li>
+                <li>
+                  <a href="">Small items abroad</a>
+                </li>
+                <li>
+                  <a href="">Goods abroad</a>
+                </li>
+                <li>
+                  <a href="">Express and courier</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </post-megadropdown>
+      </li>
+      <li>
+        <post-megadropdown-trigger for="branches">Branches and post offices</post-megadropdown-trigger>
+        <post-megadropdown id="branches" text-close="Close" text-back="Back">
+          <a class="post-megadropdown-overview" href="/branches">Overview Branches and post offices</a>
+
+          <div class="post-megadropdown-grid">
+            <div>
+              <p class="post-megadropdown-list-title" id="branches-list">Find a branch</p>
+              <ul class="post-megadropdown-list" aria-labelledby="branches-list">
+                <li>
+                  <a href="">Packages Switzerland</a>
+                </li>
+                <li>
+                  <a href="">Small items abroad</a>
+                </li>
+                <li>
+                  <a href="">Goods abroad</a>
+                </li>
+                <li>
+                  <a href="">Express and courier</a>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <a class="post-megadropdown-list-title" id="step-by-step-branches" href="/step-by-step"
+                >Step by step</a
+              >
+              <ul class="post-megadropdown-list" aria-labelledby="step-by-step-branches">
+                <li>
+                  <a href="">Packages Switzerland</a>
+                </li>
+                <li>
+                  <a href="">Small items abroad</a>
+                </li>
+                <li>
+                  <a href="">Goods abroad</a>
+                </li>
+                <li>
+                  <a href="">Express and courier</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </post-megadropdown>
+      </li>
+      <li>
+        <post-megadropdown-trigger for="international">International shipping</post-megadropdown-trigger>
+        <post-megadropdown id="international" text-close="Close" text-back="Back">
+          <a class="post-megadropdown-overview" href="/international">Overview International shipping</a>
+
+          <div class="post-megadropdown-grid">
+            <div>
+              <p class="post-megadropdown-list-title" id="international-list">Ship abroad</p>
+              <ul class="post-megadropdown-list" aria-labelledby="international-list">
+                <li>
+                  <a href="">Packages Switzerland</a>
+                </li>
+                <li>
+                  <a href="">Small items abroad</a>
+                </li>
+                <li>
+                  <a href="">Goods abroad</a>
+                </li>
+                <li>
+                  <a href="">Express and courier</a>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <a class="post-megadropdown-list-title" id="step-by-step-international" href="/step-by-step"
+                >Step by step</a
+              >
+              <ul class="post-megadropdown-list" aria-labelledby="step-by-step-international">
+                <li>
+                  <a href="">Packages Switzerland</a>
+                </li>
+                <li>
+                  <a href="">Small items abroad</a>
+                </li>
+                <li>
+                  <a href="">Goods abroad</a>
+                </li>
+                <li>
+                  <a href="">Express and courier</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </post-megadropdown>
+      </li>
+      <li>
+        <post-megadropdown-trigger for="business-solutions">Business solutions</post-megadropdown-trigger>
+        <post-megadropdown id="business-solutions" text-close="Close" text-back="Back">
+          <a class="post-megadropdown-overview" href="/business-solutions">Overview Business solutions</a>
+
+          <div class="post-megadropdown-grid">
+            <div>
+              <p class="post-megadropdown-list-title" id="business-solutions-list">Solutions for companies</p>
+              <ul class="post-megadropdown-list" aria-labelledby="business-solutions-list">
+                <li>
+                  <a href="">Packages Switzerland</a>
+                </li>
+                <li>
+                  <a href="">Small items abroad</a>
+                </li>
+                <li>
+                  <a href="">Goods abroad</a>
+                </li>
+                <li>
+                  <a href="">Express and courier</a>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <a class="post-megadropdown-list-title" id="step-by-step-business-solutions" href="/step-by-step"
+                >Step by step</a
+              >
+              <ul class="post-megadropdown-list" aria-labelledby="step-by-step-business-solutions">
+                <li>
+                  <a href="">Packages Switzerland</a>
+                </li>
+                <li>
+                  <a href="">Small items abroad</a>
+                </li>
+                <li>
+                  <a href="">Goods abroad</a>
+                </li>
+                <li>
+                  <a href="">Express and courier</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </post-megadropdown>
+      </li>
+      <li>
+        <post-megadropdown-trigger for="digital-services">Digital services</post-megadropdown-trigger>
+        <post-megadropdown id="digital-services" text-close="Close" text-back="Back">
+          <a class="post-megadropdown-overview" href="/digital-services">Overview Digital services</a>
+
+          <div class="post-megadropdown-grid">
+            <div>
+              <p class="post-megadropdown-list-title" id="digital-services-list">Online services</p>
+              <ul class="post-megadropdown-list" aria-labelledby="digital-services-list">
+                <li>
+                  <a href="">Packages Switzerland</a>
+                </li>
+                <li>
+                  <a href="">Small items abroad</a>
+                </li>
+                <li>
+                  <a href="">Goods abroad</a>
+                </li>
+                <li>
+                  <a href="">Express and courier</a>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <a class="post-megadropdown-list-title" id="step-by-step-digital-services" href="/step-by-step"
+                >Step by step</a
+              >
+              <ul class="post-megadropdown-list" aria-labelledby="step-by-step-digital-services">
+                <li>
+                  <a href="">Packages Switzerland</a>
+                </li>
+                <li>
+                  <a href="">Small items abroad</a>
+                </li>
+                <li>
+                  <a href="">Goods abroad</a>
+                </li>
+                <li>
+                  <a href="">Express and courier</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </post-megadropdown>
+      </li>
+      <li>
+        <post-megadropdown-trigger for="customer-support">Customer support</post-megadropdown-trigger>
+        <post-megadropdown id="customer-support" text-close="Close" text-back="Back">
+          <a class="post-megadropdown-overview" href="/customer-support">Overview Customer support</a>
+
+          <div class="post-megadropdown-grid">
+            <div>
+              <p class="post-megadropdown-list-title" id="customer-support-list">Help and contact</p>
+              <ul class="post-megadropdown-list" aria-labelledby="customer-support-list">
+                <li>
+                  <a href="">Packages Switzerland</a>
+                </li>
+                <li>
+                  <a href="">Small items abroad</a>
+                </li>
+                <li>
+                  <a href="">Goods abroad</a>
+                </li>
+                <li>
+                  <a href="">Express and courier</a>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <a class="post-megadropdown-list-title" id="step-by-step-customer-support" href="/step-by-step"
+                >Step by step</a
+              >
+              <ul class="post-megadropdown-list" aria-labelledby="step-by-step-customer-support">
+                <li>
+                  <a href="">Packages Switzerland</a>
+                </li>
+                <li>
+                  <a href="">Small items abroad</a>
+                </li>
+                <li>
+                  <a href="">Goods abroad</a>
+                </li>
+                <li>
+                  <a href="">Express and courier</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </post-megadropdown>
+      </li>
+      <li>
+        <post-megadropdown-trigger for="about-us">About Swiss Post</post-megadropdown-trigger>
+        <post-megadropdown id="about-us" text-close="Close" text-back="Back">
+          <a class="post-megadropdown-overview" href="/about-us">Overview About Swiss Post</a>
+
+          <div class="post-megadropdown-grid">
+            <div>
+              <p class="post-megadropdown-list-title" id="about-us-list">Company</p>
+              <ul class="post-megadropdown-list" aria-labelledby="about-us-list">
+                <li>
+                  <a href="">Packages Switzerland</a>
+                </li>
+                <li>
+                  <a href="">Small items abroad</a>
+                </li>
+                <li>
+                  <a href="">Goods abroad</a>
+                </li>
+                <li>
+                  <a href="">Express and courier</a>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <a class="post-megadropdown-list-title" id="step-by-step-about-us" href="/step-by-step"
+                >Step by step</a
+              >
+              <ul class="post-megadropdown-list" aria-labelledby="step-by-step-about-us">
+                <li>
+                  <a href="">Packages Switzerland</a>
+                </li>
+                <li>
+                  <a href="">Small items abroad</a>
+                </li>
+                <li>
+                  <a href="">Goods abroad</a>
+                </li>
+                <li>
+                  <a href="">Express and courier</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </post-megadropdown>
+      </li>
+    </ul>
+  </post-mainnavigation>
+</post-header>
 
     <h1>Components package playground</h1>
     <p class="mb-4">
