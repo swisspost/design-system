@@ -34,6 +34,7 @@ const preview: Preview = {
         method: 'alphabetical',
         order: [
           'Introduction',
+          ['Migration'],
           'About',
 
           // Category - Getting Started
@@ -74,7 +75,6 @@ const preview: Preview = {
 
           // Category - Misc
           'Misc',
-          ['Migration'],
         ],
       },
     },
