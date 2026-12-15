@@ -5,7 +5,7 @@ import { version } from '@root/package.json';
 import { Component, Element, h, Host, Method, Prop, State } from '@stencil/core';
 
 /**
- * @slot default - Slot for placing content inside the popover.
+ * @slot - Slot for placing content inside the popover.
  */
 
 @Component({

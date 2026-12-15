@@ -33,7 +33,7 @@ const BANNER_ROLES: Record<BannerType, 'alert' | 'status'> = {
  * @slot heading - Slot for placing custom content within the banner's heading.
  * @slot actions - Slot for placing custom actions (buttons, links, etc.) within the banner.
  * @slot close-button - Slot for placing a `post-closebutton` component to make the banner dismissible.
- * @slot default - Slot for placing the main content/message of the banner.
+ * @slot - Slot for placing the main content/message of the banner.
  */
 
 @Component({
