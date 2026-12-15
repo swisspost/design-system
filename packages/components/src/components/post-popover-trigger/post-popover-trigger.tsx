@@ -78,8 +78,8 @@ export class PostPopoverTrigger {
       return;
     }
 
-    // check if its not focusable and add aria role and tabindex
-    if (!isFocusable(this.trigger)) {
+    // check if its not focusable and add aria role and tabindex (the focus check needs a browser)
+    if (!Build.isServer && !isFocusable(this.trigger)) {
       this.trigger.setAttribute('tabindex', '0');
       this.trigger.setAttribute('role', 'button');
     }
@@ -98,9 +98,12 @@ export class PostPopoverTrigger {
       if (this.hasAriaControlsElements(this.trigger)) {
         this.trigger.ariaControlsElements = [popover];
       } else {
-        // eslint-disable-next-line no-restricted-syntax -- browser only, componentDidLoad skips the server
-        popover.id ||= `popover-${crypto.randomUUID()}`;
-        this.trigger.setAttribute('aria-controls', popover.id);
+        // a generated id would differ on every render, so it is only created in the browser
+        if (!popover.id && !Build.isServer) {
+          // eslint-disable-next-line no-restricted-syntax -- browser only
+          popover.id = `popover-${crypto.randomUUID()}`;
+        }
+        if (popover.id) this.trigger.setAttribute('aria-controls', popover.id);
       }
     }
 
@@ -137,9 +140,6 @@ export class PostPopoverTrigger {
   }
 
   componentDidLoad() {
-    // the trigger setup (incl. a generated popover id) only runs in the browser, to keep the server output deterministic
-    if (Build.isServer) return;
-
     this.setupTrigger();
     this.popover?.addEventListener('postToggle', this.boundHandlePostToggle);
   }
