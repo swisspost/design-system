@@ -30,6 +30,33 @@ describe('banner', () => {
     });
   });
 
+  describe('role', () => {
+    const ROLES = {
+      info: 'status',
+      success: 'status',
+      warning: 'status',
+      error: 'alert',
+      grief: 'status',
+    };
+
+    beforeEach(() => {
+      cy.getComponent('banner', BANNER_ID);
+    });
+
+    Object.entries(ROLES).forEach(([type, role]) => {
+      it(`should have role="${role}" on the ${type} banner`, () => {
+        cy.get('@banner').invoke('attr', 'type', type);
+        cy.get('@banner').should('have.attr', 'role', role);
+      });
+    });
+
+    it('should keep a role set by the user when the type changes', () => {
+      cy.get('@banner').invoke('attr', 'role', 'alert');
+      cy.get('@banner').invoke('attr', 'type', 'warning');
+      cy.get('@banner').should('have.attr', 'role', 'alert');
+    });
+  });
+
   describe('color scheme', () => {
     const CONTENT_SCHEMES = {
       info: 'light',

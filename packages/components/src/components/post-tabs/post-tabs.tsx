@@ -17,7 +17,7 @@ import {
 } from '@stencil/core';
 
 /**
- * @slot default - Slot for placing tab items. Each tab item should be a <post-tab-item> element.
+ * @slot - Slot for placing tab items. Each tab item should be a <post-tab-item> element.
  * @slot panels - Slot for placing tab panels. Each tab panel should be a <post-tab-panel> element.
  * @part post-tabs - The container element that holds the set of tabs.
  * @part post-tabs-content - The container element that displays the content of the currently active tab. Only available in Content variant.
