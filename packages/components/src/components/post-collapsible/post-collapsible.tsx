@@ -74,7 +74,7 @@ export class PostCollapsible {
     return !this.collapsed;
   }
 
-  private get inlineStyles() {
+  private get inlineStyles(): Record<string, string> | undefined {
     if (this.collapsed) return COLLAPSED_STYLES;
     // An initially expanded collapsible has no inline styles, so the `--post-collapsible-initial-*`
     // custom properties (e.g. used by the SSR fallback of the `post-accordion`) still apply
