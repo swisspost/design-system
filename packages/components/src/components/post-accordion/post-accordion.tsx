@@ -14,7 +14,6 @@ import { Component, Element, h, Host, Listen, Method, Prop, Watch } from '@stenc
 })
 export class PostAccordion {
   private accordionItems: HTMLPostAccordionItemElement[];
-  private expandedItems = new Set<HTMLPostAccordionItemElement>();
 
   @Element() host: HTMLPostAccordionElement;
 
@@ -38,6 +37,10 @@ export class PostAccordion {
    */
   @Prop({ reflect: true }) readonly multiple: boolean = false;
 
+  private get ownAccordionItems(): HTMLPostAccordionItemElement[] {
+    return this.accordionItems.filter(item => item.closest('post-accordion') === this.host);
+  }
+
   componentWillLoad() {
     this.registerAccordionItems();
   }
@@ -49,23 +52,14 @@ export class PostAccordion {
   @Listen('postToggle')
   @EventFrom('post-accordion-item')
   collapseToggleHandler(event: CustomEvent<boolean>) {
-    const toggledAccordionItem = event.target as HTMLPostAccordionItemElement;
-    const isClosing = this.expandedItems.has(toggledAccordionItem);
-
-    if (isClosing) {
-      this.expandedItems.delete(toggledAccordionItem);
-    } else {
-      this.expandedItems.add(toggledAccordionItem);
-    }
-
-    if (this.multiple || isClosing) return;
+    const isExpanding = event.detail;
+    if (this.multiple || !isExpanding) return;
 
     // Close other open accordion items to ensure only one is open at a time
-    Array.from(this.expandedItems.values())
-      .filter(item => item !== toggledAccordionItem)
-      .forEach(item => {
-        item.toggle(false);
-      });
+    const toggledAccordionItem = event.target as HTMLPostAccordionItemElement;
+    for (const item of this.ownAccordionItems) {
+      if (item !== toggledAccordionItem && !item.collapsed) void item.toggle(false);
+    }
   }
 
   /**
@@ -90,7 +84,7 @@ export class PostAccordion {
   async expandAll() {
     if (this.multiple) {
       await Promise.all(this.accordionItems.map(item => item.toggle(true)));
-    } else if (this.expandedItems.size === 0) {
+    } else if (this.ownAccordionItems.every(item => item.collapsed)) {
       await this.accordionItems[0].toggle(true);
     }
   }
@@ -106,18 +100,12 @@ export class PostAccordion {
   private registerAccordionItems() {
     this.accordionItems = Array.from(this.host.querySelectorAll('post-accordion-item'));
 
-    this.accordionItems
-      .filter(item => {
-        return !item.collapsed || this.expandedItems.has(item);
-      })
-      .forEach((item, index) => {
-        if (!this.multiple && index !== 0) {
-          item.setAttribute('collapsed', '');
-          return;
-        }
-
-        this.expandedItems.add(item);
-      });
+    if (!this.multiple) {
+      this.accordionItems
+        .filter(item => !item.collapsed)
+        .slice(1)
+        .forEach(item => item.setAttribute('collapsed', ''));
+    }
   }
 
   render() {

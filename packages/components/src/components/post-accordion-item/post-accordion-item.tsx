@@ -1,4 +1,4 @@
-import { EventFrom, nanoid } from '@/utils';
+import { EventFrom } from '@/utils';
 import { version } from '@root/package.json';
 import { Component, Element, h, Host, Listen, Method, Prop, State } from '@stencil/core';
 
@@ -17,6 +17,8 @@ import { Component, Element, h, Host, Listen, Method, Prop, State } from '@stenc
 })
 export class PostAccordionItem {
   private collapsible: HTMLPostCollapsibleElement;
+  // a static id is unique, as it is scoped to the shadow root, and keeps the SSR output deterministic
+  private readonly collapsibleId = 'collapsible';
 
   @Element() host: HTMLPostAccordionItemElement;
 
@@ -51,14 +53,12 @@ export class PostAccordionItem {
   }
 
   render() {
-    const collapsibleId = `c${nanoid(6)}`;
-
     const headingLevel = this.host.closest('post-accordion')?.getAttribute('heading-level');
     const HeadingTag = `h${headingLevel ?? 2}`;
 
     return (
       <Host data-version={version}>
-        <post-collapsible-trigger for={collapsibleId}>
+        <post-collapsible-trigger for={this.collapsibleId}>
           <HeadingTag class="accordion-header">
             <button
               type="button"
@@ -80,7 +80,7 @@ export class PostAccordionItem {
         </post-collapsible-trigger>
 
         <post-collapsible
-          id={collapsibleId}
+          id={this.collapsibleId}
           collapsed={this.collapsed}
           ref={el => (this.collapsible = el)}
         >

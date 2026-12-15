@@ -85,7 +85,6 @@ export class PostCollapsible {
   @Method()
   async toggle(force?: boolean): Promise<boolean> {
     const isExpanded = this.isExpanded;
-    // TODO: maybe add a timeout (same as for popovercontainer)?
     if (!this.host) return isExpanded;
 
     const shouldExpand = force === true || (force === undefined && !isExpanded);
@@ -96,6 +95,7 @@ export class PostCollapsible {
     this.willAnimate = false;
 
     this.postToggle.emit(shouldExpand);
+    this.updateTriggers();
 
     if (!Build.isBrowser || prefersReducedMotion()) {
       this.applyState();
@@ -140,6 +140,12 @@ export class PostCollapsible {
     this.animation = null;
     this.host.toggleAttribute('data-animating', false);
 
+    this.updateTriggers();
+  }
+
+  private updateTriggers() {
+    if (!this.host) return;
+
     const trigger = this.host.closest<HTMLPostCollapsibleTriggerElement>(
       'post-collapsible-trigger',
     );
@@ -147,7 +153,10 @@ export class PostCollapsible {
     void trigger?.update();
 
     if (this.host.id) {
-      for (const element of document.querySelectorAll<HTMLPostCollapsibleTriggerElement>(
+      // Triggers referencing the collapsible by id are in the same root, e.g. a shadow root
+      const root = this.host.getRootNode() as ParentNode;
+
+      for (const element of root.querySelectorAll<HTMLPostCollapsibleTriggerElement>(
         `post-collapsible-trigger[for="${this.host.id}"]`,
       )) {
         if (element !== trigger) void element.update();
@@ -158,7 +167,6 @@ export class PostCollapsible {
   render() {
     return (
       <Host data-version={version} tabindex={this.collapsed ? -1 : undefined}>
-        {/* The styles and the `hidden` attribute are handled in `settleAnimation`, also on the server */}
         <div ref={el => (this.contentElement = el)}>
           <slot />
         </div>

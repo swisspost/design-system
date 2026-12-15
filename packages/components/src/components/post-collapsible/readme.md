@@ -26,9 +26,6 @@ Toggles the collapsible's state from collapsed to expanded and vice versa.
 If `force` is specified, the collapsible is forced to be expanded if it is set to `true`, or
 collapsed if it is set to `false`.
 
-If the collapsible is toggled again while it is animating, the running animation is
-interrupted and the new one starts from the current height.
-
 #### Parameters
 
 | Name    | Type      | Description                        |
