@@ -1,31 +1,40 @@
 import { Build } from '@stencil/core';
-import { isMotionReduced } from '@/utils';
-const collapseDuration = 350;
-const collapseEasing = 'ease';
-export const collapsedKeyframe: Keyframe = { height: '0', overflow: 'hidden' };
+import { prefersReducedMotion } from '@/utils/prefers-reduced-motion';
 
-const animationOptions: KeyframeAnimationOptions = {
-  duration: isMotionReduced() ? 0 : collapseDuration,
-  easing: collapseEasing,
+export const COLLAPSED_STYLES = { height: '0px', overflow: 'hidden' };
+
+const options: KeyframeAnimationOptions = {
+  duration: prefersReducedMotion() ? 0 : 350,
+  easing: 'ease',
   fill: 'forwards',
 };
 
-export function collapse(el: HTMLElement): Animation {
-  const elHeight = Build.isBrowser
-    ? globalThis.getComputedStyle(el).height
-    : `${el.scrollHeight}px`;
-  const expandedKeyframe: Keyframe = { height: elHeight };
+function getHeight(element: HTMLElement): string {
+  if (Build.isServer || typeof globalThis.getComputedStyle !== 'function')
+    return `${element.scrollHeight}px`;
 
-  return el.animate([expandedKeyframe, collapsedKeyframe], animationOptions);
+  return globalThis.getComputedStyle(element).height;
 }
 
-export function expand(el: HTMLElement): Animation {
-  const expandedKeyframe: Keyframe = {
-    height: `${el.scrollHeight}px`,
-    offset: 1,
-    overflow: 'hidden', // <- keep overflow hidden, until the final keyframe to prevent content from overflowing during the animation
-  };
-  const finalKeyframe: Keyframe = { height: 'auto', overflow: 'visible' };
+export function collapse(element: HTMLElement): Animation {
+  const keyframes: Keyframe[] = [
+    // Keep the overflow hidden as soon as the animation starts to prevent the
+    // content from overflowing during the animation
+    { height: getHeight(element), overflow: 'hidden' },
+    COLLAPSED_STYLES,
+  ];
 
-  return el.animate([collapsedKeyframe, expandedKeyframe, finalKeyframe], animationOptions);
+  return element.animate(keyframes, options);
+}
+
+export function expand(element: HTMLElement): Animation {
+  const keyframes: Keyframe[] = [
+    { height: getHeight(element), overflow: 'hidden' },
+    // Keep the overflow hidden until the final keyframe to prevent the content
+    // from overflowing during the animation
+    { height: `${element.scrollHeight}px`, overflow: 'hidden', offset: 1 },
+    { height: 'auto', overflow: 'visible' },
+  ];
+
+  return element.animate(keyframes, options);
 }

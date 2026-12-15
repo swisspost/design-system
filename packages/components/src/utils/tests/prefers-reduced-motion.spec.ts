@@ -1,4 +1,4 @@
-import { isMotionReduced } from '@/utils';
+import { prefersReducedMotion } from '@/utils/prefers-reduced-motion';
 import { useBrowser } from '@/utils/tests/helpers/stencil-build';
 
 describe('isMotionReduced', () => {
@@ -16,7 +16,7 @@ describe('isMotionReduced', () => {
     for (const matches of [true, false]) {
       matchSpy.mockReturnValue({ matches } as MediaQueryList);
 
-      expect(isMotionReduced()).toBe(matches);
+      expect(prefersReducedMotion()).toBe(matches);
       expect(matchSpy).toHaveBeenCalledWith('(prefers-reduced-motion: reduce)');
     }
   });
@@ -24,6 +24,6 @@ describe('isMotionReduced', () => {
   it('defaults to true when `matchMedia` is unavailable', () => {
     globalThis.matchMedia = undefined;
 
-    expect(isMotionReduced()).toBe(true);
+    expect(prefersReducedMotion()).toBe(true);
   });
 });

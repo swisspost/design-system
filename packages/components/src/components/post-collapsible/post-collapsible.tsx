@@ -1,19 +1,7 @@
-import { collapse, collapsedKeyframe, expand } from '@/animations/collapse';
+import { collapse, COLLAPSED_STYLES, expand } from '@/animations/collapse';
 import { Type } from '@/utils';
 import { version } from '@root/package.json';
-import {
-  Build,
-  Component,
-  Element,
-  Event,
-  EventEmitter,
-  h,
-  Host,
-  Method,
-  Prop,
-} from '@stencil/core';
-
-type InlineStyles = { [key: string]: string };
+import { Build, Component, Element, Event, EventEmitter, h, Host, Method, Prop, } from '@stencil/core';
 
 /**
  * @slot - Slot for placing content within the collapsible element.
@@ -24,23 +12,28 @@ type InlineStyles = { [key: string]: string };
   shadow: true,
 })
 export class PostCollapsible {
-  @Element() host: HTMLPostCollapsibleElement;
+  @Element() private host: HTMLPostCollapsibleElement;
+
   private contentElement: HTMLDivElement;
 
   /**
-   * If `true`, the element is collapsed otherwise it is displayed.
+   * Whether the collapsible is collapsed.
    */
   @Prop({ mutable: true })
   @Type('boolean')
   collapsed?: boolean = false;
 
   /**
-   * An event emitted when the collapse element is shown or hidden, before the transition.
+   * Emitted just before the collapsible's state changes.
    *
-   * The event payload is a boolean: `true` if the collapsible is expanded, `false` if it is collapsed.
+   * The payload is a boolean, that is set to `true` when the collapsible is about to be expanded,
+   * and `false` when it is about to be collapsed.
    */
   @Event() postToggle: EventEmitter<boolean>;
 
+  /**
+   * Whether the collapsible is expanded.
+   */
   get isExpanded() {
     return !this.collapsed;
   }
@@ -51,27 +44,33 @@ export class PostCollapsible {
   }
 
   /**
-   * Triggers the collapse programmatically.
-   * If there is a collapsing transition running already, it will be reversed.
-   * If no parameter is provided, the current state (this.isExpanded) will be toggled.
+   * Toggles the collapsible's state from collapsed to expanded and vice versa.
+   *
+   * If `force` is specified, the collapsible is forced to be expanded if it is set to `true`, or
+   * collapsed if it is set to `false`.
+   *
+   * @param force the next state of the collapsible.
+   * @returns the new state of the collapsible: `true` if it is expanded, `false` if it is
+   * collapsed.
    */
   @Method()
-  async toggle(shouldExpand = !this.isExpanded): Promise<boolean> {
-    // if the parameter (shouldExpand) is set during the call (e.g. `document.querySelector('post-collapsible').toggle(true)`)
-    // and it matches the current state, the current state is returned and the function exits early
-    if (shouldExpand === this.isExpanded) return this.isExpanded;
-
-    // applying the new state to this.collapsed will also indirectly update this.isExpanded,
-    // due to its implementation with the getter, which returns !this.collapsed
-    this.collapsed = !shouldExpand;
+  async toggle(force?: boolean): Promise<boolean> {
     const isExpanded = this.isExpanded;
+    // TODO: maybe add a timeout (same as for popovercontainer)?
+    if (!this.host) return isExpanded;
+
+    const shouldExpand = force === true || (force === undefined && !isExpanded);
+    if (shouldExpand === isExpanded) return isExpanded;
+
+    this.collapsed = !shouldExpand;
 
     if (Build.isBrowser) {
       if (shouldExpand) this.contentElement?.removeAttribute('hidden');
-      const animation = isExpanded ? expand(this.host) : collapse(this.host);
-      this.postToggle.emit(isExpanded);
+      const animation = shouldExpand ? expand(this.host) : collapse(this.host);
 
+      this.postToggle.emit(shouldExpand);
       this.host.toggleAttribute('data-animating', true);
+
       try {
         await animation.finished;
         animation.commitStyles();
@@ -83,30 +82,28 @@ export class PostCollapsible {
       this.updateTriggers();
     }
 
-    return isExpanded;
+    return shouldExpand;
   }
 
   /**
-   * Update all post-collapsible-trigger elements referring to or wrapping the collapsible
+   * Updates all `post-collapsible-trigger` elements referring to or wrapping the collapsible.
    */
   private updateTriggers() {
-    const triggers = this.host.id
-      ? Array.from(
-          document.querySelectorAll<HTMLPostCollapsibleTriggerElement>(
-            `post-collapsible-trigger[for="${this.host.id}"]`,
-          ),
-        )
-      : [];
+    if (!this.host) return;
 
-    // also update an ancestor trigger when the collapsible is nested inside one
-    const nestedTrigger = this.host.closest<HTMLPostCollapsibleTriggerElement>(
+    const nearest = this.host.closest<HTMLPostCollapsibleTriggerElement>(
       'post-collapsible-trigger',
     );
-    if (nestedTrigger && !triggers.includes(nestedTrigger)) {
-      triggers.push(nestedTrigger);
-    }
 
-    triggers.forEach(trigger => trigger.update());
+    void nearest.update();
+
+    if (this.host.id) {
+      for (const element of document.querySelectorAll<HTMLPostCollapsibleTriggerElement>(
+        `post-collapsible-trigger[for="${this.host.id}"]`,
+      )) {
+        if (element !== nearest) void element.update();
+      }
+    }
   }
 
   render() {
@@ -114,9 +111,9 @@ export class PostCollapsible {
       <Host
         data-version={version}
         tabindex={this.collapsed ? -1 : undefined}
-        style={this.collapsed ? (collapsedKeyframe as InlineStyles) : undefined}
+        style={this.collapsed ? COLLAPSED_STYLES : undefined}
       >
-        {/* Set initial hidden state on the server only, client side hidden state is handled in toggle and componentDidLoad */}
+        {/* Set initial hidden state on the server only, client side hidden state is handled in `toggle` and `componentDidLoad` */}
         <div ref={el => (this.contentElement = el)} hidden={Build.isServer && this.collapsed}>
           <slot />
         </div>

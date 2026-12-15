@@ -20,13 +20,13 @@ import {
   hide,
   inline,
   limitShift,
+  Middleware,
+  offset,
   Placement,
   shift,
   size,
-  offset,
-  Middleware,
 } from '@floating-ui/dom';
-import { Side, getSide, Dimensions } from '@floating-ui/utils';
+import { Dimensions, getSide, Side } from '@floating-ui/utils';
 import { flip } from '@/utils/floating-ui/middleware/flip';
 import { getOppositeSide } from '@/utils/floating-ui/util';
 import { computePositionWithSafeArea } from '@/utils/floating-ui/platform/safe-area';
@@ -220,8 +220,8 @@ export class PostPopovercontainer {
   /**
    * Toggles the popover's state from hidden to showing and vice versa.
    *
-   * If `state` is specified, the popover is forced to be shown if the is set to `true`, or hidden
-   * if it is set to `false`.
+   * If `force` is specified, the popover is forced to be shown if it is set to `true`, or hidden if
+   * it is set to `false`.
    *
    * @param anchor the element that the popover is visually anchored to.
    * @param force the next state of the popover.
