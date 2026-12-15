@@ -80,6 +80,11 @@
       "matchUpdateTypes": ["patch"]
     },
     {
+      "description": "Pinned to 1.5.3. From @stencil/react-output-target 1.6.0 on, required props (`@Prop() foo!: T`) become mandatory in the generated React wrapper types, which is a compile-time breaking change for React consumers. 1.5.3 is the last version before it (see https://github.com/stenciljs/output-targets/pull/821). Remove this pin once we accept this as a breaking change.",
+      "matchPackageNames": ["@stencil/react-output-target"],
+      "allowedVersions": "1.5.3"
+    },
+    {
       "groupName": "Stencil",
       "matchPackageNames": ["@stencil/*"],
       "matchUpdateTypes": ["digest", "patch", "minor", "major"]

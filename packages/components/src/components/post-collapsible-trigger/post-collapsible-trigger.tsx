@@ -2,6 +2,9 @@ import { EventFrom, getRoot, Type } from '@/utils';
 import { version } from '@root/package.json';
 import { Component, Element, h, Host, Method, Prop } from '@stencil/core';
 
+/**
+ * @slot - Slot for the focusable element that toggles the collapsible, usually a `<button>`.
+ */
 @Component({
   tag: 'post-collapsible-trigger',
   shadow: true,

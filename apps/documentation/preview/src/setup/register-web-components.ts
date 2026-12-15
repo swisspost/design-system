@@ -34,6 +34,13 @@ if (postComponentsDocJson && internetHeaderDocJson) {
     });
   });
 
+  // Stencil registers the default slot with an empty name, but our stories use `slots-default`
+  allComponents.forEach(component => {
+    component.slots?.forEach(slot => {
+      if (slot.name === '') slot.name = 'default';
+    });
+  });
+
   const stencilJsonDocs: StencilJsonDocs = {
     ...docJsonMetaData,
     components: allComponents,
