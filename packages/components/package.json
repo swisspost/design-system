@@ -127,7 +127,7 @@
     "@percy/cypress": "3.1.9",
     "@playwright/test": "catalog:",
     "@stencil/angular-output-target": "1.6.0",
-    "@stencil/react-output-target": "1.5.2",
+    "@stencil/react-output-target": "1.5.3",
     "@stencil/sass": "3.3.3",
     "@swisspost/design-system-tokens": "workspace:10.11.0",
     "@swisspost/design-system-eslint": "workspace:10.11.0",
