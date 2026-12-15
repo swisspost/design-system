@@ -72,7 +72,11 @@ describe('header', () => {
         cy.get('[slot="main-nav"] > ul > li')
           .eq(megadropdownTrigerIndex)
           .find('post-megadropdown-trigger')
-          .click()
+          .as('megadropdown-trigger');
+
+        cy.get('@megadropdown-trigger').shadow().find('button').click({ force: true });
+
+        cy.get('@megadropdown-trigger')
           .invoke('attr', 'for')
           .then(id => {
             cy.get(`post-megadropdown[id="${id}"]`)

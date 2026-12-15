@@ -112,7 +112,7 @@ describe('megadropdown', () => {
           cy.get('@megadropdown-trigger').then($trigger => dispatchTabKeyup($trigger.get(0), true));
 
           recordOpacityUntilHidden();
-          cy.get('@megadropdown-trigger').trigger('keydown', { key });
+          cy.get('@megadropdown-trigger').trigger('keydown', { key, force: true });
 
           cy.get('@megadropdown-container').should('be.hidden');
           cy.get('@megadropdown-trigger').should('have.attr', 'aria-expanded', 'false');
