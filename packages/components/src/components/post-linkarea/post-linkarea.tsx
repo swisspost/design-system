@@ -27,6 +27,9 @@ function isDisabled(element: HTMLElement): boolean {
   return 'disabled' in element && Boolean(element.disabled);
 }
 
+/**
+ * @slot - Slot for placing the content of the link area, including the main link or button.
+ */
 @Component({
   tag: 'post-linkarea',
   styleUrl: 'post-linkarea.scss',

@@ -11,6 +11,13 @@
 | `for` _(required)_ | `for`     | ID of the mega dropdown element that this trigger is linked to. Used to open and close the specified mega dropdown. | `string`  | `undefined` |
 
 
+## Slots
+
+| Slot | Description                                                                         |
+| ---- | ----------------------------------------------------------------------------------- |
+|      | Slot for the focusable element that toggles the megadropdown, usually a `<button>`. |
+
+
 ## Dependencies
 
 ### Depends on

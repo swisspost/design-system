@@ -1,0 +1,29 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as OpacityStories from './opacity.stories';
+
+<Meta of={OpacityStories} />
+
+<div className="post-docs-title">
+  # Opacity
+
+<post-docs-story-links of={JSON.stringify(OpacityStories)}></post-docs-story-links>
+
+</div>
+
+<div className="lead">
+  The `opacity` property controls an element's transparency, with `1` being fully opaque and `0`
+  fully transparent. Use `.opacity-{value}` utility classes to adjust accordingly.
+</div>
+
+> - `*-0`
+> - `*-25`
+> - `*-50`
+> - `*-75`
+> - `*-100`
+
+## Example
+
+<Canvas sourceState="shown" of={OpacityStories.Opacity} />
+<div className="hide-col-default">
+  <Controls of={OpacityStories.Opacity} />
+</div>

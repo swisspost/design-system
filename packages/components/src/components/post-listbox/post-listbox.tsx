@@ -2,6 +2,10 @@ import { EventFrom } from '@/utils';
 import { version } from '@root/package.json';
 import { Component, Element, Event, EventEmitter, h, Host, Listen, Method } from '@stencil/core';
 
+/**
+ * @slot - Slot for placing `post-listbox-option` elements.
+ * @slot blank-slate - Slot for placing the content that is displayed when no option is visible, e.g. a "no results" message.
+ */
 @Component({
   tag: 'post-listbox',
   styleUrl: 'post-listbox.scss',
