@@ -16,7 +16,6 @@ const BUTTON_ICONS = [
 const meta: MetaComponent = {
   id: '021d61aa-e039-4858-b4b9-b86a3e772811',
   title: 'Components/Button Group',
-  excludeStories: ['renderButtonGroup'],
   tags: ['package:Styles'],
   render: renderButtonGroup,
   parameters: {
@@ -222,7 +221,7 @@ function CreateButtonTemplate(args: Args, context: StoryContext, index: number) 
   }
 }
 
-export function renderButtonGroup(args: Args, context: StoryContext) {
+function renderButtonGroup(args: Args, context: StoryContext) {
   const buttons = Array.from({ length: 4 }).map((_, i) => CreateButtonTemplate(args, context, i));
   const groupClass = args.direction === 'vertical' ? 'btn-group btn-group-vertical' : 'btn-group';
 

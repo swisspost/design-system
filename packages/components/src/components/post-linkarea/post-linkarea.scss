@@ -5,6 +5,7 @@
 :host {
   display: block;
   cursor: pointer;
+  @include utility-mx.word-break;
 
   outline-offset: tokens.get('focus-outline-offset', helpers.$post-focus) !important;
   outline: tokens.get('focus-outline-color', helpers.$post-focus) none
@@ -13,6 +14,7 @@
 
 :host(:focus-within) {
   outline-style: tokens.get('focus-border-style', helpers.$post-focus) !important;
+  @include utility-mx.word-break;
 
   @include utility-mx.high-contrast-mode {
     outline-color: Highlight !important;

@@ -1,7 +1,6 @@
 import type { Args, Meta, StoryContext, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
 import accordion, { renderAccordion } from '../components/accordion/accordion.stories';
-import listbox from '../components/autocomplete/listbox.stories';
 import listboxOption from '../components/autocomplete/listbox-option.stories';
 import banner from '../components/banner/banner.stories';
 import blockquote from '../components/blockquote/blockquote.stories';
@@ -22,7 +21,7 @@ import { renderMainnavigation } from '../components/header/self-managed/renderer
 import inlineNotification from '../components/inline-notification/inline-notification.stories';
 import input from '../components/input/input.stories';
 import legend from '../components/legend/legend.stories';
-import linkarea, { renderLinkarea } from '../components/linkarea/linkarea.stories';
+import linkarea from '../components/linkarea/linkarea.stories';
 import { renderListGroup } from '../components/list-interactive/list-interactive.stories';
 import menu, { getMenuRenderer } from '../components/menu/menu.stories';
 import numberInput from '../components/number-input/number-input.stories';
@@ -30,12 +29,11 @@ import pagination, { RenderPagination } from '../components/pagination/paginatio
 import popover from '../components/popover/popover.stories';
 import progressbar from '../components/progressbar/progressbar.stories';
 import radio from '../components/radio/radio.stories';
-import rating from '../components/rating/post-rating.stories';
 import search from '../components/search/search.stories';
 import select, { Default as selectDefault } from '../components/select/select.stories';
 import selectionCard from '../components/selection-card/selection-card.stories';
-import skiplinks, { renderSkiplinks } from '../components/skiplinks/skiplinks.stories';
-import stepper, { render as renderStepper } from '../components/stepper/stepper.stories';
+import skiplinks from '../components/skiplinks/skiplinks.stories';
+import stepper from '../components/stepper/stepper.stories';
 import switchMeta from '../components/switch/switch.stories';
 import table from '../components/table/table.stories';
 import tabs from '../components/tabs/tabs.stories';
@@ -426,7 +424,13 @@ export const LongText: StoryObj = {
       },
       {
         name: 'Link area',
-        render: () => renderCase({ ...linkarea, render: renderLinkarea }, {}, context, 'Link area'),
+        render: () =>
+          renderCase(
+            linkarea,
+            { heading: longText, description: longText, linkText: longText },
+            context,
+            'Link area',
+          ),
       },
       {
         name: 'List',
@@ -438,7 +442,16 @@ export const LongText: StoryObj = {
       },
       {
         name: 'Listbox',
-        render: () => renderCase(listbox, {}, context, 'Listbox'),
+        render: () => html`
+          <post-autocomplete text-available-suggestions="{count} suggestions available">
+            <label class="form-label" for="long-text-listbox-input">Choose an option</label>
+            <input class="form-control" id="long-text-listbox-input" type="text" />
+            <post-listbox>
+              <post-listbox-option value="${longText}">${longText}</post-listbox-option>
+              <post-listbox-option value="Another option">Another option</post-listbox-option>
+            </post-listbox>
+          </post-autocomplete>
+        `,
       },
       {
         name: 'Listbox option',
@@ -494,10 +507,6 @@ export const LongText: StoryObj = {
           ),
       },
       {
-        name: 'Rating',
-        render: () => renderCase(rating, { label: longText }, context, 'Rating'),
-      },
-      {
         name: 'Table',
         render: () =>
           renderCase(
@@ -548,17 +557,22 @@ export const LongText: StoryObj = {
       {
         name: 'Skiplinks',
         render: () =>
-          renderCase({ ...skiplinks, render: renderSkiplinks }, {}, context, 'Skiplinks'),
+          renderCase(
+            skiplinks,
+            { navigationText: longText, mainText: longText },
+            context,
+            'Skiplinks',
+          ),
       },
       {
         name: 'Stepper',
         render: () =>
           renderCase(
-            { ...stepper, render: renderStepper },
+            stepper,
             {
               textCompletedStep: longText,
               textCurrentStep: longText,
-              textStepNumber: longText,
+              textStepNumber: `${longText} {number}`,
             },
             context,
             'Stepper',
@@ -636,13 +650,26 @@ export const LongTextHeader: StoryObj = {
 export const LongTextSideNavigation: StoryObj = {
   parameters: { layout: 'fullscreen' },
   render: () =>
-    html`<post-side-navigation id="long-text-side-navigation">
-      <nav aria-label="Main navigation">
-        <ul>
-          <li><a href="#" class="post-side-navigation-item">${longText}</a></li>
-        </ul>
-      </nav>
-    </post-side-navigation>`,
+    html`
+      <post-header text-menu="Menu">
+        <post-logo slot="post-logo" url="/">Homepage</post-logo>
+        <post-side-navigation-trigger slot="side-nav" for="long-text-side-navigation">
+          <button type="button">
+            <post-icon aria-hidden="true" name="burger"></post-icon>
+            Menu
+          </button>
+        </post-side-navigation-trigger>
+        <p slot="title">Application title</p>
+      </post-header>
+      <post-side-navigation id="long-text-side-navigation" text-close="Close">
+        <nav aria-label="Main navigation">
+          <ul>
+            <li><a href="#" class="post-side-navigation-item">${longText}</a></li>
+          </ul>
+        </nav>
+      </post-side-navigation>
+      <main class="main-container"><h1>Page content</h1></main>
+    `,
 };
 
 export const LongTextDialog: StoryObj = {

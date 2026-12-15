@@ -6,12 +6,15 @@ export interface PostLinkarea {
   dataLink?: boolean;
   anchorDefaultLink?: string;
   anchorSpecifiedLink?: string;
+  linkUrl?: string;
+  heading?: string;
+  description?: string;
+  linkText?: string;
 }
 
 const meta: MetaComponent<PostLinkarea> = {
   id: '1d52b794-768b-464e-90eb-4fd15774aa90',
   title: 'Components/Link Area',
-  excludeStories: ['renderLinkarea'],
   tags: ['package:WebComponents', 'status:New'],
   render: renderLinkarea,
   component: 'post-linkarea',
@@ -37,15 +40,16 @@ const meta: MetaComponent<PostLinkarea> = {
 
 export default meta;
 
-export function renderLinkarea(args: Args) {
+function renderLinkarea(args: Args) {
   return html`
     <post-linkarea class="palette palette-alternate p-32 rounded-8">
-      <h5>My clickable element</h5>
+      <h5>${args.heading ?? 'My clickable element'}</h5>
       <p>
-        Clicking anywhere within this <code>post-linkarea</code> will click on the link that is
-        placed within the component.
+        ${args.description ??
+        html`Clicking anywhere within this <code>post-linkarea</code> will click on the link that is
+          placed within the component.`}
       </p>
-      <a href="${args.linkUrl}">Link text</a>
+      <a href="${args.linkUrl}">${args.linkText ?? 'Link text'}</a>
     </post-linkarea>
   `;
 }

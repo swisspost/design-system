@@ -7,7 +7,6 @@ import { MetaComponent } from '@root/types';
 const meta: MetaComponent = {
   id: 'b7db7391-f893-4b1e-a125-b30c6f0b028b',
   title: 'Components/Breadcrumbs',
-  excludeStories: ['render'],
   component: 'post-breadcrumbs',
   tags: ['package:WebComponents', 'status:New'],
   render,
@@ -44,7 +43,7 @@ const meta: MetaComponent = {
   },
 };
 
-export function render(args: Args) {
+function render(args: Args) {
   return html`
     <post-breadcrumbs
       id=${ifDefined(args.id || undefined)}

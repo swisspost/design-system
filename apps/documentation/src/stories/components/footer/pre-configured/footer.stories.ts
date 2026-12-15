@@ -6,7 +6,6 @@ import { renderHeader } from '../../header/pre-configured/header.stories';
 const meta: MetaComponent = {
   id: '27fc009d-3eec-43a9-b3a2-55531e721817',
   title: 'Components/Footer/Pre-Configured',
-  excludeStories: ['renderInternetFooter'],
   component: 'swisspost-internet-footer',
   tags: ['package:InternetHeader', 'status:New'],
   render: renderInternetFooter,
@@ -36,7 +35,7 @@ function hiddenHeader(story: StoryFn, context: StoryContext) {
 }
 
 // RENDERER
-export function renderInternetFooter(args: Args) {
+function renderInternetFooter(args: Args) {
   return html`
     <swisspost-internet-footer
       text-footer=${args.textFooter}
