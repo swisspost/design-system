@@ -11,6 +11,7 @@ import {
   Host,
   Method,
   Prop,
+  State,
   Watch,
 } from '@stencil/core';
 
@@ -39,6 +40,9 @@ export class PostCollapsible {
 
   private animation: Animation | null = null;
   private willAnimate = false;
+  @State() private isAnimating = false;
+
+  private hasChanged = false;
 
   /**
    * Whether the collapsible is collapsed.
@@ -49,6 +53,8 @@ export class PostCollapsible {
 
   @Watch('collapsed')
   onCollapsedChange() {
+    this.hasChanged = true;
+
     // Apply the state immediately if the value is changed programmatically from outside the component.
     if (!this.willAnimate) this.applyState();
   }
@@ -66,6 +72,14 @@ export class PostCollapsible {
    */
   get isExpanded() {
     return !this.collapsed;
+  }
+
+  private get inlineStyles() {
+    if (this.collapsed) return COLLAPSED_STYLES;
+    // An initially expanded collapsible has no inline styles, so the `--post-collapsible-initial-*`
+    // custom properties (e.g. used by the SSR fallback of the `post-accordion`) still apply
+    if (this.hasChanged) return EXPANDED_STYLES;
+    return;
   }
 
   componentDidLoad() {
@@ -118,6 +132,7 @@ export class PostCollapsible {
     );
 
     this.animation = animation;
+    this.isAnimating = true;
     this.host.toggleAttribute('data-animating', true);
 
     try {
@@ -133,11 +148,13 @@ export class PostCollapsible {
   private applyState() {
     if (!this.host) return;
 
-    Object.assign(this.host.style, this.collapsed ? COLLAPSED_STYLES : EXPANDED_STYLES);
+    const styles = this.inlineStyles;
+    if (styles) Object.assign(this.host.style, styles);
     this.contentElement?.toggleAttribute('hidden', this.collapsed);
 
     this.animation?.cancel();
     this.animation = null;
+    this.isAnimating = false;
     this.host.toggleAttribute('data-animating', false);
 
     this.updateTriggers();
@@ -165,9 +182,15 @@ export class PostCollapsible {
   }
 
   render() {
+    // The state is also rendered, so that it applies on the server and before `componentDidLoad`,
+    // which only runs once all the slotted components are loaded
     return (
-      <Host data-version={version} tabindex={this.collapsed ? -1 : undefined}>
-        <div ref={el => (this.contentElement = el)}>
+      <Host
+        data-version={version}
+        tabindex={this.collapsed ? -1 : undefined}
+        style={this.inlineStyles}
+      >
+        <div ref={el => (this.contentElement = el)} hidden={this.collapsed && !this.isAnimating}>
           <slot />
         </div>
       </Host>
