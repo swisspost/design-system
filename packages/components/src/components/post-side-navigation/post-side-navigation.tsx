@@ -15,7 +15,7 @@ import { getFocusableChildren, isFocusVisible, OneOf, Required, Type } from '@/u
 import { SIDE_NAVIGATION_SIZES, SideNavigationSize } from './side-navigation-styles';
 
 /**
- * @slot default - Slot for the navigation content (must be a `<nav>` landmark with proper heading)
+ * @slot - Slot for the navigation content (must be a `<nav>` landmark with proper heading)
  */
 @Component({
   tag: 'post-side-navigation',
