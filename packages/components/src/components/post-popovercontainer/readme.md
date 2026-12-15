@@ -59,8 +59,8 @@ Type: `Promise<void>`
 
 Toggles the popover's state from hidden to showing and vice versa.
 
-If `state` is specified, the popover is forced to be shown if the is set to `true`, or hidden
-if it is set to `false`.
+If `force` is specified, the popover is forced to be shown if it is set to `true`, or hidden if
+it is set to `false`.
 
 #### Parameters
 

@@ -1,7 +1,28 @@
-import { collapse, COLLAPSED_STYLES, expand } from '@/animations/collapse';
 import { Type } from '@/utils';
+import { prefersReducedMotion } from '@/utils/prefers-reduced-motion';
 import { version } from '@root/package.json';
-import { Build, Component, Element, Event, EventEmitter, h, Host, Method, Prop, } from '@stencil/core';
+import {
+  Build,
+  Component,
+  Element,
+  Event,
+  EventEmitter,
+  h,
+  Host,
+  Method,
+  Prop,
+  Watch,
+} from '@stencil/core';
+
+const COLLAPSED_STYLES = { height: '0px', overflow: 'hidden' };
+const EXPANDED_STYLES = { height: 'auto', overflow: 'visible' };
+
+const ANIMATION_OPTIONS: KeyframeAnimationOptions = {
+  duration: 350,
+  easing: 'ease',
+  // Holds the last frame until `applyState` has set the final inline styles
+  fill: 'forwards',
+};
 
 /**
  * @slot - Slot for placing content within the collapsible element.
@@ -16,12 +37,21 @@ export class PostCollapsible {
 
   private contentElement: HTMLDivElement;
 
+  private animation: Animation | null = null;
+  private willAnimate = false;
+
   /**
    * Whether the collapsible is collapsed.
    */
   @Prop({ mutable: true })
   @Type('boolean')
   collapsed?: boolean = false;
+
+  @Watch('collapsed')
+  onCollapsedChange() {
+    // Apply the state immediately if the value is changed programmatically from outside the component.
+    if (!this.willAnimate) this.applyState();
+  }
 
   /**
    * Emitted just before the collapsible's state changes.
@@ -39,8 +69,7 @@ export class PostCollapsible {
   }
 
   componentDidLoad() {
-    this.updateTriggers();
-    if (Build.isBrowser) this.contentElement?.toggleAttribute('hidden', this.collapsed);
+    this.applyState();
   }
 
   /**
@@ -62,59 +91,75 @@ export class PostCollapsible {
     const shouldExpand = force === true || (force === undefined && !isExpanded);
     if (shouldExpand === isExpanded) return isExpanded;
 
+    this.willAnimate = true;
     this.collapsed = !shouldExpand;
+    this.willAnimate = false;
 
-    if (Build.isBrowser) {
-      if (shouldExpand) this.contentElement?.removeAttribute('hidden');
-      const animation = shouldExpand ? expand(this.host) : collapse(this.host);
+    this.postToggle.emit(shouldExpand);
 
-      this.postToggle.emit(shouldExpand);
-      this.host.toggleAttribute('data-animating', true);
-
-      try {
-        await animation.finished;
-        animation.commitStyles();
-      } finally {
-        if (this.collapsed) this.contentElement?.setAttribute('hidden', '');
-        this.host.toggleAttribute('data-animating', false);
-      }
-
-      this.updateTriggers();
+    if (!Build.isBrowser || prefersReducedMotion()) {
+      this.applyState();
+      return shouldExpand;
     }
 
-    return shouldExpand;
+    if (shouldExpand) this.contentElement?.removeAttribute('hidden');
+
+    const from = getComputedStyle(this.host).height;
+    const to = shouldExpand ? `${this.host.scrollHeight}px` : '0px';
+
+    this.animation?.cancel();
+
+    const animation = this.host.animate(
+      [
+        { height: from, overflow: 'hidden' },
+        { height: to, overflow: 'hidden' },
+      ],
+      ANIMATION_OPTIONS,
+    );
+
+    this.animation = animation;
+    this.host.toggleAttribute('data-animating', true);
+
+    try {
+      await animation.finished;
+    } catch {
+      return this.isExpanded;
+    }
+
+    if (this.animation === animation) this.applyState();
+    return this.isExpanded;
   }
 
-  /**
-   * Updates all `post-collapsible-trigger` elements referring to or wrapping the collapsible.
-   */
-  private updateTriggers() {
+  private applyState() {
     if (!this.host) return;
 
-    const nearest = this.host.closest<HTMLPostCollapsibleTriggerElement>(
+    Object.assign(this.host.style, this.collapsed ? COLLAPSED_STYLES : EXPANDED_STYLES);
+    this.contentElement?.toggleAttribute('hidden', this.collapsed);
+
+    this.animation?.cancel();
+    this.animation = null;
+    this.host.toggleAttribute('data-animating', false);
+
+    const trigger = this.host.closest<HTMLPostCollapsibleTriggerElement>(
       'post-collapsible-trigger',
     );
 
-    void nearest.update();
+    void trigger?.update();
 
     if (this.host.id) {
       for (const element of document.querySelectorAll<HTMLPostCollapsibleTriggerElement>(
         `post-collapsible-trigger[for="${this.host.id}"]`,
       )) {
-        if (element !== nearest) void element.update();
+        if (element !== trigger) void element.update();
       }
     }
   }
 
   render() {
     return (
-      <Host
-        data-version={version}
-        tabindex={this.collapsed ? -1 : undefined}
-        style={this.collapsed ? COLLAPSED_STYLES : undefined}
-      >
-        {/* Set initial hidden state on the server only, client side hidden state is handled in `toggle` and `componentDidLoad` */}
-        <div ref={el => (this.contentElement = el)} hidden={Build.isServer && this.collapsed}>
+      <Host data-version={version} tabindex={this.collapsed ? -1 : undefined}>
+        {/* The styles and the `hidden` attribute are handled in `settleAnimation`, also on the server */}
+        <div ref={el => (this.contentElement = el)}>
           <slot />
         </div>
       </Host>
