@@ -12,7 +12,7 @@ enum AvatarType {
 }
 
 /**
- * @slot default - Slot for inserting a custom image as avatar.
+ * @slot - Slot for inserting a custom image as avatar.
  */
 @Component({
   tag: 'post-avatar',
