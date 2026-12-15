@@ -44,6 +44,75 @@ describe('accordion', () => {
         });
     });
 
+    describe('state', () => {
+      const getButton = (index: number) =>
+        cy.get('@collapsibles').eq(index).shadow().find('.accordion-button');
+      const getCollapsible = (index: number) =>
+        cy.get('@collapsibles').eq(index).shadow().find('post-collapsible');
+
+      it('should update "aria-expanded" on the item buttons when toggling', () => {
+        getButton(0).should('have.attr', 'aria-expanded', 'true');
+        getButton(2).should('have.attr', 'aria-expanded', 'false');
+
+        getButton(2).click({ force: true });
+
+        getButton(2).should('have.attr', 'aria-expanded', 'true');
+        getButton(0).should('have.attr', 'aria-expanded', 'false');
+      });
+
+      it('should only reference the item collapsible in "aria-controls" after toggling', () => {
+        getButton(2).click({ force: true });
+        getCollapsible(2).should('be.visible');
+        getButton(2).click({ force: true });
+        getCollapsible(2).should('be.hidden');
+
+        cy.get('@collapsibles').should($items => {
+          $items.each((_, item) => {
+            const button = item.shadowRoot.querySelector('.accordion-button');
+            const collapsible = item.shadowRoot.querySelector('post-collapsible');
+            expect(button).to.have.attr('aria-controls', collapsible.id);
+          });
+        });
+      });
+
+      it('should keep a single item expanded when clicking the items in quick succession', () => {
+        cy.get('@collapsibles').then(async $items => {
+          const buttons = $items
+            .toArray()
+            .map(item => item.shadowRoot.querySelector('.accordion-button') as HTMLButtonElement);
+
+          // Each click in its own task, like user clicks, all within one animation
+          for (const index of [1, 2, 0, 2, 1]) {
+            buttons[index].click();
+            await new Promise(resolve => setTimeout(resolve));
+          }
+        });
+
+        getCollapsible(1).should('be.visible');
+        getCollapsible(0).should('be.hidden');
+        getCollapsible(2).should('be.hidden');
+        getButton(1).should('have.attr', 'aria-expanded', 'true');
+        getButton(0).should('have.attr', 'aria-expanded', 'false');
+        getButton(2).should('have.attr', 'aria-expanded', 'false');
+      });
+
+      it('should keep a single item expanded after an item was collapsed programmatically', () => {
+        cy.get('@collapsibles')
+          .first()
+          .then($item => {
+            ($item.get(0) as HTMLPostAccordionItemElement).collapsed = true;
+          });
+        getCollapsible(0).should('be.hidden');
+
+        getButton(2).click({ force: true });
+        getCollapsible(2).should('be.visible');
+
+        getButton(0).click({ force: true });
+        getCollapsible(0).should('be.visible');
+        getCollapsible(2).should('be.hidden');
+      });
+    });
+
     describe('icon rotation behavior', () => {
       it('should have icons in all accordion items', () => {
         cy.get('@collapsibles').each($item => {
