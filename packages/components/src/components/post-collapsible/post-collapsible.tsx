@@ -79,7 +79,7 @@ export class PostCollapsible {
     // An initially expanded collapsible has no inline styles, so the `--post-collapsible-initial-*`
     // custom properties (e.g. used by the SSR fallback of the `post-accordion`) still apply
     if (this.hasChanged) return EXPANDED_STYLES;
-    return;
+    return undefined;
   }
 
   componentDidLoad() {
