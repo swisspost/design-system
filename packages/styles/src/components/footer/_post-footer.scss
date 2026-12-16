@@ -49,6 +49,18 @@ post-footer {
     }
   }
 
+  button.btn-link {
+    text-decoration: none;
+
+    @include utilities.not-disabled-hover() {
+      text-decoration: underline;
+
+      @include utilities.high-contrast-mode() {
+        text-decoration: underline;
+      }
+    }
+  }
+
   // Grid item's title
   span[slot|='grid'] {
     display: block;
