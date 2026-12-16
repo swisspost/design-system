@@ -14,15 +14,13 @@ import {
 } from '@stencil/core';
 import { BANNER_TYPES, BannerType } from './banner-types';
 
-type BannerRole = 'alert' | 'status';
-
 /**
  * Default role for each banner type.
  * Only error banners interrupt screen reader users right away (`role="alert"`),
  * all other banners are announced politely, once the user is idle (`role="status"`).
  * A `role` set on the host by the user always takes precedence.
  */
-const BANNER_ROLES: Record<BannerType, BannerRole> = {
+const BANNER_ROLES: Record<BannerType, 'alert' | 'status'> = {
   error: 'alert',
   warning: 'status',
   info: 'status',
@@ -57,13 +55,6 @@ export class PostBanner {
   readonly type: BannerType = 'info';
 
   /**
-   * User role override
-   */
-  @Prop()
-  @OneOf(['status', 'alert'])
-  readonly roleOverride?: BannerRole = null;
-
-  /**
    * An event emitted when the banner element is dismissed, after the transition.
    * It has no payload and only relevant for dismissible banners.
    */
@@ -75,6 +66,15 @@ export class PostBanner {
 
   componentDidLoad() {
     this.checkContent();
+
+    /**
+     * Set banner role if it's not defined yet by the user. Default banner role
+     * is explicitly not changing when banner type updates, this is considered a rare edge case
+     * and users can update the role along with the type if it's required.
+     */
+    if (!this.host.hasAttribute('role')) {
+      this.host.setAttribute('role', BANNER_ROLES[this.type]);
+    }
   }
 
   disconnectedCallback() {
@@ -99,10 +99,8 @@ export class PostBanner {
   }
 
   render() {
-    const role = this.roleOverride || BANNER_ROLES[this.type];
-
     return (
-      <Host data-version={version} role={role}>
+      <Host data-version={version}>
         <slot name="close-button" />
 
         <div class="post-banner-content">
