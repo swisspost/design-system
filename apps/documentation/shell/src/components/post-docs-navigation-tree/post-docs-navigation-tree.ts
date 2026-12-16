@@ -1,13 +1,9 @@
-import { LitElement, html, nothing, type TemplateResult } from 'lit';
+import { html, LitElement, nothing, type TemplateResult } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import type { Page } from '../../catalog/catalog';
 import { NAVIGATION } from '../../config';
 import { getRootDefinition } from '../../navigation/navigation';
-import {
-  getAncestorKeys,
-  type NavigationNode,
-  type NavigationSection,
-} from '../../navigation/tree';
+import { getAncestorKeys, type NavigationNode, type NavigationSection, } from '../../navigation/tree';
 import './post-docs-navigation-tree.scss';
 
 /**
@@ -52,7 +48,7 @@ export class PostDocsNavigationTree extends LitElement {
    * hidden tree is skipped: call it again once the tree is shown.
    */
   public async revealActivePage(): Promise<void> {
-    // `post-collapsible` cannot animate a hidden tree.
+    // A hidden tree has nothing to scroll into view, it is revealed once shown.
     if (!this.activePage || this.getClientRects().length === 0) return;
 
     // The collapsibles render in the next frame, collapsed ones only take their
@@ -69,15 +65,7 @@ export class PostDocsNavigationTree extends LitElement {
       if (collapsible) toggles.push(collapsible.toggle(true));
     }
 
-    // A toggle rejects when the tree is hidden during its animation (e.g. by
-    // the search): the collapsible is expanded, but its triggers still read
-    // collapsed.
-    await Promise.allSettled(toggles);
-    for (const id of ids) {
-      void this.querySelector<HTMLPostCollapsibleTriggerElement>(
-        `post-collapsible-trigger[for="${id}"]`,
-      )?.update();
-    }
+    await Promise.all(toggles);
 
     this.querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'nearest' });
   }

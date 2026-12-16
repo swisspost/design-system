@@ -28,15 +28,15 @@ collapsed if it is set to `false`.
 
 #### Parameters
 
-| Name    | Type      | Description                        |
-| ------- | --------- | ---------------------------------- |
-| `force` | `boolean` | the next state of the collapsible. |
+| Name    | Type      | Description                          |
+| ------- | --------- | ------------------------------------ |
+| `force` | `boolean` | - The next state of the collapsible. |
 
 #### Returns
 
 Type: `Promise<boolean>`
 
-the new state of the collapsible: `true` if it is expanded, `false` if it is
+The new state of the collapsible: `true` if it is expanded, `false` if it is
 collapsed.
 
 
