@@ -30,6 +30,7 @@ import {
   dateToIso,
   dateToString,
   getDateFormat,
+  getMonthRowCount,
   isoToDate,
   isValidDate,
   padIsoDate,
@@ -197,7 +198,11 @@ export class PostDatePicker {
   textToggleCalendar?: string;
 
   @State() inputDisabled = false;
-  // The dates are not rendered on the server, the calendar is browser only (see componentDidLoad)
+  private pendingSlot?: HTMLSlotElement;
+
+  @State() calendarReady = false;
+  @State() skeletonRows = 5;
+  // The calendar itself is browser only (see componentDidLoad), the server only uses the dates to size the skeleton
   /* eslint-disable no-restricted-syntax */
   @State() today = new Date();
   @State() startDate = new Date();
@@ -1201,11 +1206,62 @@ export class PostDatePicker {
     this.inputDisabled = this.dpInput.disabled;
   }
 
+  connectedCallback() {
+    if (Build.isServer) return;
+
+    // A new host is empty until its first render. The global styles draw the skeleton on the host in the meantime,
+    // and a temporary slot keeps the light DOM (e.g. the hint) visible, because the shadow root is still empty.
+    // Frameworks set the properties after the element is connected, so `inline` is read in a microtask (still before the first paint).
+    queueMicrotask(() => {
+      const shadowRoot = this.host.shadowRoot;
+      if (!this.inline || this.calendarReady || !shadowRoot || shadowRoot.childNodes.length) return;
+
+      this.host.setAttribute('data-calendar-pending', '');
+      this.pendingSlot = document.createElement('slot');
+      shadowRoot.appendChild(this.pendingSlot);
+    });
+  }
+
+  componentWillRender() {
+    this.pendingSlot?.remove();
+    this.pendingSlot = undefined;
+  }
+
+  async componentWillLoad() {
+    if (this.inline) await this.updateSkeletonRows();
+  }
+
+  /**
+   * Size the skeleton like the month the calendar will show: the month of the value, else the current month.
+   * Without an explicit locale the server only knows the fallback locale, so the first day of the week
+   * would be a guess and the default of 5 rows is kept.
+   */
+  private async updateSkeletonRows() {
+    if (Build.isServer && !this.host.hasAttribute('locale')) return;
+
+    const { firstDay } = await this.airLocale();
+    this.skeletonRows = getMonthRowCount(this.getSkeletonMonth(), firstDay);
+  }
+
+  private getSkeletonMonth() {
+    const value = this.host.querySelector('input')?.getAttribute('value');
+    const valueDate = value ? isoToDate(value) : null;
+    if (valueDate && isValidDate(valueDate)) return valueDate;
+
+    const min = this.min ? isoToDate(this.min) : null;
+    const max = this.max ? isoToDate(this.max) : null;
+    if (min && this.today < min) return min;
+    if (max && this.today > max) return max;
+    return this.today;
+  }
+
   async componentDidLoad() {
     // the calendar depends on the current date, so it is only created in the browser to keep the server output deterministic
     if (Build.isServer) return;
 
     await this.configDatePicker();
+    this.calendarReady = true;
+    this.host.removeAttribute('data-calendar-pending');
     this.setupGridObserver();
     this.setupNavObserver();
     this.setupInputObserver();
@@ -1245,13 +1301,38 @@ export class PostDatePicker {
     }
   }
 
+  private renderSkeleton() {
+    return (
+      <div class="air-datepicker -inline- datepicker-skeleton" aria-hidden="true">
+        <div class="air-datepicker--navigation">
+          <div class="air-datepicker-nav">
+            <span class="datepicker-skeleton-nav"></span>
+          </div>
+        </div>
+        <div class="air-datepicker--content">
+          <div class="air-datepicker-body--day-names">
+            <div class="air-datepicker-body--day-name"></div>
+          </div>
+          <div class="air-datepicker-body--cells -days-">
+            {Array.from({ length: this.skeletonRows }, (_, i) => (
+              <span key={i} class="datepicker-skeleton-row"></span>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   render() {
     return (
       <Host data-version={version}>
         {this.inline && (
-          <div dir={this.textDirection}>
+          <div dir={this.textDirection} class="inline-calendar">
             <slot></slot>
-            <div class="datepicker-container"></div>
+            <div class="datepicker-stack">
+              <div class="datepicker-container"></div>
+              {!this.calendarReady && this.renderSkeleton()}
+            </div>
           </div>
         )}
         {!this.inline && (
