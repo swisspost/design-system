@@ -34,10 +34,10 @@ The banner sets a default `role` based on its `type`, so screen readers announce
 ## Choosing a different role
 
 The default is a starting point, not a rule. Whether a banner should interrupt depends on its message, not on its type.
-You can set your own `role` on the `<post-banner>` and the component will keep it.
+Set the `role-override` attribute on `<post-banner>` to choose a different role.
 
-- Use `role="alert"` only for important, time-sensitive messages that need the user's attention right away, for example a session that is about to expire. Interruptions are disruptive, especially for people with visual and cognitive disabilities, so use it sparingly.
-- Use `role="status"` for messages that are useful but not urgent.
+- Use `role-override="alert"` only for important, time-sensitive messages that need the user's attention right away, for example a session that is about to expire. Interruptions are disruptive, especially for people with visual and cognitive disabilities, so use it sparingly.
+- Use `role-override="status"` for messages that are useful but not urgent.
 
 ## Examples
 

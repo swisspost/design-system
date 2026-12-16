@@ -39,6 +39,10 @@ const meta: MetaComponent<PostBannerControls> = {
     dismissed: false,
   },
   argTypes: {
+    roleOverride: {
+      description:
+        'Overrides the banner’s ARIA role. If omitted, `error` uses `alert` and `warning`, `info`, `success`, and `grief` use `status`.',
+    },
     dismissible: {
       description:
         'If `true`, a close button (×) is displayed and the banner can be dismissed by the user.',
@@ -68,7 +72,13 @@ const meta: MetaComponent<PostBannerControls> = {
 export default meta;
 
 // Renderer
-function RenderBanner({ innerHTML, dismissible, dismissed, type }: PostBannerControls) {
+function RenderBanner({
+  innerHTML,
+  dismissible,
+  dismissed,
+  type,
+  roleOverride,
+}: PostBannerControls) {
   const [, updateArgs] = useArgs();
 
   if (dismissed && !dismissible) {
@@ -87,6 +97,7 @@ function RenderBanner({ innerHTML, dismissible, dismissed, type }: PostBannerCon
   return html`
     <post-banner
       type=${type === 'info' ? nothing : type}
+      role-override=${roleOverride ?? nothing}
       @postDismissed=${() => updateArgs({ dismissed: true })}
     >
       ${dismissible
