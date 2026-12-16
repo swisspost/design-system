@@ -43,6 +43,7 @@ export class PostCollapsible {
   @State() private isAnimating = false;
 
   private hasChanged = false;
+  private isLoaded = false;
 
   /**
    * Whether the collapsible is collapsed.
@@ -52,15 +53,26 @@ export class PostCollapsible {
   collapsed?: boolean = false;
 
   @Watch('collapsed')
-  onCollapsedChange() {
+  onCollapsedChange(newValue?: boolean, oldValue?: boolean) {
+    // Before load, the state is applied by `render`; the watcher can fire with the initial value
+    // on the server, which must not be treated as a change
+    if (!this.isLoaded) return;
+
+    // e.g. removing the `collapsed` attribute sets the property to `null`
+    if (!!newValue === !!oldValue) return;
+
     this.hasChanged = true;
 
     // Apply the state immediately if the value is changed programmatically from outside the component.
-    if (!this.willAnimate) this.applyState();
+    if (!this.willAnimate) {
+      this.postToggle.emit(this.isExpanded);
+      this.applyState();
+    }
   }
 
   /**
-   * Emitted just before the collapsible's state changes.
+   * Emitted just before the collapsible's state changes, either through the `toggle()` method or
+   * when the `collapsed` property is changed programmatically.
    *
    * The payload is a boolean, that is set to `true` when the collapsible is about to be expanded,
    * and `false` when it is about to be collapsed.
@@ -83,6 +95,7 @@ export class PostCollapsible {
   }
 
   componentDidLoad() {
+    this.isLoaded = true;
     this.applyState();
   }
 

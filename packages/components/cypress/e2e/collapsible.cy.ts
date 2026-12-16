@@ -312,6 +312,25 @@ describe('collapsible', () => {
       });
     });
 
+    it('emits "postToggle" once per actual change of the "collapsed" property', () => {
+      cy.get('@collapsible').then($collapsible => {
+        const collapsible = $collapsible[0] as HTMLPostCollapsibleElement;
+        const onToggle = cy.spy().as('onToggle');
+        collapsible.addEventListener('postToggle', (e: CustomEvent<boolean>) => onToggle(e.detail));
+
+        collapsible.collapsed = true;
+        collapsible.collapsed = true;
+        collapsible.setAttribute('collapsed', '');
+        collapsible.removeAttribute('collapsed');
+        collapsible.collapsed = false;
+      });
+
+      cy.get('@onToggle').should('have.been.calledTwice');
+      cy.get('@onToggle').its('firstCall.args.0').should('equal', false);
+      cy.get('@onToggle').its('secondCall.args.0').should('equal', true);
+      cy.get('@trigger').should('have.attr', 'aria-expanded', 'true');
+    });
+
     it('updates the triggers referring to it by id as soon as the state changes', () => {
       cy.get('@collapsible').then($collapsible => {
         const element = $collapsible[0];

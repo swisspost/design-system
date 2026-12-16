@@ -1,9 +1,11 @@
 import { useArgs } from 'storybook/preview-api';
 import { StoryContext, StoryObj } from '@storybook/web-components-vite';
-import { html } from 'lit';
+import { ElementPart, html, nothing } from 'lit';
+import { Directive, directive } from 'lit/directive.js';
 import { spreadArgs } from '@preview/authoring/utils/spread-args';
 import { MetaComponent } from '@preview/authoring/types/storybook';
 import { unsafeHTML } from 'lit/directives/unsafe-html.js';
+import { ifDefined } from 'lit/directives/if-defined.js';
 
 const meta: MetaComponent<HTMLPostCollapsibleElement> = {
   id: '6a91848c-16ec-4a23-bc45-51c797b5b2c3',
@@ -26,33 +28,65 @@ const meta: MetaComponent<HTMLPostCollapsibleElement> = {
 export default meta;
 
 //RENDERER
-let ignoreToggle = true;
-function RenderCollapsible(
-  { innerHTML, ...args }: Partial<HTMLPostCollapsibleElement>,
-  context: StoryContext<HTMLPostCollapsibleElement>,
+let isApplyingArgs = false;
+
+// Applies the "collapsed" arg only if it doesn't match the element's state, so the re-render
+// following a toggle doesn't interrupt the animation. The `postToggle` events this causes are
+// flagged, so that a re-render with outdated args can't overwrite the args with its own value.
+class CollapsedDirective extends Directive {
+  render(_collapsed: boolean) {
+    return nothing;
+  }
+
+  update(part: ElementPart, [collapsed]: [boolean]) {
+    const element = part.element as HTMLPostCollapsibleElement;
+
+    isApplyingArgs = true;
+    element.toggleAttribute('collapsed', collapsed);
+    if (element.collapsed !== undefined && !!element.collapsed !== collapsed) {
+      element.collapsed = collapsed;
+    }
+    isApplyingArgs = false;
+
+    return nothing;
+  }
+}
+
+const collapsedArg = directive(CollapsedDirective);
+
+function Collapsible(
+  { innerHTML, collapsed, ...args }: Partial<HTMLPostCollapsibleElement>,
+  id?: string,
 ) {
   const [_, updateArgs] = useArgs();
-  const handleToggle = (e: CustomEvent<boolean>) => {
-    if (ignoreToggle) return;
 
-    const collapsed = !e.detail;
-    updateArgs({ collapsed });
+  // Keep the "collapsed" control in sync when the collapsible is toggled
+  const handleToggle = (e: CustomEvent<boolean>) => {
+    if (!isApplyingArgs) updateArgs({ collapsed: !e.detail });
   };
 
-  // ignore the first toggle event after a collapsed arg update
-  ignoreToggle = true;
-  setTimeout(() => {
-    ignoreToggle = false;
-  }, 200);
+  return html`
+    <post-collapsible
+      id=${ifDefined(id)}
+      ${collapsedArg(!!collapsed)}
+      ${spreadArgs(args)}
+      @postToggle="${handleToggle}"
+    >
+      ${unsafeHTML(innerHTML)}
+    </post-collapsible>
+  `;
+}
 
+function RenderCollapsible(
+  args: Partial<HTMLPostCollapsibleElement>,
+  context: StoryContext<HTMLPostCollapsibleElement>,
+) {
   return html`
     <post-collapsible-trigger for=${context.id}>
       <button class="btn btn-secondary mb-16">Toggle Collapsible</button>
     </post-collapsible-trigger>
 
-    <post-collapsible id=${context.id} ${spreadArgs(args)} @postToggle="${handleToggle}">
-      ${unsafeHTML(innerHTML)}
-    </post-collapsible>
+    ${Collapsible(args, context.id)}
   `;
 }
 
@@ -66,10 +100,10 @@ export const InitiallyCollapsed: Story = {
 };
 
 export const WrappedCollapsible: Story = {
-  render: ({ innerHTML, ...args }: Partial<HTMLPostCollapsibleElement>) => html`
+  render: (args: Partial<HTMLPostCollapsibleElement>) => html`
     <post-collapsible-trigger>
       <button class="btn btn-secondary mb-16">Toggle Collapsible</button>
-      <post-collapsible ${spreadArgs(args)}> ${unsafeHTML(innerHTML)} </post-collapsible>
+      ${Collapsible(args)}
     </post-collapsible-trigger>
   `,
 };

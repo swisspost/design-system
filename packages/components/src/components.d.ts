@@ -1516,7 +1516,7 @@ declare namespace LocalJSX {
          */
         "collapsed"?: boolean;
         /**
-          * Emitted just before the collapsible's state changes.  The payload is a boolean, that is set to `true` when the collapsible is about to be expanded, and `false` when it is about to be collapsed.
+          * Emitted just before the collapsible's state changes, either through the `toggle()` method or when the `collapsed` property is changed programmatically.  The payload is a boolean, that is set to `true` when the collapsible is about to be expanded, and `false` when it is about to be collapsed.
          */
         "onPostToggle"?: (event: PostCollapsibleCustomEvent<boolean>) => void;
     }

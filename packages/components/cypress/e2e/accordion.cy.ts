@@ -111,6 +111,19 @@ describe('accordion', () => {
         getCollapsible(0).should('be.visible');
         getCollapsible(2).should('be.hidden');
       });
+
+      it('should collapse the other items when an item is expanded programmatically', () => {
+        cy.get('@collapsibles')
+          .eq(2)
+          .then($item => {
+            ($item.get(0) as HTMLPostAccordionItemElement).collapsed = false;
+          });
+
+        getCollapsible(2).should('be.visible');
+        getCollapsible(0).should('be.hidden');
+        getButton(2).should('have.attr', 'aria-expanded', 'true');
+        getButton(0).should('have.attr', 'aria-expanded', 'false');
+      });
     });
 
     describe('icon rotation behavior', () => {
