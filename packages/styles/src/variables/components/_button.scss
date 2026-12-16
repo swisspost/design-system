@@ -38,6 +38,15 @@ $btn-transition: (
 
 $btn-variants: primary, default, secondary, tertiary, link !default;
 
+// Define variant to color map here, so we won't forget to update this too, whenever $btn-variants need to be changed.
+$btn-variant-to-color-map: (
+  primary: primary,
+  default: secondary,
+  secondary: secondary,
+  tertiary: tertiary,
+  link: tertiary,
+) !default;
+
 // For sizes
 $btn-gap-x-map: (
   'sm': tokens.get('button-small-gap-inline'),

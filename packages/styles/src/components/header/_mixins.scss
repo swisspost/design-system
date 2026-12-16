@@ -47,19 +47,19 @@ $nav-block-padding-inline-end: 12px;
   gap: 6px;
   font-size: 1rem;
 
-  @include button.button-variant-def('enabled', 'tertiary');
+  @include button.button-variant-def('tertiary', 'enabled');
 
   &:hover {
-    @include button.button-variant-def('hover', 'tertiary');
+    @include button.button-variant-def('tertiary', 'hover');
   }
 
   @include active-state {
     box-shadow: tokens.get('button-elevation', components.$post-button);
 
-    @include button.button-variant-def('enabled', 'primary');
+    @include button.button-variant-def('primary', 'enabled');
 
     &:hover {
-      @include button.button-variant-def('hover', 'primary');
+      @include button.button-variant-def('primary', 'hover');
     }
   }
 }
@@ -81,7 +81,7 @@ $nav-block-padding-inline-end: 12px;
   border-bottom: var(--post-nav-item-border-width) solid currentColor;
 
   &:hover {
-    @include button.button-variant-def('hover', 'primary');
+    @include button.button-variant-def('primary', 'hover');
     border-bottom-color: transparent;
   }
 
