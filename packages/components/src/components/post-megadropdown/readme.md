@@ -68,6 +68,13 @@ Type: `Promise<void>`
 
 
 
+## Slots
+
+| Slot | Description                                       |
+| ---- | ------------------------------------------------- |
+|      | Slot for placing the content of the megadropdown. |
+
+
 ## Dependencies
 
 ### Depends on

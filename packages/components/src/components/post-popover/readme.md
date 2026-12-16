@@ -62,9 +62,9 @@ Type: `Promise<void>`
 
 ## Slots
 
-| Slot        | Description                                  |
-| ----------- | -------------------------------------------- |
-| `"default"` | Slot for placing content inside the popover. |
+| Slot | Description                                  |
+| ---- | -------------------------------------------- |
+|      | Slot for placing content inside the popover. |
 
 
 ## Dependencies

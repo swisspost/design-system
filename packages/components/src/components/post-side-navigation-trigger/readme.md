@@ -25,9 +25,9 @@ Type: `Promise<void>`
 
 ## Slots
 
-| Slot        | Description                                          |
-| ----------- | ---------------------------------------------------- |
-| `"default"` | Slot for the `<button>` that toggles the navigation. |
+| Slot | Description                                          |
+| ---- | ---------------------------------------------------- |
+|      | Slot for the `<button>` that toggles the navigation. |
 
 
 ----------------------------------------------

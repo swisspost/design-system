@@ -3,7 +3,7 @@ import { version } from '@root/package.json';
 import { Component, h, Host, Prop, Build } from '@stencil/core';
 
 /**
- * @slot default - Slot for placing the content of the tab panel.
+ * @slot - Slot for placing the content of the tab panel.
  */
 
 @Component({
