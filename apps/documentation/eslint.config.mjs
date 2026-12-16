@@ -5,12 +5,26 @@ import postCypress from '@swisspost/design-system-eslint-config/cypress';
 import postMdx from '@swisspost/design-system-eslint-config/mdx';
 import postStorybook from '@swisspost/design-system-eslint-config/storybook';
 
+import noLegacyUrls from './eslint/no-legacy-urls.mts';
+
 export default defineConfig(
   globalIgnores(['public/', 'dist/', 'preview/**/*.sample.*']),
   post,
   postStorybook,
   postMdx,
   postCypress,
+
+  // Local rules specific to the documentation package.
+  {
+    plugins: {
+      docs: {
+        rules: {
+          'no-legacy-urls': noLegacyUrls,
+        },
+      },
+    },
+    rules: { 'docs/no-legacy-urls': 'error' },
+  },
 
   // The Storybook config dir is not at the package root, the recommended config only matches `.storybook/main.*`
   {
