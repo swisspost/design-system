@@ -99,25 +99,30 @@ export class PostPopoverTrigger {
     this.trigger.setAttribute('aria-expanded', this.ariaExpanded.toString());
     this.trigger.setAttribute('aria-haspopup', 'true');
 
-    // Set aria-controls depending on the popover/trigger relationship
-
-    if (this.for) {
-      this.trigger.setAttribute('aria-controls', this.for);
-    } else {
-      if (this.hasAriaControlsElements(this.trigger)) {
-        this.trigger.ariaControlsElements = [popover];
-      } else {
-        // a generated id would differ on every render, so it is only created in the browser
-        if (!popover.id && !Build.isServer) {
-          // eslint-disable-next-line no-restricted-syntax -- browser only
-          popover.id = `popover-${crypto.randomUUID()}`;
-        }
-        if (popover.id) this.trigger.setAttribute('aria-controls', popover.id);
-      }
-    }
+    this.setAriaControls(this.trigger, popover);
 
     this.trigger?.addEventListener('click', this.boundHandleToggle);
     this.trigger?.addEventListener('keydown', this.boundHandleKeyDown);
+  }
+
+  // Sets aria-controls depending on the popover/trigger relationship
+  private setAriaControls(trigger: HTMLElement, popover: HTMLPostPopoverElement) {
+    if (this.for) {
+      trigger.setAttribute('aria-controls', this.for);
+      return;
+    }
+
+    if (this.hasAriaControlsElements(trigger)) {
+      trigger.ariaControlsElements = [popover];
+      return;
+    }
+
+    // a generated id would differ on every render, so it is only created in the browser
+    if (!popover.id && !Build.isServer) {
+      // eslint-disable-next-line no-restricted-syntax -- browser only
+      popover.id = `popover-${crypto.randomUUID()}`;
+    }
+    if (popover.id) trigger.setAttribute('aria-controls', popover.id);
   }
 
   private handleToggle() {
