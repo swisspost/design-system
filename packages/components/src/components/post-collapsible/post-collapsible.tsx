@@ -15,9 +15,6 @@ import {
   Watch,
 } from '@stencil/core';
 
-type PostCollapsibleToggleEventPayload = boolean;
-export type PostCollapsibleToggleEvent = CustomEvent<PostCollapsibleToggleEventPayload>;
-
 const ANIMATION_OPTIONS: KeyframeAnimationOptions = {
   duration: 350,
   easing: 'ease',
@@ -56,7 +53,7 @@ export class PostCollapsible {
    * The payload is a boolean, that is set to `true` when the collapsible is about to be expanded,
    * and `false` when it is about to be collapsed.
    */
-  @Event() postToggle: EventEmitter<PostCollapsibleToggleEventPayload>;
+  @Event() postToggle: EventEmitter<boolean>;
 
   /**
    * Whether the collapsible is expanded.

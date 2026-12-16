@@ -1,7 +1,6 @@
 import { EventFrom } from '@/utils';
 import { version } from '@root/package.json';
 import { Component, Element, h, Host, Listen, Method, Prop, State } from '@stencil/core';
-import { PostCollapsibleToggleEvent } from '@/components/post-collapsible/post-collapsible';
 
 /**
  * @part post-accordion-button - The element that toggles the accordion item (header button).
@@ -40,7 +39,7 @@ export class PostAccordionItem {
 
   @Listen('postToggle', { capture: true })
   @EventFrom('post-accordion-item')
-  handleCollapsibleToggle(event: PostCollapsibleToggleEvent): void {
+  handleCollapsibleToggle(event: CustomEvent<boolean>): void {
     this.collapsed = !event.detail;
   }
 

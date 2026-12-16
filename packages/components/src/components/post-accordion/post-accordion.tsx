@@ -2,7 +2,6 @@ import { HEADING_LEVELS, HeadingLevel } from '@/types';
 import { EventFrom, OneOf, Required } from '@/utils';
 import { version } from '@root/package.json';
 import { Component, Element, h, Host, Listen, Method, Prop } from '@stencil/core';
-import { PostCollapsibleToggleEvent } from '@/components/post-collapsible/post-collapsible';
 
 /**
  * @slot - Slot for placing post-accordion-item components.
@@ -36,7 +35,7 @@ export class PostAccordion {
 
   @Listen('postToggle')
   @EventFrom('post-accordion-item')
-  async handleCollapsibleToggle(event: PostCollapsibleToggleEvent) {
+  async handleCollapsibleToggle(event: CustomEvent<boolean>) {
     const willExpand = event.detail;
     if (this.multiple || !willExpand) return;
 
