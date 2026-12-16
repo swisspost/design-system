@@ -60,11 +60,11 @@ export class PostAccordion {
    * @throws Error - If no accordion item with the given id exists.
    */
   @Method()
-  toggle(id: string, force?: boolean): Promise<boolean> {
+  async toggle(id: string, force?: boolean): Promise<boolean> {
     const accordionItem = this.accordionItems.find(item => item.id === id);
     if (!accordionItem) throw new Error(`No accordion item found with id #${id}.`);
 
-    return accordionItem.toggle(force);
+    return await accordionItem.toggle(force);
   }
 
   /**
