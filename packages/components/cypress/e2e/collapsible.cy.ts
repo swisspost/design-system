@@ -241,10 +241,7 @@ describe('collapsible', () => {
       });
 
       cy.get('@collapsible').should('not.have.attr', 'data-animating');
-      cy.get('@collapsible').should('have.prop', 'style').and('include', {
-        height: 'auto',
-        overflow: 'visible',
-      });
+      cy.get('@collapsible').invoke('prop', 'offsetHeight').should('be.greaterThan', 0);
       cy.get('@collapsible').should($collapsible => {
         expect($collapsible[0].getAnimations()).to.have.length(0);
       });
@@ -259,10 +256,7 @@ describe('collapsible', () => {
         .should('deep.equal', [false, false, false]);
 
       cy.get('@collapsible').should('not.have.attr', 'data-animating');
-      cy.get('@collapsible').should('have.prop', 'style').and('include', {
-        height: '0px',
-        overflow: 'hidden',
-      });
+      cy.get('@collapsible').should('have.prop', 'offsetHeight', 0);
       cy.get('@collapsible').shadow().find('div').should('have.attr', 'hidden');
       cy.get('@trigger').should('have.attr', 'aria-expanded', 'false');
     });
@@ -284,13 +278,13 @@ describe('collapsible', () => {
 
         return collapsible.toggle(false).then(() => {
           expect(animate).to.have.callCount(0);
-          expect(collapsible.style).to.include({ height: '0px', overflow: 'hidden' });
+          expect(collapsible.offsetHeight).to.equal(0);
           expect(content).to.have.attr('hidden');
           expect(collapsible).not.to.have.attr('data-animating');
 
           return collapsible.toggle(true).then(() => {
             expect(animate).to.have.callCount(0);
-            expect(collapsible.style).to.include({ height: 'auto', overflow: 'visible' });
+            expect(collapsible.offsetHeight).to.be.greaterThan(0);
             expect(content).not.to.have.attr('hidden');
           });
         });
@@ -303,11 +297,11 @@ describe('collapsible', () => {
         const content = collapsible.shadowRoot.querySelector('div');
 
         collapsible.collapsed = true;
-        expect(collapsible.style).to.include({ height: '0px', overflow: 'hidden' });
+        expect(collapsible.offsetHeight).to.equal(0);
         expect(content).to.have.attr('hidden');
 
         collapsible.collapsed = false;
-        expect(collapsible.style).to.include({ height: 'auto', overflow: 'visible' });
+        expect(collapsible.offsetHeight).to.be.greaterThan(0);
         expect(content).not.to.have.attr('hidden');
       });
     });
@@ -361,10 +355,7 @@ describe('collapsible', () => {
         })
         .should('equal', false);
 
-      cy.get('@collapsible').should('have.prop', 'style').and('include', {
-        height: '0px',
-        overflow: 'hidden',
-      });
+      cy.get('@collapsible').should('have.prop', 'offsetHeight', 0);
       cy.get('@trigger').should('have.attr', 'aria-expanded', 'false');
     });
   });

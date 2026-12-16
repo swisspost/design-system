@@ -1,5 +1,15 @@
-post-accordion:not([multiple]):not(:has([collapsed])) > post-accordion-item ~ post-accordion-item {
-  --post-collapsible-initial-height: 0;
-  --post-collapsible-initial-overflow: hidden;
-  --post-accordion-icon-initial-transform: rotate(-180deg);
+@use '@swisspost/design-system-styles/variables/components/accordion';
+
+// Server-side rendering fallback: only the first item of a single-open accordion is expanded until
+// the `post-accordion` collapses the other items on the client
+post-accordion:not([multiple]):not(:has(> post-accordion-item[collapsed]))
+  > post-accordion-item
+  ~ post-accordion-item {
+  &::part(post-accordion-body) {
+    display: none;
+  }
+
+  &::part(post-accordion-icon) {
+    transform: accordion.$accordion-icon-transform;
+  }
 }

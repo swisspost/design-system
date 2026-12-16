@@ -5,6 +5,7 @@ import { Component, Element, h, Host, Listen, Method, Prop, State } from '@stenc
 /**
  * @part post-accordion-button - The element that toggles the accordion item (header button).
  * @part post-accordion-body - The element that holds the accordion item's content.
+ * @part post-accordion-icon - The chevron icon indicating whether the accordion item is expanded or collapsed.
  * @slot logo - Slot for placing a logo in the accordion item’s header, before the content.
  * @slot header - Slot for placing custom content within the accordion item's header.
  * @slot - Slot for placing content within the accordion item's body.
@@ -74,7 +75,7 @@ export class PostAccordionItem {
                 <slot name="logo" onSlotchange={this.onSlotLogoChange.bind(this)}></slot>
               </span>
               <slot name="header" />
-              <post-icon name="chevronup"></post-icon>
+              <post-icon name="chevronup" part="post-accordion-icon"></post-icon>
             </button>
           </HeadingTag>
         </post-collapsible-trigger>

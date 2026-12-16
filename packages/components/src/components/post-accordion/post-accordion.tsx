@@ -104,7 +104,11 @@ export class PostAccordion {
       this.accordionItems
         .filter(item => !item.collapsed)
         .slice(1)
-        .forEach(item => item.setAttribute('collapsed', ''));
+        .forEach(item => {
+          // Setting the property instead of the attribute also applies on the server, where
+          // attribute changes of already upgraded components are not propagated to their properties
+          item.collapsed = true;
+        });
     }
   }
 

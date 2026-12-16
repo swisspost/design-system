@@ -62,3 +62,20 @@ test.describe('SSR compatibility', () => {
     }
   });
 });
+
+test.describe('SSR without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('should only expand the first item of a single-open accordion', async ({ page }) => {
+    await page.goto('/ssr');
+
+    const bodies = page
+      .locator('post-accordion')
+      .first()
+      .locator('post-accordion-item .accordion-body');
+    await expect(bodies).toHaveCount(3);
+    await expect(bodies.nth(0)).toBeVisible();
+    await expect(bodies.nth(1)).toBeHidden();
+    await expect(bodies.nth(2)).toBeHidden();
+  });
+});

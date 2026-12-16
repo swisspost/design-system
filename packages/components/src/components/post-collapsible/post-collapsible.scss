@@ -1,6 +1,8 @@
 :host {
   display: block;
   position: relative;
-  overflow: var(--post-collapsible-initial-overflow, hidden);
-  height: var(--post-collapsible-initial-height, auto);
+}
+
+[hidden] {
+  display: none;
 }

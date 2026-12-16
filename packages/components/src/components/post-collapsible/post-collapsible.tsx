@@ -15,13 +15,10 @@ import {
   Watch,
 } from '@stencil/core';
 
-const COLLAPSED_STYLES = { height: '0px', overflow: 'hidden' };
-const EXPANDED_STYLES = { height: 'auto', overflow: 'visible' };
-
 const ANIMATION_OPTIONS: KeyframeAnimationOptions = {
   duration: 350,
   easing: 'ease',
-  // Holds the last frame until `applyState` has set the final inline styles
+  // Holds the last frame until `applyState` has applied the final state
   fill: 'forwards',
 };
 
@@ -42,7 +39,6 @@ export class PostCollapsible {
   private willAnimate = false;
   @State() private isAnimating = false;
 
-  private hasChanged = false;
   private isLoaded = false;
 
   /**
@@ -60,8 +56,6 @@ export class PostCollapsible {
 
     // e.g. removing the `collapsed` attribute sets the property to `null`
     if (!!newValue === !!oldValue) return;
-
-    this.hasChanged = true;
 
     // Apply the state immediately if the value is changed programmatically from outside the component.
     if (!this.willAnimate) {
@@ -84,14 +78,6 @@ export class PostCollapsible {
    */
   get isExpanded() {
     return !this.collapsed;
-  }
-
-  private get inlineStyles(): Record<string, string> | undefined {
-    if (this.collapsed) return COLLAPSED_STYLES;
-    // An initially expanded collapsible has no inline styles, so the `--post-collapsible-initial-*`
-    // custom properties (e.g. used by the SSR fallback of the `post-accordion`) still apply
-    if (this.hasChanged) return EXPANDED_STYLES;
-    return undefined;
   }
 
   componentDidLoad() {
@@ -129,9 +115,10 @@ export class PostCollapsible {
       return shouldExpand;
     }
 
+    // Measure before showing the content, which would otherwise make a collapsed host jump to its full height
+    const from = getComputedStyle(this.host).height;
     if (shouldExpand) this.contentElement?.removeAttribute('hidden');
 
-    const from = getComputedStyle(this.host).height;
     const to = shouldExpand ? `${this.host.scrollHeight}px` : '0px';
 
     this.animation?.cancel();
@@ -161,8 +148,6 @@ export class PostCollapsible {
   private applyState() {
     if (!this.host) return;
 
-    const styles = this.inlineStyles;
-    if (styles) Object.assign(this.host.style, styles);
     this.contentElement?.toggleAttribute('hidden', this.collapsed);
 
     this.animation?.cancel();
@@ -198,11 +183,7 @@ export class PostCollapsible {
     // The state is also rendered, so that it applies on the server and before `componentDidLoad`,
     // which only runs once all the slotted components are loaded
     return (
-      <Host
-        data-version={version}
-        tabindex={this.collapsed ? -1 : undefined}
-        style={this.inlineStyles}
-      >
+      <Host data-version={version} tabindex={this.collapsed ? -1 : undefined}>
         <div ref={el => (this.contentElement = el)} hidden={this.collapsed && !this.isAnimating}>
           <slot />
         </div>
