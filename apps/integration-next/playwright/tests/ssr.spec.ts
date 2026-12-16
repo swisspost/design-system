@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { componentNames } from '@swisspost/design-system-components/dist/component-names.json';
 import {
   setupComponentErrorCapture,
@@ -92,6 +92,27 @@ test.describe('SSR compatibility', () => {
       await expect(panel).toHaveAttribute('id', panelId);
       await expect(panel).toHaveAttribute('aria-labelledby', tabId);
     }
+  });
+
+  // The server renders a skeleton for the inline calendar, which must take as much space as the real calendar.
+  test('should not shift the layout when the inline date picker gets hydrated', async ({
+    page,
+    browser,
+    baseURL,
+  }) => {
+    const selector = '#inline-date-picker-six-rows';
+    const getHeight = (p: Page) =>
+      p.locator(selector).evaluate(el => el.getBoundingClientRect().height);
+
+    const serverContext = await browser.newContext({ javaScriptEnabled: false, baseURL });
+    const serverPage = await serverContext.newPage();
+    await serverPage.goto('/ssr');
+    const serverHeight = await getHeight(serverPage);
+    await serverContext.close();
+
+    await expect(page.locator(`${selector}[data-hydrated]`)).toBeAttached();
+    await expect(page.locator(`${selector} .datepicker-skeleton`)).toHaveCount(0);
+    await expect.poll(() => getHeight(page)).toBeCloseTo(serverHeight, 0);
   });
 
   test('all components should be hydrated', async ({ page }) => {

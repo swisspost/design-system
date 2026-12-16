@@ -119,6 +119,42 @@ export default function Home() {
         <p className="form-hint">Format: DD.MM.YYYY</p>
       </PostDatePicker>
 
+      <div className="d-flex flex-wrap gap-16">
+        <div>
+          <h2>Date Picker (inline, 5 rows)</h2>
+          <PostDatePicker
+            inline={true}
+            textNextDecade="Next decade"
+            textNextMonth="Next month"
+            textNextYear="Next year"
+            textPreviousDecade="Previous decade"
+            textPreviousMonth="Previous month"
+            textPreviousYear="Previous year"
+            textSwitchYear="Switch to year view"
+          >
+            <input className="form-control" type="text" />
+            <p className="form-hint">Format: DD.MM.YYYY</p>
+          </PostDatePicker>
+        </div>
+        <div>
+          <h2>Date Picker (inline, 6 rows)</h2>
+          <PostDatePicker
+            id="inline-date-picker-six-rows"
+            inline={true}
+            locale="en"
+            textNextDecade="Next decade"
+            textNextMonth="Next month"
+            textNextYear="Next year"
+            textPreviousDecade="Previous decade"
+            textPreviousMonth="Previous month"
+            textPreviousYear="Previous year"
+            textSwitchYear="Switch to year view"
+          >
+            <input className="form-control" type="text" defaultValue="2026-08-15" />
+          </PostDatePicker>
+        </div>
+      </div>
+
       <h2>Autocomplete</h2>
       <PostAutocomplete clearable={true} textAvailableSuggestions="{count} suggestions available">
         <div className="form-floating">
