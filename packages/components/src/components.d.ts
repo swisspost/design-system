@@ -957,7 +957,7 @@ declare global {
         new (): HTMLPostClosebuttonElement;
     };
     interface HTMLPostCollapsibleElementEventMap {
-        "postToggle": PostCollapsibleToggleEventPayload;
+        "postToggle": boolean;
     }
     interface HTMLPostCollapsibleElement extends Components.PostCollapsible, HTMLStencilElement {
         addEventListener<K extends keyof HTMLPostCollapsibleElementEventMap>(type: K, listener: (this: HTMLPostCollapsibleElement, ev: PostCollapsibleCustomEvent<HTMLPostCollapsibleElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -1524,7 +1524,7 @@ declare namespace LocalJSX {
         /**
           * Emitted just before the collapsible's state changes.  The payload is a boolean, that is set to `true` when the collapsible is about to be expanded, and `false` when it is about to be collapsed.
          */
-        "onPostToggle"?: (event: PostCollapsibleCustomEvent<PostCollapsibleToggleEventPayload>) => void;
+        "onPostToggle"?: (event: PostCollapsibleCustomEvent<boolean>) => void;
     }
     interface PostCollapsibleTrigger {
         /**
