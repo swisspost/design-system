@@ -182,14 +182,16 @@ export namespace Components {
     }
     interface PostCollapsible {
         /**
-          * If `true`, the element is collapsed otherwise it is displayed.
+          * Whether the collapsible is collapsed.
           * @default false
          */
         "collapsed"?: boolean;
         /**
-          * Triggers the collapse programmatically. If there is a collapsing transition running already, it will be reversed. If no parameter is provided, the current state (this.isExpanded) will be toggled.
+          * Toggles the collapsible's state from collapsed to expanded and vice versa.  If `force` is specified, the collapsible is forced to be expanded if it is set to `true`, or collapsed if it is set to `false`.
+          * @param force the next state of the collapsible.
+          * @returns the new state of the collapsible: `true` if it is expanded, `false` if it is collapsed.
          */
-        "toggle": (shouldExpand?: boolean) => Promise<boolean>;
+        "toggle": (force?: boolean) => Promise<boolean>;
     }
     interface PostCollapsibleTrigger {
         /**
@@ -619,7 +621,7 @@ export namespace Components {
          */
         "show": (anchor: HTMLElement) => Promise<void>;
         /**
-          * Toggles the popover's state from hidden to showing and vice versa.  If `state` is specified, the popover is forced to be shown if the is set to `true`, or hidden if it is set to `false`.
+          * Toggles the popover's state from hidden to showing and vice versa.  If `force` is specified, the popover is forced to be shown if it is set to `true`, or hidden if it is set to `false`.
           * @param anchor the element that the popover is visually anchored to.
           * @param force the next state of the popover.
           * @returns the new state of the popover: `true` if it is shown, `false` if it is hidden.
@@ -1509,12 +1511,12 @@ declare namespace LocalJSX {
     }
     interface PostCollapsible {
         /**
-          * If `true`, the element is collapsed otherwise it is displayed.
+          * Whether the collapsible is collapsed.
           * @default false
          */
         "collapsed"?: boolean;
         /**
-          * An event emitted when the collapse element is shown or hidden, before the transition.  The event payload is a boolean: `true` if the collapsible is expanded, `false` if it is collapsed.
+          * Emitted just before the collapsible's state changes.  The payload is a boolean, that is set to `true` when the collapsible is about to be expanded, and `false` when it is about to be collapsed.
          */
         "onPostToggle"?: (event: PostCollapsibleCustomEvent<boolean>) => void;
     }
