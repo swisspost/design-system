@@ -1,0 +1,15 @@
+# Dependency directories
+node_modules
+
+# Build output
+/dist/
+
+# Playwright
+/blob-report/
+/playwright-report/
+/playwright/.cache/
+/playwright/results/
+
+# System files
+.DS_Store
+Thumbs.db

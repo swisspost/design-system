@@ -27,3 +27,7 @@ myOptions: GridOptions = {
   theme: swissPostTheme,
 };
 ```
+
+## Compatibility
+
+The theme supports AG Grid (`ag-grid-community`) versions 33 to 36.
