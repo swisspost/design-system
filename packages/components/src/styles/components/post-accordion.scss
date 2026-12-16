@@ -3,7 +3,9 @@
 // Fallback for server-side rendering: only the first item of an accordion
 // without `expanded` is expanded until the `post-accordion` collapses the other
 // items on the client.
-post-accordion:not([multiple]):not(:has(> post-accordion-item[collapsed])) > post-accordion-item ~ post-accordion-item {
+post-accordion:not([multiple]):not(:has(> post-accordion-item[collapsed]))
+  > post-accordion-item
+  ~ post-accordion-item {
   &::part(post-accordion-body) {
     display: none;
   }

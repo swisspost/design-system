@@ -3,7 +3,11 @@ import { customElement, property } from 'lit/decorators.js';
 import type { Page } from '../../catalog/catalog';
 import { NAVIGATION } from '../../config';
 import { getRootDefinition } from '../../navigation/navigation';
-import { getAncestorKeys, type NavigationNode, type NavigationSection, } from '../../navigation/tree';
+import {
+  getAncestorKeys,
+  type NavigationNode,
+  type NavigationSection,
+} from '../../navigation/tree';
 import './post-docs-navigation-tree.scss';
 
 /**
