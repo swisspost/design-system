@@ -413,8 +413,8 @@ describe('Accessibility', () => {
         const tabId = $tab.attr('id');
         const ariaControls = $tab.attr('aria-controls');
 
-        expect(tabId, 'tab id').to.be.a('string').and.not.be.empty;
-        expect(ariaControls, 'tab aria-controls').to.be.a('string').and.not.be.empty;
+        expect(tabId, 'tab id').to.be.a('string').and.have.length.greaterThan(0);
+        expect(ariaControls, 'tab aria-controls').to.be.a('string').and.have.length.greaterThan(0);
 
         cy.get(`post-tab-panel[id="${ariaControls}"]`).should(
           'have.attr',
