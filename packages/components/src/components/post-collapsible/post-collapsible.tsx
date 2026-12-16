@@ -15,6 +15,9 @@ import {
   Watch,
 } from '@stencil/core';
 
+type PostCollapsibleToggleEventPayload = boolean;
+export type PostCollapsibleToggleEvent = CustomEvent<PostCollapsibleToggleEventPayload>;
+
 const ANIMATION_OPTIONS: KeyframeAnimationOptions = {
   duration: 350,
   easing: 'ease',
@@ -53,7 +56,7 @@ export class PostCollapsible {
    * The payload is a boolean, that is set to `true` when the collapsible is about to be expanded,
    * and `false` when it is about to be collapsed.
    */
-  @Event() postToggle: EventEmitter<boolean>;
+  @Event() postToggle: EventEmitter<PostCollapsibleToggleEventPayload>;
 
   /**
    * Whether the collapsible is expanded.
@@ -68,7 +71,7 @@ export class PostCollapsible {
   }
 
   @Watch('collapsed')
-  onCollapsedChange(newValue?: boolean, oldValue?: boolean) {
+  handleCollapsedChange(newValue?: boolean, oldValue?: boolean) {
     // Ignore changes before load, as the initial state is applied by `render`.
     if (!this.isLoaded) return;
 
@@ -89,8 +92,8 @@ export class PostCollapsible {
    * If `force` is specified, the collapsible is forced to be expanded if it is set to `true`, or
    * collapsed if it is set to `false`.
    *
-   * @param force the next state of the collapsible.
-   * @returns the new state of the collapsible: `true` if it is expanded, `false` if it is
+   * @param force - The next state of the collapsible.
+   * @returns The new state of the collapsible: `true` if it is expanded, `false` if it is
    * collapsed.
    */
   @Method()
