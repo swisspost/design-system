@@ -1266,11 +1266,11 @@ export class PostDatePicker {
     // Frameworks set the properties after the element is connected, so `inline` is read in a microtask (still before the first paint).
     queueMicrotask(() => {
       const shadowRoot = this.host.shadowRoot;
-      if (!this.inline || this.calendarReady || !shadowRoot || shadowRoot.childNodes.length) return;
+      if (!this.inline || this.calendarReady || !shadowRoot || shadowRoot.childNodes.length > 0) return;
 
-      this.host.setAttribute('data-calendar-pending', '');
+      this.host.dataset.calendarPending = '';
       this.pendingSlot = document.createElement('slot');
-      shadowRoot.appendChild(this.pendingSlot);
+      shadowRoot.append(this.pendingSlot);
     });
   }
 
@@ -1313,7 +1313,7 @@ export class PostDatePicker {
 
     await this.configDatePicker();
     this.calendarReady = true;
-    this.host.removeAttribute('data-calendar-pending');
+    delete this.host.dataset.calendarPending;
     this.setupGridObserver();
     this.setupNavObserver();
     this.setupInputObserver();
