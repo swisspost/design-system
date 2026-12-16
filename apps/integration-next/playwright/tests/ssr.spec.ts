@@ -24,6 +24,12 @@ test.describe('SSR compatibility', () => {
     }
   });
 
+  test('an error banner has the alert role after hydration', async ({ page }) => {
+    const banner = page.locator('post-banner[type="error"]');
+    await expect(banner).toHaveAttribute('data-hydrated');
+    await expect(banner).toHaveAttribute('role', 'alert');
+  });
+
   test('all components should not have console errors', async ({ page }) => {
     const errorCapture = setupComponentErrorCapture(page, componentNames as string[]);
 
