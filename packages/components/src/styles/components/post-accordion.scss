@@ -1,7 +1,7 @@
 @use '@swisspost/design-system-styles/variables/components/accordion';
 
 // Fallback for server-side rendering: only the first item of an accordion
-// without `expanded` is expanded until the `post-accordion` collapses the other
+// without `multiple` is expanded until the `post-accordion` collapses the other
 // items on the client.
 post-accordion:not([multiple]):not(:has(> post-accordion-item[collapsed]))
   > post-accordion-item
