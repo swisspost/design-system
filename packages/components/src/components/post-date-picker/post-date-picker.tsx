@@ -1266,7 +1266,8 @@ export class PostDatePicker {
     // Frameworks set the properties after the element is connected, so `inline` is read in a microtask (still before the first paint).
     queueMicrotask(() => {
       const shadowRoot = this.host.shadowRoot;
-      if (!this.inline || this.calendarReady || !shadowRoot || shadowRoot.childNodes.length > 0) return;
+      if (!this.inline || this.calendarReady || !shadowRoot || shadowRoot.childNodes.length > 0)
+        return;
 
       this.host.dataset.calendarPending = '';
       this.pendingSlot = document.createElement('slot');
