@@ -48,9 +48,9 @@
     "undici": "8.12.4"
   },
   "devDependencies": {
-    "@swisspost/design-system-eslint-config": "workspace:10.11.0",
-    "@swisspost/design-system-prettier-config": "workspace:10.11.0",
-    "@swisspost/design-system-tsconfig": "workspace:10.11.0",
+    "@swisspost/design-system-eslint-config": "workspace:*",
+    "@swisspost/design-system-prettier-config": "workspace:*",
+    "@swisspost/design-system-tsconfig": "workspace:*",
     "@types/jest": "catalog:jest",
     "@types/node": "catalog:node",
     "eslint": "catalog:",
