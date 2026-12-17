@@ -157,6 +157,11 @@ export class PostKlpLoginWidget {
     this.connect();
   }
 
+  connectedCallback() {
+    // Only a re-insertion: the first connection is handled by componentDidLoad.
+    if (Build.isBrowser && this.controller) void this.controller.start();
+  }
+
   disconnectedCallback() {
     this.controller?.stop();
   }

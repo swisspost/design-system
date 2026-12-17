@@ -269,6 +269,70 @@ describe('session-controller', () => {
       expect(bus.close).toHaveBeenCalled();
     });
 
+    it('subscribes again when the socket drops while signed in', async () => {
+      const { controller, bus, fetchMock } = controllerFor({
+        typ: 'sub',
+        adr: 'address-1',
+        ttl: 60_000,
+        data: sessionData,
+      });
+      await controller.start();
+      await settled();
+      bus.onopen?.();
+
+      bus.onclose?.();
+      await settled();
+
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+    });
+
+    it('does not reconnect after an explicit stop', async () => {
+      const { controller, bus, fetchMock } = controllerFor({
+        typ: 'sub',
+        adr: 'address-1',
+        ttl: 60_000,
+        data: sessionData,
+      });
+      await controller.start();
+      await settled();
+      bus.onopen?.();
+
+      controller.stop();
+      bus.onclose?.();
+      await settled();
+
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+    });
+
+    it('ignores a subscribe answer that arrives after stop', async () => {
+      const { controller, onSessionChange } = controllerFor({
+        typ: 'sub',
+        adr: 'address-1',
+        ttl: 60_000,
+        data: sessionData,
+      });
+
+      const pending = controller.start();
+      controller.stop();
+      await pending;
+
+      expect(onSessionChange).not.toHaveBeenCalled();
+    });
+
+    it('works again when started after a stop', async () => {
+      const { controller, onSessionChange } = controllerFor({
+        typ: 'sub',
+        adr: 'address-1',
+        ttl: 60_000,
+        data: sessionData,
+      });
+      controller.stop();
+
+      await controller.start();
+
+      expect(onSessionChange).toHaveBeenCalledWith(sessionData);
+    });
+
     describe('when the platform asks for a new subscription', () => {
       const sub = (adr: string): KlpMessage => ({
         typ: 'sub',

@@ -46,6 +46,9 @@ export function createSessionController({
   let address = '';
   let sessionData: KlpSessionData | null = null;
   let retrySubscribeOnFail = false;
+  // Bumped on every stop, so answers that arrive after a teardown can be told apart and dropped.
+  let epoch = 0;
+  let stopped = false;
 
   /** Credentialed and opaque: the refresh only has to reach the host, not report back. */
   function ping(): void {
@@ -68,12 +71,16 @@ export function createSessionController({
     url: endPoints.eventbus,
     log,
     getAddress: () => address,
-    shouldRetryOnFail: () => retrySubscribeOnFail,
-    onMessage: message => route(message),
+    // The router clears the marker on most messages, so a live session is what keeps a signed-in
+    // widget reconnecting. An explicit stop must never reconnect.
+    shouldRetryOnFail: () => !stopped && (retrySubscribeOnFail || sessionData !== null),
+    onMessage: message => {
+      if (!stopped) route(message);
+    },
     onReconnect: () => {
       retrySubscribeOnFail = false;
       address = '';
-      void start();
+      void subscribe();
     },
     loadEventBus,
   });
@@ -119,7 +126,7 @@ export function createSessionController({
       onSessionChange(null);
     },
     subscribe: () => {
-      void start();
+      if (!stopped) void subscribe();
     },
     openCommunication: () => void connection.openCommunication(),
     removeNotificationsFromCache: () => {
@@ -139,17 +146,26 @@ export function createSessionController({
   const route = createMessageRouter({ log, actions });
 
   /** A failed subscribe leaves the widget anonymous; it must never reject into the component. */
-  async function start(): Promise<void> {
+  async function subscribe(): Promise<void> {
+    const current = epoch;
     try {
-      route(await client.subscribe());
+      const message = await client.subscribe();
+      if (current === epoch) route(message);
     } catch (error) {
       log(`Subscribe failed: ${error}`);
     }
   }
 
   return {
-    start,
+    /** Also restarts a stopped controller, e.g. when the widget is moved in the DOM. */
+    start: () => {
+      stopped = false;
+      return subscribe();
+    },
     stop: () => {
+      stopped = true;
+      epoch++;
+      address = '';
       keepAlive.uninstallKeepAliveTimerHandler();
       connection.closeCommunication();
     },

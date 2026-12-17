@@ -44,6 +44,22 @@ describe('persistState', () => {
   });
 });
 
+describe('a storage that throws', () => {
+  beforeEach(() => {
+    storage.setItem = () => {
+      throw new Error('QuotaExceededError');
+    };
+  });
+
+  it('reports no write instead of throwing', () => {
+    expect(available().persistState(900)).toBe(false);
+  });
+
+  it('keeps the document cache from throwing', () => {
+    expect(() => available().saveDocumentOnCache({ id: 1 }, 'unread')).not.toThrow();
+  });
+});
+
 describe('removePersistedState', () => {
   it('removes the entry and reports it', () => {
     const klpStorage = available();

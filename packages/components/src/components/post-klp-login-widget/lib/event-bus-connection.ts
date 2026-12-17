@@ -43,8 +43,11 @@ export function createEventBusConnection({
   let opening = false;
   let open = false;
   let registeredAddress = '';
+  // Bumped on close, so a transport that finishes loading after a teardown is not opened.
+  let epoch = 0;
 
   function closeCommunication(): void {
+    epoch++;
     eventBus?.close();
   }
 
@@ -71,9 +74,11 @@ export function createEventBusConnection({
     // A second 'sub' while the first socket is still being fetched must not open a second one.
     if (opening) return;
     opening = true;
+    const current = epoch;
 
     try {
       const createEventBus = await loadEventBus();
+      if (current !== epoch) return;
       eventBus = createEventBus(url);
     } catch (error) {
       log(`EventBus could not be loaded: ${error}`);

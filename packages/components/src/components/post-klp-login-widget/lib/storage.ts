@@ -46,14 +46,19 @@ export function createStorage({
       return false;
     }
 
-    getStorage().setItem(
-      PERSISTED_STATE_KEY,
-      JSON.stringify({
-        ttl: Date.now() + ttl,
-        sessionData: PLACEHOLDER,
-        address: PLACEHOLDER,
-      }),
-    );
+    try {
+      getStorage().setItem(
+        PERSISTED_STATE_KEY,
+        JSON.stringify({
+          ttl: Date.now() + ttl,
+          sessionData: PLACEHOLDER,
+          address: PLACEHOLDER,
+        }),
+      );
+    } catch (error) {
+      log(`State not persisted: ${error}`);
+      return false;
+    }
     log('State persisted');
     return true;
   }
@@ -64,7 +69,12 @@ export function createStorage({
       return false;
     }
 
-    getStorage().removeItem(PERSISTED_STATE_KEY);
+    try {
+      getStorage().removeItem(PERSISTED_STATE_KEY);
+    } catch (error) {
+      log(`Persisted state not removed: ${error}`);
+      return false;
+    }
     log('Persisted state removed');
     return true;
   }
@@ -74,7 +84,12 @@ export function createStorage({
       return;
     }
 
-    getStorage().setItem(PERSISTED_DOCUMENT_PREFIX + documentType, JSON.stringify(doc));
+    try {
+      getStorage().setItem(PERSISTED_DOCUMENT_PREFIX + documentType, JSON.stringify(doc));
+    } catch (error) {
+      log(`Document ${documentType} could not be persisted on cache: ${error}`);
+      return;
+    }
     log(`Document ${documentType} has been persisted on cache`);
   }
 
@@ -83,7 +98,12 @@ export function createStorage({
       return;
     }
 
-    getStorage().removeItem(PERSISTED_DOCUMENT_PREFIX + documentType);
+    try {
+      getStorage().removeItem(PERSISTED_DOCUMENT_PREFIX + documentType);
+    } catch (error) {
+      log(`Document ${documentType} could not be removed from cache: ${error}`);
+      return;
+    }
     log(`Document ${documentType} has been removed from cache`);
   }
 
