@@ -74,7 +74,7 @@ describe('post-language-menu', () => {
         .should('have.attr', 'active');
       cy.get('@language-menu')
         .find('post-language-menu-item[code="de"]')
-        .should('have.attr', 'active', 'false');
+        .should('not.have.attr', 'active');
     });
   });
 
