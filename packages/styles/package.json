@@ -1,6 +1,6 @@
 {
   "name": "@swisspost/design-system-styles",
-  "version": "10.10.0",
+  "version": "10.11.0",
   "description": "Design System Styles for the Swiss Post web platform.",
   "author": "Swiss Post <design-system@post.ch>",
   "license": "Apache-2.0",
@@ -39,7 +39,7 @@
     "@swisspost/design-system-stylelint-config": "workspace:*",
     "@types/node": "catalog:node",
     "autoprefixer": "10.7.1",
-    "glob": "14.0.7",
+    "glob": "14.0.9",
     "gulp": "5.0.1",
     "gulp-newer": "1.4.0",
     "gulp-postcss": "10.0.0",

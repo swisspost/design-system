@@ -130,6 +130,75 @@ describe('collapsible', () => {
     });
   });
 
+  describe('content visibility', { baseUrl: null }, () => {
+    beforeEach(() => {
+      cy.visit(FIXTURE_PATH);
+      cy.get('#nested-inner-button post-collapsible[data-hydrated]').as('collapsible');
+      cy.get('[data-testid="real-trigger"]').as('trigger');
+    });
+
+    it('shows initially expanded content', () => {
+      cy.get('@collapsible')
+        .shadow()
+        .find('div')
+        .should('be.visible')
+        .and('not.have.attr', 'hidden');
+      cy.get('@collapsible').find('button').should('be.visible');
+    });
+
+    it('hides initially collapsed content', () => {
+      cy.document().then(document => {
+        const collapsible = document.createElement('post-collapsible');
+        collapsible.id = 'initially-collapsed-content';
+        collapsible.setAttribute('collapsed', '');
+        collapsible.innerHTML = '<button>Initially collapsed content</button>';
+        document.body.append(collapsible);
+      });
+
+      cy.get('#initially-collapsed-content[data-hydrated]')
+        .shadow()
+        .find('div')
+        .should('not.be.visible')
+        .and('have.attr', 'hidden');
+      cy.get('#initially-collapsed-content button').should('not.be.visible');
+    });
+
+    it('hides content after closing and shows it when opening starts', () => {
+      cy.get('@collapsible').then($collapsible => {
+        const element = $collapsible[0];
+        const animate = element.animate.bind(element);
+
+        cy.stub(element, 'animate').callsFake((keyframes, options) => {
+          const animation = animate(keyframes, options);
+          animation.pause();
+          return animation;
+        });
+      });
+
+      cy.get('@trigger').click();
+      cy.get('@collapsible').should('have.attr', 'data-animating');
+      cy.get('@collapsible').shadow().find('div').should('not.have.attr', 'hidden');
+      cy.get('@collapsible').then($collapsible => {
+        $collapsible[0].getAnimations().forEach(animation => animation.finish());
+      });
+      cy.get('@collapsible')
+        .shadow()
+        .find('div')
+        .should('not.be.visible')
+        .and('have.attr', 'hidden');
+      cy.get('@collapsible').find('button').should('not.be.visible');
+
+      cy.get('@trigger').click();
+      cy.get('@collapsible').should('have.attr', 'data-animating');
+      cy.get('@collapsible').shadow().find('div').should('not.have.attr', 'hidden');
+      cy.get('@collapsible').then($collapsible => {
+        $collapsible[0].getAnimations().forEach(animation => animation.finish());
+      });
+      cy.get('@collapsible').shadow().find('div').should('be.visible');
+      cy.get('@collapsible').find('button').should('be.visible');
+    });
+  });
+
   describe('trigger wiring ignores buttons inside the collapsible panel', { baseUrl: null }, () => {
     beforeEach(() => {
       cy.visit(FIXTURE_PATH);

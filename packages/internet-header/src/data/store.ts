@@ -1,6 +1,6 @@
 import { Environment, LocalizedConfig } from '@/models/general.model';
 import { RouteLink } from '@/models/shared.model';
-import { createStore } from '@stencil/store';
+import { createStore, ObservableMap } from '@stencil/store';
 
 export interface HeaderState {
   localizedConfig: LocalizedConfig | null;
@@ -12,7 +12,7 @@ export interface HeaderState {
   alternateLinks: Map<string, string>;
 }
 
-export const { state, onChange, reset, dispose } = createStore<HeaderState>({
+const store: ObservableMap<HeaderState> = createStore<HeaderState>({
   projectId: null,
   currentLanguage: null,
   localizedConfig: null,
@@ -21,3 +21,8 @@ export const { state, onChange, reset, dispose } = createStore<HeaderState>({
   search: true,
   alternateLinks: new Map<string, string>(),
 });
+
+export const state: ObservableMap<HeaderState>['state'] = store.state;
+export const onChange: ObservableMap<HeaderState>['onChange'] = store.onChange;
+export const reset: ObservableMap<HeaderState>['reset'] = store.reset;
+export const dispose: ObservableMap<HeaderState>['dispose'] = store.dispose;
