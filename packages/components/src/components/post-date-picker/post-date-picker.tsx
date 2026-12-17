@@ -1298,7 +1298,8 @@ export class PostDatePicker {
   }
 
   private getValueDate() {
-    const value = this.host.querySelector('input')?.getAttribute('value');
+    // range values are comma-separated, the calendar opens on the first date
+    const value = this.host.querySelector('input')?.getAttribute('value')?.split(',')[0];
     const valueDate = value ? isoToDate(value) : null;
     return valueDate && isValidDate(valueDate) ? valueDate : null;
   }
