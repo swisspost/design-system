@@ -45,15 +45,17 @@ test.describe('SSR determinism', () => {
     const problems: string[] = [];
     let referenceCount = 0;
 
-    for (const [, tag, attribute, value] of html.matchAll(
-      /<([a-z][\w-]*)\b[^>]*?\s(aria-controls|aria-labelledby)="([^"]*)"/g,
-    )) {
-      referenceCount++;
-      const tokens = value.split(/\s+/).filter(Boolean);
-      if (tokens.length === 0) problems.push(`<${tag}> has an empty ${attribute}`);
-      for (const token of tokens) {
-        if (!ids.has(token))
-          problems.push(`<${tag}> ${attribute} references missing id "${token}"`);
+    for (const [, tag, attributes] of html.matchAll(/<([a-z][\w-]*)\b([^>]*)>/g)) {
+      for (const [, attribute, value] of attributes.matchAll(
+        /\s(aria-controls|aria-labelledby)="([^"]*)"/g,
+      )) {
+        referenceCount++;
+        const tokens = value.split(/\s+/).filter(Boolean);
+        if (tokens.length === 0) problems.push(`<${tag}> has an empty ${attribute}`);
+        for (const token of tokens) {
+          if (!ids.has(token))
+            problems.push(`<${tag}> ${attribute} references missing id "${token}"`);
+        }
       }
     }
 
