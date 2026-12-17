@@ -9,7 +9,6 @@ import {
   Host,
   Method,
   Prop,
-  Watch,
   State,
 } from '@stencil/core';
 import { SWITCH_VARIANTS, SwitchVariant } from '../post-language-menu/switch-variants';
@@ -48,11 +47,6 @@ export class PostLanguageMenuItem {
    * If set to `true`, the language option is considered the current language for the page.
    */
   @Prop({ mutable: true, reflect: true }) active?: boolean;
-
-  @Watch('active')
-  handleActiveChange(isActive: boolean) {
-    if (isActive) this.postLanguageMenuItemSelected.emit(this.code);
-  }
 
   /**
    * To communicate the variant prop from the parent (post-language-menu) component to the child (post-language-menu-item) component. See parent docs for a description about the property itself.
@@ -109,11 +103,6 @@ export class PostLanguageMenuItem {
    * Call `preventDefault()` to keep the language menu's active language unchanged and prevent navigation.
    */
   @Event({ cancelable: true }) postChange: EventEmitter<string>;
-
-  /**
-   * An event emitted when the language option becomes active. Used internally by post-language-menu.
-   */
-  @Event() postLanguageMenuItemSelected: EventEmitter<string>;
 
   /**
    * An event emitted when the language option is initially active. The payload is the ISO 639 code of the language.

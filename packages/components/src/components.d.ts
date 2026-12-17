@@ -1017,7 +1017,6 @@ declare global {
     };
     interface HTMLPostLanguageMenuItemElementEventMap {
         "postChange": string;
-        "postLanguageMenuItemSelected": string;
         "postLanguageMenuItemInitiallyActive": string;
     }
     interface HTMLPostLanguageMenuItemElement extends Components.PostLanguageMenuItem, HTMLStencilElement {
@@ -1348,7 +1347,7 @@ declare global {
     }
 }
 declare namespace LocalJSX {
-    type OneOf<K extends string, PropT, AttrT = PropT> = { [P in K]: PropT } & { [P in `attr:${K}`]?: never } | { [P in `attr:${K}`]: AttrT } & { [P in K]?: never };
+    type OneOf<K extends string, PropT, AttrT = PropT> = { [P in K]: PropT } & { [P in `attr:${K}` | `prop:${K}`]?: never } | { [P in `attr:${K}`]: AttrT } & { [P in K | `prop:${K}`]?: never } | { [P in `prop:${K}`]: PropT } & { [P in K | `attr:${K}`]?: never };
 
     interface PostAccordion {
         /**
@@ -1689,10 +1688,6 @@ declare namespace LocalJSX {
           * An event emitted when the language option is initially active. The payload is the ISO 639 code of the language.
          */
         "onPostLanguageMenuItemInitiallyActive"?: (event: PostLanguageMenuItemCustomEvent<string>) => void;
-        /**
-          * An event emitted when the language option becomes active. Used internally by post-language-menu.
-         */
-        "onPostLanguageMenuItemSelected"?: (event: PostLanguageMenuItemCustomEvent<string>) => void;
         /**
           * The URL used for the href attribute of the internal anchor. This field is optional; if not provided, a button will be used internally instead of an anchor.
          */
