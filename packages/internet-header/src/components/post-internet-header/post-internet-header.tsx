@@ -217,6 +217,9 @@ export class PostInternetHeader {
     const myProfile = postLogin.userProfile ?? byIcon('profile');
     const settings = postLogin.settings ?? byIcon('gear', 'preferences');
     const messages = byIcon('letter');
+    // Everything else configured as a user link becomes a custom entry of the widget.
+    const consumed = [myProfile, settings, messages];
+    const customLinks = userLinks.filter(link => !consumed.includes(link));
     const text = (slot: string, config?: IconLinkConfig) =>
       config?.text && (
         <span slot={slot} key={slot}>
@@ -255,6 +258,11 @@ export class PostInternetHeader {
         {text('text-messages', messages)}
         {text('text-settings', settings)}
         {text('text-logout', postLogin.logoutLink)}
+        {customLinks.map(link => (
+          <post-menu-item key={link.url}>
+            <a href={link.url}>{link.text}</a>
+          </post-menu-item>
+        ))}
       </post-klp-login-widget>
     );
   }
