@@ -2,6 +2,9 @@ import { getRoot, Required, Type } from '@/utils';
 import { version } from '@root/package.json';
 import { Component, Element, h, Host, Prop } from '@stencil/core';
 
+/**
+ * @slot - Slot for the focusable element that toggles the menu, usually a `<button>`.
+ */
 @Component({
   tag: 'post-menu-trigger',
   styleUrl: 'post-menu-trigger.scss',
