@@ -1287,19 +1287,25 @@ export class PostDatePicker {
   /**
    * Size the skeleton like the month the calendar will show: the month of the value, else the current month.
    * Without an explicit locale the server only knows the fallback locale, so the first day of the week
-   * would be a guess and the default of 5 rows is kept.
+   * would be a guess and the default of 5 rows is kept. The same applies without a value, because
+   * the current month would make the server output depend on the date.
    */
   private async updateSkeletonRows() {
-    if (Build.isServer && !this.host.hasAttribute('locale')) return;
+    if (Build.isServer && (!this.host.hasAttribute('locale') || !this.getValueDate())) return;
 
     const { firstDay } = await this.airLocale();
     this.skeletonRows = getMonthRowCount(this.getSkeletonMonth(), firstDay);
   }
 
-  private getSkeletonMonth() {
+  private getValueDate() {
     const value = this.host.querySelector('input')?.getAttribute('value');
     const valueDate = value ? isoToDate(value) : null;
-    if (valueDate && isValidDate(valueDate)) return valueDate;
+    return valueDate && isValidDate(valueDate) ? valueDate : null;
+  }
+
+  private getSkeletonMonth() {
+    const valueDate = this.getValueDate();
+    if (valueDate) return valueDate;
 
     const min = this.min ? isoToDate(this.min) : null;
     const max = this.max ? isoToDate(this.max) : null;
