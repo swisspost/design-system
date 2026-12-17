@@ -65,6 +65,7 @@
     "@types/node": "catalog:node",
     "cypress": "catalog:cypress",
     "cypress-each": "catalog:cypress",
+    "cypress-real-events": "catalog:cypress",
     "cypress-storybook": "catalog:cypress",
     "eslint": "catalog:",
     "jest": "catalog:jest",

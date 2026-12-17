@@ -1085,6 +1085,9 @@ importers:
       cypress-each:
         specifier: catalog:cypress
         version: 1.14.1
+      cypress-real-events:
+        specifier: catalog:cypress
+        version: 1.15.1(cypress@16.3.0)
       cypress-storybook:
         specifier: catalog:cypress
         version: 1.0.0(cypress@16.3.0)
