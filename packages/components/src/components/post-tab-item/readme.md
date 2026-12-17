@@ -13,9 +13,9 @@
 
 ## Slots
 
-| Slot        | Description                                                                                     |
-| ----------- | ----------------------------------------------------------------------------------------------- |
-| `"default"` | Slot for the content of the tab item. Can contain text or an <a> element for Page Tabs variant. |
+| Slot | Description                                                                                     |
+| ---- | ----------------------------------------------------------------------------------------------- |
+|      | Slot for the content of the tab item. Can contain text or an <a> element for Page Tabs variant. |
 
 
 ----------------------------------------------

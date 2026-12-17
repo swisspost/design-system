@@ -1,4 +1,4 @@
-import { prepare } from '../support/prepare-story';
+import { prepare, waitForHeader } from '../support/prepare-story';
 import { HEADER } from './shared/variables';
 import testConfiguration from '../fixtures/internet-header/test-configuration.json';
 
@@ -29,6 +29,7 @@ describe('Language switch alternate link overrides', () => {
   beforeEach(() => {
     prepare(HEADER, 'Default');
     cy.changeArg('language', language);
+    waitForHeader();
     cy.get('post-language-menu-item').should('have.length.greaterThan', 0);
   });
 

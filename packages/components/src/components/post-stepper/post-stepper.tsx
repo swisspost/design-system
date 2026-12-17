@@ -2,6 +2,9 @@ import { Pattern, Required, Type, focusableSelector, focusDisablingSelector } fr
 import { version } from '@root/package.json';
 import { Component, Element, h, Host, Prop, State, Watch } from '@stencil/core';
 
+/**
+ * @slot - Slot for placing `post-stepper-item` elements.
+ */
 @Component({
   tag: 'post-stepper',
   styleUrl: 'post-stepper.scss',
