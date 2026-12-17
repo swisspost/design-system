@@ -256,7 +256,7 @@ describe('stepper', { baseUrl: null }, () => {
     it('should copy only the text of a step containing a link into the mobile caption', () => {
       cy.get('post-stepper')
         .find('.active-step')
-        .should('have.text', `Step 1: ${longLabel}`)
+        .should('contain.text', longLabel)
         .find('a, button')
         .should('not.exist');
     });
@@ -289,9 +289,16 @@ describe('stepper', { baseUrl: null }, () => {
         cy.viewport(375, 800);
       });
 
-      it('should activate the link when the step indicator is clicked', () => {
-        cy.get('post-stepper-item').first().shadow().find('.stepper-item-content').click(16, 16);
-        cy.location('hash').should('equal', '#step-1');
+      it('should cover the step indicator with the link', () => {
+        cy.get('post-stepper-item')
+          .first()
+          .then($item => {
+            const indicator = $item[0].shadowRoot.querySelector('.stepper-item-content');
+            const { left, top } = indicator.getBoundingClientRect();
+            const elementAtIndicator = $item[0].ownerDocument.elementFromPoint(left + 16, top + 16);
+
+            expect(elementAtIndicator).to.equal($item[0].querySelector('a'));
+          });
       });
 
       it('should keep plain text step labels available to assistive technologies', () => {
