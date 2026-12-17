@@ -1,6 +1,6 @@
 {
   "name": "@swisspost/design-system-components-react",
-  "version": "10.10.0",
+  "version": "10.11.0",
   "description": "Design System React Components for easy integration with the React ecosystem",
   "author": "Swiss Post <design-system@post.ch>",
   "license": "Apache-2.0",
@@ -82,14 +82,14 @@
     "copy:styles:dist": "copyfiles -f src/stencil-generated/post-components.css dist/"
   },
   "dependencies": {
-    "@stencil/react-output-target": "1.2.0",
-    "@swisspost/design-system-components": "workspace:10.10.0"
+    "@stencil/react-output-target": "1.5.3",
+    "@swisspost/design-system-components": "workspace:10.11.0"
   },
   "devDependencies": {
-    "@swisspost/design-system-eslint-config": "workspace:10.10.0",
-    "@swisspost/design-system-icons": "workspace:10.10.0",
-    "@swisspost/design-system-prettier-config": "workspace:10.10.0",
-    "@swisspost/design-system-tsconfig": "workspace:10.10.0",
+    "@swisspost/design-system-eslint-config": "workspace:10.11.0",
+    "@swisspost/design-system-icons": "workspace:10.11.0",
+    "@swisspost/design-system-prettier-config": "workspace:10.11.0",
+    "@swisspost/design-system-tsconfig": "workspace:10.11.0",
     "@types/node": "catalog:node",
     "@types/react": "catalog:react",
     "@types/react-dom": "catalog:react",

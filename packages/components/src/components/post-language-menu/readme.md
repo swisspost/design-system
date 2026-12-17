@@ -19,6 +19,13 @@
 | `postChange` | An event emitted when the user selects a language. The payload is the ISO 639 code of the language. Call `preventDefault()` to keep the active language unchanged and to prevent link navigation. | `CustomEvent<string>` |
 
 
+## Slots
+
+| Slot | Description                                          |
+| ---- | ---------------------------------------------------- |
+|      | Slot for placing `post-language-menu-item` elements. |
+
+
 ## Dependencies
 
 ### Depends on
