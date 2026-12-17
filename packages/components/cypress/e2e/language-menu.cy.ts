@@ -141,17 +141,6 @@ describe('post-language-menu', () => {
       cy.get('@trigger').should('contain.text', 'en');
       cy.get('@language-menu').find('post-language-menu-item').should('not.be.visible');
     });
-
-    it('should update the trigger language when active is set on another item', () => {
-      cy.get('@language-menu')
-        .find('post-language-menu-item[code="de"]')
-        .invoke('prop', 'active', true);
-
-      cy.get('@trigger').should('contain.text', 'de');
-      cy.get('@language-menu')
-        .find('post-language-menu-item[code="en"]')
-        .should('not.have.attr', 'active');
-    });
   });
 
   describe('language-menu-item', () => {

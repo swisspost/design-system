@@ -97,26 +97,23 @@ export class PostLanguageMenu {
    */
   @Listen('postChange')
   @EventFrom('post-language-menu-item')
-  handlePostChange() {
-    // Hides the dropdown when an option has been clicked
+  handlePostChange(event: CustomEvent<string>) {
     if (this.variant === 'menu') {
       const menu = this.host.shadowRoot.querySelector<HTMLPostMenuElement>('post-menu');
       menu.hide();
     }
-  }
 
-  @Listen('postLanguageMenuItemSelected')
-  @EventFrom('post-language-menu-item')
-  handleItemSelected(event: CustomEvent<string>) {
-    this.activeLang = event.detail;
+    queueMicrotask(() => {
+      if (event.defaultPrevented) return;
 
-    // Update the active state in the children post-language-menu-item components
-    this.languageOptions.forEach(lang => {
-      if (lang.code && lang.code === this.activeLang) {
-        lang.setAttribute('active', '');
-      } else {
-        lang.removeAttribute('active');
-      }
+      this.activeLang = event.detail;
+      this.languageOptions.forEach(lang => {
+        if (lang.code && lang.code === this.activeLang) {
+          lang.setAttribute('active', '');
+        } else {
+          lang.removeAttribute('active');
+        }
+      });
     });
   }
 
