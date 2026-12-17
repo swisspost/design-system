@@ -4,6 +4,7 @@ import {
   setupComponentErrorCapture,
   assertNoComponentErrors,
 } from '../support/component-error-filter';
+import { blockKlpPlatform } from '../support/klp-platform';
 
 // Stencil hydration ids (`s-id`, `c-id` and comment markers) come from a counter of the hydrate runner,
 // which is not reset between renders, and the Next.js flight data changes on every request,
@@ -67,6 +68,7 @@ test.describe('SSR determinism', () => {
 
 test.describe('SSR compatibility', () => {
   test.beforeEach(async ({ page }) => {
+    await blockKlpPlatform(page);
     await page.goto('/ssr');
   });
 
