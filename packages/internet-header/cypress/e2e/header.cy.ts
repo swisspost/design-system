@@ -4,6 +4,8 @@ import { HEADER } from './shared/variables';
 import micrositeConfiguration from '../fixtures/internet-header/microsite-config.json';
 import testConfiguration from '../fixtures/internet-header/test-configuration.json';
 
+import 'cypress-real-events';
+
 const language = 'de';
 
 describe('header', () => {
@@ -71,8 +73,12 @@ describe('header', () => {
 
         cy.get('[slot="main-nav"] > ul > li')
           .eq(megadropdownTrigerIndex)
-          .find('post-megadropdown-trigger')
-          .click()
+          .find('post-megadropdown-trigger[data-hydrated]')
+          .as('megadropdown-trigger');
+
+        cy.get('@megadropdown-trigger').shadow().find('button').should('be.visible').realClick();
+
+        cy.get('@megadropdown-trigger')
           .invoke('attr', 'for')
           .then(id => {
             cy.get(`post-megadropdown[id="${id}"]`)
