@@ -16,7 +16,7 @@ const MENU_ID = 'klp-user-menu';
 const MAX_SHOWN_UNREAD = 99;
 
 /**
- * @slot default - Custom entries, listed between settings and logout in the user menu. Each one must be a `post-menu-item` holding a link or a button.
+ * @slot - Custom entries, listed between settings and logout in the user menu. Each one must be a `post-menu-item` holding a link or a button.
  * @slot text-login - Replaces the text of the login link.
  * @slot text-account-switch - Replaces the text of the account switch.
  * @slot text-company-switch - Replaces the text of the company switch.

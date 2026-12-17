@@ -37,6 +37,7 @@
 ### Depends on
 
 - post-klp-login-widget
+- post-menu-item
 - post-header
 - post-logo
 - post-language-menu
@@ -47,6 +48,7 @@
 ```mermaid
 graph TD;
   swisspost-internet-header --> post-klp-login-widget
+  swisspost-internet-header --> post-menu-item
   swisspost-internet-header --> post-header
   swisspost-internet-header --> post-logo
   swisspost-internet-header --> post-language-menu

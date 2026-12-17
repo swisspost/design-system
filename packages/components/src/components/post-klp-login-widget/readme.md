@@ -34,7 +34,7 @@
 
 | Slot                       | Description                                                                                                                          |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `"default"`                | Custom entries, listed between settings and logout in the user menu. Each one must be a `post-menu-item` holding a link or a button. |
+|                            | Custom entries, listed between settings and logout in the user menu. Each one must be a `post-menu-item` holding a link or a button. |
 | `"text-access-user-links"` | Replaces the visually hidden label of the button that opens the user menu.                                                           |
 | `"text-account-switch"`    | Replaces the text of the account switch.                                                                                             |
 | `"text-company-switch"`    | Replaces the text of the company switch.                                                                                             |
