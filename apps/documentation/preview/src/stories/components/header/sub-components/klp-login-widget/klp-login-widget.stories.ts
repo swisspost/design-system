@@ -72,7 +72,7 @@ const renderWidget = (args: KlpLoginWidgetArgs) =>
 const meta: MetaComponent<KlpLoginWidgetArgs> = {
   id: '787282bd-aea2-49e5-b98d-3bf852ca9dd7',
   title: 'Components/Header/Sub Components/KLP Login Widget',
-  tags: ['package:WebComponents', 'status:New'],
+  tags: ['package:components', 'status:new'],
   component: 'post-klp-login-widget',
   parameters: {
     layout: 'fullscreen',
