@@ -17,7 +17,7 @@ import hint from '../components/forms/hint/hint.stories';
 import header, { getHeaderRenderer } from '../components/header/self-managed/header.stories';
 import languageMenu from '../components/header/sub-components/language-menu/language-menu.stories';
 import languageMenuItem from '../components/header/sub-components/language-menu-item/language-menu-item.stories';
-import { renderMainnavigation } from '../components/header/self-managed/renderers';
+import { renderMainnavigation } from '../components/header/self-managed/renderers/main-navigation';
 import inlineNotification from '../components/inline-notification/inline-notification.stories';
 import input from '../components/input/input.stories';
 import legend from '../components/legend/legend.stories';
@@ -601,20 +601,6 @@ export const LongText: StoryObj = {
 
     return html`
       <div class="d-flex flex-column gap-24">
-        <nav aria-labelledby="long-text-separate-heading">
-          <h2 id="long-text-separate-heading">Separate cases</h2>
-          <ul>
-            <li><a href="./?path=/story/snapshots--long-text-dialog" target="_top">Dialog</a></li>
-            <li><a href="./?path=/story/snapshots--long-text-header" target="_top">Header</a></li>
-            <li><a href="./?path=/story/snapshots--long-text-popover" target="_top">Popover</a></li>
-            <li>
-              <a href="./?path=/story/snapshots--long-text-side-navigation" target="_top"
-                >Side navigation</a
-              >
-            </li>
-            <li><a href="./?path=/story/snapshots--long-text-tooltip" target="_top">Tooltip</a></li>
-          </ul>
-        </nav>
         ${cases.map(
           ({ name, render }) =>
             html`<section>
@@ -649,27 +635,26 @@ export const LongTextHeader: StoryObj = {
 
 export const LongTextSideNavigation: StoryObj = {
   parameters: { layout: 'fullscreen' },
-  render: () =>
-    html`
-      <post-header text-menu="Menu">
-        <post-logo slot="post-logo" url="/">Homepage</post-logo>
-        <post-side-navigation-trigger slot="side-nav" for="long-text-side-navigation">
-          <button type="button">
-            <post-icon aria-hidden="true" name="burger"></post-icon>
-            Menu
-          </button>
-        </post-side-navigation-trigger>
-        <p slot="title">Application title</p>
-      </post-header>
-      <post-side-navigation id="long-text-side-navigation" text-close="Close">
-        <nav aria-label="Main navigation">
-          <ul>
-            <li><a href="#" class="post-side-navigation-item">${longText}</a></li>
-          </ul>
-        </nav>
-      </post-side-navigation>
-      <main class="main-container"><h1>Page content</h1></main>
-    `,
+  render: () => html`
+    <post-header text-menu="Menu">
+      <post-logo slot="post-logo" url="/">Homepage</post-logo>
+      <post-side-navigation-trigger slot="side-nav" for="long-text-side-navigation">
+        <button type="button">
+          <post-icon aria-hidden="true" name="burger"></post-icon>
+          Menu
+        </button>
+      </post-side-navigation-trigger>
+      <p slot="title">Application title</p>
+    </post-header>
+    <post-side-navigation id="long-text-side-navigation" text-close="Close">
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#" class="post-side-navigation-item">${longText}</a></li>
+        </ul>
+      </nav>
+    </post-side-navigation>
+    <main class="main-container"><h1>Page content</h1></main>
+  `,
 };
 
 export const LongTextDialog: StoryObj = {
