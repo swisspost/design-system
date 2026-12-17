@@ -3,6 +3,9 @@ import { version } from '@root/package.json';
 import { Build, Component, Element, h, Host, Listen, Prop, State } from '@stencil/core';
 import { EffectManager } from '@/utils/effect-manager';
 
+/**
+ * @slot - Slot for the focusable element that toggles the megadropdown, usually a `<button>`.
+ */
 @Component({
   tag: 'post-megadropdown-trigger',
   styleUrl: 'post-megadropdown-trigger.scss',

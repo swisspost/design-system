@@ -16,7 +16,7 @@ import {
 type InlineStyles = { [key: string]: string };
 
 /**
- * @slot default - Slot for placing content within the collapsible element.
+ * @slot - Slot for placing content within the collapsible element.
  */
 @Component({
   tag: 'post-collapsible',

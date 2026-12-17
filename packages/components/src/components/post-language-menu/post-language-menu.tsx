@@ -14,6 +14,9 @@ import {
 } from '@stencil/core';
 import { SWITCH_VARIANTS, SwitchVariant } from './switch-variants';
 
+/**
+ * @slot - Slot for placing `post-language-menu-item` elements.
+ */
 @Component({
   tag: 'post-language-menu',
   styleUrl: 'post-language-menu.scss',

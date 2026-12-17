@@ -44,10 +44,10 @@ describe('post-language-menu', () => {
         .should('have.attr', 'active');
       cy.get('@language-menu')
         .find('post-language-menu-item[code="fr"]')
-        .should('have.attr', 'active', 'false');
+        .should('not.have.attr', 'active');
       cy.get('@language-menu')
         .find('post-language-menu-item[code="de"]')
-        .should('have.attr', 'active', 'false');
+        .should('not.have.attr', 'active');
 
       cy.get('@language-menu').find('post-language-menu-item[code="de"]').click();
 
@@ -56,10 +56,10 @@ describe('post-language-menu', () => {
         .should('have.attr', 'active');
       cy.get('@language-menu')
         .find('post-language-menu-item[code="en"]')
-        .should('not.have.attr', 'active', 'false');
+        .should('not.have.attr', 'active');
       cy.get('@language-menu')
         .find('post-language-menu-item[code="fr"]')
-        .should('not.have.attr', 'active', 'false');
+        .should('not.have.attr', 'active');
     });
   });
 
