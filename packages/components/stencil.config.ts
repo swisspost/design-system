@@ -138,9 +138,7 @@ export const config: Config = {
     }),
   ],
   rollupPlugins: {
-    before: [
-      airDatepickerLocalePlugin(),
-    ],
+    before: [airDatepickerLocalePlugin()],
   },
   testing: {
     setupFilesAfterEnv: ['<rootDir>/src/test-setup.ts'],
