@@ -42,11 +42,12 @@ button.chip-dismissible {
     margin: calc((#{$button-size} - #{$icon-size}) / 2);
     width: $icon-size;
     height: $icon-size;
+    @include icons-mx.mask-image('closex');
 
     @include utilities.high-contrast-mode() {
+      forced-color-adjust: none;
       background-color: ButtonText;
     }
-    @include icons-mx.mask-image('closex');
   }
 
   &:not(:disabled):hover {
