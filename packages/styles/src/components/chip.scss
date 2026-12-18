@@ -33,15 +33,13 @@ button.chip-dismissible {
     height: $button-size;
     width: $button-size;
     position: absolute;
-    right: calc(
-      tokens.get('chip-dismissible-padding-inline') - ((#{$button-size} - #{$icon-size}) / 2)
-    );
+    inset-inline-end: tokens.get('chip-dismissible-padding-inline');
   }
 
   // Close icon
   &::after {
     content: '';
-    margin-left: calc((#{$button-size} - #{$icon-size}) / 2);
+    margin: calc((#{$button-size} - #{$icon-size}) / 2);
     width: $icon-size;
     height: $icon-size;
 
@@ -97,8 +95,8 @@ button.chip-dismissible {
 
       // HCM
       border: 1px solid transparent;
-      height: calc(tokens.get('chip-selectable-badge-size') - 2px);
-      min-width: calc(tokens.get('chip-selectable-badge-size') - 2px);
+      height: tokens.get('chip-selectable-badge-size');
+      min-width: tokens.get('chip-selectable-badge-size');
     }
   }
 
