@@ -18,7 +18,4 @@ for (const source of globSync('src/**/*.scss')) {
   });
   writeFileSync(destination, result.css);
 }
-
-const packageJson = JSON.parse(readFileSync('package.json', 'utf8'));
-delete packageJson.publishConfig.directory;
-writeFileSync('dist/package.json', JSON.stringify(packageJson, null, 2));
+cpSync('package.json', 'dist/package.json');
