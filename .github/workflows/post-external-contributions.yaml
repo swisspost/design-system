@@ -50,7 +50,7 @@ jobs:
               contentType: "application/vnd.microsoft.card.adaptive",
               content: {
                 type: "AdaptiveCard", version: "1.4",
-                "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+                "$schema": "https://adaptivecards.io/schemas/adaptive-card.json",
                 body: [
                   {type:"TextBlock", weight:"Bolder", text:"New external \($k) in \($r)"},
                   {type:"TextBlock", wrap:true, text:"\($t) by @\($a)"}
@@ -58,4 +58,4 @@ jobs:
                 actions: [{type:"Action.OpenUrl", title:"Open \($k)", url:$u}]
               }
             }]
-          }' | curl -sf -X POST -H "Content-Type: application/json" -d @- "$WEBHOOK"
+          }' | curl -sS -f --proto '=https' --tlsv1.2 -X POST -H "Content-Type: application/json" -d @- "$WEBHOOK"
