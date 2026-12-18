@@ -4,6 +4,7 @@
 @use '../tokens/components';
 @use '../functions/tokens';
 
+/*Token map for chip component */
 tokens.$default-map: components.$post-chip;
 
 button.chip-dismissible {
