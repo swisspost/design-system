@@ -145,6 +145,8 @@ export class PostPagination {
   @Watch('collectionSize')
   handlePropsChange() {
     this.updatePagesWithValidation();
+
+    this.effects.requestAnimationFrame(this.measureAndCalculateVisiblePages);
   }
 
   componentWillLoad() {
