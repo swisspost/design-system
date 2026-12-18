@@ -42,6 +42,9 @@ jobs:
               gh issue edit "$NUMBER" --add-label "external contribution" || true ;;
             discussion)
               KIND="discussion" ;;
+            *)
+              printf 'Unsupported event: %s\n' "$EVENT" >&2
+              exit 1 ;;
           esac
 
           jq -n --arg k "$KIND" --arg t "$TITLE" --arg u "$URL" --arg a "$AUTHOR" --arg r "$GH_REPO" '{
