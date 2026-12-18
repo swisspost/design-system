@@ -47,7 +47,7 @@ margin-block-end: 0; } }
 
 ## Bundling the styles
 
-Run the following command to lint all scss files, create a dist folder and build the output CSS files using [gulp](https://gulpjs.com/). This command also copies the entire Scss source files into the dist folder, making them available for developers.
+Run the following commands to lint all scss files, compile CSS with Sass and Autoprefixer, and copy the Scss sources into `dist` for developers.
 
 ```bash
 # Production build

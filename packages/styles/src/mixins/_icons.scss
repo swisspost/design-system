@@ -7,7 +7,6 @@
 @use './../variables/components/button';
 @use './../functions/icons' as icon-fn;
 @use './../mixins/utilities';
-@use './../utilities/env-variables' as icon-version;
 
 // Default path for icons
 $icons-default-path: '@swisspost/design-system-icons/dist/custom-properties';
