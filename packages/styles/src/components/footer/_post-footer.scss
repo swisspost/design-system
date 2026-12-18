@@ -49,7 +49,7 @@ post-footer {
     }
   }
 
-  button.btn-link {
+  button.btn-link:not(.btn-icon) {
     text-decoration: none;
 
     @include utilities.not-disabled-hover() {
