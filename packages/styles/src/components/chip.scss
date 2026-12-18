@@ -81,7 +81,7 @@ button.chip-dismissible {
   label {
     cursor: pointer;
     padding-inline: tokens.get('chip-selectable-padding-inline');
-    gap: tokens.get('chip-selectable-gap-inline-selected-icon');
+    gap: tokens.get('chip-selectable-gap-inline-icon');
     @include chip-mx.chip-styles();
 
     post-icon {
@@ -94,7 +94,6 @@ button.chip-dismissible {
       color: tokens.get('chip-selectable-badge-enabled-fg');
       padding-inline: tokens.get('chip-selectable-badge-padding-inline');
       background-color: tokens.get('chip-selectable-badge-enabled-bg');
-      margin-left: tokens.get('chip-selectable-gap-inline-badge');
 
       // HCM
       border: 1px solid transparent;

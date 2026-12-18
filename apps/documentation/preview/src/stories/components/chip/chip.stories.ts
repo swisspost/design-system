@@ -173,9 +173,7 @@ function getDismissibleChip(args: Args, updateArgs: (args: Args) => void) {
       @click="${() => updateArgs({ dismissed: true })}"
       ?disabled="${args.disabled}"
     >
-      ${args.additionalIcon
-        ? html`<post-icon aria-hidden="true" name="component"></post-icon>`
-        : nothing}
+      ${args.icon ? html`<post-icon aria-hidden="true" name="component"></post-icon>` : nothing}
       <span class="chip-text">${args.text}</span>
       <span class="visually-hidden">Dismiss</span>
     </button>
