@@ -39,19 +39,31 @@ describe('banner', () => {
       grief: 'status',
     };
 
-    beforeEach(() => {
-      cy.getComponent('banner', BANNER_ID);
-    });
-
     Object.entries(ROLES).forEach(([type, role]) => {
       it(`should have role="${role}" on the ${type} banner`, () => {
-        cy.get('@banner').invoke('attr', 'type', type);
+        cy.visit(`/iframe.html?id=${BANNER_ID}--default&args=type:${type}`);
+        cy.get(`post-banner[data-hydrated]`, { timeout: 30000 }).as('banner');
         cy.get('@banner').should('have.attr', 'role', role);
       });
     });
 
+    it('should keep the status role for unsupported types', () => {
+      cy.visit(`/iframe.html?id=${BANNER_ID}--default&args=type:unsupported`);
+      cy.get(`post-banner[data-hydrated]`, { timeout: 30000 }).as('banner');
+      cy.get('@banner').should('have.attr', 'role', 'status');
+    });
+
     it('should keep a role set by the user when the type changes', () => {
+      cy.visit(`/iframe.html?id=${BANNER_ID}--default&args=type:warning`);
+      cy.get(`post-banner[data-hydrated]`, { timeout: 30000 }).as('banner');
       cy.get('@banner').invoke('attr', 'role', 'alert');
+      cy.get('@banner').invoke('attr', 'type', 'warning');
+      cy.get('@banner').should('have.attr', 'role', 'alert');
+    });
+
+    it('should keep the default role when the type changes', () => {
+      cy.visit(`/iframe.html?id=${BANNER_ID}--default&args=type:error`);
+      cy.get(`post-banner[data-hydrated]`, { timeout: 30000 }).as('banner');
       cy.get('@banner').invoke('attr', 'type', 'warning');
       cy.get('@banner').should('have.attr', 'role', 'alert');
     });
