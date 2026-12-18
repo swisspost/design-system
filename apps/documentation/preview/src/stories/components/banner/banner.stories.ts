@@ -123,7 +123,7 @@ export const Dismissible: Story = {
   },
 };
 
-export const Error: Story = {
+export const ErrorBanner: Story = {
   args: {
     type: 'error',
   },

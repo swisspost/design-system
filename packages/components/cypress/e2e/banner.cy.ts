@@ -41,7 +41,7 @@ describe('banner', () => {
 
     Object.entries(ROLES).forEach(([type, role]) => {
       it(`should have role="${role}" on the ${type} banner`, () => {
-        const story = type === 'error' ? 'error' : 'default';
+        const story = type === 'error' ? 'error-banner' : 'default';
         const url =
           type === 'error'
             ? `/iframe.html?id=${BANNER_ID}--${story}`
@@ -67,7 +67,7 @@ describe('banner', () => {
     });
 
     it('should keep the default role when the type changes', () => {
-      cy.visit(`/iframe.html?id=${BANNER_ID}--error`);
+      cy.visit(`/iframe.html?id=${BANNER_ID}--error-banner`);
       cy.get(`post-banner[data-hydrated]`, { timeout: 30000 }).as('banner');
       cy.get('@banner').invoke('attr', 'type', 'warning');
       cy.get('@banner').should('have.attr', 'role', 'alert');
