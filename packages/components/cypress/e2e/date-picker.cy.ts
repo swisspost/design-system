@@ -1,3 +1,4 @@
+import 'cypress-real-events';
 import {
   DATE_FORMAT_RANGE_SEPARATOR,
   DATE_FORMAT_STRING_OPTIONS,
