@@ -13,10 +13,14 @@ export function reportKnownHydrationErrors(errors: KnownHydrationError[]) {
 
   test.info().annotations.push({
     type: 'Warning',
-    description: `Known hydration errors:\n${errors.map(e => `<${e.component}> ${e.issue}`).join('\n')}`,
+    description: `Known hydration errors:\n${errors.map(formatError).join('\n')}`,
   });
 
   const file = path.join(test.info().project.outputDir, 'known-hydration-errors.json');
   mkdirSync(path.dirname(file), { recursive: true });
   writeFileSync(file, JSON.stringify(errors, null, 2));
+
+  function formatError(error: KnownHydrationError) {
+    return `<${error.component}> ${error.issue}`;
+  }
 }
