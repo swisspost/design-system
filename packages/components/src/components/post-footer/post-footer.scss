@@ -97,6 +97,7 @@ footer {
   margin: 0 auto;
   padding-inline: var(--post-footer-container-padding-inline);
   max-width: var(--post-footer-container-max-width);
+  @include utilities.word-break;
 }
 
 .prefooter {

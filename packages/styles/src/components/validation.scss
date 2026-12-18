@@ -1,6 +1,7 @@
 @use 'sass:map';
 @use '../functions/tokens';
 @use '../tokens/components';
+@use '../mixins/utilities';
 
 tokens.$default-map: components.$post-validation;
 
@@ -14,6 +15,7 @@ Default feedback message classes
   width: 100%;
   margin: 0;
   font-size: tokens.get('post-validation-font-size');
+  @include utilities.word-break();
 
   input.form-control-sm + & {
     font-size: tokens.get('input-small-assist-font-size', components.$post-text-input);

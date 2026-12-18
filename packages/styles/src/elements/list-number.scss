@@ -1,6 +1,7 @@
 @use '../functions/tokens';
 @use '../tokens/elements';
 @use '../mixins/list';
+@use '../mixins/utilities' as utilities;
 
 tokens.$default-map: elements.$post-listnumber;
 
@@ -11,8 +12,12 @@ ol {
     tokens.get('list-number-item-icon-size') + tokens.get('list-number-item-icon-gap-inline')
   );
 
-  ::marker {
-    font-weight: tokens.get('list-number-item-icon-font-weight');
+  > li {
+    @include utilities.word-break();
+
+    ::marker {
+      font-weight: tokens.get('list-number-item-icon-font-weight');
+    }
   }
 
   &.list-number {

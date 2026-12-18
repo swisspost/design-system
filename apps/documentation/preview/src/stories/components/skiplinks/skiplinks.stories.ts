@@ -1,4 +1,4 @@
-import type { StoryObj } from '@storybook/web-components-vite';
+import type { Args, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit/static-html.js';
 import { MetaExtended } from '@preview/authoring/types/storybook';
 
@@ -13,11 +13,11 @@ export default meta;
 
 type Story = StoryObj;
 
-export function renderSkiplinks() {
+export function renderSkiplinks(args: Args = {}) {
   return html`
     <div class="skiplinks">
-      <a href="#navigation" target="_self">Navigation</a>
-      <a href="#main-content" target="_self">Main</a>
+      <a href="#navigation" target="_self">${args.navigationText ?? 'Navigation'}</a>
+      <a href="#main-content" target="_self">${args.mainText ?? 'Main'}</a>
     </div>
     <div id="navigation" role="navigation">
       Navigation

@@ -10,6 +10,7 @@ tokens.$default-map: components.$post-button-group;
 
 .btn-group {
   position: relative;
+  max-width: 100%;
   box-shadow: tokens.get('button-group-elevation');
 
   label,
@@ -18,9 +19,10 @@ tokens.$default-map: components.$post-button-group;
     text-decoration: none;
     border-radius: 0;
     padding: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: block;
+    align-content: center;
+    text-align: center;
+    min-width: 0;
     border: tokens.get('button-group-button-border-width') solid
       tokens.get('button-group-button-color-enabled-stroke');
     font-weight: tokens.get('button-group-button-label-font-weight');
@@ -28,6 +30,14 @@ tokens.$default-map: components.$post-button-group;
     color: tokens.get('button-group-button-color-enabled-fg');
     cursor: pointer;
     box-shadow: none;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+
+    post-icon {
+      display: inline-block;
+      vertical-align: middle;
+    }
 
     &:hover {
       background-color: tokens.get('button-group-button-color-hovered-bg');

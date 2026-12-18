@@ -5,6 +5,7 @@ import { MetaComponent } from '@preview/authoring/types/storybook';
 const meta: MetaComponent = {
   id: '8ca2bd70-56e6-4da9-b1fd-4e55388dca88',
   title: 'Components/Menu',
+  excludeStories: ['getMenuRenderer'],
   tags: ['package:components', 'status:new', 'keyword:Dropdown Menu', 'keyword:Context Menu'],
   component: 'post-menu',
   parameters: {
@@ -21,7 +22,7 @@ const meta: MetaComponent = {
   },
 };
 
-function getMenuRenderer(content?: {
+export function getMenuRenderer(content?: {
   triggerButtonText?: string;
   triggerButton?: TemplateResult;
   menuItems?: TemplateResult;

@@ -1,5 +1,6 @@
 @use '../functions/tokens';
 @use '../tokens/elements';
+@use '../mixins/utilities';
 
 tokens.$default-map: elements.$post-legend;
 
@@ -8,6 +9,7 @@ legend {
   font-weight: tokens.get('legend-font-weight');
   line-height: tokens.get('legend-line-height');
   width: 100%;
+  @include utilities.word-break();
 
   &.large {
     font-size: tokens.get('legend-large-font-size');

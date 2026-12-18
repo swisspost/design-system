@@ -7,6 +7,7 @@
 tokens.$default-map: components.$post-inline-notification;
 
 .inline-notification {
+  @include utilities.word-break();
   position: relative;
   display: flex;
   align-items: flex-start;

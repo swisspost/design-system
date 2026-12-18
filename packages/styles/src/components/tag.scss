@@ -6,13 +6,14 @@
 tokens.$default-map: components.$post-tag;
 
 .tag:not(:where(pre .tag)) {
-  display: inline-flex;
+  display: inline-block;
   align-items: center;
   border: tokens.get('tag-border-width') tokens.get('tag-border-style')
     tokens.get('tag-neutral-color-border');
   gap: tokens.get('tag-large-gap-inline');
   padding-inline: tokens.get('tag-large-padding-inline');
   height: tokens.get('tag-large-height');
+  max-width: 100%;
   background-color: transparent;
   border-radius: tokens.get('tag-border-radius');
   font-size: tokens.get('tag-large-font-size');
@@ -20,6 +21,8 @@ tokens.$default-map: components.$post-tag;
   color: tokens.get('tag-neutral-color-fg');
   font-weight: tokens.get('body-font-weight', elements.$post-body);
   vertical-align: top;
+  overflow: hidden;
+  text-overflow: ellipsis;
 
   img,
   svg {
@@ -31,6 +34,7 @@ tokens.$default-map: components.$post-tag;
   img,
   svg,
   &:not(.tag-sm, :has(post-icon))::before {
+    flex-shrink: 0;
     width: tokens.get('tag-large-icon-size');
     height: tokens.get('tag-large-icon-size');
   }

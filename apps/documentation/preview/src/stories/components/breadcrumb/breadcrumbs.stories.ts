@@ -17,7 +17,7 @@ const meta: MetaComponent = {
       url: 'https://www.figma.com/design/JIT5AdGYqv6bDRpfBPV8XR/Foundations---Components-Next-Level?node-id=558-16158&m=dev',
     },
     controls: {
-      exclude: ['itemCount'],
+      exclude: ['itemCount', 'lastItemText'],
     },
   },
   args: {
@@ -64,7 +64,9 @@ function render(args: Args) {
       ${Array.from({ length: args.itemCount }).map(
         (_, i) =>
           html`<post-breadcrumb-item url="/section${i + 1}"
-            >Section ${i + 1}</post-breadcrumb-item
+            >${i === args.itemCount - 1
+              ? (args.lastItemText ?? `Section ${i + 1}`)
+              : `Section ${i + 1}`}</post-breadcrumb-item
           > `,
       )}
     </post-breadcrumbs>

@@ -1,11 +1,13 @@
 @use '../mixins/color-scheme';
 @use '../functions/tokens';
 @use '../tokens/elements';
+@use '../mixins/utilities';
 
 tokens.$default-map: elements.$post-body;
 
 .skiplinks {
   @include color-scheme.set(light);
+  @include utilities.word-break;
 
   a {
     position: absolute;
