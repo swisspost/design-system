@@ -72,7 +72,6 @@
     "jest-environment-jsdom": "29.7.0",
     "prettier": "catalog:",
     "rimraf": "6.1.4",
-    "rollup-plugin-scss": "4.0.1",
     "sass": "1.104.0",
     "ts-jest": "catalog:jest",
     "typescript": "catalog:"

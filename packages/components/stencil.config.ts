@@ -2,7 +2,6 @@ import { angularOutputTarget } from '@stencil/angular-output-target';
 import { Config } from '@stencil/core';
 import { reactOutputTarget } from '@stencil/react-output-target';
 import { sass } from '@stencil/sass';
-import postcss from 'rollup-plugin-postcss';
 import { angularValueAccessorBindings } from './.config/bindings.angular';
 import { airDatepickerLocalePlugin } from './.config/rollup-plugin.air-datepicker-locale';
 
@@ -141,15 +140,6 @@ export const config: Config = {
   rollupPlugins: {
     before: [
       airDatepickerLocalePlugin(),
-      postcss({
-        use: {
-          sass: {
-            includePaths: ['node_modules'],
-          },
-          stylus: false,
-          less: false,
-        },
-      }),
     ],
   },
   testing: {
