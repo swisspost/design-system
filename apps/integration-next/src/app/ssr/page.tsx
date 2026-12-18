@@ -38,9 +38,17 @@ import {
   PostTooltipTrigger,
 } from '@swisspost/design-system-components-react/server';
 import Link from 'next/link';
+import { use } from 'react';
+import { pruneComponents } from '../exclude-components';
+import { getExcludedComponents } from '../excluded-components-params';
 
-export default function Home() {
-  return (
+type SearchParams = { exclude?: string | string[] };
+
+// `searchParams` is only given when rendered as a page; the client only `/csr` page renders it plain.
+export default function Home({ searchParams }: { readonly searchParams?: Promise<SearchParams> }) {
+  const excludedComponents = getExcludedComponents(searchParams ? use(searchParams).exclude : []);
+
+  return pruneComponents(
     <>
       <h1>Design System Components</h1>
       <p>
@@ -450,6 +458,7 @@ export default function Home() {
       <PostTooltip id="tooltip-one" className="palette palette-accent" placement="top">
         Hi there 👋
       </PostTooltip>
-    </>
+    </>,
+    excludedComponents,
   );
 }
