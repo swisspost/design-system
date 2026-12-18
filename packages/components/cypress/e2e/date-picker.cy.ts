@@ -272,6 +272,123 @@ describe('date-picker', { includeShadowDom: true }, () => {
     });
   });
 
+  describe('typed dates', () => {
+    const addDatePicker = (attributes: Record<string, string> = {}) => {
+      cy.getComponent('date-picker', DATEPICKER_ID);
+
+      cy.get('@date-picker').then($datePicker => {
+        const doc = $datePicker[0].ownerDocument;
+        const input = doc.createElement('input');
+        const datePicker = doc.createElement('post-date-picker');
+        datePicker.setAttribute('locale', 'de-CH');
+        LABEL_PROPERTIES.forEach(label => datePicker.setAttribute(label, label));
+        Object.entries(attributes).forEach(([name, value]) => datePicker.setAttribute(name, value));
+
+        // Listen before the date picker loads, like Angular's ngModel does
+        const onInput = cy.stub().as('onInput');
+        input.addEventListener('input', () => onInput(input.value));
+
+        datePicker.append(input);
+        $datePicker[0].replaceWith(datePicker);
+      });
+
+      cy.get('post-date-picker[data-hydrated]').as('date-picker');
+      cy.get('@date-picker').find('input[inputmode="numeric"]').as('input');
+    };
+
+    const setProperty = (name: 'min' | 'max', value: string) => {
+      cy.get('@date-picker').invoke('attr', name, value);
+    };
+
+    const typeDate = (digits: string) => {
+      // The cursor is moved to the start of the input one frame after it receives focus
+      cy.get('@input').focus().wait(100);
+      cy.realType(digits);
+    };
+
+    // The field and the listener must always have the same value (an array in range mode)
+    const expectValue = (value: string | string[]) => {
+      cy.get<HTMLInputElement>('@input').should($input => {
+        expect($input[0].value).to.deep.equal(value);
+      });
+      cy.get<sinon.SinonStub>('@onInput').should(onInput => {
+        expect(onInput.lastCall.args[0]).to.deep.equal(value);
+      });
+    };
+
+    it('should accept an existing date', () => {
+      addDatePicker();
+      typeDate('29022024');
+      expectValue('2024-02-29');
+    });
+
+    it('should not accept an impossible date', () => {
+      addDatePicker();
+      typeDate('31022026');
+      expectValue('');
+    });
+
+    it('should keep the value in sync when typing over an existing date', () => {
+      addDatePicker();
+      typeDate('12122025');
+      expectValue('2025-12-12');
+
+      cy.get('@input').blur();
+      typeDate('12122026');
+      expectValue('2026-12-12');
+    });
+
+    it('should not accept a date after "max", when "max" is set later', () => {
+      addDatePicker();
+      setProperty('max', '2026-12-31');
+      typeDate('12122027');
+      expectValue('');
+    });
+
+    it('should not accept a date before "min", when "min" is set later', () => {
+      addDatePicker();
+      setProperty('min', '2026-01-01');
+      typeDate('12122025');
+      expectValue('');
+    });
+
+    it('should keep a date entered before "max" was set', () => {
+      addDatePicker();
+      typeDate('12122027');
+      setProperty('max', '2026-12-31');
+      cy.get('@input').blur();
+      expectValue('2027-12-12');
+    });
+
+    it('should stay empty when an impossible date is set from code', () => {
+      addDatePicker();
+      cy.get('@input').then($input => {
+        ($input[0] as HTMLInputElement).value = '2026-02-31';
+      });
+      cy.get('@input').should('have.value', '');
+    });
+
+    it('should not accept a date after "max", when "max" is set from the start', () => {
+      addDatePicker({ max: '2026-12-31' });
+      typeDate('12122027');
+      expectValue('');
+    });
+
+    it('should keep a date after "max" when it is set from code', () => {
+      addDatePicker({ max: '2026-12-31' });
+      cy.get('@input').then($input => {
+        ($input[0] as HTMLInputElement).value = '2027-05-05';
+      });
+      cy.get('@input').should('have.value', '2027-05-05');
+    });
+
+    it('should not accept an end date after "max" in a range', () => {
+      addDatePicker({ max: '2026-12-31', range: '' });
+      typeDate('1012202612122027');
+      expectValue(['2026-12-10']);
+    });
+  });
+
   describe('inline with a value', () => {
     const CELL_SELECTOR = '.air-datepicker-cell';
 

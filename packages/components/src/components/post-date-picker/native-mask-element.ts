@@ -34,10 +34,17 @@ export class NativeInputMaskElement extends HTMLInputMaskElement {
   override bindEvents(handlers: EventHandlers): void {
     this.input.addEventListener('input', this._inputEventSuppressor, true);
     super.bindEvents(handlers);
+
+    // Let the mask handle the event in the capture phase, before any other listener on the input.
+    // Listeners added before this component loads (e.g. by Angular's ngModel) would otherwise read
+    // `input.value` while it still contains a character that the mask is about to reject.
+    this.input.removeEventListener('input', this._onInput);
+    this.input.addEventListener('input', this._onInput, true);
   }
 
   override unbindEvents(): void {
     this.input.removeEventListener('input', this._inputEventSuppressor, true);
+    this.input.removeEventListener('input', this._onInput, true);
     super.unbindEvents();
   }
 }
