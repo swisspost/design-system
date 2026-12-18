@@ -26,35 +26,41 @@ export { SideNavigationSize } from "./components/post-side-navigation/side-navig
 export namespace Components {
     interface PostAccordion {
         /**
-          * Collapses all `post-accordion-item`.
+          * Collapses all accordion items.
          */
         "collapseAll": () => Promise<void>;
         /**
-          * Expands all `post-accordion-item`.  If `multiple="true"` is not set and all items are closed, it will open the first one. Otherwise, it will keep the opened one.
+          * Expands all accordion items.  If `multiple` is `false`, keeps the currently expanded accordion item open, or expands the first one if there is none.
          */
         "expandAll": () => Promise<void>;
         /**
-          * Defines the hierarchical level of the `post-accordion-item` headers within the headings structure.
+          * The hierarchical level of the headings for the accordion items.
          */
         "headingLevel": HeadingLevel;
         /**
-          * If `true`, multiple `post-accordion-item` can be open at the same time.
+          * Whether multiple accordion items can be open at the same time.
           * @default false
          */
         "multiple": boolean;
         /**
-          * Toggles the `post-accordion-item` with the given id.
+          * Toggles the accordion item with the given id from collapsed to expanded and vice versa.  If `force` is specified, the accordion item is forced to be expanded if it is set to `true`, or collapsed if it is set to `false`.
+          * @param id - The id of the accordion item to toggle.
+          * @param force - The next state of the accordion item.
+          * @returns The new state of the accordion item: `true` if it is expanded, `false` if it is collapsed.
+          * @throws Error - If no accordion item with the given id exists.
          */
-        "toggle": (id: string) => Promise<void>;
+        "toggle": (id: string, force?: boolean) => Promise<boolean>;
     }
     interface PostAccordionItem {
         /**
-          * If `true`, the element is collapsed otherwise it is displayed.
+          * Whether the accordion item is collapsed.
           * @default false
          */
         "collapsed"?: boolean;
         /**
-          * Triggers the collapse programmatically.
+          * Toggles the accordion item's state from collapsed to expanded and vice versa.  If `force` is specified, the accordion item is forced to be expanded if it is set to `true`, or collapsed if it is set to `false`.
+          * @param force - The next state of the accordion item.
+          * @returns The new state of the accordion item: `true` if it is expanded, `false` if it is collapsed.
          */
         "toggle": (force?: boolean) => Promise<boolean>;
     }
@@ -184,14 +190,16 @@ export namespace Components {
     }
     interface PostCollapsible {
         /**
-          * If `true`, the element is collapsed otherwise it is displayed.
+          * Whether the collapsible is collapsed.
           * @default false
          */
         "collapsed"?: boolean;
         /**
-          * Triggers the collapse programmatically. If there is a collapsing transition running already, it will be reversed. If no parameter is provided, the current state (this.isExpanded) will be toggled.
+          * Toggles the collapsible's state from collapsed to expanded and vice versa.  If `force` is specified, the collapsible is forced to be expanded if it is set to `true`, or collapsed if it is set to `false`.
+          * @param force - The next state of the collapsible.
+          * @returns The new state of the collapsible: `true` if it is expanded, `false` if it is collapsed.
          */
-        "toggle": (shouldExpand?: boolean) => Promise<boolean>;
+        "toggle": (force?: boolean) => Promise<boolean>;
     }
     interface PostCollapsibleTrigger {
         /**
@@ -700,14 +708,14 @@ export namespace Components {
         "safeSpace"?: boolean;
         /**
           * Shows the popover.
-          * @param anchor the element that the popover is visually anchored to.
+          * @param anchor - The element that the popover is visually anchored to.
          */
         "show": (anchor: HTMLElement) => Promise<void>;
         /**
-          * Toggles the popover's state from hidden to showing and vice versa.  If `state` is specified, the popover is forced to be shown if the is set to `true`, or hidden if it is set to `false`.
-          * @param anchor the element that the popover is visually anchored to.
-          * @param force the next state of the popover.
-          * @returns the new state of the popover: `true` if it is shown, `false` if it is hidden.
+          * Toggles the popover's state from hidden to showing and vice versa.  If `force` is specified, the popover is forced to be shown if it is set to `true`, or hidden if it is set to `false`.
+          * @param anchor - The element that the popover is visually anchored to.
+          * @param force - The next state of the popover.
+          * @returns The new state of the popover: `true` if it is shown, `false` if it is hidden.
          */
         "toggle": (anchor: HTMLElement, force?: boolean) => Promise<boolean>;
     }
@@ -1443,18 +1451,18 @@ declare namespace LocalJSX {
 
     interface PostAccordion {
         /**
-          * Defines the hierarchical level of the `post-accordion-item` headers within the headings structure.
+          * The hierarchical level of the headings for the accordion items.
          */
         "headingLevel": HeadingLevel;
         /**
-          * If `true`, multiple `post-accordion-item` can be open at the same time.
+          * Whether multiple accordion items can be open at the same time.
           * @default false
          */
         "multiple"?: boolean;
     }
     interface PostAccordionItem {
         /**
-          * If `true`, the element is collapsed otherwise it is displayed.
+          * Whether the accordion item is collapsed.
           * @default false
          */
         "collapsed"?: boolean;
@@ -1601,12 +1609,12 @@ declare namespace LocalJSX {
     }
     interface PostCollapsible {
         /**
-          * If `true`, the element is collapsed otherwise it is displayed.
+          * Whether the collapsible is collapsed.
           * @default false
          */
         "collapsed"?: boolean;
         /**
-          * An event emitted when the collapse element is shown or hidden, before the transition.  The event payload is a boolean: `true` if the collapsible is expanded, `false` if it is collapsed.
+          * Emitted just before the collapsible's state changes.  The payload is a boolean, that is set to `true` when the collapsible is about to be expanded, and `false` when it is about to be collapsed.
          */
         "onPostToggle"?: (event: PostCollapsibleCustomEvent<boolean>) => void;
     }

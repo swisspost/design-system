@@ -11,7 +11,6 @@ export * from './get-root';
 export * from './get-slotted-element';
 export * from './is-focus-visible';
 export * from './is-iso-date';
-export * from './is-motion-reduced';
 export * from './is-value-empty';
 export * from './locales';
 export * from './nanoid';
