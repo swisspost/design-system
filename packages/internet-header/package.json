@@ -47,24 +47,25 @@
     "generate": "stencil generate"
   },
   "dependencies": {
-    "@swisspost/design-system-components": "workspace:10.11.0",
-    "@swisspost/design-system-styles": "workspace:10.11.0"
+    "@swisspost/design-system-components": "workspace:*",
+    "@swisspost/design-system-styles": "workspace:*"
   },
   "devDependencies": {
     "@percy/cypress": "3.1.9",
     "@stencil/core": "4.45.6",
     "@stencil/sass": "3.3.3",
     "@stencil/store": "2.2.5",
-    "@swisspost/design-system-cypress-config": "workspace:10.11.0",
-    "@swisspost/design-system-eslint-config": "workspace:10.11.0",
-    "@swisspost/design-system-icons": "workspace:10.11.0",
-    "@swisspost/design-system-prettier-config": "workspace:10.11.0",
-    "@swisspost/design-system-tokens": "workspace:10.11.0",
-    "@swisspost/design-system-tsconfig": "workspace:10.11.0",
+    "@swisspost/design-system-cypress-config": "workspace:*",
+    "@swisspost/design-system-eslint-config": "workspace:*",
+    "@swisspost/design-system-icons": "workspace:*",
+    "@swisspost/design-system-prettier-config": "workspace:*",
+    "@swisspost/design-system-tokens": "workspace:*",
+    "@swisspost/design-system-tsconfig": "workspace:*",
     "@types/jest": "catalog:jest",
     "@types/node": "catalog:node",
     "cypress": "catalog:cypress",
     "cypress-each": "catalog:cypress",
+    "cypress-real-events": "catalog:cypress",
     "cypress-storybook": "catalog:cypress",
     "eslint": "catalog:",
     "jest": "catalog:jest",
