@@ -73,7 +73,7 @@ export class PostBanner {
      * and users can update the role along with the type if it's required.
      */
     if (!this.host.hasAttribute('role')) {
-       this.host.setAttribute('role', BANNER_ROLES[this.type] ?? 'status');
+      this.host.setAttribute('role', BANNER_ROLES[this.type] ?? 'status');
     }
   }
 

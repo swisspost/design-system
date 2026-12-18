@@ -41,7 +41,12 @@ describe('banner', () => {
 
     Object.entries(ROLES).forEach(([type, role]) => {
       it(`should have role="${role}" on the ${type} banner`, () => {
-        cy.visit(`/iframe.html?id=${BANNER_ID}--default&args=type:${type}`);
+        const story = type === 'error' ? 'error' : 'default';
+        const url =
+          type === 'error'
+            ? `/iframe.html?id=${BANNER_ID}--${story}`
+            : `/iframe.html?id=${BANNER_ID}--${story}&args=type:${type}`;
+        cy.visit(url);
         cy.get(`post-banner[data-hydrated]`, { timeout: 30000 }).as('banner');
         cy.get('@banner').should('have.attr', 'role', role);
       });
@@ -62,7 +67,7 @@ describe('banner', () => {
     });
 
     it('should keep the default role when the type changes', () => {
-      cy.visit(`/iframe.html?id=${BANNER_ID}--default&args=type:error`);
+      cy.visit(`/iframe.html?id=${BANNER_ID}--error`);
       cy.get(`post-banner[data-hydrated]`, { timeout: 30000 }).as('banner');
       cy.get('@banner').invoke('attr', 'type', 'warning');
       cy.get('@banner').should('have.attr', 'role', 'alert');
