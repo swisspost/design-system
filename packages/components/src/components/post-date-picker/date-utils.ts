@@ -1,4 +1,4 @@
-import { BUDDHIST_CALENDAR_YEAR_OFFSET } from '@/utils';
+import { BUDDHIST_CALENDAR_YEAR_OFFSET, isIsoDate } from '@/utils';
 import {
   DATE_FORMAT_KEYS,
   DATE_FORMAT_KEYS_REGEX,
@@ -21,9 +21,12 @@ export function padIsoDate(isoDateString: string): string {
 /**
  * Convert an ISO 8601 formatted date string (YYYY-MM-DD) to a localtime date object.
  * @param isoDateString An ISO formatted, localtime date string.
- * @returns A localtime date object.
+ * @returns A localtime date object, or an `Invalid Date` if the date does not exist.
  */
 export function isoToDate(isoDateString: string): Date | null {
+  // `new Date()` can roll impossible dates over to the next month (e.g. 2026-02-31 to 2026-03-03)
+  if (!isIsoDate(isoDateString)) return new Date(Number.NaN);
+
   return new Date(`${padIsoDate(isoDateString)}T00:00`);
 }
 
