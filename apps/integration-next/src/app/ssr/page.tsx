@@ -80,6 +80,9 @@ export default function Home() {
       <PostBanner>
         <p>Contentus momentus vero siteos et accusam iretea et justo.</p>
       </PostBanner>
+      <PostBanner type="error">
+        <p>An error occurred.</p>
+      </PostBanner>
 
       <h2>Close Button</h2>
       <div className="position-relative">
