@@ -20,6 +20,7 @@ function build() {
 }
 
 let timeout;
+// Keep dist current for workspace consumers; the Vite playground compiles src directly.
 watch('src', { recursive: true }, () => {
   clearTimeout(timeout);
   timeout = setTimeout(build, 100);
