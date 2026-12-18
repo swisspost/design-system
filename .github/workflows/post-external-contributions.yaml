@@ -2,6 +2,10 @@ name: Post External Contributions
 on:
   pull_request_target:
     types: [opened, reopened]
+  issues:
+    types: [opened]
+  discussion:
+    types: [created]
 
 permissions:
   pull-requests: write
@@ -11,22 +15,36 @@ jobs:
   notify:
     if: >
       !contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'),
-                github.event.pull_request.author_association)
+                github.event.pull_request.author_association ||
+                github.event.issue.author_association ||
+                github.event.discussion.author_association)
     runs-on: ubuntu-latest
     steps:
       - name: Label and notify
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
-          PR: ${{ github.event.pull_request.number }}
+          EVENT: ${{ github.event_name }}
+          NUMBER: ${{ github.event.pull_request.number || github.event.issue.number }}
           WEBHOOK: ${{ secrets.EXTERNAL_CONTRIBUTIONS_WEBHOOK_URL }}
-          TITLE: ${{ github.event.pull_request.title }}
-          URL: ${{ github.event.pull_request.html_url }}
-          AUTHOR: ${{ github.event.pull_request.user.login }}
+          TITLE: ${{ github.event.pull_request.title || github.event.issue.title || github.event.discussion.title }}
+          URL: ${{ github.event.pull_request.html_url || github.event.issue.html_url || github.event.discussion.html_url }}
+          AUTHOR: ${{ github.event.pull_request.user.login || github.event.issue.user.login || github.event.discussion.user.login }}
         run: |
-          gh label create "external contribution" --color FBCA04 2>/dev/null || true
-          gh pr edit "$PR" --add-label "external contribution" || true
-          jq -n --arg t "$TITLE" --arg u "$URL" --arg a "$AUTHOR" --arg r "$GH_REPO" '{
+          case "$EVENT" in
+            pull_request_target)
+              KIND="PR"
+              gh label create "external contribution" --color 7F08C7 2>/dev/null || true
+              gh pr edit "$NUMBER" --add-label "external contribution" || true ;;
+            issues)
+              KIND="issue"
+              gh label create "external contribution" --color 7F08C7 2>/dev/null || true
+              gh issue edit "$NUMBER" --add-label "external contribution" || true ;;
+            discussion)
+              KIND="discussion" ;;
+          esac
+
+          jq -n --arg k "$KIND" --arg t "$TITLE" --arg u "$URL" --arg a "$AUTHOR" --arg r "$GH_REPO" '{
             type: "message",
             attachments: [{
               contentType: "application/vnd.microsoft.card.adaptive",
@@ -34,10 +52,10 @@ jobs:
                 type: "AdaptiveCard", version: "1.4",
                 "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
                 body: [
-                  {type:"TextBlock", weight:"Bolder", text:"New external PR in \($r)"},
+                  {type:"TextBlock", weight:"Bolder", text:"New external \($k) in \($r)"},
                   {type:"TextBlock", wrap:true, text:"\($t) by @\($a)"}
                 ],
-                actions: [{type:"Action.OpenUrl", title:"Open PR", url:$u}]
+                actions: [{type:"Action.OpenUrl", title:"Open \($k)", url:$u}]
               }
             }]
           }' | curl -sf -X POST -H "Content-Type: application/json" -d @- "$WEBHOOK"
