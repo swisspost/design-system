@@ -47,6 +47,7 @@ import tooltip from '../components/tooltip/tooltip.stories';
 
 export default {
   title: 'Snapshots',
+  tags: ['visibility:dev'],
 };
 
 const longText =
