@@ -3,6 +3,7 @@
 @use './../mixins/icons' as icons-mx;
 @use '../tokens/components';
 @use '../functions/tokens';
+/*obsolete comment*/
 
 tokens.$default-map: components.$post-chip;
 
