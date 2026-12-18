@@ -422,7 +422,7 @@ export function PageLayout({
           <span id="grid-4-titles" slot="grid-4-title">
             Title 4
           </span>
-          <ul slot="grid-4" aria-labelledby="grid-4-title">
+          <ul slot="grid-4" aria-labelledby="grid-4-titles">
             <li>
               <a href="#test">Text link 1</a>
             </li>

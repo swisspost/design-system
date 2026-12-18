@@ -93,6 +93,7 @@ export function createKeepAlive({
     if (isUserAuthenticated()) {
       ping();
       // Shared with the other tabs, which read it to decide whether they still owe a refresh.
+      // eslint-disable-next-line no-restricted-syntax -- browser only
       setControlCookie('keepalive', Date.now());
     }
   }
