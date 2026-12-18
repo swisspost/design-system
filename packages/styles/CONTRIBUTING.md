@@ -47,7 +47,7 @@ margin-block-end: 0; } }
 
 ## Bundling the styles
 
-Run the following commands to lint all scss files, compile CSS with Sass and Autoprefixer, and copy the Scss sources into `dist` for developers.
+Run the following commands to lint all scss files, compile CSS with Sass and Autoprefixer, and copy autoprefixed Scss sources into `dist` for developers.
 
 ```bash
 # Production build
