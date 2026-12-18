@@ -60,10 +60,12 @@ test.describe('SSR compatibility', () => {
 
       const offenders = errors.flatMap(error => {
         const { components, hasUnattributedChanges } = findHydrationOffenders(error);
-        expect.soft(
-          hasUnattributedChanges,
-          `Hydration changes that no component could be found for:\n${error}`,
-        ).toBe(false);
+        expect
+          .soft(
+            hasUnattributedChanges,
+            `Hydration changes that no component could be found for:\n${error}`,
+          )
+          .toBe(false);
         return components;
       });
       const newOffenders = offenders.filter(offender => !excluded.includes(offender));
