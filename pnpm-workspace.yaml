@@ -67,6 +67,7 @@ peerDependencyRules:
 overrides:
   browserslist: '>=4.27.0'
   form-data@>=4.0.0 <4.0.4: 4.0.7
+  replace>minimatch: 3.1.5
   source-map-resolve>decode-uri-component: 0.5.1
 
 allowBuilds:
