@@ -12,7 +12,7 @@ catalog:
 
 catalogs:
   cypress:
-    'cypress': 16.3.0
+    'cypress': 16.6.0
     'cypress-each': 1.14.1
     'cypress-axe': 1.7.0
     'cypress-real-events': 1.15.1
