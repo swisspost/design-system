@@ -34,7 +34,7 @@
     "@swisspost/design-system-components-react": "workspace:*",
     "@swisspost/design-system-styles": "workspace:*",
     "@swisspost/internet-header": "workspace:*",
-    "next": "16.5.1",
+    "next": "16.5.3",
     "react": "catalog:react",
     "react-dom": "catalog:react"
   },
