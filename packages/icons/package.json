@@ -45,7 +45,7 @@
     "node-html-parser": "7.1.0",
     "prettier": "catalog:",
     "svgo": "4.1.0",
-    "undici": "8.12.4"
+    "undici": "8.14.1"
   },
   "devDependencies": {
     "@swisspost/design-system-eslint-config": "workspace:*",
