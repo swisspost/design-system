@@ -693,8 +693,8 @@ importers:
         specifier: 1.5.3
         version: 1.5.3(@stencil/core@4.45.6)(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@stencil/sass':
-        specifier: 3.3.3
-        version: 3.3.3(@stencil/core@4.45.6)
+        specifier: 3.3.4
+        version: 3.3.4(@stencil/core@4.45.6)
       '@swisspost/design-system-cypress-config':
         specifier: workspace:*
         version: link:../../tooling/cypress
@@ -1050,8 +1050,8 @@ importers:
         specifier: 4.45.6
         version: 4.45.6
       '@stencil/sass':
-        specifier: 3.3.3
-        version: 3.3.3(@stencil/core@4.45.6)
+        specifier: 3.3.4
+        version: 3.3.4(@stencil/core@4.45.6)
       '@stencil/store':
         specifier: 2.2.5
         version: 2.2.5(@stencil/core@4.45.6)
@@ -4643,8 +4643,8 @@ packages:
       react: ^18 || ^19
       react-dom: ^18 || ^19
 
-  '@stencil/sass@3.3.3':
-    resolution: {integrity: sha512-NiaoOry3xvPcsRyQFHps/Ug8okgTVlPqHmJkx0QN0GSEcAB67ryF/4sGRejgpIMUidnyzl1OjGEHXFnq1L6phg==}
+  '@stencil/sass@3.3.4':
+    resolution: {integrity: sha512-E/DvT6bzLV8ulU9Dcfs4V8FDFLChwudN7RFAUd742Pw+QFmNCQOZaGJOUxdB0Z6f40R+/08Aby5qq/NG3BoRGA==}
     engines: {node: '>=22.0.0', pnpm: '>=9.0.0'}
     peerDependencies:
       '@stencil/core': ^4.0.0 || ^5.0.0 || >=5.0.0-alpha.19 <5.0.0-next.0
@@ -15478,7 +15478,7 @@ snapshots:
     transitivePeerDependencies:
       - '@types/react'
 
-  '@stencil/sass@3.3.3(@stencil/core@4.45.6)':
+  '@stencil/sass@3.3.4(@stencil/core@4.45.6)':
     dependencies:
       '@stencil/core': 4.45.6
       sass-embedded: 1.104.1
