@@ -29,7 +29,7 @@
     "format:check": "prettier . --check --ignore-path .gitignore --ignore-path ../../.gitignore"
   },
   "dependencies": {
-    "@puppeteer/browsers": "3.2.7",
+    "@puppeteer/browsers": "3.3.3",
     "proxy-agent": "8.0.3"
   },
   "peerDependencies": {
