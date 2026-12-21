@@ -12,7 +12,7 @@ catalog:
 
 catalogs:
   cypress:
-    'cypress': 16.3.0
+    'cypress': 16.6.0
     'cypress-each': 1.14.1
     'cypress-axe': 1.7.0
     'cypress-real-events': 1.15.1
@@ -30,19 +30,19 @@ catalogs:
     'jest-cli': 29.7.0
     'ts-jest': 29.4.15
   angular:
-    '@angular/build': 22.2.5
-    '@angular/cli': 22.2.5
-    '@angular/common': 22.2.4
-    '@angular/compiler': 22.2.4
-    '@angular/compiler-cli': 22.2.4
-    '@angular/core': 22.2.4
-    '@angular/forms': 22.2.4
-    '@angular/platform-browser': 22.2.4
-    '@angular/router': 22.2.4
-    'angular-eslint': 22.6.0
-    'ng-packagr': 22.2.6
+    '@angular/build': 22.3.2
+    '@angular/cli': 22.3.2
+    '@angular/common': 22.3.4
+    '@angular/compiler': 22.3.4
+    '@angular/compiler-cli': 22.3.4
+    '@angular/core': 22.3.4
+    '@angular/forms': 22.3.4
+    '@angular/platform-browser': 22.3.4
+    '@angular/router': 22.3.4
+    'angular-eslint': 22.8.0
+    'ng-packagr': 22.3.0
     'rxjs': 7.8.2
-    'tslib': 2.8.1
+    'tslib': 2.9.1
     'zone.js': 0.16.4
   react:
     'react': 19.2.8
@@ -68,6 +68,10 @@ overrides:
   browserslist: '>=4.27.0'
   form-data@>=4.0.0 <4.0.4: 4.0.7
   'vite@>=8.3.0 <8.3.7': 8.3.7
+  replace>minimatch: 11.0.10
+  get-uri@6>basic-ftp: 6.2.6
+  source-map-resolve>decode-uri-component: 0.5.1
+  '@gulp-sourcemaps/identity-map>postcss': 8.5.35
 
 allowBuilds:
   '@bundled-es-modules/glob': false
