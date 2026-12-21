@@ -21,9 +21,9 @@ export function padIsoDate(isoDateString: string): string {
 /**
  * Convert an ISO 8601 formatted date string (YYYY-MM-DD) to a localtime date object.
  * @param isoDateString An ISO formatted, localtime date string.
- * @returns A localtime date object.
+ * @returns A localtime date object, which may be invalid if the input cannot be parsed.
  */
-export function isoToDate(isoDateString: string): Date | null {
+export function isoToDate(isoDateString: string): Date {
   return new Date(`${padIsoDate(isoDateString)}T00:00`);
 }
 

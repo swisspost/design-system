@@ -100,7 +100,7 @@ export class PostDatePicker {
   min?: string;
   @Watch('min')
   updateMin() {
-    this.dpInstance?.update({ minDate: this.min ? isoToDate(this.min)! : false });
+    this.dpInstance?.update({ minDate: this.min ? isoToDate(this.min) : false });
   }
 
   /**
@@ -112,7 +112,7 @@ export class PostDatePicker {
   max?: string;
   @Watch('max')
   updateMax() {
-    this.dpInstance?.update({ maxDate: this.max ? isoToDate(this.max)! : false });
+    this.dpInstance?.update({ maxDate: this.max ? isoToDate(this.max) : false });
   }
 
   /**
@@ -1011,8 +1011,8 @@ export class PostDatePicker {
         showOtherMonths: false,
         moveToOtherMonthsOnSelect: true,
         startDate: this.startDate,
-        minDate: this.min ? isoToDate(this.min)! : undefined,
-        maxDate: this.max ? isoToDate(this.max)! : undefined,
+        minDate: this.min ? isoToDate(this.min) : undefined,
+        maxDate: this.max ? isoToDate(this.max) : undefined,
         locale: locale,
         dateFormat: locale.dateFormat,
         firstDay: locale.firstDay,
