@@ -57,7 +57,7 @@
     "http-server": "14.1.1",
     "jest": "catalog:jest",
     "nodemon": "3.1.14",
-    "rimraf": "6.1.4",
+    "rimraf": "6.1.5",
     "ts-jest": "catalog:jest",
     "ts-node": "catalog:node",
     "typescript": "catalog:"

@@ -43,7 +43,7 @@
     "cypress": "catalog:cypress",
     "eslint": "catalog:",
     "prettier": "catalog:",
-    "rimraf": "6.1.4",
+    "rimraf": "6.1.5",
     "typescript": "catalog:"
   },
   "prettier": "@swisspost/design-system-prettier-config",

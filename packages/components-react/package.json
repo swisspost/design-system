@@ -100,7 +100,7 @@
     "prettier": "catalog:",
     "react": "catalog:react",
     "react-dom": "catalog:react",
-    "rimraf": "6.1.4",
+    "rimraf": "6.1.5",
     "typescript": "catalog:"
   },
   "prettier": "@swisspost/design-system-prettier-config",
