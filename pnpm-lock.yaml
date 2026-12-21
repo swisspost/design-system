@@ -963,8 +963,8 @@ importers:
         specifier: catalog:jest
         version: 30.3.0(@types/node@26.6.12)(esbuild-register@3.6.0(esbuild@0.28.2)(supports-color@10.2.2))(supports-color@10.2.2)(ts-node@10.9.2(@types/node@26.6.12)(typescript@6.0.3))
       parse5:
-        specifier: 7.3.0
-        version: 7.3.0
+        specifier: 8.1.1
+        version: 8.1.1
       prettier:
         specifier: 'catalog:'
         version: 3.6.2
