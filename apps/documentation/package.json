@@ -43,8 +43,8 @@
     "@swisspost/design-system-theme-ag-grid": "workspace:*",
     "@swisspost/design-system-tokens": "workspace:*",
     "@swisspost/internet-header": "workspace:*",
-    "ag-charts-community": "14.1.0",
-    "ag-charts-react": "14.1.0",
+    "ag-charts-community": "14.3.0",
+    "ag-charts-react": "14.3.0",
     "fuse.js": "7.5.0"
   },
   "devDependencies": {
