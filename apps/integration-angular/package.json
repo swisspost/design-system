@@ -1,6 +1,6 @@
 {
   "name": "@swisspost/design-system-integration-angular",
-  "version": "10.11.0",
+  "version": "10.12.0",
   "description": "Angular integration test app for the Swiss Post Design System",
   "author": "Swiss Post <design-system@post.ch>",
   "license": "Apache-2.0",
