@@ -34465,6 +34465,35 @@
       "modifiedAt": "2026-11-18T07:53:30.000Z"
     },
     {
+      "uuid": "1b064fb0-f22b-11f1-a82b-0050568d2654",
+      "id": 12330823,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12330823/storage/MDEyMzMwODIyLzAvbWFzdGVyLy8vMTMxMjUxNTA1",
+        "keywords": [
+          "PostPac",
+          "PostPac0 Size adjustment",
+          "PostPac0 Grössenanpassung",
+          "PostPac0 Adaptation de la taille",
+          "PostPac0 Adeguamento delle dimensioni"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "2809.svg",
+        "basename": "2809",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-07T10:43:57.000Z",
+      "modifiedAt": "2026-12-08T10:05:04.211Z"
+    },
+    {
       "uuid": "6faf6ef0-c5ff-11e7-a943-005056a94f4a",
       "id": 352241,
       "type": "picture.pictogram.",
@@ -47053,11 +47082,11 @@
   ],
   "noSVG": [],
   "errored": [],
-  "created": "2026-12-06T00:50:13.112Z",
+  "created": "2026-12-20T00:44:40.535Z",
   "stats": {
     "errors": 0,
     "notFound": 0,
-    "success": 1140
+    "success": 1141
   },
   "version": "9.16.0"
 }
