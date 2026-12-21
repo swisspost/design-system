@@ -46,11 +46,23 @@ function formatList(list, delimiter, lastDelimiter = delimiter) {
     case 1:
       return items[0];
     default: {
-      items.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+      items.sort(compareCodeUnits);
       const lastItem = items.pop();
       return `${items.join(delimiter)}${lastDelimiter}${lastItem}`;
     }
   }
+}
+
+/**
+ * Compares strings using the same code-unit order as the default sort.
+ * @param {string} a
+ * @param {string} b
+ * @returns {number}
+ */
+function compareCodeUnits(a, b) {
+  if (a < b) return -1;
+  if (a > b) return 1;
+  return 0;
 }
 
 /**
@@ -82,10 +94,10 @@ function processFiles(files) {
         const { postIconFiles, uiIconFiles } = icons;
         const parsedFilePath = path.parse(filePath);
 
-        if (/\/post$/.test(parsedFilePath.dir)) {
+        if (parsedFilePath.dir.endsWith(`${path.sep}post`)) {
           postIconFiles.push(parsedFilePath);
         }
-        if (/\/ui$/.test(parsedFilePath.dir)) uiIconFiles.push(parsedFilePath);
+        if (parsedFilePath.dir.endsWith(`${path.sep}ui`)) uiIconFiles.push(parsedFilePath);
 
         return icons;
       },

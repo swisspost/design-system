@@ -8,7 +8,7 @@ import { getIconChanges, writeChangesets } from './icons.mjs';
 test('formats icon changes in the existing code-unit order', () => {
   const changes = getIconChanges({
     ADDED_FILES:
-      'icons/post/z.svg icons/post/A.svg icons/post/a.svg icons/ui/Arrow_Solid_64.svg icons/ui/Arrow_Line_8.svg icons/ui/Arrow_Line_16.svg',
+      'icons/post/z.svg icons/post/A.svg icons/post/a.svg icons/ui/Arrow_Solid_64.svg icons/ui/Arrow_Line_8.svg icons/ui/Arrow_Line_16.svg icons/not-post/rogue.svg icons/not-ui/rogue.svg',
     MODIFIED_FILES: '',
     RENAMED_FILES: '',
     COPIED_FILES: '',
