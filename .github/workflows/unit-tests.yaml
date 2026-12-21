@@ -1,6 +1,6 @@
 ###
 #
-# Runs all tests in packages changed since main
+# Runs script tests and tests in packages changed since main
 #
 ###
 
@@ -10,6 +10,7 @@ on:
     paths:
       - 'apps/**'
       - 'packages/**'
+      - 'tooling/scripts/**'
 
 permissions:
   contents: read
@@ -25,6 +26,9 @@ jobs:
 
       - name: Setup
         uses: ./.github/actions/setup-pnpm
+
+      - name: Run copy-files tests
+        run: node --test tooling/scripts/copy-files.test.mjs
 
       - name: Install dependencies and build packages
         run: pnpm bootstrap

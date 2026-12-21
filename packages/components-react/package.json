@@ -79,7 +79,7 @@
     "lint:fix": "eslint --fix",
     "format": "prettier . --write --ignore-path .gitignore --ignore-path ../../.gitignore",
     "format:check": "prettier . --check --ignore-path .gitignore --ignore-path ../../.gitignore",
-    "copy:styles:dist": "copyfiles -f src/stencil-generated/post-components.css dist/"
+    "copy:styles:dist": "node ../../tooling/scripts/copy-files.mjs src/stencil-generated/post-components.css dist/"
   },
   "dependencies": {
     "@stencil/react-output-target": "1.5.3",
@@ -93,7 +93,6 @@
     "@types/node": "catalog:node",
     "@types/react": "catalog:react",
     "@types/react-dom": "catalog:react",
-    "copyfiles": "2.4.1",
     "eslint": "catalog:",
     "eslint-plugin-react": "7.37.5",
     "globals": "17.15.0",
