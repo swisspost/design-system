@@ -44,7 +44,6 @@ export function findClosableTarget(start: Element): ClosableTarget | null {
     CLOSABLE_TARGETS.some(t => t.predicate(el)),
   );
   if (!el) return null;
-  const match = CLOSABLE_TARGETS.find(t => t.predicate(el));
-  if (!match) throw new Error('The closable target no longer matches a supported target.');
+  const match = CLOSABLE_TARGETS.find(t => t.predicate(el))!;
   return { element: el, close: () => match.close(el) };
 }
