@@ -150,7 +150,6 @@
     "jest-cli": "catalog:stencil/jest",
     "memfs": "4.80.1",
     "prettier": "catalog:",
-    "replace": "1.2.2",
     "rimraf": "6.1.5",
     "sass": "1.109.0",
     "stylelint": "catalog:",
