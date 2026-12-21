@@ -44,7 +44,7 @@
     "@swisspost/design-system-tsconfig": "workspace:*",
     "@swisspost/design-system-eslint-config": "workspace:*",
     "@swisspost/design-system-prettier-config": "workspace:*",
-    "@tailwindcss/postcss": "4.1.18",
+    "@tailwindcss/postcss": "4.3.5",
     "@types/node": "catalog:node",
     "@types/react": "catalog:react",
     "@types/react-dom": "catalog:react",
@@ -52,7 +52,7 @@
     "prettier": "catalog:",
     "resolve.exports": "2.0.4",
     "rimraf": "6.1.4",
-    "tailwindcss": "4.3.1",
+    "tailwindcss": "4.3.5",
     "typescript": "catalog:",
     "vitest": "4.1.12"
   },
