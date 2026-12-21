@@ -152,7 +152,7 @@
     "prettier": "catalog:",
     "replace": "1.2.2",
     "rimraf": "6.1.4",
-    "sass": "1.104.0",
+    "sass": "1.109.0",
     "stylelint": "catalog:",
     "throttle-debounce": "5.0.2",
     "ts-node": "catalog:node",
