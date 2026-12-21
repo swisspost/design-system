@@ -129,7 +129,7 @@
     "@web-types/lit": "2.0.0-3"
   },
   "prettier": "@swisspost/design-system-prettier-config",
-  "packageManager": "pnpm@12.22.0",
+  "packageManager": "pnpm@12.30.1",
   "devEngines": {
     "runtime": {
       "name": "node",
