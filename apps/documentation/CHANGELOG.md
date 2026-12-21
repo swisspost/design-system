@@ -1,5 +1,33 @@
 # @swisspost/design-system-documentation
 
+## 7.0.0
+
+### Major Changes
+
+- Replaced the Storybook interface of the documentation with a new navigation built from Design System components. Highlights include:
+  - Pages have readable addresses (e.g. `/components/breadcrumbs`). Existing links and bookmarks continue to work and are redirected to the new addresses.
+  - The toolbar now features a palette control alongside the theme, appearance, and colour scheme controls. Your selection is added to the address, so a shared link shows the examples with the same settings.
+  - The search function finds pages by alternative names, such as 'Text Field' for the form input. (by [@yomonom](https://github.com/yomonom) and [@Copilot](https://github.com/Copilot) with [#9032](https://github.com/swisspost/design-system/pull/9032))
+
+### Minor Changes
+
+- Added the `post-klp-login-widget` component to simplify KLP session handling for applications. Existing `post-menu` implementations remain supported with 100% backwards compatibility. (by [@oliverschuerch](https://github.com/oliverschuerch) and [@Copilot](https://github.com/Copilot) with [#8801](https://github.com/swisspost/design-system/pull/8801))
+
+- Added the `klp-initial-state` property to the `swisspost-internet-header`. It is passed on to the login widget as `initial-state`, so a page that already knows whether the visitor is signed in can render the matching state right away. (by [@oliverschuerch](https://github.com/oliverschuerch) and [@Copilot](https://github.com/Copilot) with [#8801](https://github.com/swisspost/design-system/pull/8801))
+
+### Patch Changes
+
+- Updated the contact email for internet header configurations to `devops-pow@post.ch`. (by [@alionazherdetska](https://github.com/alionazherdetska) with [#9094](https://github.com/swisspost/design-system/pull/9094))
+- Updated dependencies:
+  - @swisspost/design-system-icons@10.12.0
+  - @swisspost/design-system-components@10.12.0
+  - @swisspost/design-system-styles@10.12.0
+  - @swisspost/internet-header@10.12.0
+  - @swisspost/design-system-components-react@10.12.0
+  - @swisspost/design-system-styles-primeng@10.12.0
+  - @swisspost/design-system-theme-ag-grid@10.12.0
+  - @swisspost/design-system-tokens@10.12.0
+
 ## 6.10.0
 
 ### Minor Changes
