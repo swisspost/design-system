@@ -17,9 +17,11 @@ export function renderLocalNav(args: Args) {
   return html`
     <!-- Local navigation -->
     <ul slot="local-nav">
-      ${args.languageMenu && isApplicationHeader(args)
-        ? html`<li>${renderLanguageMenu({ omitSlot: true })}</li>`
-        : nothing}
+      ${
+        args.languageMenu && isApplicationHeader(args)
+          ? html`<li>${renderLanguageMenu({ omitSlot: true })}</li>`
+          : nothing
+      }
       <li>
         <a href="#">
           <span>Search</span>

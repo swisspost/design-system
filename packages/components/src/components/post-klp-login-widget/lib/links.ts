@@ -4,13 +4,7 @@ export const KLP_LANGUAGES = ['de', 'fr', 'it', 'en'] as const;
 export type KlpLanguage = (typeof KLP_LANGUAGES)[number];
 
 export type KlpLink =
-  | 'login'
-  | 'accountSwitch'
-  | 'companySwitch'
-  | 'myProfile'
-  | 'messages'
-  | 'settings'
-  | 'logout';
+  'login' | 'accountSwitch' | 'companySwitch' | 'myProfile' | 'messages' | 'settings' | 'logout';
 
 /** The KLP account pages; the dev and test platforms use the int01 instance. */
 export const ACCOUNT_BASE_URL: Record<KlpEnvironment, string> = {
