@@ -26,7 +26,7 @@
   "sideEffects": [
     "./dist/esm/*.js",
     "./dist/cjs/post-components.cjs.js",
-    "./dist/components/*.js",
+    "./dist/components/index.js",
     "./dist/loader/index.js",
     "./dist/loader/index.cjs.js",
     "./cypress/**",
