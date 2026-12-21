@@ -18,7 +18,7 @@ function opensLinkElsewhere(e: MouseEvent): boolean {
 }
 
 /**
- * @slot default - Slot for placing the content inside the anchor or button.
+ * @slot - Slot for placing the content inside the anchor or button.
  */
 @Component({
   tag: 'post-language-menu-item',

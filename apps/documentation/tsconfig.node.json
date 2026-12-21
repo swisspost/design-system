@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": []
+  },
+  "include": [
+    "paths.ts",
+    "eslint/*.mts",
+    "preview/vite.config.ts",
+    "preview/src/main.ts",
+    "shell/vite.config.ts"
+  ]
+}
