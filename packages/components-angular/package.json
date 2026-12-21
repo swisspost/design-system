@@ -58,7 +58,7 @@
     "eslint": "catalog:",
     "ng-packagr": "catalog:angular",
     "prettier": "catalog:",
-    "rimraf": "6.1.4",
+    "rimraf": "6.1.5",
     "rxjs": "catalog:angular",
     "typescript": "catalog:",
     "zone.js": "catalog:angular"

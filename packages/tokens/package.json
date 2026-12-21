@@ -40,7 +40,7 @@
     "@types/node": "catalog:node",
     "eslint": "catalog:",
     "prettier": "catalog:",
-    "rimraf": "6.1.4",
+    "rimraf": "6.1.5",
     "style-dictionary": "5.8.1",
     "typescript": "catalog:"
   },
