@@ -260,7 +260,7 @@ When submitting pull requests, make sure you checked the following points:
 - If you made significant changes to the design of a component, make sure that at least someone from the [design team](https://github.com/orgs/swisspost/teams/design) is added as a reviewer
 - Describe your changes in the pull request description as detailed as possible
 - Include a changeset if the changes in your pull request should be released and require an entry in the changelog (run `pnpm changeset` and follow the instructions)
-- Run the recursive workspace checks `pnpm format:check`, `pnpm lint`, and `pnpm typecheck` and resolve all failures before opening or updating the pull request
+- Run `pnpm -r format:check`, `pnpm -r lint`, and `pnpm -r typecheck` and resolve all failures before opening or updating the pull request
 
 ## Testing
 

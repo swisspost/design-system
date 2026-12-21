@@ -50,7 +50,7 @@ Hey Copilot! Here’s how to play nice with our setup:
 - Follow the contribution guidelines outlined in the Swiss Post Design System repository.
 - For changes affecting end users, create a changeset in the `/.changeset` directory following the changeset format and best practices as described in https://github.com/changesets/changesets.
 - Use GitHubFlow for branching and pull requests.
-- Before opening or updating a pull request, run the recursive workspace checks `pnpm format:check`, `pnpm lint`, and `pnpm typecheck`, and resolve every failure.
+- Before opening or updating a pull request, run `pnpm -r format:check`, `pnpm -r lint`, and `pnpm -r typecheck`, and resolve every failure.
 
 ## Avoid
 
