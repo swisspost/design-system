@@ -51,7 +51,7 @@
     "eslint": "catalog:",
     "prettier": "catalog:",
     "resolve.exports": "2.0.4",
-    "rimraf": "6.1.4",
+    "rimraf": "6.1.5",
     "tailwindcss": "4.3.5",
     "typescript": "catalog:",
     "vitest": "4.1.12"

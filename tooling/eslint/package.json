@@ -34,7 +34,7 @@
   },
   "dependencies": {
     "@eslint/js": "9.39.5",
-    "@next/eslint-plugin-next": "16.4.6",
+    "@next/eslint-plugin-next": "16.5.3",
     "@stencil/eslint-plugin": "1.4.2",
     "angular-eslint": "catalog:angular",
     "eslint-plugin-cypress": "4.3.0",
@@ -42,7 +42,7 @@
     "eslint-plugin-mdx": "3.10.2",
     "eslint-plugin-react": "7.37.5",
     "eslint-plugin-react-hooks": "7.1.1",
-    "eslint-plugin-storybook": "9.0.10",
+    "eslint-plugin-storybook": "9.1.22",
     "eslint-plugin-unicorn": "56.0.1",
     "globals": "17.15.0",
     "typescript-eslint": "8.76.0"
