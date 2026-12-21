@@ -201,7 +201,6 @@ export class PostDatePicker {
   textToggleCalendar?: string;
 
   @State() inputDisabled = false;
-  private pendingSlot?: HTMLSlotElement;
 
   @State() calendarReady = false;
   @State() skeletonRows = 5;
@@ -978,9 +977,9 @@ export class PostDatePicker {
       return;
     }
 
-    if (this.inline) {
-      this.dpInput.type = 'hidden';
-    } else {
+    // The input of the inline variant is hidden with CSS, because React skips hidden inputs
+    // while hydrating, which would throw a hydration error.
+    if (!this.inline) {
       this.dpInput.type = 'text';
       this.dpInput.inputMode = 'numeric';
     }
@@ -1258,30 +1257,13 @@ export class PostDatePicker {
     this.inputDisabled = this.dpInput.disabled;
   }
 
-  connectedCallback() {
-    if (Build.isServer) return;
+  componentWillLoad() {
+    if (!this.inline) return;
 
-    // A new host is empty until its first render. The global styles draw the skeleton on the host in the meantime,
-    // and a temporary slot keeps the light DOM (e.g. the hint) visible, because the shadow root is still empty.
-    // Frameworks set the properties after the element is connected, so `inline` is read in a microtask (still before the first paint).
-    queueMicrotask(() => {
-      const shadowRoot = this.host.shadowRoot;
-      if (!this.inline || this.calendarReady || !shadowRoot || shadowRoot.childNodes.length > 0)
-        return;
-
-      this.host.dataset.calendarPending = '';
-      this.pendingSlot = document.createElement('slot');
-      shadowRoot.append(this.pendingSlot);
-    });
-  }
-
-  componentWillRender() {
-    this.pendingSlot?.remove();
-    this.pendingSlot = undefined;
-  }
-
-  async componentWillLoad() {
-    if (this.inline) await this.updateSkeletonRows();
+    const rowsUpdate = this.updateSkeletonRows();
+    // Server output is already shown: wait, so the first render keeps its row count.
+    // A new host has nothing to keep, so it renders the placeholder right away and adjusts the rows afterwards.
+    if (Build.isServer || this.host.shadowRoot?.hasChildNodes()) return rowsUpdate;
   }
 
   /**
@@ -1321,7 +1303,6 @@ export class PostDatePicker {
 
     await this.configDatePicker();
     this.calendarReady = true;
-    delete this.host.dataset.calendarPending;
     this.setupGridObserver();
     this.setupNavObserver();
     this.setupInputObserver();

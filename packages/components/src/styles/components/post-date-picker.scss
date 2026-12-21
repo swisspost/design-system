@@ -1,49 +1,5 @@
-@use '@swisspost/design-system-styles/functions/tokens';
 @use '@swisspost/design-system-styles/tokens/components';
-@use '@swisspost/design-system-styles/variables/elevation';
-
-tokens.$default-map: components.$post-datepicker;
-
-// A framework can replace the server-rendered inline date picker with a new, empty one,
-// which only renders with the next frame. Until then, the host draws the skeleton itself
-// (::after, so it comes after the hint) and the page does not collapse and flash.
-// The light DOM (hint) stays visible above, through a temporary slot of the component.
-post-date-picker[data-calendar-pending]:not([data-hydrated]) {
-  $header-height: calc(
-    #{tokens.get('post-icon-button-small-outer', components.$post-icon-button)} + 2 *
-      #{tokens.get('post-datepicker-header-nav-padding')} +
-      #{tokens.get('post-datepicker-header-weekdays-padding-block-start')} +
-      #{tokens.get('post-datepicker-header-weekdays-padding-block-end')} + 1lh
-  );
-
-  display: block;
-
-  // The input is only needed after the calendar is created
-  > input {
-    display: none;
-  }
-
-  // Gray header on top, white grid below
-  &::after {
-    content: '';
-    display: block;
-    box-sizing: border-box;
-    width: tokens.get('post-datepicker-width');
-    font-size: var(--post-device-font-size-8);
-    height: calc(
-      #{$header-height} + 2 * #{tokens.get('post-datepicker-grid-padding')} + 5 *
-        #{tokens.get('post-datepicker-grid-day-cell-size')} + 4 *
-        #{tokens.get('post-datepicker-grid-gap-block')}
-    );
-    background: linear-gradient(
-      to bottom,
-      #{tokens.get('post-datepicker-header-color-bg')} #{$header-height},
-      #{tokens.get('post-datepicker-grid-color-enabled-bg')} #{$header-height}
-    );
-    border-radius: tokens.get('post-datepicker-border-radius');
-    box-shadow: elevation.$elevation-300;
-  }
-}
+@use '@swisspost/design-system-styles/functions/tokens';
 
 // Styles used for small input size in post-date-picker
 post-date-picker:has(input.form-control-sm) {

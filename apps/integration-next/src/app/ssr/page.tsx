@@ -121,7 +121,7 @@ export default function Home() {
 
       <div className="d-flex flex-wrap gap-16">
         <div>
-          <h2>Date Picker (inline, 5 rows)</h2>
+          <h2>Date Picker (inline)</h2>
           <PostDatePicker
             inline={true}
             textNextDecade="Next decade"
