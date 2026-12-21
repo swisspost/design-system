@@ -85,10 +85,8 @@ jobs:
             UPDATE=true
           fi
 
-          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]] && [[ "${{ steps.snapshot-cache.outputs.cache-hit }}" != "true" ]]; then
-            if [[ "${{ github.ref_name }}" == "main" ]] || [[ "${{ github.ref_name }}" =~ ^release/ ]]; then
-              UPDATE=true
-            fi
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]] && [[ "${{ steps.snapshot-cache.outputs.cache-hit }}" != "true" ]] && { [[ "${{ github.ref_name }}" == "main" ]] || [[ "${{ github.ref_name }}" =~ ^release/ ]]; }; then
+            UPDATE=true
           fi
 
           echo "update=$UPDATE" >> $GITHUB_OUTPUT
@@ -104,7 +102,7 @@ jobs:
           SCREENSHOT_COUNT=$(find packages/components/vrt/__screenshots__ -name "*.png" | wc -l)
 
           if [ "$SCREENSHOT_COUNT" -eq 0 ]; then
-            echo "Error: No screenshots generated"
+            echo "Error: No screenshots generated" >&2
             exit 1
           fi
 

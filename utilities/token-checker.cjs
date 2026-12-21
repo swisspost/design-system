@@ -173,7 +173,11 @@ async function main() {
     }
   } catch (err) {
     console.error('An error occurred:', err);
+    process.exitCode = 1;
   }
 }
 
-main();
+main().catch(err => {
+  console.error('An error occurred:', err);
+  process.exitCode = 1;
+});
