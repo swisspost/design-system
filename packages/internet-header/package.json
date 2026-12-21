@@ -72,7 +72,7 @@
     "jest-environment-jsdom": "29.7.0",
     "prettier": "catalog:",
     "rimraf": "6.1.4",
-    "sass": "1.104.0",
+    "sass": "1.109.0",
     "ts-jest": "catalog:jest",
     "typescript": "catalog:"
   },
