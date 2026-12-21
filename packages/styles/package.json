@@ -31,12 +31,12 @@
     "format:check": "prettier . --check --ignore-path .gitignore --ignore-path ../../.gitignore"
   },
   "dependencies": {
-    "@swisspost/design-system-icons": "workspace:10.11.0",
-    "@swisspost/design-system-tokens": "workspace:10.11.0"
+    "@swisspost/design-system-icons": "workspace:*",
+    "@swisspost/design-system-tokens": "workspace:*"
   },
   "devDependencies": {
-    "@swisspost/design-system-prettier-config": "workspace:10.11.0",
-    "@swisspost/design-system-stylelint-config": "workspace:10.11.0",
+    "@swisspost/design-system-prettier-config": "workspace:*",
+    "@swisspost/design-system-stylelint-config": "workspace:*",
     "@types/node": "catalog:node",
     "autoprefixer": "10.7.1",
     "glob": "14.0.9",
@@ -45,11 +45,11 @@
     "gulp-postcss": "10.0.0",
     "gulp-sass": "6.0.1",
     "gulp-sourcemaps": "3.0.0",
-    "postcss": "8.5.34",
+    "postcss": "8.5.35",
     "postcss-scss": "4.0.9",
     "prettier": "catalog:",
-    "rimraf": "6.1.4",
-    "sass-embedded": "1.104.0",
+    "rimraf": "6.1.5",
+    "sass-embedded": "1.109.0",
     "stylelint": "catalog:",
     "typescript": "catalog:",
     "vite": "7.3.8"

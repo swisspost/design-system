@@ -1,0 +1,41 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as UserMenuStories from './user-menu.stories';
+import StoryTags from '@preview/authoring/blocks/story-tags';
+
+<Meta of={UserMenuStories} />
+
+<div className="post-docs-title">
+  # User Menu (Deprecated)
+
+<post-docs-story-links of={JSON.stringify(UserMenuStories)}></post-docs-story-links>
+
+</div>
+
+<StoryTags meta={UserMenuStories.default} />
+
+<div className="inline-notification inline-notification-warning mb-16">
+  <b>Deprecated:</b> use the <a href="/bookmark?page=787282bd-aea2-49e5-b98d-3bf852ca9dd7">KLP Login Widget</a> instead. It loads the session, shows the login link or the user menu and keeps itself up to date, so your application no longer has to.
+</div>
+
+<p className="lead">The user menu is built from a `post-menu` and a `post-avatar` that each project wires up itself.</p>
+
+The `post-login` slot in `<post-header>` holds either a login link when no user is authenticated, or the user menu when a user is authenticated.
+Your application fetches the session, decides which of the two to render and maintains the menu content.
+
+## Logged out
+
+When no user is authenticated, a login link is slotted into `post-login`:
+
+<Canvas of={UserMenuStories.LoggedOut} />
+
+## Logged in
+
+When a user is authenticated, the user menu is slotted into `post-login`. The session data populates the avatar and the menu header:
+
+<Canvas of={UserMenuStories.LoggedIn} />
+
+## Migration
+
+Replace the login link and the user menu in the `post-login` slot with a single `<post-klp-login-widget>`.
+Remove the code that fetches the session and decides which of the two to show.
+See the [KLP Login Widget](/bookmark?page=787282bd-aea2-49e5-b98d-3bf852ca9dd7) for its properties and the links it accepts.

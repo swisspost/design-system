@@ -5,9 +5,11 @@ const breakpointStyles = {
   devices: ['mobile', 'tablet', 'tablet', 'desktop', 'desktop'],
 };
 
+let observeCalls = 0;
+
 class ResizeObserverMock {
   observe() {
-    /* do nothing */
+    observeCalls++;
   }
   unobserve() {
     /* do nothing */
@@ -72,6 +74,20 @@ function setClientWidth(width: number): void {
 import { breakpoint } from '@/utils';
 
 describe('breakpoints', () => {
+  describe('observer', () => {
+    it('does not observe the viewport on import', () => {
+      expect(observeCalls).toBe(0);
+    });
+
+    it('starts observing once, on first use', () => {
+      mockMatchMedia();
+      breakpoint.get('device');
+      breakpoint.get('key');
+      breakpoint.observe();
+      expect(observeCalls).toBe(1);
+    });
+  });
+
   function runBreakpointAssertions(setWidth: (width: number) => void) {
     breakpointStyles.widths.forEach((width, i) => {
       it('returns correct breakpoint key', () => {

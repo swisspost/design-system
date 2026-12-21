@@ -29,21 +29,21 @@
     "format:check": "prettier . --check --ignore-path .gitignore --ignore-path ../../.gitignore"
   },
   "dependencies": {
-    "@puppeteer/browsers": "3.2.7",
+    "@puppeteer/browsers": "3.3.3",
     "proxy-agent": "8.0.3"
   },
   "peerDependencies": {
     "cypress": ">=16.0.0"
   },
   "devDependencies": {
-    "@swisspost/design-system-eslint-config": "workspace:10.11.0",
-    "@swisspost/design-system-prettier-config": "workspace:10.11.0",
-    "@swisspost/design-system-tsconfig": "workspace:10.11.0",
+    "@swisspost/design-system-eslint-config": "workspace:*",
+    "@swisspost/design-system-prettier-config": "workspace:*",
+    "@swisspost/design-system-tsconfig": "workspace:*",
     "@types/node": "catalog:node",
     "cypress": "catalog:cypress",
     "eslint": "catalog:",
     "prettier": "catalog:",
-    "rimraf": "6.1.4",
+    "rimraf": "6.1.5",
     "typescript": "catalog:"
   },
   "prettier": "@swisspost/design-system-prettier-config",

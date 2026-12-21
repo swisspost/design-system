@@ -29,16 +29,16 @@
     "clean": "rimraf dist"
   },
   "dependencies": {
-    "@changesets/types": "7.0.0",
-    "dotenv": "17.2.3"
+    "@changesets/types": "7.1.0",
+    "dotenv": "17.4.2"
   },
   "devDependencies": {
-    "@swisspost/design-system-eslint-config": "workspace:10.11.0",
-    "@swisspost/design-system-prettier-config": "workspace:10.11.0",
-    "@swisspost/design-system-tsconfig": "workspace:10.11.0",
+    "@swisspost/design-system-eslint-config": "workspace:*",
+    "@swisspost/design-system-prettier-config": "workspace:*",
+    "@swisspost/design-system-tsconfig": "workspace:*",
     "eslint": "catalog:",
     "prettier": "catalog:",
-    "rimraf": "6.1.4",
+    "rimraf": "6.1.5",
     "typescript": "catalog:"
   },
   "prettier": "@swisspost/design-system-prettier-config",
