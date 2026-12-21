@@ -1,7 +1,7 @@
 import { Type } from '@/utils';
 import { version } from '@root/package.json';
-import { Component, Element, h, Host, Prop, State, Watch } from '@stencil/core';
-import isFocusable from 'ally.js/is/focusable';
+import { Build, Component, Element, h, Host, Prop, State, Watch } from '@stencil/core';
+import { isFocusable } from 'tabbable';
 
 /**
  * @slot - Slot for the focusable element that toggles the popover, usually a `<button>`.
@@ -88,7 +88,7 @@ export class PostPopoverTrigger {
     }
 
     // check if its not focusable and add aria role and tabindex
-    if (!isFocusable(this.trigger)) {
+    if (Build.isBrowser && !isFocusable(this.trigger)) {
       this.trigger.setAttribute('tabindex', '0');
       this.trigger.setAttribute('role', 'button');
     }

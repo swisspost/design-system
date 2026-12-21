@@ -1,9 +1,9 @@
 import { Required, Type } from '@/utils';
 import { version } from '@root/package.json';
 import { Build, Component, Element, h, Host, Prop } from '@stencil/core';
+import { isFocusable } from 'tabbable';
 
 const TRIGGER_EVENTS = ['pointerenter', 'pointerleave', 'focusin', 'focusout'];
-let isFocusable: ((element: HTMLElement) => boolean) | undefined;
 
 /**
  * @slot - Content to trigger the tooltip. Can contain any focusable element or will be made focusable automatically.
@@ -57,16 +57,6 @@ export class PostTooltipTrigger {
     return ref?.localName === 'post-tooltip' ? (ref as HTMLPostTooltipElement) : null;
   }
 
-  componentWillLoad() {
-    if (Build.isBrowser) {
-      // Load ally.js lazily; setupTrigger uses optional chaining to handle the
-      // case where it hasn't loaded yet (falls back to adding tabindex="0").
-      import('ally.js/is/focusable').then(m => {
-        isFocusable ??= m.default;
-      });
-    }
-  }
-
   componentDidLoad() {
     this.setupTrigger();
     this.attachListeners();
@@ -114,7 +104,7 @@ export class PostTooltipTrigger {
     this.trigger = this.host.querySelector('*');
 
     if (this.trigger) {
-      if (!isFocusable?.(this.trigger)) {
+      if (Build.isBrowser && !isFocusable(this.trigger)) {
         this.trigger.setAttribute('tabindex', '0');
       }
 
