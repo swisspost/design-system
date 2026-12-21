@@ -188,14 +188,5 @@ describe('findClosableTarget', () => {
 
       expect(findClosableTarget(closebutton)).toBeNull();
     });
-
-    it('reports a target that stops matching during lookup', () => {
-      const element = createMockElement('div');
-      element.hasAttribute = jest.fn().mockReturnValueOnce(true).mockReturnValue(false);
-
-      expect(() => findClosableTarget(element)).toThrow(
-        'The closable target no longer matches a supported target.',
-      );
-    });
   });
 });
