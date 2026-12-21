@@ -1,6 +1,6 @@
 {
   "name": "@swisspost/design-system-icons",
-  "version": "10.11.0",
+  "version": "10.12.0",
   "description": "A collection of Swiss Post icons intended for use with the Design System.",
   "author": "Swiss Post <design-system@post.ch>",
   "license": "Apache-2.0",
@@ -57,7 +57,7 @@
     "http-server": "14.1.1",
     "jest": "catalog:jest",
     "nodemon": "3.1.14",
-    "rimraf": "6.1.4",
+    "rimraf": "6.1.5",
     "ts-jest": "catalog:jest",
     "ts-node": "catalog:node",
     "typescript": "catalog:"

@@ -1,6 +1,6 @@
 {
   "name": "@swisspost/design-system-components-angular",
-  "version": "10.11.0",
+  "version": "10.12.0",
   "description": "Swiss Post Design System - Angular Wrapper Components",
   "author": "Swiss Post <design-system@post.ch>",
   "license": "Apache-2.0",
@@ -59,7 +59,7 @@
     "eslint": "catalog:",
     "ng-packagr": "catalog:angular",
     "prettier": "catalog:",
-    "rimraf": "6.1.4",
+    "rimraf": "6.1.5",
     "rxjs": "catalog:angular",
     "typescript": "catalog:",
     "zone.js": "catalog:angular"

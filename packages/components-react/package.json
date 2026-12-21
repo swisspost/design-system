@@ -1,6 +1,6 @@
 {
   "name": "@swisspost/design-system-components-react",
-  "version": "10.11.0",
+  "version": "10.12.0",
   "description": "Design System React Components for easy integration with the React ecosystem",
   "author": "Swiss Post <design-system@post.ch>",
   "license": "Apache-2.0",
@@ -100,7 +100,7 @@
     "prettier": "catalog:",
     "react": "catalog:react",
     "react-dom": "catalog:react",
-    "rimraf": "6.1.4",
+    "rimraf": "6.1.5",
     "typescript": "catalog:"
   },
   "prettier": "@swisspost/design-system-prettier-config",
