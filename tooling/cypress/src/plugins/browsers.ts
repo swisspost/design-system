@@ -97,7 +97,7 @@ async function resolveBrowser(
     path: resolved.executablePath,
     // Required by `Cypress.Browser`, but Cypress sets the effective mode when it launches.
     isHeaded: true,
-    isHeadless: true,
+    isHeadless: false, // 'cypress run' is headless by default
   };
 }
 
