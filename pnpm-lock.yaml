@@ -301,7 +301,7 @@ catalogs:
 overrides:
   browserslist: '>=4.27.0'
   form-data@>=4.0.0 <4.0.4: 4.0.7
-  replace>minimatch: 3.1.5
+  replace>minimatch: 11.0.8
   get-uri@6>basic-ftp: 6.2.6
   source-map-resolve>decode-uri-component: 0.5.1
   '@gulp-sourcemaps/identity-map>postcss': 8.5.34
@@ -8828,6 +8828,10 @@ packages:
 
   minimatch@11.0.17:
     resolution: {integrity: sha512-SdnhZOAOPrdJXUaAO1pFPHYX7qNmY7hqNPyPvIog8rB9hf4C0cHb0LIM6mAOK1dxZ/A+B3L4NrlfbXoZHkco1Q==}
+    engines: {node: 20 || >=22}
+
+  minimatch@11.0.8:
+    resolution: {integrity: sha512-nFQuYSTVrGvysVBps5Ih+0BdnYFN/Cj3C816r6+p7yK+FHrVLGE4O4N9AFwykrlNlvM2HYt+Rad1Uiro6h88Ig==}
     engines: {node: 20 || >=22}
 
   minimatch@3.1.5:
@@ -20585,6 +20589,11 @@ snapshots:
       '@isaacs/nonrecursive-glob-match': 1.1.8
       brace-expansion: 5.0.12
 
+  minimatch@11.0.8:
+    dependencies:
+      '@isaacs/nonrecursive-glob-match': 1.1.8
+      brace-expansion: 5.0.12
+
   minimatch@3.1.5:
     dependencies:
       brace-expansion: 1.1.21
@@ -21672,7 +21681,7 @@ snapshots:
   replace@1.2.2:
     dependencies:
       chalk: 2.4.2
-      minimatch: 3.1.5
+      minimatch: 11.0.8
       yargs: 15.4.1
 
   request-progress@3.0.0:
