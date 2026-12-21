@@ -10,12 +10,7 @@ import { bookmarkUrl } from '@shared/urls';
 import { getPackageVersion } from '@shared/versions';
 
 export type PackageType =
-  | 'Styles'
-  | 'WebComponents'
-  | 'React'
-  | 'Angular'
-  | 'Assets'
-  | 'Typescript';
+  'Styles' | 'WebComponents' | 'React' | 'Angular' | 'Assets' | 'Typescript';
 
 export interface Package {
   type: PackageType;

@@ -191,9 +191,11 @@ const meta: MetaComponent = {
 
       return html`
         ${story()}
-        ${showSideNav
-          ? html`<main class="main-container">${content}</main>`
-          : html`<div>${content}</div>`}
+        ${
+          showSideNav
+            ? html`<main class="main-container">${content}</main>`
+            : html`<div>${content}</div>`
+        }
       `;
     },
   ],
