@@ -217,8 +217,8 @@ catalogs:
       version: 0.16.4
   cypress:
     cypress:
-      specifier: 16.3.0
-      version: 16.3.0
+      specifier: 16.6.0
+      version: 16.6.0
     cypress-axe:
       specifier: 1.7.0
       version: 1.7.0
@@ -366,7 +366,7 @@ importers:
         version: 1.33.1(supports-color@8.1.1)(typescript@6.0.3)
       '@percy/cypress':
         specifier: 3.1.9
-        version: 3.1.9(cypress@16.3.0)(supports-color@8.1.1)
+        version: 3.1.9(cypress@16.6.0)(supports-color@8.1.1)
       '@storybook/addon-docs':
         specifier: 9.0.18
         version: 9.0.18(@types/react@19.2.18)(storybook@9.1.21(@testing-library/dom@10.4.2)(prettier@3.6.2)(supports-color@8.1.1)(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(less@4.9.1(supports-color@8.1.1))(lightningcss@1.33.0)(sass-embedded@1.104.0)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.1)))
@@ -411,10 +411,10 @@ importers:
         version: 10.1.0
       cypress:
         specifier: catalog:cypress
-        version: 16.3.0
+        version: 16.6.0
       cypress-axe:
         specifier: catalog:cypress
-        version: 1.7.0(axe-core@4.14.0)(cypress@16.3.0)
+        version: 1.7.0(axe-core@4.14.0)(cypress@16.6.0)
       eslint:
         specifier: 'catalog:'
         version: 9.39.5(jiti@2.7.0)(supports-color@8.1.1)
@@ -682,7 +682,7 @@ importers:
     devDependencies:
       '@percy/cypress':
         specifier: 3.1.9
-        version: 3.1.9(cypress@16.3.0)(supports-color@10.2.2)
+        version: 3.1.9(cypress@16.6.0)(supports-color@10.2.2)
       '@playwright/test':
         specifier: 'catalog:'
         version: 1.65.2
@@ -727,16 +727,16 @@ importers:
         version: 2.4.1
       cypress:
         specifier: catalog:cypress
-        version: 16.3.0
+        version: 16.6.0
       cypress-axe:
         specifier: catalog:cypress
-        version: 1.7.0(axe-core@4.14.0)(cypress@16.3.0)
+        version: 1.7.0(axe-core@4.14.0)(cypress@16.6.0)
       cypress-real-events:
         specifier: catalog:cypress
-        version: 1.15.1(cypress@16.3.0)
+        version: 1.15.1(cypress@16.6.0)
       cypress-storybook:
         specifier: catalog:cypress
-        version: 1.0.0(cypress@16.3.0)
+        version: 1.0.0(cypress@16.6.0)
       eslint:
         specifier: 'catalog:'
         version: 9.39.5(jiti@2.7.0)(supports-color@10.2.2)
@@ -1045,7 +1045,7 @@ importers:
     devDependencies:
       '@percy/cypress':
         specifier: 3.1.9
-        version: 3.1.9(cypress@16.3.0)(supports-color@10.2.2)
+        version: 3.1.9(cypress@16.6.0)(supports-color@10.2.2)
       '@stencil/core':
         specifier: 4.45.6
         version: 4.45.6
@@ -1081,16 +1081,16 @@ importers:
         version: 26.6.12
       cypress:
         specifier: catalog:cypress
-        version: 16.3.0
+        version: 16.6.0
       cypress-each:
         specifier: catalog:cypress
         version: 1.14.1
       cypress-real-events:
         specifier: catalog:cypress
-        version: 1.15.1(cypress@16.3.0)
+        version: 1.15.1(cypress@16.6.0)
       cypress-storybook:
         specifier: catalog:cypress
-        version: 1.0.0(cypress@16.3.0)
+        version: 1.0.0(cypress@16.6.0)
       eslint:
         specifier: 'catalog:'
         version: 9.39.5(jiti@2.7.0)(supports-color@10.2.2)
@@ -1291,7 +1291,7 @@ importers:
         version: 26.6.12
       cypress:
         specifier: catalog:cypress
-        version: 16.3.0
+        version: 16.6.0
       eslint:
         specifier: 'catalog:'
         version: 9.39.5(jiti@2.7.0)(supports-color@10.2.2)
@@ -1320,8 +1320,8 @@ importers:
         specifier: catalog:angular
         version: 22.6.0(chokidar@5.0.0)(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript-eslint@8.62.0(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(typescript@6.0.3)
       eslint-plugin-cypress:
-        specifier: 4.2.0
-        version: 4.2.0(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))
+        specifier: 4.3.0
+        version: 4.3.0(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))
       eslint-plugin-jest:
         specifier: 29.15.4
         version: 29.15.4(@typescript-eslint/eslint-plugin@8.62.0(@typescript-eslint/parser@8.62.0(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(jest@30.3.0(@types/node@26.6.12)(esbuild-register@3.6.0(esbuild@0.28.2)(supports-color@10.2.2))(supports-color@10.2.2)(ts-node@10.9.2(@types/node@26.6.12)(typescript@6.0.3)))(supports-color@10.2.2)(typescript@6.0.3)
@@ -6340,8 +6340,8 @@ packages:
     peerDependencies:
       cypress: '*'
 
-  cypress@16.3.0:
-    resolution: {integrity: sha512-h5qq6G9wgNEMWEUFejeBwj7fzwJljrO54n3wAa7yW2Q/8ORnkq4tQBqUhY4g9UM5uOazKmr4ay8YcKi+SJJ1ng==}
+  cypress@16.6.0:
+    resolution: {integrity: sha512-a/abeiS3Knz+V7WJU7pXGfgBoQTOP2T2Syq0y5pFStHZ7a92ojE0xw9v1L8fXCnUuPEsv+Hb300HRDPjizDKXw==}
     engines: {node: ^22.0.0 || ^24.0.0 || >=26.0.0}
     hasBin: true
 
@@ -6772,8 +6772,8 @@ packages:
       remark-lint-file-extension:
         optional: true
 
-  eslint-plugin-cypress@4.2.0:
-    resolution: {integrity: sha512-v5cyt0VYb1tEEODBJSE44PocYOwQsckyexJhCs7LtdD3FGO6D2GjnZB2s2Sts4RcxdxECTWX01nObOZRs26bQw==}
+  eslint-plugin-cypress@4.3.0:
+    resolution: {integrity: sha512-CgS/S940MJlT8jtnWGKI0LvZQBGb/BB0QCpgBOxFMM/Z6znD+PZUwBhCTwHKN2GEr5AOny3xB92an0QfzBGooQ==}
     peerDependencies:
       eslint: '>=9'
 
@@ -7437,10 +7437,6 @@ packages:
   has-tostringtag@1.0.2:
     resolution: {integrity: sha512-NqADB8VjPFLM2V0VvHUewwwsw0ZWBaIdgo+ieHtK3hasLz4qeCRjYcqfB6AQrBggRKppKF8L52/VqdVsO47Dlw==}
     engines: {node: '>= 0.4'}
-
-  hasha@5.2.2:
-    resolution: {integrity: sha512-Hrp5vIK/xr5SkeN2onO32H0MgNZ0f17HRNH39WfL0SYUNOTZ5Lz1TJ8Pajo/87dYGEFlLMm7mIc/k/s6Bvz9HQ==}
-    engines: {node: '>=8'}
 
   hashery@1.5.1:
     resolution: {integrity: sha512-iZyKG96/JwPz1N55vj2Ie2vXbhu440zfUfJvSwEqEbeLluk7NnapfGqa7LH0mOsnDxTF85Mx8/dyR6HfqcbmbQ==}
@@ -12981,7 +12977,7 @@ snapshots:
       combined-stream: 1.0.8
       extend: 3.0.2
       forever-agent: 0.6.1
-      form-data: 4.0.6
+      form-data: 4.0.7
       http-signature: 1.4.0
       is-typedarray: 1.0.0
       isstream: 0.1.2
@@ -14965,17 +14961,17 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  '@percy/cypress@3.1.9(cypress@16.3.0)(supports-color@10.2.2)':
+  '@percy/cypress@3.1.9(cypress@16.6.0)(supports-color@10.2.2)':
     dependencies:
       '@percy/sdk-utils': 1.32.3-beta.1(supports-color@10.2.2)
-      cypress: 16.3.0
+      cypress: 16.6.0
     transitivePeerDependencies:
       - supports-color
 
-  '@percy/cypress@3.1.9(cypress@16.3.0)(supports-color@8.1.1)':
+  '@percy/cypress@3.1.9(cypress@16.6.0)(supports-color@8.1.1)':
     dependencies:
       '@percy/sdk-utils': 1.32.3-beta.1(supports-color@8.1.1)
-      cypress: 16.3.0
+      cypress: 16.6.0
     transitivePeerDependencies:
       - supports-color
 
@@ -17245,24 +17241,24 @@ snapshots:
 
   csstype@3.2.3: {}
 
-  cypress-axe@1.7.0(axe-core@4.14.0)(cypress@16.3.0):
+  cypress-axe@1.7.0(axe-core@4.14.0)(cypress@16.6.0):
     dependencies:
       axe-core: 4.14.0
-      cypress: 16.3.0
+      cypress: 16.6.0
 
   cypress-each@1.14.1:
     dependencies:
       format-util: 1.0.5
 
-  cypress-real-events@1.15.1(cypress@16.3.0):
+  cypress-real-events@1.15.1(cypress@16.6.0):
     dependencies:
-      cypress: 16.3.0
+      cypress: 16.6.0
 
-  cypress-storybook@1.0.0(cypress@16.3.0):
+  cypress-storybook@1.0.0(cypress@16.6.0):
     dependencies:
-      cypress: 16.3.0
+      cypress: 16.6.0
 
-  cypress@16.3.0:
+  cypress@16.6.0:
     dependencies:
       '@cypress/request': 4.0.1
       '@cypress/xvfb': 1.2.4(supports-color@8.1.1)
@@ -17286,7 +17282,6 @@ snapshots:
       execa: 4.1.0
       executable: 4.1.1
       fs-extra: 9.1.0
-      hasha: 5.2.2
       is-installed-globally: 0.4.0
       listr2: 9.0.5
       lodash: 4.18.1
@@ -17887,7 +17882,7 @@ snapshots:
       - bluebird
       - supports-color
 
-  eslint-plugin-cypress@4.2.0(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2)):
+  eslint-plugin-cypress@4.3.0(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2)):
     dependencies:
       eslint: 9.39.5(jiti@2.7.0)(supports-color@10.2.2)
       globals: 15.15.0
@@ -18836,11 +18831,6 @@ snapshots:
   has-tostringtag@1.0.2:
     dependencies:
       has-symbols: 1.1.0
-
-  hasha@5.2.2:
-    dependencies:
-      is-stream: 2.0.1
-      type-fest: 0.8.1
 
   hashery@1.5.1:
     dependencies:
