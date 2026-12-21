@@ -43,15 +43,15 @@
     "@swisspost/design-system-theme-ag-grid": "workspace:*",
     "@swisspost/design-system-tokens": "workspace:*",
     "@swisspost/internet-header": "workspace:*",
-    "ag-charts-community": "14.1.0",
-    "ag-charts-react": "14.1.0",
+    "ag-charts-community": "14.3.0",
+    "ag-charts-react": "14.3.0",
     "fuse.js": "7.5.0"
   },
   "devDependencies": {
     "@kurbar/storybook-addon-docs-stencil": "8.0.0",
     "@lit/task": "1.0.3",
     "@open-wc/lit-helpers": "0.7.0",
-    "@percy/cli": "1.33.1",
+    "@percy/cli": "1.33.2",
     "@percy/cypress": "3.1.9",
     "@storybook/addon-docs": "9.0.18",
     "@storybook/addon-links": "9.0.18",
