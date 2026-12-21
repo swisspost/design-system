@@ -18,6 +18,7 @@ $post-segmented-button-max-count: 8;
 
 .segmented-button {
   display: flex;
+  min-inline-size: 0;
   gap: tokens.get('button-segmented-gap-inline');
   align-items: stretch;
   outline: tokens.get('button-segmented-border-width') solid
@@ -29,6 +30,7 @@ $post-segmented-button-max-count: 8;
 
   label {
     flex: 0 1 100%;
+    min-width: 0;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -44,6 +46,13 @@ $post-segmented-button-max-count: 8;
     text-align: center;
     line-height: 1.2;
     overflow-wrap: anywhere;
+
+    > span:not(.visually-hidden) {
+      min-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
 
     post-icon {
       width: tokens.get('button-segmented-icon-size');

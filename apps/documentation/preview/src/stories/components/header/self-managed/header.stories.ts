@@ -15,6 +15,7 @@ import { SubComponentRenderers } from './utils/get-sub-component-renderers';
 const meta: MetaComponent = {
   id: '27a2e64d-55ba-492d-ab79-5f7c5e818498',
   title: 'Components/Header/Self-Managed',
+  excludeStories: ['getHeaderRenderer'],
   tags: [
     'package:components',
     'status:new',
@@ -200,7 +201,7 @@ const meta: MetaComponent = {
   render: getHeaderRenderer(),
 };
 
-function getHeaderRenderer(subComponents: SubComponentRenderers = {}) {
+export function getHeaderRenderer(subComponents: SubComponentRenderers = {}) {
   return (args: Args) => {
     return html`
       <post-header text-menu="${args.textMenu}" full-width="${args.fullWidth || nothing}">

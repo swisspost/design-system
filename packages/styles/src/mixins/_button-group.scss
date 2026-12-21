@@ -40,7 +40,7 @@ tokens.$default-map: components.$post-button-group;
 
 @mixin horizontal-variant() {
   display: inline-grid;
-  grid-auto-columns: 1fr;
+  grid-auto-columns: minmax(0, 1fr);
   grid-auto-flow: column;
   border-radius: tokens.get('button-group-horizontal-border-radius');
   width: auto;

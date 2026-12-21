@@ -147,7 +147,9 @@ function RenderSwitch(args: Args, context: StoryContext) {
     ? html` <label for=${context.id} class="form-check-label">${getLabelText(args)}</label> `
     : null;
 
-  const validationText = args.validation === 'is-valid' ? 'Great success!' : 'An error occurred!';
+  const validationText =
+    args.validationText ??
+    (args.validation === 'is-valid' ? 'Great success!' : 'An error occurred!');
   const validationFeedback =
     args.validation !== 'null'
       ? html`

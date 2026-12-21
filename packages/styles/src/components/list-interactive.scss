@@ -30,6 +30,7 @@ tokens.$default-map: components.$post-list;
   padding-inline-end: tokens.get('list-item-padding-inline-end');
   border-radius: tokens.get('focus-border-radius', helpers.$post-focus); // Used for the focus only
   color: tokens.get('list-item-enabled-fg');
+  @include utilities-mx.word-break();
 
   &::after {
     display: block;

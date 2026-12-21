@@ -9,7 +9,7 @@ tokens.$default-map: components.$post-chip;
 button.chip-dismissible {
   $button-size: 24px;
   $icon-size: 16px;
-
+  max-width: 100%;
   position: relative;
   padding-inline: tokens.get('chip-dismissible-padding-inline');
   gap: tokens.get('chip-dismissible-gap-inline');
@@ -62,6 +62,7 @@ button.chip-dismissible {
 
 // Filter / Selectable
 .chip-selectable {
+  max-width: 100%;
   display: inline-block;
   border-radius: tokens.get('chip-border-radius');
   @include utilities.focus-style();

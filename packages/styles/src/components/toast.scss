@@ -23,6 +23,7 @@ $spacer: 1.5rem;
 .toast {
   @include notification-mx.notification-size(toast);
   @include notification-mx.notification-body(toast);
+  @include utilities-mx.word-break();
 
   .toast-title {
     font-weight: tokens.get('utility-font-weight-bold', utilities.$post-typo);

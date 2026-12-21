@@ -38,6 +38,7 @@ tokens.$default-map: components.$post-accordion;
 
 .accordion-button {
   @include button-mx.reset-button;
+  @include utility-mx.word-break;
   display: flex;
   position: relative;
   width: 100%;

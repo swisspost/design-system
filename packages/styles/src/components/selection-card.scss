@@ -42,6 +42,7 @@ fieldset:has(.selection-card) {
   border-radius: tokens.get('selection-card-border-radius');
   color: var(--post-selection-card-color);
   cursor: pointer;
+  @include utility-mx.word-break();
 
   @include utility-mx.focus-style();
 
