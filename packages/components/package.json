@@ -129,7 +129,7 @@
     "@playwright/test": "catalog:",
     "@stencil/angular-output-target": "1.6.0",
     "@stencil/react-output-target": "1.5.3",
-    "@stencil/sass": "3.3.3",
+    "@stencil/sass": "3.3.4",
     "@swisspost/design-system-tokens": "workspace:*",
     "@swisspost/design-system-eslint": "workspace:*",
     "@swisspost/design-system-eslint-config": "workspace:*",
