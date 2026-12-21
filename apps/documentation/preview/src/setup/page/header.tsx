@@ -1,5 +1,3 @@
-import React from 'react';
-
 export default () => (
   <header className="post-docs-header palette palette-brand">
     <div className="container py-64">
