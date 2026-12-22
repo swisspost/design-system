@@ -42,9 +42,7 @@ function getAccordionItemContent(position: number | string, headingLevel?: numbe
   const level = headingLevel ? html` <code>h${headingLevel}</code>` : nothing;
   return html`
     <span slot="header">Title ${position}${level}</span>
-    <p>
-       <p class="fake-content"></p>
-    </p>
+    <p class="fake-content"></p>
   `;
 }
 

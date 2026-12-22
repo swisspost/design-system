@@ -30,7 +30,6 @@ $white-alpha-80: rgba(255, 255, 255, 0.8);
 // Brand
 $yellow: #fc0; // The one and only
 $white: #fff;
-$lighter: $sandgray-2; // Deprecated: use $sandgray-2 instead
 $light: #faf9f8;
 $gray: #f4f3f1;
 $dark: $gray-80;
@@ -38,6 +37,7 @@ $black: #000;
 $primary: $gray-80;
 $secondary: $gray-60;
 $sandgray-2: #fafafa;
+$lighter: $sandgray-2; // Deprecated: use $sandgray-2 instead
 $sandgray-12: #e1e0dc;
 $sandgray-20: #cdccc8;
 $sandgray-40: #9b9a96;
