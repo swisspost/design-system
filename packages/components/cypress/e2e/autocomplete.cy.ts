@@ -95,6 +95,37 @@ describe('autocomplete', { baseUrl: null, includeShadowDom: true }, () => {
       cy.get('@input').should('have.attr', 'aria-expanded', 'false');
       cy.get('@popovercontainer').should('not.match', POPOVER_OPEN_SELECTOR);
     });
+
+    [8, 180].forEach(top => {
+      it(`should scroll all options into view near viewport position ${top}`, () => {
+        cy.viewport(320, 240);
+        cy.get('@autocomplete').invoke(
+          'attr',
+          'style',
+          `position: fixed; top: ${top}px; left: 16px; width: 200px`,
+        );
+        cy.get('@input').click();
+        cy.get('@popovercontainer')
+          .shadow()
+          .find('[part="post-popovercontainer-content"]')
+          .as('content')
+          .should($content => {
+            expect($content[0].scrollHeight).to.be.greaterThan($content[0].clientHeight);
+          })
+          .scrollTo('bottom', { ensureScrollable: true });
+
+        cy.get('@content').then($content => {
+          cy.get('@listbox')
+            .find('post-listbox-option')
+            .last()
+            .should($option => {
+              expect($option[0].getBoundingClientRect().bottom).to.be.at.most(
+                $content[0].getBoundingClientRect().bottom + 1,
+              );
+            });
+        });
+      });
+    });
   });
 
   describe('detached listbox', () => {
