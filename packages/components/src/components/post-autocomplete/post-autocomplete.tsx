@@ -248,6 +248,7 @@ export class PostAutocomplete {
         break;
       case 'ArrowUp':
         event.preventDefault();
+        this.showListBox();
         this.listBoxElement.navigate('up');
         break;
       case 'Enter':

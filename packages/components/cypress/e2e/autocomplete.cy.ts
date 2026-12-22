@@ -102,6 +102,14 @@ describe('autocomplete', { baseUrl: null, includeShadowDom: true }, () => {
       cy.get('@popovercontainer').should('not.match', POPOVER_OPEN_SELECTOR);
     });
 
+    it('should open the listbox when pressing the up arrow', () => {
+      cy.get('@input').focus().type('{uparrow}');
+
+      cy.get('@autocomplete').should('have.attr', 'open');
+      cy.get('@input').should('have.attr', 'aria-expanded', 'true');
+      cy.get('@popovercontainer').should('match', POPOVER_OPEN_SELECTOR);
+    });
+
     it('should restore the selected value on blur', () => {
       cy.get('@input').type('po');
       cy.wait(DEBOUNCE_TIMEOUT);
