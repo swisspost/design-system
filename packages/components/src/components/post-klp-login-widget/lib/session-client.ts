@@ -25,6 +25,7 @@ export function buildEndPoints(endPoint: string): KlpEndPoints {
 
 /** Cache buster for the keepalive pixels, which are plain GETs the browser would otherwise reuse. */
 let keepAliveCount = 0;
+// eslint-disable-next-line no-restricted-syntax -- browser only
 const cacheBuster = () => `${Date.now()}${++keepAliveCount}`;
 
 export function createSessionClient({
@@ -55,6 +56,7 @@ export function createSessionClient({
   function subscribe(): Promise<KlpMessage> {
     log('Subscribing to get an address');
 
+    // eslint-disable-next-line no-restricted-syntax -- browser only
     const startTime = Date.now();
 
     return (
@@ -64,6 +66,7 @@ export function createSessionClient({
         mode: 'cors',
       })
         // Timed on settlement, so a failed subscribe is measured too rather than silently missing.
+        // eslint-disable-next-line no-restricted-syntax -- browser only
         .finally(() => logPerformanceMetric('subscribe()', Date.now() - startTime))
         .then(response => response.json())
     );
