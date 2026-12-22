@@ -48,6 +48,10 @@ Any button can be used as a trigger, such as a tertiary button or an icon button
 
 <Canvas of={MenuStories.IconTrigger} />
 
+### Server-side rendering
+
+The trigger adds the `type="button"`, `aria-haspopup="menu"` and `aria-expanded` attributes to its button. In server-side rendered applications (e.g. Next.js), this can happen before the framework hydrates the page and cause a hydration warning. To avoid it, add these attributes to the button yourself, with `aria-expanded="false"`. The trigger keeps them up to date.
+
 ### Allowed Content
 
 Menu items can be rendered as links or buttons depending on their purpose:
