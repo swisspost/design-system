@@ -66,6 +66,7 @@ peerDependencyRules:
 overrides:
   browserslist: '>=4.27.0'
   form-data@>=4.0.0 <4.0.4: 4.0.7
+  'vite@>=8.3.0 <8.3.7': 8.3.7
   replace>minimatch: 11.0.10
   get-uri@6>basic-ftp: 6.2.6
   source-map-resolve>decode-uri-component: 0.5.1

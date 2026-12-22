@@ -937,7 +937,7 @@ export class PostDatePicker {
       const dates = isoValues
         .filter(Boolean)
         .map(iso => isoToDate(iso))
-        .filter(d => d && isValidDate(d)) as Date[];
+        .filter((d): d is Date => d !== null && isValidDate(d));
 
       // This value comes from code, not from the user picking a date.
       // `silent: true` keeps AirDatepicker from calling onSelect, which would move focus to the
@@ -1130,7 +1130,9 @@ export class PostDatePicker {
     const isoDates = this.getIsoDates();
     if (isoDates.length === 0) return;
 
-    const dates = isoDates.map(iso => isoToDate(iso)).filter(d => d && isValidDate(d)) as Date[];
+    const dates = isoDates
+      .map(iso => isoToDate(iso))
+      .filter((d): d is Date => d !== null && isValidDate(d));
 
     if (dates.length > 0) {
       // The date is already in the input (e.g. initial value), the user did not pick it.
