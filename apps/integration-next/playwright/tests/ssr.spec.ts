@@ -192,10 +192,25 @@ test.describe('SSR hydration ids', () => {
       expect(html.match(/<post-language-menu-item[^>]*\ss-id="1"/g)).toHaveLength(6);
 
       // Stencil only hydrates server rendered elements, not ones React re-rendered on the client.
+      // Stencil removes the `s-id` of every element it hydrates, whenever the scripts run.
       await page.addInitScript(() => {
-        document.addEventListener('DOMContentLoaded', () => {
-          const serverNodes = new WeakSet(document.querySelectorAll('[s-id]'));
-          Object.assign(window, { isServerNode: (el: Element) => serverNodes.has(el) });
+        const serverNodes = new WeakSet<Node>();
+        const collect = (records: MutationRecord[]) => {
+          records.forEach(record => {
+            if (record.oldValue !== null) serverNodes.add(record.target);
+          });
+        };
+        const observer = new MutationObserver(collect);
+        observer.observe(document, {
+          subtree: true,
+          attributeFilter: ['s-id'],
+          attributeOldValue: true,
+        });
+        Object.assign(window, {
+          isServerNode: (el: Element) => {
+            collect(observer.takeRecords());
+            return serverNodes.has(el);
+          },
         });
       });
       await page.goto('/ssr-ids');

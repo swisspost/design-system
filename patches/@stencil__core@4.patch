@@ -1,5 +1,5 @@
 diff --git a/internal/client/index.js b/internal/client/index.js
-index c82aa32f7ba42130f83a95f816a8f9904930d6cc..f6d4036e7aa03bf73c8513fa097cf1eab7471446 100644
+index a80e90ef2931efaf8ba1e32a496ffab4858c992f..6e0c3b52b3b434638d9a23883f76293208c21fb5 100644
 --- a/internal/client/index.js
 +++ b/internal/client/index.js
 @@ -1420,9 +1420,7 @@ var initializeClientHydrate = (hostElm, tagName, hostId, hostRef) => {
@@ -102,7 +102,7 @@ index c82aa32f7ba42130f83a95f816a8f9904930d6cc..f6d4036e7aa03bf73c8513fa097cf1ea
    } else if (node.nodeType === 8 /* CommentNode */) {
      const childIdSplt = node.nodeValue.split(".");
 diff --git a/internal/hydrate/index.js b/internal/hydrate/index.js
-index 814e5a5ad1f6bb80551331f7cf7bb9b53b028158..8bd61a9c2061b8ae0a30b15ddd3d56a344192ae6 100644
+index 2d41f850c10fc17296620761bcba77c63080c50e..bf9c797b98c20ab93b24d02688217a62281889d9 100644
 --- a/internal/hydrate/index.js
 +++ b/internal/hydrate/index.js
 @@ -1502,9 +1502,7 @@ var initializeClientHydrate = (hostElm, tagName, hostId, hostRef) => {
@@ -205,17 +205,18 @@ index 814e5a5ad1f6bb80551331f7cf7bb9b53b028158..8bd61a9c2061b8ae0a30b15ddd3d56a3
    } else if (node.nodeType === 8 /* CommentNode */) {
      const childIdSplt = node.nodeValue.split(".");
 diff --git a/internal/hydrate/runner.js b/internal/hydrate/runner.js
-index 0c6fa1d19cd82dbaad1f6f2d9a7786e772297481..d7b1cc8c6001b963f6c9b00ccd31b33da9e4f06b 100644
+index f17175844afe6dd5882d20057cd96abc329e0061..0d3583d01f7a20c6002f7e246c100622cbb3fa0d 100644
 --- a/internal/hydrate/runner.js
 +++ b/internal/hydrate/runner.js
-@@ -18140,7 +18140,9 @@ function initializeWindow(win2, doc, opts, results) {
+@@ -18147,7 +18147,10 @@ function initializeWindow(win2, doc, opts, results) {
      constrainTimeouts(win2);
    }
    runtimeLogging(win2, opts, results);
 -  doc[STENCIL_DOC_DATA] = docData;
-+  // [swisspost patch] Every render call gets its own ids, starting from 1, so the output is
-+  // deterministic and concurrent renders don't share state. The client scopes ids per fragment.
-+  doc[STENCIL_DOC_DATA] = { hostIds: 0, rootLevelIds: 0, staticComponents: /* @__PURE__ */ new Set() };
++  // [swisspost patch] Every render call with a single root gets its own ids, starting from 1, so
++  // the output is deterministic and concurrent renders don't share state. The client scopes ids
++  // per fragment root. Fragments with sibling roots keep the shared counter to stay unique.
++  doc[STENCIL_DOC_DATA] = opts.fullDocument === false && doc.body.children.length !== 1 ? docData : { hostIds: 0, rootLevelIds: 0, staticComponents: /* @__PURE__ */ new Set() };
    return win2;
  }
  
