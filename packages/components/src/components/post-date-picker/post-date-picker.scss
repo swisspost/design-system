@@ -714,6 +714,42 @@ $current-day-inset: calc(var(--adp-cell-border-width) * -1);
   }
 }
 
+/* The input of the inline variant is turned into a hidden input in the browser, so it is always hidden, also on the server. */
+/* !important is needed, because styles of the light DOM (e.g. .form-control) win over ::slotted styles. */
+
+.inline-calendar > slot::slotted(input) {
+  display: none !important;
+}
+
+/* Skeleton, reserves the space of the inline calendar until it is created in the browser */
+
+.datepicker-stack {
+  display: grid;
+
+  > * {
+    grid-area: 1 / 1;
+  }
+
+  // Same box as the calendar, so the skeleton and the calendar have the same size
+  .datepicker-skeleton {
+    pointer-events: none;
+
+    .datepicker-skeleton-nav {
+      display: block;
+      height: tokens.get('post-icon-button-small-outer', components.$post-icon-button);
+    }
+
+    // The height of a weekday name is one line of text
+    .air-datepicker-body--day-name {
+      min-height: 1lh;
+    }
+
+    .datepicker-skeleton-row {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
 /* Input Styles */
 
 .calendar-input,
