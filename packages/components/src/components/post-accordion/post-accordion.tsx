@@ -1,130 +1,115 @@
 import { HEADING_LEVELS, HeadingLevel } from '@/types';
 import { EventFrom, OneOf, Required } from '@/utils';
 import { version } from '@root/package.json';
-import { Component, Element, h, Host, Listen, Method, Prop, Watch } from '@stencil/core';
+import { Component, Element, h, Host, Listen, Method, Prop } from '@stencil/core';
 
 /**
  * @slot - Slot for placing post-accordion-item components.
  */
-
 @Component({
   tag: 'post-accordion',
   styleUrl: 'post-accordion.scss',
   shadow: true,
 })
 export class PostAccordion {
-  private accordionItems: HTMLPostAccordionItemElement[];
-  private expandedItems = new Set<HTMLPostAccordionItemElement>();
+  @Element() private host: HTMLPostAccordionElement;
 
-  @Element() host: HTMLPostAccordionElement;
+  private accordionItems: HTMLPostAccordionItemElement[] = [];
 
   /**
-   * Defines the hierarchical level of the `post-accordion-item` headers within the headings structure.
+   * The hierarchical level of the headings for the accordion items.
    */
   @Prop({ reflect: true })
   @Required()
   @OneOf(HEADING_LEVELS)
   readonly headingLevel!: HeadingLevel;
 
-  @Watch('headingLevel')
-  syncHeadingLevel() {
-    this.accordionItems.forEach(item => {
-      item.setAttribute('heading-level', String(this.headingLevel));
-    });
-  }
-
   /**
-   * If `true`, multiple `post-accordion-item` can be open at the same time.
+   * Whether multiple accordion items can be open at the same time.
    */
   @Prop({ reflect: true }) readonly multiple: boolean = false;
 
   componentWillLoad() {
-    this.registerAccordionItems();
-  }
-
-  componentDidLoad() {
-    this.syncHeadingLevel();
+    this.updateAccordionItems();
   }
 
   @Listen('postToggle')
   @EventFrom('post-accordion-item')
-  collapseToggleHandler(event: CustomEvent<boolean>) {
-    const toggledAccordionItem = event.target as HTMLPostAccordionItemElement;
-    const isClosing = this.expandedItems.has(toggledAccordionItem);
+  async handleCollapsibleToggle(event: CustomEvent<boolean>) {
+    const willExpand = event.detail;
+    if (this.multiple || !willExpand) return;
 
-    if (isClosing) {
-      this.expandedItems.delete(toggledAccordionItem);
-    } else {
-      this.expandedItems.add(toggledAccordionItem);
-    }
-
-    if (this.multiple || isClosing) return;
-
-    // Close other open accordion items to ensure only one is open at a time
-    Array.from(this.expandedItems.values())
-      .filter(item => item !== toggledAccordionItem)
-      .forEach(item => {
-        item.toggle(false);
-      });
+    // Collapse all accordion items except the one that was just toggled open.
+    await Promise.all(
+      this.accordionItems
+        .filter(item => item !== event.target && !item.collapsed)
+        .map(item => item.toggle(false)),
+    );
   }
 
   /**
-   * Toggles the `post-accordion-item` with the given id.
+   * Toggles the accordion item with the given id from collapsed to expanded and vice versa.
+   *
+   * If `force` is specified, the accordion item is forced to be expanded if it is set to `true`, or
+   * collapsed if it is set to `false`.
+   *
+   * @param id - The id of the accordion item to toggle.
+   * @param force - The next state of the accordion item.
+   * @returns The new state of the accordion item: `true` if it is expanded, `false` if it is
+   * collapsed.
+   * @throws Error - If no accordion item with the given id exists.
    */
   @Method()
-  async toggle(id: string) {
-    const itemToToggle = this.accordionItems.find(item => item.id === id);
+  async toggle(id: string, force?: boolean): Promise<boolean> {
+    const accordionItem = this.accordionItems.find(item => item.id === id);
+    if (!accordionItem) throw new Error(`No accordion item found with id #${id}.`);
 
-    if (!itemToToggle) throw new Error(`No post-accordion-item found with id #${id}.`);
-
-    await itemToToggle.toggle();
+    return await accordionItem.toggle(force);
   }
 
   /**
-   * Expands all `post-accordion-item`.
+   * Expands all accordion items.
    *
-   * If `multiple="true"` is not set and all items are closed, it will open the first one.
-   * Otherwise, it will keep the opened one.
+   * If `multiple` is `false`, keeps the currently expanded accordion item open, or expands the
+   * first one if there is none.
    */
   @Method()
   async expandAll() {
     if (this.multiple) {
       await Promise.all(this.accordionItems.map(item => item.toggle(true)));
-    } else if (this.expandedItems.size === 0) {
+    } else if (this.accordionItems.every(item => item.collapsed)) {
       await this.accordionItems[0].toggle(true);
     }
   }
 
   /**
-   * Collapses all `post-accordion-item`.
+   * Collapses all accordion items.
    */
   @Method()
   async collapseAll() {
     await Promise.all(this.accordionItems.map(item => item.toggle(false)));
   }
 
-  private registerAccordionItems() {
-    this.accordionItems = Array.from(this.host.querySelectorAll('post-accordion-item'));
+  private updateAccordionItems() {
+    if (!this.host) return;
 
-    this.accordionItems
-      .filter(item => {
-        return !item.collapsed || this.expandedItems.has(item);
-      })
-      .forEach((item, index) => {
-        if (!this.multiple && index !== 0) {
-          item.setAttribute('collapsed', '');
-          return;
-        }
+    this.accordionItems = Array.from(this.host.querySelectorAll('post-accordion-item')).filter(
+      item => item.closest('post-accordion') === this.host,
+    );
 
-        this.expandedItems.add(item);
-      });
+    if (!this.multiple) {
+      this.accordionItems
+        .filter(item => !item.collapsed)
+        .slice(1)
+        .forEach(item => (item.collapsed = true));
+    }
   }
 
   render() {
     return (
       <Host data-version={version}>
         <div class="accordion">
-          <slot onSlotchange={() => this.registerAccordionItems()} />
+          <slot onSlotchange={() => this.updateAccordionItems()} />
         </div>
       </Host>
     );
