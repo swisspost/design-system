@@ -53,7 +53,7 @@ jobs:
           git checkout -b $BRANCH_NAME origin/main
           echo "branch=$BRANCH_NAME" >> $GITHUB_OUTPUT
         env:
-          BRANCH_NAME: ${{ steps.current-date.outputs.date }}-update-icons
+          BRANCH_NAME: icons/${{ steps.current-date.outputs.date }}-update-icons
 
       - name: Install icons & dependencies
         run: pnpm --filter design-system-icons... --filter design-system-styles... install
