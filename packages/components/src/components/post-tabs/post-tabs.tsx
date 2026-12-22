@@ -618,7 +618,7 @@ export class PostTabs {
             <post-icon name="chevronleft"></post-icon>
           </button>
           <TabsContainer
-            ref={el => (this.tabsContainer = el as HTMLElement)}
+            ref={el => (this.tabsContainer = el)}
             class="tabs"
             role={this.isPagesVariant ? undefined : 'tablist'}
             aria-label={this.isPagesVariant ? this.label : undefined}
