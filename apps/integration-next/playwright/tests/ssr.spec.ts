@@ -1,8 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
 import { componentNames } from '@swisspost/design-system-components/dist/component-names.json';
 import {
-  setupComponentErrorCapture,
   assertNoComponentErrors,
+  setupComponentErrorCapture,
 } from '../support/component-error-filter';
 import { findHydrationOffenders, loadAndCollectHydrationErrors } from '../support/hydration-errors';
 import { KNOWN_HYDRATION_ERRORS } from '../support/known-hydration-errors';
@@ -195,5 +195,22 @@ test.describe('SSR compatibility', () => {
       fixed,
       'Components in known-hydration-errors.ts that have no hydration error anymore, remove them',
     ).toEqual([]);
+  });
+});
+
+test.describe('SSR compatibility without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('should only expand the first item of a single-open accordion', async ({ page }) => {
+    await page.goto('/ssr');
+
+    const bodies = page
+      .locator('post-accordion')
+      .first()
+      .locator('post-accordion-item .accordion-body');
+    await expect(bodies).toHaveCount(3);
+    await expect(bodies.nth(0)).toBeVisible();
+    await expect(bodies.nth(1)).toBeHidden();
+    await expect(bodies.nth(2)).toBeHidden();
   });
 });
