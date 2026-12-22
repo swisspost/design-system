@@ -227,8 +227,7 @@ describe('stepper', { baseUrl: null }, () => {
       });
   });
 
-  // Links and buttons
-
+  // Temporary tests for links and buttons support until the official interactive stepper is implemented
   describe('with links and buttons', () => {
     const longLabel = 'Step 1 with a very long label that wraps onto several lines';
 

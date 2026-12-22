@@ -26,8 +26,9 @@ export class PostStepper {
   @State() mobileActiveStepName: string;
 
   /**
-   * Whether the mobile step name is plain text (the step contains a link or button)
-   * or the markup of the step label.
+   * Whether the mobile step name is plain text (when the step contains a link or button)
+   * or the step label's markup. This supports the temporary enablement of interactive
+   * elements until the official Interactive Stepper is implemented.
    */
   @State() mobileActiveStepIsText = false;
 
@@ -147,6 +148,7 @@ export class PostStepper {
       el.classList.toggle('stepper-item-selected', this.selectedIndex === i);
       el.classList.toggle('stepper-item-inactive', this.currentIndex < i);
       el.classList.toggle('stepper-item-after-current', i === this.currentIndex + 1);
+      // Temporary support: mark steps with focusable content until the official Interactive Stepper is implemented
       el.classList.toggle('stepper-item-interactive', this.hasFocusableContent(el));
 
       // Update accessibility label depending on status (Completed/Current/-)
@@ -186,6 +188,7 @@ export class PostStepper {
     }
   }
 
+  /** Checks for focusable content to support the temporary interactive-stepper behavior */
   private hasFocusableContent(el: Element) {
     return !!el.querySelector(`${focusableSelector}:not(${focusDisablingSelector})`);
   }

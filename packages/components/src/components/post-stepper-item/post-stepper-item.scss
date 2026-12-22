@@ -214,8 +214,11 @@ $checkIconSize: calc(
   }
 }
 
-// Slotted links and buttons: room for an inset focus ring, as the label clips an outer one.
-// !important is needed to win over the global !important focus outline of links and buttons.
+// Temporary styles for enabling links and buttons in the stepper.
+// Provide room for an inset focus ring because the label clips outer rings.
+// !important overrides the global !important focus outline.
+// To be reviewed once the interactive stepper design is finalized.
+
 ::slotted(a),
 ::slotted(button) {
   padding: 2px 3px;
