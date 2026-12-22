@@ -2,4 +2,4 @@
 '@swisspost/design-system-components': minor
 ---
 
-Changed the `post-collapsible` to reflect its `collapsed` property as an attribute, enabling collapsed collapsibles to be reliably targeted with CSS.
+Changed the `post-collapsible` to reflect its `collapsed` property as an attribute, so that the `collapsed` attribute always matches the current state of the collapsible.
