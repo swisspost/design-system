@@ -17,7 +17,7 @@ import {
 import { version } from '@root/package.json';
 import { Build, Component, Element, h, Host, Method, Prop, State, Watch } from '@stencil/core';
 import AirDatepicker, { AirDatepickerOptions, AirDatepickerViews } from 'air-datepicker';
-import type { InputMask } from 'imask';
+import type { InputMask, Masked } from 'imask';
 import IMask from 'imask';
 import { mergeRenderCellResults, renderCellAccessibility } from './accessibility-utils';
 import { airDatepickerLocales } from './air-locales';
@@ -32,7 +32,6 @@ import {
   getDateFormat,
   isoToDate,
   isValidDate,
-  padIsoDate,
   stringToDate,
 } from './date-utils';
 
@@ -100,7 +99,7 @@ export class PostDatePicker {
   min?: string;
   @Watch('min')
   updateMin() {
-    this.dpInstance?.update({ minDate: this.min ? isoToDate(this.min)! : false });
+    this.dpInstance?.update({ minDate: this.minDate ?? false });
   }
 
   /**
@@ -112,7 +111,7 @@ export class PostDatePicker {
   max?: string;
   @Watch('max')
   updateMax() {
-    this.dpInstance?.update({ maxDate: this.max ? isoToDate(this.max)! : false });
+    this.dpInstance?.update({ maxDate: this.maxDate ?? false });
   }
 
   /**
@@ -359,6 +358,36 @@ export class PostDatePicker {
    */
   private stringToDate(localeDateString: string) {
     return stringToDate(localeDateString, this.dateFormat, this.isBuddhistCalendar);
+  }
+
+  private get minDate(): Date | null {
+    return this.parseLimit(this.min);
+  }
+
+  private get maxDate(): Date | null {
+    return this.parseLimit(this.max);
+  }
+
+  private parseLimit(isoDate?: string): Date | null {
+    const date = isoDate ? isoToDate(isoDate) : null;
+    return isValidDate(date) ? date : null;
+  }
+
+  /**
+   * Check whether the mask accepts a date. Incomplete dates are accepted, so the user can keep typing.
+   * `min` and `max` are read on every check, so the mask also follows them when they change later.
+   */
+  private isDateAllowed(value: string, masked: Masked): boolean {
+    // Values set from code are not limited by `min` and `max`, like in a native date input
+    if (this._isInternalUpdate || !masked.isComplete) return true;
+
+    const date = this.stringToDate(value);
+    const isInLimits =
+      (!this.minDate || date >= this.minDate) && (!this.maxDate || date <= this.maxDate);
+
+    // A date the mask accepted before `min` or `max` changed stays in the field, like in a native
+    // date input. Otherwise, the mask would cut it off while the form still holds it.
+    return isInLimits || !!this.inputMask?.value.includes(value);
   }
 
   private setupInputObserver() {
@@ -811,8 +840,7 @@ export class PostDatePicker {
           placeholderChar: Object.keys(DATE_FORMAT_MAP)[2],
         },
       },
-      min: this.min ? new Date(`${padIsoDate(this.min)}T00:00`) : null,
-      max: this.max ? new Date(`${padIsoDate(this.max)}T00:00`) : null,
+      validate: this.isDateAllowed.bind(this),
       autofix: true,
       eager: true,
     };
@@ -855,7 +883,13 @@ export class PostDatePicker {
       this.setupValueOverride();
 
       if (this.dpInstance.selectedDates.length > 0) {
-        this.inputMask.value = this.formatDatesForMask(this.dpInstance.selectedDates);
+        // The value is restored from code, so the new mask must not cut it off with `min` or `max`
+        this._isInternalUpdate = true;
+        try {
+          this.inputMask.value = this.formatDatesForMask(this.dpInstance.selectedDates);
+        } finally {
+          this._isInternalUpdate = false;
+        }
       }
 
       // If the input was focused when the mask was recreated, keep the mask visible
@@ -1011,8 +1045,8 @@ export class PostDatePicker {
         showOtherMonths: false,
         moveToOtherMonthsOnSelect: true,
         startDate: this.startDate,
-        minDate: this.min ? isoToDate(this.min)! : undefined,
-        maxDate: this.max ? isoToDate(this.max)! : undefined,
+        minDate: this.minDate ?? undefined,
+        maxDate: this.maxDate ?? undefined,
         locale: locale,
         dateFormat: locale.dateFormat,
         firstDay: locale.firstDay,
