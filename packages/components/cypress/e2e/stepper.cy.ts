@@ -93,11 +93,10 @@ describe('stepper', { baseUrl: null }, () => {
   });
 
   it('should set all steps as complete when current-index is bigger than the steps length', () => {
-    cy.get('post-stepper')
+    cy.get('post-stepper[data-hydrated]')
       .invoke('attr', 'current-index', 5)
-      .wait(100)
       .find('post-stepper-item')
-      .then($items => {
+      .should($items => {
         expect($items.filter('.stepper-item-current').length).to.equal(0);
         expect($items.filter('.stepper-item-completed').length).to.equal(5);
         expect($items.filter('.stepper-item-inactive').length).to.equal(0);

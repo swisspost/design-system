@@ -77,12 +77,16 @@ const VARIANTS: Variant[] = [
 
 function renderMessages(field: Field, id: string) {
   return html`
-    ${field.validation === 'is-valid'
-      ? html`<p class="valid-feedback" id="${id}-valid">Great success!</p>`
-      : nothing}
-    ${field.validation === 'is-invalid'
-      ? html`<p class="invalid-feedback" id="${id}-invalid">An error occurred!</p>`
-      : nothing}
+    ${
+      field.validation === 'is-valid'
+        ? html`<p class="valid-feedback" id="${id}-valid">Great success!</p>`
+        : nothing
+    }
+    ${
+      field.validation === 'is-invalid'
+        ? html`<p class="invalid-feedback" id="${id}-invalid">An error occurred!</p>`
+        : nothing
+    }
     ${field.hint ? html`<p class="form-hint" id="${id}-hint">${field.hint}</p>` : nothing}
   `;
 }

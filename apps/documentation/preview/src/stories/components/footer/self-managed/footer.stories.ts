@@ -93,24 +93,26 @@ type Story = StoryObj;
 
 function render(args: Args) {
   return html`<post-footer text-footer=${args.textFooter}>
-    ${args.prefooter
-      ? html`
-          <div slot="prefooter">
-            <h3 id="prefooter">Service name</h3>
-            <ul aria-labelledby="prefooter">
-              <li>
-                <a href="#" class="btn btn-link">Pre-Footer Link 1</a>
-              </li>
-              <li>
-                <a href="#" class="btn btn-link">Pre-Footer Link 2</a>
-              </li>
-              <li>
-                <a href="#" class="btn btn-link">Pre-Footer Link 3</a>
-              </li>
-            </ul>
-          </div>
-        `
-      : nothing}
+    ${
+      args.prefooter
+        ? html`
+            <div slot="prefooter">
+              <h3 id="prefooter">Service name</h3>
+              <ul aria-labelledby="prefooter">
+                <li>
+                  <a href="#" class="btn btn-link">Pre-Footer Link 1</a>
+                </li>
+                <li>
+                  <a href="#" class="btn btn-link">Pre-Footer Link 2</a>
+                </li>
+                <li>
+                  <a href="#" class="btn btn-link">Pre-Footer Link 3</a>
+                </li>
+              </ul>
+            </div>
+          `
+        : nothing
+    }
     ${Array.from({ length: args.linkColumns || 0 }).map(
       (_, i) => html`
         <span id="grid-${i + 1}-title" slot="grid-${i + 1}-title">Title ${i + 1}</span>
@@ -126,139 +128,145 @@ function render(args: Args) {
         </ul>
       `,
     )}
-    ${args.socialmedia
-      ? html`
-          <!-- social media links -->
+    ${
+      args.socialmedia
+        ? html`
+            <!-- social media links -->
 
-          <div slot="socialmedia">
-            <h3 id="socialmedia">Follow us</h3>
-            <ul aria-labelledby="socialmedia">
-              <li>
-                <a href="#facebook" class="btn btn-primary btn-icon">
-                  <post-icon aria-hidden="true" name="facebook-solid"></post-icon>
-                  <span class="visually-hidden">Facebook</span>
-                </a>
-              </li>
-              <li>
-                <a href="#instagram" class="btn btn-primary btn-icon">
-                  <post-icon aria-hidden="true" name="instagram-solid"></post-icon>
-                  <span class="visually-hidden">Instagram</span>
-                </a>
-              </li>
-              <li>
-                <a href="#youtube" class="btn btn-primary btn-icon">
-                  <post-icon aria-hidden="true" name="youtube-solid"></post-icon>
-                  <span class="visually-hidden">Youtube</span>
-                </a>
-              </li>
-              <li>
-                <a href="#snapchat" class="btn btn-primary btn-icon">
-                  <post-icon aria-hidden="true" name="snapchat-solid"></post-icon>
-                  <span class="visually-hidden">Snapchat</span>
-                </a>
-              </li>
-              <li>
-                <a href="#linkedin" class="btn btn-primary btn-icon">
-                  <post-icon aria-hidden="true" name="linkedin-solid"></post-icon>
-                  <span class="visually-hidden">Linkedin</span>
-                </a>
-              </li>
-              <li>
-                <a href="#xing" class="btn btn-primary btn-icon">
-                  <post-icon aria-hidden="true" name="xing-solid"></post-icon>
-                  <span class="visually-hidden">Xing</span>
-                </a>
-              </li>
-              <li>
-                <a href="#kununu" class="btn btn-primary btn-icon">
-                  <post-icon aria-hidden="true" name="kununu-solid"></post-icon>
-                  <span class="visually-hidden">Kununu</span>
-                </a>
-              </li>
-              <li>
-                <a href="#tiktok" class="btn btn-primary btn-icon">
-                  <post-icon aria-hidden="true" name="tiktok-solid"></post-icon>
-                  <span class="visually-hidden">TikTok</span>
-                </a>
-              </li>
-              <li>
-                <a href="#blog" class="btn btn-primary btn-icon">
-                  <post-icon aria-hidden="true" name="blog-solid"></post-icon>
-                  <span class="visually-hidden">Blog</span>
-                </a>
-              </li>
-              <li>
-                <a href="#rssfeed" class="btn btn-primary btn-icon">
-                  <post-icon aria-hidden="true" name="rssfeed-solid"></post-icon>
-                  <span class="visually-hidden">RSS</span>
-                </a>
-              </li>
-              <li>
-                <a href="#slideshare" class="btn btn-primary btn-icon">
-                  <post-icon aria-hidden="true" name="slideshare-solid"></post-icon>
-                  <span class="visually-hidden">Slideshare</span>
-                </a>
-              </li>
-              <li>
-                <a href="mailto:noreply@post.ch" class="btn btn-primary btn-icon">
-                  <post-icon aria-hidden="true" name="letter-solid"></post-icon>
-                  <span class="visually-hidden">E-Mail</span>
-                </a>
-              </li>
-            </ul>
-          </div>
-        `
-      : nothing}
-    ${args.app
-      ? html`
-          <!-- app links -->
-          <div slot="app">
-            <h3 id="app">Download app</h3>
-            <ul aria-labelledby="app">
-              <li>
-                <a
-                  class="app-store-badge"
-                  href="https://play.google.com/store/apps/details?id=com.nth.swisspost&hl=de_CH&pli=1"
-                >
-                  <img
-                    src="https://next.design-system.post.ch/assets/images/google-play-badge.svg"
-                    alt="Google Play Store badge"
-                  />
-                  <span class="visually-hidden">Download the App on Google Play</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  class="app-store-badge"
-                  href="https://apps.apple.com/ch/app/die-post/id378676700"
-                >
-                  <img
-                    src="https://next.design-system.post.ch/assets/images/apple-store-badge.svg"
-                    alt="Apple App Store badge"
-                  />
-                  <span class="visually-hidden">Download the App on the Apple Store</span>
-                </a>
-              </li>
-            </ul>
-          </div>
-        `
-      : nothing}
-    ${args.businesssectors
-      ? html`
-          <!-- sector links -->
-          <div slot="businesssectors">
-            <h3 id="businesssectors">Die Schweizerische Post AG</h3>
-            <ul aria-labelledby="businesssectors">
-              <li>
-                <a href="https://www.postauto.ch">PostAuto</a>
-              </li>
-              <li>
-                <a href="https://www.postfinance.ch">PostFinance</a>
-              </li>
-            </ul>
-          </div>
-        `
-      : nothing}
+            <div slot="socialmedia">
+              <h3 id="socialmedia">Follow us</h3>
+              <ul aria-labelledby="socialmedia">
+                <li>
+                  <a href="#facebook" class="btn btn-primary btn-icon">
+                    <post-icon aria-hidden="true" name="facebook-solid"></post-icon>
+                    <span class="visually-hidden">Facebook</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#instagram" class="btn btn-primary btn-icon">
+                    <post-icon aria-hidden="true" name="instagram-solid"></post-icon>
+                    <span class="visually-hidden">Instagram</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#youtube" class="btn btn-primary btn-icon">
+                    <post-icon aria-hidden="true" name="youtube-solid"></post-icon>
+                    <span class="visually-hidden">Youtube</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#snapchat" class="btn btn-primary btn-icon">
+                    <post-icon aria-hidden="true" name="snapchat-solid"></post-icon>
+                    <span class="visually-hidden">Snapchat</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#linkedin" class="btn btn-primary btn-icon">
+                    <post-icon aria-hidden="true" name="linkedin-solid"></post-icon>
+                    <span class="visually-hidden">Linkedin</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#xing" class="btn btn-primary btn-icon">
+                    <post-icon aria-hidden="true" name="xing-solid"></post-icon>
+                    <span class="visually-hidden">Xing</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#kununu" class="btn btn-primary btn-icon">
+                    <post-icon aria-hidden="true" name="kununu-solid"></post-icon>
+                    <span class="visually-hidden">Kununu</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#tiktok" class="btn btn-primary btn-icon">
+                    <post-icon aria-hidden="true" name="tiktok-solid"></post-icon>
+                    <span class="visually-hidden">TikTok</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#blog" class="btn btn-primary btn-icon">
+                    <post-icon aria-hidden="true" name="blog-solid"></post-icon>
+                    <span class="visually-hidden">Blog</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#rssfeed" class="btn btn-primary btn-icon">
+                    <post-icon aria-hidden="true" name="rssfeed-solid"></post-icon>
+                    <span class="visually-hidden">RSS</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#slideshare" class="btn btn-primary btn-icon">
+                    <post-icon aria-hidden="true" name="slideshare-solid"></post-icon>
+                    <span class="visually-hidden">Slideshare</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="mailto:noreply@post.ch" class="btn btn-primary btn-icon">
+                    <post-icon aria-hidden="true" name="letter-solid"></post-icon>
+                    <span class="visually-hidden">E-Mail</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          `
+        : nothing
+    }
+    ${
+      args.app
+        ? html`
+            <!-- app links -->
+            <div slot="app">
+              <h3 id="app">Download app</h3>
+              <ul aria-labelledby="app">
+                <li>
+                  <a
+                    class="app-store-badge"
+                    href="https://play.google.com/store/apps/details?id=com.nth.swisspost&hl=de_CH&pli=1"
+                  >
+                    <img
+                      src="https://next.design-system.post.ch/assets/images/google-play-badge.svg"
+                      alt="Google Play Store badge"
+                    />
+                    <span class="visually-hidden">Download the App on Google Play</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    class="app-store-badge"
+                    href="https://apps.apple.com/ch/app/die-post/id378676700"
+                  >
+                    <img
+                      src="https://next.design-system.post.ch/assets/images/apple-store-badge.svg"
+                      alt="Apple App Store badge"
+                    />
+                    <span class="visually-hidden">Download the App on the Apple Store</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          `
+        : nothing
+    }
+    ${
+      args.businesssectors
+        ? html`
+            <!-- sector links -->
+            <div slot="businesssectors">
+              <h3 id="businesssectors">Die Schweizerische Post AG</h3>
+              <ul aria-labelledby="businesssectors">
+                <li>
+                  <a href="https://www.postauto.ch">PostAuto</a>
+                </li>
+                <li>
+                  <a href="https://www.postfinance.ch">PostFinance</a>
+                </li>
+              </ul>
+            </div>
+          `
+        : nothing
+    }
 
     <!-- copyright -->
     <span slot="copyright">© Copyright 2024 by Swiss Post Ltd. All rights reserved.</span>
