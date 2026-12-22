@@ -52,7 +52,7 @@
   },
   "devDependencies": {
     "@percy/cypress": "3.1.9",
-    "@stencil/core": "4.45.6",
+    "@stencil/core": "4.45.7",
     "@stencil/sass": "3.3.4",
     "@stencil/store": "2.2.5",
     "@swisspost/design-system-cypress-config": "workspace:*",
