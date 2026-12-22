@@ -137,6 +137,7 @@ export class PostAutocomplete {
     if (this.listBoxElement) {
       this.listBoxElement.addEventListener('postOptionSelected', this.handleOptionSelected);
       this.listBoxElement.addEventListener('postOptionActive', this.handleOptionActive);
+      this.listBoxElement.addEventListener('postBeforeToggle', this.handleListboxToggle);
     }
   }
 
@@ -144,6 +145,7 @@ export class PostAutocomplete {
     if (this.listBoxElement) {
       this.listBoxElement.removeEventListener('postOptionSelected', this.handleOptionSelected);
       this.listBoxElement.removeEventListener('postOptionActive', this.handleOptionActive);
+      this.listBoxElement.removeEventListener('postBeforeToggle', this.handleListboxToggle);
     }
   }
 
@@ -162,20 +164,27 @@ export class PostAutocomplete {
 
   private async showListBox() {
     await this.listBoxElement.show();
-    this.expanded = true;
-    this.inputElement.ariaExpanded = 'true';
-    this.host.setAttribute('open', '');
-    this.announceCount();
   }
 
   private async hideListBox() {
-    this.clearAnnouncement();
-    this.expanded = false;
-    this.host.removeAttribute('open');
-    this.inputElement.ariaExpanded = 'false';
-    this.inputElement.removeAttribute('aria-activedescendant');
     await this.listBoxElement.hide();
   }
+
+  private readonly handleListboxToggle = (event: Event) => {
+    if (event.target !== this.listBoxElement || !(event instanceof CustomEvent)) return;
+    const { willOpen } = event.detail;
+    if (typeof willOpen !== 'boolean') return;
+
+    this.expanded = willOpen;
+    this.inputElement.ariaExpanded = String(willOpen);
+    this.host.toggleAttribute('open', willOpen);
+    if (willOpen) {
+      this.announceCount();
+    } else {
+      this.clearAnnouncement();
+      this.inputElement.removeAttribute('aria-activedescendant');
+    }
+  };
 
   private updateSelectedValue(value: string | null) {
     this.selectedValue = value;
@@ -297,7 +306,7 @@ export class PostAutocomplete {
             <post-icon aria-hidden="true" name="closex"></post-icon>
           </button>
         )}
-        <post-icon aria-hidden="true" class="autocomplete-icon" name="chevronDown"></post-icon>
+        <post-icon aria-hidden="true" class="autocomplete-icon" name="chevrondown"></post-icon>
         <output class="visually-hidden" ref={el => (this.outputElement = el)}></output>
       </Host>
     );

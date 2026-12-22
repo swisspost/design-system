@@ -164,7 +164,13 @@ export class PostListbox {
   render() {
     return (
       <Host data-version={version} role="listbox">
-        <post-popovercontainer placement="bottom-start" ref={el => (this.popoverContainer = el)}>
+        <post-popovercontainer
+          placement="bottom-start"
+          edgeGap={0}
+          offset={8}
+          autoResize
+          ref={el => (this.popoverContainer = el)}
+        >
           <slot name="blank-slate" />
           <slot />
         </post-popovercontainer>

@@ -10,4 +10,5 @@ post-popovercontainer {
 post-popovercontainer::part(post-popovercontainer-content) {
   flex-direction: column;
   overflow-y: auto;
+  width: var(--post-popovercontainer-anchor-width);
 }
