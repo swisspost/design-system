@@ -135,6 +135,19 @@ describe('post-tooltip', { baseUrl: null, includeShadowDom: true }, () => {
     });
   });
 
+  describe('focusable element', () => {
+    beforeEach(() => {
+      cy.visit('./cypress/fixtures/post-tooltip.test.html');
+      cy.get('#target1').as('target');
+    });
+
+    it('should not add tabindex', () => {
+      // wait until the trigger is set up
+      cy.get('@target').should('have.attr', 'aria-describedby').and('include', 'tooltip-one');
+      cy.get('@target').should('not.have.attr', 'tabindex');
+    });
+  });
+
   describe('placement prop', () => {
     beforeEach(() => {
       cy.viewport(1400, 900);

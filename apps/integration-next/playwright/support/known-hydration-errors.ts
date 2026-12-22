@@ -12,5 +12,4 @@ export const KNOWN_HYDRATION_ERRORS: Record<string, string> = {
   'post-menu-trigger': '#9136',
   'post-popover-trigger': '#9138',
   'post-side-navigation-trigger': '#9131',
-  'post-tooltip-trigger': '#9139',
 };
