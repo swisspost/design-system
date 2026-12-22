@@ -1,0 +1,221 @@
+diff --git a/internal/client/index.js b/internal/client/index.js
+index c82aa32f7ba42130f83a95f816a8f9904930d6cc..f6d4036e7aa03bf73c8513fa097cf1eab7471446 100644
+--- a/internal/client/index.js
++++ b/internal/client/index.js
+@@ -1420,9 +1420,7 @@ var initializeClientHydrate = (hostElm, tagName, hostId, hostRef) => {
+       delete hostElm["s-sc"];
+     }
+   }
+-  if (win.document && (!plt.$orgLocNodes$ || !plt.$orgLocNodes$.size)) {
+-    initializeDocumentHydrate(win.document.body, plt.$orgLocNodes$ = /* @__PURE__ */ new Map());
+-  }
++  const orgLocNodes = getOrgLocNodes(hostElm);
+   hostElm[HYDRATE_ID] = hostId;
+   hostElm.removeAttribute(HYDRATE_ID);
+   hostRef.$vnode$ = clientHydrate(
+@@ -1441,7 +1439,7 @@ var initializeClientHydrate = (hostElm, tagName, hostId, hostRef) => {
+   for (crIndex; crIndex < crLength; crIndex++) {
+     childRenderNode = childRenderNodes[crIndex];
+     const orgLocationId = childRenderNode.$hostId$ + "." + childRenderNode.$nodeId$;
+-    const orgLocationNode = plt.$orgLocNodes$.get(orgLocationId);
++    const orgLocationNode = orgLocNodes.get(orgLocationId);
+     const node = childRenderNode.$elm$;
+     if (!shadowRoot) {
+       node["s-hn"] = transformTag(tagName).toUpperCase();
+@@ -1484,7 +1482,7 @@ var initializeClientHydrate = (hostElm, tagName, hostId, hostRef) => {
+       }
+     }
+     if (orgLocationNode && !orgLocationNode["s-id"]) {
+-      plt.$orgLocNodes$.delete(orgLocationId);
++      orgLocNodes.delete(orgLocationId);
+     }
+   }
+   const hosts = [];
+@@ -1503,7 +1501,7 @@ var initializeClientHydrate = (hostElm, tagName, hostId, hostRef) => {
+     for (snGroupIdx; snGroupIdx < snGroupLen; snGroupIdx++) {
+       slottedItem = slotGroup[snGroupIdx];
+       if (!hosts[slottedItem.hostId]) {
+-        hosts[slottedItem.hostId] = plt.$orgLocNodes$.get(slottedItem.hostId);
++        hosts[slottedItem.hostId] = orgLocNodes.get(slottedItem.hostId);
+       }
+       if (!hosts[slottedItem.hostId]) continue;
+       const hostEle = hosts[slottedItem.hostId];
+@@ -1566,6 +1564,9 @@ var clientHydrate = (parentVNode, childRenderNodes, slotNodes, shadowRootNodes,
+   let i2;
+   const scopeId2 = hostElm["s-sc"];
+   if (node.nodeType === 1 /* ElementNode */) {
++    if (node !== hostElm && isHydrateFragmentRoot(node)) {
++      return parentVNode;
++    }
+     childNodeType = node.getAttribute(HYDRATE_CHILD_ID);
+     if (childNodeType && node !== hostElm) {
+       childIdSplt = childNodeType.split(".");
+@@ -1719,8 +1720,34 @@ var clientHydrate = (parentVNode, childRenderNodes, slotNodes, shadowRootNodes,
+   }
+   return parentVNode;
+ };
+-var initializeDocumentHydrate = (node, orgLocNodes) => {
++// [swisspost patch] Hydration ids are unique per render call (fragment), not per page.
++// The top-level host of a fragment always gets s-id 1, which marks where its id space starts.
++var isHydrateFragmentRoot = (node) => node.nodeType === 1 /* ElementNode */ && String(node[HYDRATE_ID] || node.getAttribute(HYDRATE_ID)) === "1";
++var fragmentOrgLocNodes = /* @__PURE__ */ new WeakMap();
++var getOrgLocNodes = (hostElm) => {
++  for (let node = hostElm; node; node = node.parentNode || node.host) {
++    if (isHydrateFragmentRoot(node)) {
++      let orgLocNodes = fragmentOrgLocNodes.get(node);
++      if (!orgLocNodes) {
++        fragmentOrgLocNodes.set(node, orgLocNodes = /* @__PURE__ */ new Map());
++        initializeDocumentHydrate(node, orgLocNodes, node);
++      }
++      return orgLocNodes;
++    }
++  }
++  if (!plt.$orgLocNodes$ || !plt.$orgLocNodes$.size) {
++    plt.$orgLocNodes$ = /* @__PURE__ */ new Map();
++    if (win.document) {
++      initializeDocumentHydrate(win.document.body, plt.$orgLocNodes$, win.document.body);
++    }
++  }
++  return plt.$orgLocNodes$;
++};
++var initializeDocumentHydrate = (node, orgLocNodes, scopeRoot) => {
+   if (node.nodeType === 1 /* ElementNode */) {
++    if (scopeRoot && node !== scopeRoot && isHydrateFragmentRoot(node)) {
++      return;
++    }
+     const componentId = node[HYDRATE_ID] || node.getAttribute(HYDRATE_ID);
+     if (componentId) {
+       orgLocNodes.set(componentId, node);
+@@ -1728,12 +1755,12 @@ var initializeDocumentHydrate = (node, orgLocNodes) => {
+     let i2 = 0;
+     if (node.shadowRoot) {
+       for (; i2 < node.shadowRoot.childNodes.length; i2++) {
+-        initializeDocumentHydrate(node.shadowRoot.childNodes[i2], orgLocNodes);
++        initializeDocumentHydrate(node.shadowRoot.childNodes[i2], orgLocNodes, scopeRoot);
+       }
+     }
+     const nonShadowNodes = node.__childNodes || node.childNodes;
+     for (i2 = 0; i2 < nonShadowNodes.length; i2++) {
+-      initializeDocumentHydrate(nonShadowNodes[i2], orgLocNodes);
++      initializeDocumentHydrate(nonShadowNodes[i2], orgLocNodes, scopeRoot);
+     }
+   } else if (node.nodeType === 8 /* CommentNode */) {
+     const childIdSplt = node.nodeValue.split(".");
+diff --git a/internal/hydrate/index.js b/internal/hydrate/index.js
+index 814e5a5ad1f6bb80551331f7cf7bb9b53b028158..8bd61a9c2061b8ae0a30b15ddd3d56a344192ae6 100644
+--- a/internal/hydrate/index.js
++++ b/internal/hydrate/index.js
+@@ -1502,9 +1502,7 @@ var initializeClientHydrate = (hostElm, tagName, hostId, hostRef) => {
+       delete hostElm["s-sc"];
+     }
+   }
+-  if (win.document && (!plt.$orgLocNodes$ || !plt.$orgLocNodes$.size)) {
+-    initializeDocumentHydrate(win.document.body, plt.$orgLocNodes$ = /* @__PURE__ */ new Map());
+-  }
++  const orgLocNodes = getOrgLocNodes(hostElm);
+   hostElm[HYDRATE_ID] = hostId;
+   hostElm.removeAttribute(HYDRATE_ID);
+   hostRef.$vnode$ = clientHydrate(
+@@ -1523,7 +1521,7 @@ var initializeClientHydrate = (hostElm, tagName, hostId, hostRef) => {
+   for (crIndex; crIndex < crLength; crIndex++) {
+     childRenderNode = childRenderNodes[crIndex];
+     const orgLocationId = childRenderNode.$hostId$ + "." + childRenderNode.$nodeId$;
+-    const orgLocationNode = plt.$orgLocNodes$.get(orgLocationId);
++    const orgLocationNode = orgLocNodes.get(orgLocationId);
+     const node = childRenderNode.$elm$;
+     if (!shadowRoot) {
+       node["s-hn"] = transformTag(tagName).toUpperCase();
+@@ -1566,7 +1564,7 @@ var initializeClientHydrate = (hostElm, tagName, hostId, hostRef) => {
+       }
+     }
+     if (orgLocationNode && !orgLocationNode["s-id"]) {
+-      plt.$orgLocNodes$.delete(orgLocationId);
++      orgLocNodes.delete(orgLocationId);
+     }
+   }
+   const hosts = [];
+@@ -1585,7 +1583,7 @@ var initializeClientHydrate = (hostElm, tagName, hostId, hostRef) => {
+     for (snGroupIdx; snGroupIdx < snGroupLen; snGroupIdx++) {
+       slottedItem = slotGroup[snGroupIdx];
+       if (!hosts[slottedItem.hostId]) {
+-        hosts[slottedItem.hostId] = plt.$orgLocNodes$.get(slottedItem.hostId);
++        hosts[slottedItem.hostId] = orgLocNodes.get(slottedItem.hostId);
+       }
+       if (!hosts[slottedItem.hostId]) continue;
+       const hostEle = hosts[slottedItem.hostId];
+@@ -1648,6 +1646,9 @@ var clientHydrate = (parentVNode, childRenderNodes, slotNodes, shadowRootNodes,
+   let i2;
+   const scopeId2 = hostElm["s-sc"];
+   if (node.nodeType === 1 /* ElementNode */) {
++    if (node !== hostElm && isHydrateFragmentRoot(node)) {
++      return parentVNode;
++    }
+     childNodeType = node.getAttribute(HYDRATE_CHILD_ID);
+     if (childNodeType && node !== hostElm) {
+       childIdSplt = childNodeType.split(".");
+@@ -1801,8 +1802,34 @@ var clientHydrate = (parentVNode, childRenderNodes, slotNodes, shadowRootNodes,
+   }
+   return parentVNode;
+ };
+-var initializeDocumentHydrate = (node, orgLocNodes) => {
++// [swisspost patch] Hydration ids are unique per render call (fragment), not per page.
++// The top-level host of a fragment always gets s-id 1, which marks where its id space starts.
++var isHydrateFragmentRoot = (node) => node.nodeType === 1 /* ElementNode */ && String(node[HYDRATE_ID] || node.getAttribute(HYDRATE_ID)) === "1";
++var fragmentOrgLocNodes = /* @__PURE__ */ new WeakMap();
++var getOrgLocNodes = (hostElm) => {
++  for (let node = hostElm; node; node = node.parentNode || node.host) {
++    if (isHydrateFragmentRoot(node)) {
++      let orgLocNodes = fragmentOrgLocNodes.get(node);
++      if (!orgLocNodes) {
++        fragmentOrgLocNodes.set(node, orgLocNodes = /* @__PURE__ */ new Map());
++        initializeDocumentHydrate(node, orgLocNodes, node);
++      }
++      return orgLocNodes;
++    }
++  }
++  if (!plt.$orgLocNodes$ || !plt.$orgLocNodes$.size) {
++    plt.$orgLocNodes$ = /* @__PURE__ */ new Map();
++    if (win.document) {
++      initializeDocumentHydrate(win.document.body, plt.$orgLocNodes$, win.document.body);
++    }
++  }
++  return plt.$orgLocNodes$;
++};
++var initializeDocumentHydrate = (node, orgLocNodes, scopeRoot) => {
+   if (node.nodeType === 1 /* ElementNode */) {
++    if (scopeRoot && node !== scopeRoot && isHydrateFragmentRoot(node)) {
++      return;
++    }
+     const componentId = node[HYDRATE_ID] || node.getAttribute(HYDRATE_ID);
+     if (componentId) {
+       orgLocNodes.set(componentId, node);
+@@ -1810,12 +1837,12 @@ var initializeDocumentHydrate = (node, orgLocNodes) => {
+     let i2 = 0;
+     if (node.shadowRoot) {
+       for (; i2 < node.shadowRoot.childNodes.length; i2++) {
+-        initializeDocumentHydrate(node.shadowRoot.childNodes[i2], orgLocNodes);
++        initializeDocumentHydrate(node.shadowRoot.childNodes[i2], orgLocNodes, scopeRoot);
+       }
+     }
+     const nonShadowNodes = node.__childNodes || node.childNodes;
+     for (i2 = 0; i2 < nonShadowNodes.length; i2++) {
+-      initializeDocumentHydrate(nonShadowNodes[i2], orgLocNodes);
++      initializeDocumentHydrate(nonShadowNodes[i2], orgLocNodes, scopeRoot);
+     }
+   } else if (node.nodeType === 8 /* CommentNode */) {
+     const childIdSplt = node.nodeValue.split(".");
+diff --git a/internal/hydrate/runner.js b/internal/hydrate/runner.js
+index 0c6fa1d19cd82dbaad1f6f2d9a7786e772297481..d7b1cc8c6001b963f6c9b00ccd31b33da9e4f06b 100644
+--- a/internal/hydrate/runner.js
++++ b/internal/hydrate/runner.js
+@@ -18140,7 +18140,9 @@ function initializeWindow(win2, doc, opts, results) {
+     constrainTimeouts(win2);
+   }
+   runtimeLogging(win2, opts, results);
+-  doc[STENCIL_DOC_DATA] = docData;
++  // [swisspost patch] Every render call gets its own ids, starting from 1, so the output is
++  // deterministic and concurrent renders don't share state. The client scopes ids per fragment.
++  doc[STENCIL_DOC_DATA] = { hostIds: 0, rootLevelIds: 0, staticComponents: /* @__PURE__ */ new Set() };
+   return win2;
+ }
+ 
