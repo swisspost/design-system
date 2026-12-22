@@ -261,7 +261,9 @@ $checkIconSize: calc(
     @include utilities.visuallyhidden(); // The label remains accessible to screen readers
   }
 
-  // Steps with a link or button: the label is laid invisibly over the step indicator
+  // Temporary styles for enabling links and buttons in the stepper.
+  // The label is laid invisibly over the step indicator.
+
   :host(.stepper-item-interactive) .label {
     width: tokens.get('stepper-indicator');
     height: tokens.get('stepper-indicator');
