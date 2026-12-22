@@ -261,6 +261,30 @@ describe('collapsible', () => {
       cy.get('@trigger').should('have.attr', 'aria-expanded', 'false');
     });
 
+    it('settles in the new state when its animation is cancelled externally', () => {
+      cy.get('@collapsible').then($collapsible => {
+        const element = $collapsible[0];
+        const animate = element.animate.bind(element);
+
+        cy.stub(element, 'animate').callsFake((keyframes, options) => {
+          const animation = animate(keyframes, options);
+          animation.pause();
+          return animation;
+        });
+      });
+
+      cy.get('@trigger').click();
+      cy.get('@collapsible').should('have.attr', 'data-animating');
+      cy.get('@collapsible').then($collapsible => {
+        $collapsible[0].getAnimations().forEach(animation => animation.cancel());
+      });
+
+      cy.get('@collapsible').should('not.have.attr', 'data-animating');
+      cy.get('@collapsible').should('have.prop', 'offsetHeight', 0);
+      cy.get('@collapsible').shadow().find('div').should('have.attr', 'hidden');
+      cy.get('@trigger').should('have.attr', 'aria-expanded', 'false');
+    });
+
     it('applies the final state without animating when reduced motion is preferred', () => {
       cy.window().then(win => {
         const matchMedia = win.matchMedia.bind(win);

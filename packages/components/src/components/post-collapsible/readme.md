@@ -12,9 +12,9 @@
 
 ## Events
 
-| Event        | Description                                                                                                                                                                                       | Type                   |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
-| `postToggle` | Emitted just before the collapsible's state changes.  The payload is a boolean, that is set to `true` when the collapsible is about to be expanded, and `false` when it is about to be collapsed. | `CustomEvent<boolean>` |
+| Event        | Description                                                                                                                                                                                                                                                                                               | Type                   |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
+| `postToggle` | Emitted when the collapsible's state changes, before it starts animating. The `collapsed` property already reflects the new state when the event is emitted.  The payload is a boolean, that is set to `true` when the collapsible is about to be expanded, and `false` when it is about to be collapsed. | `CustomEvent<boolean>` |
 
 
 ## Methods

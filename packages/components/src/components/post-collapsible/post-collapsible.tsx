@@ -48,7 +48,8 @@ export class PostCollapsible {
   collapsed?: boolean = false;
 
   /**
-   * Emitted just before the collapsible's state changes.
+   * Emitted when the collapsible's state changes, before it starts animating.
+   * The `collapsed` property already reflects the new state when the event is emitted.
    *
    * The payload is a boolean, that is set to `true` when the collapsible is about to be expanded,
    * and `false` when it is about to be collapsed.
@@ -135,9 +136,10 @@ export class PostCollapsible {
     try {
       await animation.finished;
     } catch {
-      return this.isExpanded;
+      // The animation was cancelled, either by a subsequent toggle or externally.
     }
 
+    // Only settle the state if no other toggle has taken over in the meantime.
     if (this.animation === animation) this.applyState();
     return this.isExpanded;
   }
