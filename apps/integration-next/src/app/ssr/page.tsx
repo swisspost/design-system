@@ -123,7 +123,7 @@ export default function Home({ searchParams }: { readonly searchParams?: Promise
         textPreviousYear="Previous year"
         textSwitchYear="Switch to year view"
       >
-        <input className="form-control" type="text" />
+        <input className="form-control" type="text" inputMode="numeric" placeholder=" " />
         <p className="form-hint">Format: DD.MM.YYYY</p>
       </PostDatePicker>
 

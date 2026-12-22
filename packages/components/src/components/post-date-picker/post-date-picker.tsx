@@ -981,6 +981,10 @@ export class PostDatePicker {
     // while hydrating, which would throw a hydration error.
     if (!this.inline) {
       this.dpInput.type = 'text';
+    }
+
+    // Only added when missing, so frameworks that hydrate server-rendered HTML (like React) do not find unexpected attributes
+    if (!this.inline && !this.dpInput.hasAttribute('inputmode')) {
       this.dpInput.inputMode = 'numeric';
     }
 
