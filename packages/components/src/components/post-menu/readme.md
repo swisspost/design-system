@@ -69,6 +69,7 @@ Type: `Promise<void>`
 
 | Slot       | Description                        |
 | ---------- | ---------------------------------- |
+|            | Slot for placing the menu items.   |
 | `"header"` | Holds the header part of the menu. |
 
 
@@ -84,6 +85,7 @@ Type: `Promise<void>`
 ### Used by
 
  - [post-breadcrumbs](../post-breadcrumbs)
+ - [post-klp-login-widget](../post-klp-login-widget)
  - [post-language-menu](../post-language-menu)
 
 ### Depends on
@@ -95,6 +97,7 @@ Type: `Promise<void>`
 graph TD;
   post-menu --> post-popovercontainer
   post-breadcrumbs --> post-menu
+  post-klp-login-widget --> post-menu
   post-language-menu --> post-menu
   style post-menu fill:#f9f,stroke:#333,stroke-width:4px
 ```

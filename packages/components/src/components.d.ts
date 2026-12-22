@@ -10,6 +10,7 @@ import { BannerType } from "./components/post-banner/banner-types";
 import { Variant } from "./components/post-breadcrumb-item/variants";
 import { ButtonType, Placement, Size } from "./components/post-closebutton/types";
 import { PostIconAnimation } from "./types/icon-animations";
+import { KlpEnvironment } from "./components/post-klp-login-widget/lib/widget.model";
 import { SwitchVariant } from "./components/post-language-menu/switch-variants";
 import { Placement as Placement1 } from "@floating-ui/dom";
 import { SideNavigationSize } from "./components/post-side-navigation/side-navigation-styles";
@@ -18,41 +19,48 @@ export { BannerType } from "./components/post-banner/banner-types";
 export { Variant } from "./components/post-breadcrumb-item/variants";
 export { ButtonType, Placement, Size } from "./components/post-closebutton/types";
 export { PostIconAnimation } from "./types/icon-animations";
+export { KlpEnvironment } from "./components/post-klp-login-widget/lib/widget.model";
 export { SwitchVariant } from "./components/post-language-menu/switch-variants";
 export { Placement as Placement1 } from "@floating-ui/dom";
 export { SideNavigationSize } from "./components/post-side-navigation/side-navigation-styles";
 export namespace Components {
     interface PostAccordion {
         /**
-          * Collapses all `post-accordion-item`.
+          * Collapses all accordion items.
          */
         "collapseAll": () => Promise<void>;
         /**
-          * Expands all `post-accordion-item`.  If `multiple="true"` is not set and all items are closed, it will open the first one. Otherwise, it will keep the opened one.
+          * Expands all accordion items.  If `multiple` is `false`, keeps the currently expanded accordion item open, or expands the first one if there is none.
          */
         "expandAll": () => Promise<void>;
         /**
-          * Defines the hierarchical level of the `post-accordion-item` headers within the headings structure.
+          * The hierarchical level of the headings for the accordion items.
          */
         "headingLevel": HeadingLevel;
         /**
-          * If `true`, multiple `post-accordion-item` can be open at the same time.
+          * Whether multiple accordion items can be open at the same time.
           * @default false
          */
         "multiple": boolean;
         /**
-          * Toggles the `post-accordion-item` with the given id.
+          * Toggles the accordion item with the given id from collapsed to expanded and vice versa.  If `force` is specified, the accordion item is forced to be expanded if it is set to `true`, or collapsed if it is set to `false`.
+          * @param id - The id of the accordion item to toggle.
+          * @param force - The next state of the accordion item.
+          * @returns The new state of the accordion item: `true` if it is expanded, `false` if it is collapsed.
+          * @throws Error - If no accordion item with the given id exists.
          */
-        "toggle": (id: string) => Promise<void>;
+        "toggle": (id: string, force?: boolean) => Promise<boolean>;
     }
     interface PostAccordionItem {
         /**
-          * If `true`, the element is collapsed otherwise it is displayed.
+          * Whether the accordion item is collapsed.
           * @default false
          */
         "collapsed"?: boolean;
         /**
-          * Triggers the collapse programmatically.
+          * Toggles the accordion item's state from collapsed to expanded and vice versa.  If `force` is specified, the accordion item is forced to be expanded if it is set to `true`, or collapsed if it is set to `false`.
+          * @param force - The next state of the accordion item.
+          * @returns The new state of the accordion item: `true` if it is expanded, `false` if it is collapsed.
          */
         "toggle": (force?: boolean) => Promise<boolean>;
     }
@@ -182,14 +190,16 @@ export namespace Components {
     }
     interface PostCollapsible {
         /**
-          * If `true`, the element is collapsed otherwise it is displayed.
+          * Whether the collapsible is collapsed.
           * @default false
          */
         "collapsed"?: boolean;
         /**
-          * Triggers the collapse programmatically. If there is a collapsing transition running already, it will be reversed. If no parameter is provided, the current state (this.isExpanded) will be toggled.
+          * Toggles the collapsible's state from collapsed to expanded and vice versa.  If `force` is specified, the collapsible is forced to be expanded if it is set to `true`, or collapsed if it is set to `false`.
+          * @param force - The next state of the collapsible.
+          * @returns The new state of the collapsible: `true` if it is expanded, `false` if it is collapsed.
          */
-        "toggle": (shouldExpand?: boolean) => Promise<boolean>;
+        "toggle": (force?: boolean) => Promise<boolean>;
     }
     interface PostCollapsibleTrigger {
         /**
@@ -333,6 +343,89 @@ export namespace Components {
          */
         "url"?: string;
     }
+    interface PostKlpLoginWidget {
+        /**
+          * The KLP application sent as `app` with the login and the switches. Defaults to `service`.
+         */
+        "app"?: string;
+        /**
+          * The KLP platform instance to talk to. Determines the backend and the default link targets.
+          * @default 'prod'
+         */
+        "environment": KlpEnvironment;
+        /**
+          * Whether the page runs inside an iframe, sent as `inIframe` with the switches and the logout.
+          * @default false
+         */
+        "inIframe": boolean;
+        /**
+          * What to show before the session is known. Leave unset unless the server already knows who the visitor is: the widget then shows an avatar without initials, which costs anonymous visitors a short placeholder but never flashes the wrong state at anyone. Set `anonymous` to render the login link right away instead.
+         */
+        "initialState"?: 'anonymous' | 'authenticated';
+        /**
+          * Whether to stop refreshing the session while the user is active on the page.
+          * @default false
+         */
+        "keepAliveDisabled": boolean;
+        /**
+          * Space separated list of the events that count as user activity.
+          * @default 'click touchstart keydown'
+         */
+        "keepAliveEvents": string;
+        /**
+          * Minutes between two keep-alive ticks.
+          * @default 9
+         */
+        "keepAliveInterval": number;
+        /**
+          * The portal's own keep-alive url. The platform session is refreshed either way.
+         */
+        "keepAliveUrl"?: string;
+        /**
+          * The language of the default texts and link targets: `de`, `fr`, `it` or `en`. Defaults to `<html lang>`, then to the browser's preferred language, then to `de`.
+         */
+        "language"?: string;
+        /**
+          * The application registered with KLP, sent as `service` with the login and the switches, so KLP returns the user to it.
+         */
+        "service": string;
+        /**
+          * Visually hidden label for the current user. The placeholder `{user}` will be replaced with the full name of the currently logged-in user.
+         */
+        "textCurrentUser": string;
+        /**
+          * Visually hidden label for the user menu.
+         */
+        "textUserLinks": string;
+        /**
+          * Overrides the target of the account switch.
+         */
+        "urlAccountSwitch"?: string;
+        /**
+          * Overrides the target of the company switch.
+         */
+        "urlCompanySwitch"?: string;
+        /**
+          * Overrides the target of the login link.
+         */
+        "urlLogin"?: string;
+        /**
+          * Overrides the target of the logout entry.
+         */
+        "urlLogout"?: string;
+        /**
+          * Overrides the target of the messages entry.
+         */
+        "urlMessages"?: string;
+        /**
+          * Overrides the target of the profile entry.
+         */
+        "urlMyProfile"?: string;
+        /**
+          * Overrides the target of the settings entry.
+         */
+        "urlSettings"?: string;
+    }
     interface PostLanguageMenu {
         /**
           * A title for the list of language options
@@ -362,11 +455,11 @@ export namespace Components {
          */
         "description"?: string;
         /**
-          * The full name of the language. For example, "Deutsch".
+          * The full name of the language. For example, "Deutsch". Required when the language code alone is displayed, unless an anchor is slotted.
          */
         "name"?: string;
         /**
-          * Selects the language option programmatically.
+          * Selects the language option programmatically. If postChange is canceled, the option is not activated.
          */
         "select": () => Promise<void>;
         /**
@@ -615,14 +708,14 @@ export namespace Components {
         "safeSpace"?: boolean;
         /**
           * Shows the popover.
-          * @param anchor the element that the popover is visually anchored to.
+          * @param anchor - The element that the popover is visually anchored to.
          */
         "show": (anchor: HTMLElement) => Promise<void>;
         /**
-          * Toggles the popover's state from hidden to showing and vice versa.  If `state` is specified, the popover is forced to be shown if the is set to `true`, or hidden if it is set to `false`.
-          * @param anchor the element that the popover is visually anchored to.
-          * @param force the next state of the popover.
-          * @returns the new state of the popover: `true` if it is shown, `false` if it is hidden.
+          * Toggles the popover's state from hidden to showing and vice versa.  If `force` is specified, the popover is forced to be shown if it is set to `true`, or hidden if it is set to `false`.
+          * @param anchor - The element that the popover is visually anchored to.
+          * @param force - The next state of the popover.
+          * @returns The new state of the popover: `true` if it is shown, `false` if it is hidden.
          */
         "toggle": (anchor: HTMLElement, force?: boolean) => Promise<boolean>;
     }
@@ -998,6 +1091,12 @@ declare global {
         prototype: HTMLPostIconElement;
         new (): HTMLPostIconElement;
     };
+    interface HTMLPostKlpLoginWidgetElement extends Components.PostKlpLoginWidget, HTMLStencilElement {
+    }
+    var HTMLPostKlpLoginWidgetElement: {
+        prototype: HTMLPostKlpLoginWidgetElement;
+        new (): HTMLPostKlpLoginWidgetElement;
+    };
     interface HTMLPostLanguageMenuElementEventMap {
         "postChange": string;
     }
@@ -1315,6 +1414,7 @@ declare global {
         "post-footer": HTMLPostFooterElement;
         "post-header": HTMLPostHeaderElement;
         "post-icon": HTMLPostIconElement;
+        "post-klp-login-widget": HTMLPostKlpLoginWidgetElement;
         "post-language-menu": HTMLPostLanguageMenuElement;
         "post-language-menu-item": HTMLPostLanguageMenuItemElement;
         "post-linkarea": HTMLPostLinkareaElement;
@@ -1347,22 +1447,22 @@ declare global {
     }
 }
 declare namespace LocalJSX {
-    type OneOf<K extends string, PropT, AttrT = PropT> = { [P in K]: PropT } & { [P in `attr:${K}` | `prop:${K}`]?: never } | { [P in `attr:${K}`]: AttrT } & { [P in K | `prop:${K}`]?: never } | { [P in `prop:${K}`]: PropT } & { [P in K | `attr:${K}`]?: never };
+    type OneOf<K extends string, PropT, AttrT = PropT> = { [P in K]: PropT } & { [P in `attr:${K}`]?: never } | { [P in `attr:${K}`]: AttrT } & { [P in K]?: never };
 
     interface PostAccordion {
         /**
-          * Defines the hierarchical level of the `post-accordion-item` headers within the headings structure.
+          * The hierarchical level of the headings for the accordion items.
          */
         "headingLevel": HeadingLevel;
         /**
-          * If `true`, multiple `post-accordion-item` can be open at the same time.
+          * Whether multiple accordion items can be open at the same time.
           * @default false
          */
         "multiple"?: boolean;
     }
     interface PostAccordionItem {
         /**
-          * If `true`, the element is collapsed otherwise it is displayed.
+          * Whether the accordion item is collapsed.
           * @default false
          */
         "collapsed"?: boolean;
@@ -1509,12 +1609,12 @@ declare namespace LocalJSX {
     }
     interface PostCollapsible {
         /**
-          * If `true`, the element is collapsed otherwise it is displayed.
+          * Whether the collapsible is collapsed.
           * @default false
          */
         "collapsed"?: boolean;
         /**
-          * An event emitted when the collapse element is shown or hidden, before the transition.  The event payload is a boolean: `true` if the collapsible is expanded, `false` if it is collapsed.
+          * Emitted when the collapsible's state changes, before it starts animating. The `collapsed` property already reflects the new state when the event is emitted.  The payload is a boolean, that is set to `true` when the collapsible is about to be expanded, and `false` when it is about to be collapsed.
          */
         "onPostToggle"?: (event: PostCollapsibleCustomEvent<boolean>) => void;
     }
@@ -1644,9 +1744,92 @@ declare namespace LocalJSX {
          */
         "url"?: string;
     }
+    interface PostKlpLoginWidget {
+        /**
+          * The KLP application sent as `app` with the login and the switches. Defaults to `service`.
+         */
+        "app"?: string;
+        /**
+          * The KLP platform instance to talk to. Determines the backend and the default link targets.
+          * @default 'prod'
+         */
+        "environment"?: KlpEnvironment;
+        /**
+          * Whether the page runs inside an iframe, sent as `inIframe` with the switches and the logout.
+          * @default false
+         */
+        "inIframe"?: boolean;
+        /**
+          * What to show before the session is known. Leave unset unless the server already knows who the visitor is: the widget then shows an avatar without initials, which costs anonymous visitors a short placeholder but never flashes the wrong state at anyone. Set `anonymous` to render the login link right away instead.
+         */
+        "initialState"?: 'anonymous' | 'authenticated';
+        /**
+          * Whether to stop refreshing the session while the user is active on the page.
+          * @default false
+         */
+        "keepAliveDisabled"?: boolean;
+        /**
+          * Space separated list of the events that count as user activity.
+          * @default 'click touchstart keydown'
+         */
+        "keepAliveEvents"?: string;
+        /**
+          * Minutes between two keep-alive ticks.
+          * @default 9
+         */
+        "keepAliveInterval"?: number;
+        /**
+          * The portal's own keep-alive url. The platform session is refreshed either way.
+         */
+        "keepAliveUrl"?: string;
+        /**
+          * The language of the default texts and link targets: `de`, `fr`, `it` or `en`. Defaults to `<html lang>`, then to the browser's preferred language, then to `de`.
+         */
+        "language"?: string;
+        /**
+          * The application registered with KLP, sent as `service` with the login and the switches, so KLP returns the user to it.
+         */
+        "service": string;
+        /**
+          * Visually hidden label for the current user. The placeholder `{user}` will be replaced with the full name of the currently logged-in user.
+         */
+        "textCurrentUser": string;
+        /**
+          * Visually hidden label for the user menu.
+         */
+        "textUserLinks": string;
+        /**
+          * Overrides the target of the account switch.
+         */
+        "urlAccountSwitch"?: string;
+        /**
+          * Overrides the target of the company switch.
+         */
+        "urlCompanySwitch"?: string;
+        /**
+          * Overrides the target of the login link.
+         */
+        "urlLogin"?: string;
+        /**
+          * Overrides the target of the logout entry.
+         */
+        "urlLogout"?: string;
+        /**
+          * Overrides the target of the messages entry.
+         */
+        "urlMessages"?: string;
+        /**
+          * Overrides the target of the profile entry.
+         */
+        "urlMyProfile"?: string;
+        /**
+          * Overrides the target of the settings entry.
+         */
+        "urlSettings"?: string;
+    }
     interface PostLanguageMenu {
         /**
-          * An event emitted when the active language changes. The payload is the ISO 639 code of the newly active language.
+          * An event emitted when the user selects a language. The payload is the ISO 639 code of the language. Call `preventDefault()` to keep the active language unchanged and to prevent link navigation.
          */
         "onPostChange"?: (event: PostLanguageMenuCustomEvent<string>) => void;
         /**
@@ -1677,11 +1860,11 @@ declare namespace LocalJSX {
          */
         "description"?: string;
         /**
-          * The full name of the language. For example, "Deutsch".
+          * The full name of the language. For example, "Deutsch". Required when the language code alone is displayed, unless an anchor is slotted.
          */
         "name"?: string;
         /**
-          * An event emitted when the language option is clicked. The payload is the ISO 639 code of the language.
+          * An event emitted when the language option is clicked. Call `preventDefault()` to keep the language menu's active language unchanged and prevent navigation.
          */
         "onPostChange"?: (event: PostLanguageMenuItemCustomEvent<string>) => void;
         /**
@@ -2161,6 +2344,27 @@ declare namespace LocalJSX {
         "rotate": number;
         "scale": number;
     }
+    interface PostKlpLoginWidgetAttributes {
+        "environment": KlpEnvironment;
+        "service": string;
+        "app": string;
+        "inIframe": boolean;
+        "language": string;
+        "urlLogin": string;
+        "urlAccountSwitch": string;
+        "urlCompanySwitch": string;
+        "urlMyProfile": string;
+        "urlMessages": string;
+        "urlSettings": string;
+        "urlLogout": string;
+        "keepAliveDisabled": boolean;
+        "keepAliveUrl": string;
+        "keepAliveInterval": number;
+        "keepAliveEvents": string;
+        "textCurrentUser": string;
+        "textUserLinks": string;
+        "initialState": 'anonymous' | 'authenticated';
+    }
     interface PostLanguageMenuAttributes {
         "textChangeLanguage": string;
         "textCurrentLanguage": string;
@@ -2296,6 +2500,7 @@ declare namespace LocalJSX {
         "post-footer": Omit<PostFooter, keyof PostFooterAttributes> & { [K in keyof PostFooter & keyof PostFooterAttributes]?: PostFooter[K] } & { [K in keyof PostFooter & keyof PostFooterAttributes as `attr:${K}`]?: PostFooterAttributes[K] } & { [K in keyof PostFooter & keyof PostFooterAttributes as `prop:${K}`]?: PostFooter[K] } & OneOf<"textFooter", PostFooter["textFooter"], PostFooterAttributes["textFooter"]>;
         "post-header": Omit<PostHeader, keyof PostHeaderAttributes> & { [K in keyof PostHeader & keyof PostHeaderAttributes]?: PostHeader[K] } & { [K in keyof PostHeader & keyof PostHeaderAttributes as `attr:${K}`]?: PostHeaderAttributes[K] } & { [K in keyof PostHeader & keyof PostHeaderAttributes as `prop:${K}`]?: PostHeader[K] } & OneOf<"textMenu", PostHeader["textMenu"], PostHeaderAttributes["textMenu"]>;
         "post-icon": Omit<PostIcon, keyof PostIconAttributes> & { [K in keyof PostIcon & keyof PostIconAttributes]?: PostIcon[K] } & { [K in keyof PostIcon & keyof PostIconAttributes as `attr:${K}`]?: PostIconAttributes[K] } & { [K in keyof PostIcon & keyof PostIconAttributes as `prop:${K}`]?: PostIcon[K] } & OneOf<"name", PostIcon["name"], PostIconAttributes["name"]>;
+        "post-klp-login-widget": Omit<PostKlpLoginWidget, keyof PostKlpLoginWidgetAttributes> & { [K in keyof PostKlpLoginWidget & keyof PostKlpLoginWidgetAttributes]?: PostKlpLoginWidget[K] } & { [K in keyof PostKlpLoginWidget & keyof PostKlpLoginWidgetAttributes as `attr:${K}`]?: PostKlpLoginWidgetAttributes[K] } & { [K in keyof PostKlpLoginWidget & keyof PostKlpLoginWidgetAttributes as `prop:${K}`]?: PostKlpLoginWidget[K] } & OneOf<"service", PostKlpLoginWidget["service"], PostKlpLoginWidgetAttributes["service"]> & OneOf<"textCurrentUser", PostKlpLoginWidget["textCurrentUser"], PostKlpLoginWidgetAttributes["textCurrentUser"]> & OneOf<"textUserLinks", PostKlpLoginWidget["textUserLinks"], PostKlpLoginWidgetAttributes["textUserLinks"]>;
         "post-language-menu": Omit<PostLanguageMenu, keyof PostLanguageMenuAttributes> & { [K in keyof PostLanguageMenu & keyof PostLanguageMenuAttributes]?: PostLanguageMenu[K] } & { [K in keyof PostLanguageMenu & keyof PostLanguageMenuAttributes as `attr:${K}`]?: PostLanguageMenuAttributes[K] } & { [K in keyof PostLanguageMenu & keyof PostLanguageMenuAttributes as `prop:${K}`]?: PostLanguageMenu[K] } & OneOf<"textChangeLanguage", PostLanguageMenu["textChangeLanguage"], PostLanguageMenuAttributes["textChangeLanguage"]> & OneOf<"textCurrentLanguage", PostLanguageMenu["textCurrentLanguage"], PostLanguageMenuAttributes["textCurrentLanguage"]>;
         "post-language-menu-item": Omit<PostLanguageMenuItem, keyof PostLanguageMenuItemAttributes> & { [K in keyof PostLanguageMenuItem & keyof PostLanguageMenuItemAttributes]?: PostLanguageMenuItem[K] } & { [K in keyof PostLanguageMenuItem & keyof PostLanguageMenuItemAttributes as `attr:${K}`]?: PostLanguageMenuItemAttributes[K] } & { [K in keyof PostLanguageMenuItem & keyof PostLanguageMenuItemAttributes as `prop:${K}`]?: PostLanguageMenuItem[K] } & OneOf<"code", PostLanguageMenuItem["code"], PostLanguageMenuItemAttributes["code"]>;
         "post-linkarea": PostLinkarea;
@@ -2349,6 +2554,7 @@ declare module "@stencil/core" {
              * @class PostIcon - representing a stencil component
              */
             "post-icon": LocalJSX.IntrinsicElements["post-icon"] & JSXBase.HTMLAttributes<HTMLPostIconElement>;
+            "post-klp-login-widget": LocalJSX.IntrinsicElements["post-klp-login-widget"] & JSXBase.HTMLAttributes<HTMLPostKlpLoginWidgetElement>;
             "post-language-menu": LocalJSX.IntrinsicElements["post-language-menu"] & JSXBase.HTMLAttributes<HTMLPostLanguageMenuElement>;
             "post-language-menu-item": LocalJSX.IntrinsicElements["post-language-menu-item"] & JSXBase.HTMLAttributes<HTMLPostLanguageMenuItemElement>;
             "post-linkarea": LocalJSX.IntrinsicElements["post-linkarea"] & JSXBase.HTMLAttributes<HTMLPostLinkareaElement>;

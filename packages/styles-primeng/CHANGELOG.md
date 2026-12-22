@@ -1,5 +1,26 @@
 # @swisspost/design-system-styles-primeng
 
+## 10.12.0
+
+### Patch Changes
+
+- Updated dependencies:
+  - @swisspost/design-system-styles@10.12.0
+
+## 10.11.0
+
+### Patch Changes
+
+- Updated dependencies:
+  - @swisspost/design-system-styles@10.11.0
+
+## 10.10.0
+
+### Patch Changes
+
+- Updated dependencies:
+  - @swisspost/design-system-styles@10.10.0
+
 ## 10.9.0
 
 ### Patch Changes

@@ -1,0 +1,12 @@
+#storybook-docs {
+  .docs-story {
+    &:not(:where(.main-story *)) > :first-child {
+      overflow: hidden;
+    }
+
+    &:where(.main-story *) + div {
+      height: 550px;
+      resize: vertical;
+    }
+  }
+}

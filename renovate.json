@@ -3,6 +3,7 @@
   "description": [
     "Renovate is the only bot managing dependency version updates in this repository (npm/pnpm and GitHub Actions). Dependabot version updates are intentionally not configured, to avoid duplicate and conflicting pull requests. Dependabot security alerts remain enabled through the repository settings.",
     "`minimumReleaseAge` must stay greater than or equal to the `minimumReleaseAge` in `pnpm-workspace.yaml`. If Renovate proposed a version younger than pnpm's cooldown, pnpm would refuse to update the lock file and the pull request would fail with an artifact error. Should the two values ever be brought closer together, set `minimumReleaseAgeBuffer` as well, to cover companion packages that are published slightly later than the main package.",
+    "`prHourlyLimit` defaults to 2, which would cap the four-hour Monday window at a handful of pull requests. The limit is lifted so a single run can open the full set of updates; `prConcurrentLimit` still bounds the number of open pull requests.",
     "The `schedule` is written in the `@breejs/later` text syntax and is equivalent to the cron expression `* 0-3 * * 1`, interpreted in the configured `timezone`. Renovate plans to remove the text syntax in a future major release, at which point this needs to be migrated to cron syntax or to the `schedule:earlyMondays` preset."
   ],
   "extends": ["config:best-practices"],
@@ -10,9 +11,8 @@
   "timezone": "Europe/Zurich",
   "schedule": ["* 0-3 * * 1"],
   "minimumReleaseAge": "3 days",
-  "prConcurrentLimit": 20,
-  "branchConcurrentLimit": 20,
-  "prHourlyLimit": 6,
+  "prHourlyLimit": 0,
+  "prConcurrentLimit": 30,
   "packageRules": [
     {
       "description": "Surface dependencies declared in the pnpm workspace file (catalogs and overrides) as one reviewable pull request. Must stay the first rule so the more specific monorepo and patch groups below can still take precedence.",
@@ -80,18 +80,23 @@
       "matchUpdateTypes": ["patch"]
     },
     {
+      "description": "Pinned to 1.5.3. From @stencil/react-output-target 1.6.0 on, required props (`@Prop() foo!: T`) become mandatory in the generated React wrapper types, which is a compile-time breaking change for React consumers. 1.5.3 is the last version before it (see https://github.com/stenciljs/output-targets/pull/821). Remove this pin once we accept this as a breaking change.",
+      "matchPackageNames": ["@stencil/react-output-target"],
+      "allowedVersions": "1.5.3"
+    },
+    {
       "groupName": "Stencil",
       "matchPackageNames": ["@stencil/*"],
       "matchUpdateTypes": ["digest", "patch", "minor", "major"]
     },
     {
       "groupName": "Sass",
-      "matchPackageNames": ["sass"],
+      "matchPackageNames": ["sass", "sass-embedded"],
       "matchUpdateTypes": ["digest", "patch", "minor", "major"]
     },
     {
       "groupName": "Stylelint",
-      "matchPackageNames": ["^stylelint"],
+      "matchPackageNames": ["/^stylelint/"],
       "matchUpdateTypes": ["digest", "patch", "minor", "major"]
     },
     {
@@ -105,9 +110,54 @@
       "allowedVersions": "<8"
     },
     {
-      "matchFileNames": ["packages/components/package.json"],
-      "allowedVersions": "0.2.3",
-      "matchPackageNames": ["@oddbird/popover-polyfill"]
+      "groupName": "AG Charts",
+      "matchPackageNames": ["/^ag-charts-/"],
+      "matchUpdateTypes": ["digest", "patch", "minor", "major"]
+    },
+    {
+      "groupName": "PrimeNG",
+      "matchPackageNames": ["primeng", "@primeuix/themes"],
+      "matchUpdateTypes": ["digest", "patch", "minor", "major"]
+    },
+    {
+      "groupName": "Cypress",
+      "matchPackageNames": ["cypress", "/^cypress-/", "eslint-plugin-cypress"],
+      "matchUpdateTypes": ["digest", "patch", "minor", "major"]
+    },
+    {
+      "groupName": "Percy",
+      "matchPackageNames": ["/^@percy/"],
+      "matchUpdateTypes": ["digest", "patch", "minor", "major"]
+    },
+    {
+      "groupName": "Changesets",
+      "matchPackageNames": ["/^@changesets/"],
+      "matchUpdateTypes": ["digest", "patch", "minor", "major"]
+    },
+    {
+      "groupName": "design tokens",
+      "matchPackageNames": ["style-dictionary", "@tokens-studio/sd-transforms"],
+      "matchUpdateTypes": ["digest", "patch", "minor", "major"]
+    },
+    {
+      "description": "Major updates of GitHub Actions stay separate, one pull request per action.",
+      "groupName": "GitHub Actions",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["digest", "patch", "minor", "pin", "pinDigest"]
+    },
+    {
+      "description": "Non-major updates of ESLint plugins. Cypress, Storybook and React plugins are excluded because they belong to their own groups.",
+      "groupName": "ESLint plugins",
+      "matchPackageNames": [
+        "/^eslint-plugin-/",
+        "!eslint-plugin-cypress",
+        "!eslint-plugin-storybook",
+        "!/^eslint-plugin-react/",
+        "eslint-scope",
+        "@types/eslint-scope",
+        "globals"
+      ],
+      "matchUpdateTypes": ["digest", "patch", "minor"]
     }
   ]
 }

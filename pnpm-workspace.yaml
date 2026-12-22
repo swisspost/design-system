@@ -4,25 +4,24 @@ packages:
   - 'tooling/*'
 
 catalog:
-  '@playwright/test': 1.65.0
+  '@playwright/test': 1.66.1
   'eslint': 9.39.5
-  'prettier': 3.6.2
+  'prettier': 3.10.3
   'stylelint': 17.16.0
   'typescript': 6.0.3
 
 catalogs:
   cypress:
-    'cypress': 16.3.0
-    'cypress-each': 1.14.1
+    'cypress': 16.6.0
     'cypress-axe': 1.7.0
     'cypress-real-events': 1.15.1
     'cypress-storybook': 1.0.0
   node:
-    '@types/node': 26.6.6
+    '@types/node': 26.6.12
     'ts-node': 10.9.2
   jest:
     '@types/jest': 30.0.0
-    'jest': 30.3.0
+    'jest': 30.5.2
     'ts-jest': 29.4.15
   stencil/jest:
     '@types/jest': 29.5.14
@@ -30,25 +29,25 @@ catalogs:
     'jest-cli': 29.7.0
     'ts-jest': 29.4.15
   angular:
-    '@angular/build': 22.2.5
-    '@angular/cli': 22.2.5
-    '@angular/common': 22.2.4
-    '@angular/compiler': 22.2.4
-    '@angular/compiler-cli': 22.2.4
-    '@angular/core': 22.2.4
-    '@angular/forms': 22.2.4
-    '@angular/platform-browser': 22.2.4
-    '@angular/router': 22.2.4
-    'angular-eslint': 22.6.0
-    'ng-packagr': 22.2.6
+    '@angular/build': 22.3.2
+    '@angular/cli': 22.3.2
+    '@angular/common': 22.3.4
+    '@angular/compiler': 22.3.4
+    '@angular/compiler-cli': 22.3.4
+    '@angular/core': 22.3.4
+    '@angular/forms': 22.3.4
+    '@angular/platform-browser': 22.3.4
+    '@angular/router': 22.3.4
+    'angular-eslint': 22.8.0
+    'ng-packagr': 22.3.0
     'rxjs': 7.8.2
-    'tslib': 2.8.1
-    'zone.js': 0.16.3
+    'tslib': 2.9.1
+    'zone.js': 0.16.4
   react:
-    'react': 19.2.8
-    'react-dom': 19.2.8
-    '@types/react': 19.2.18
-    '@types/react-dom': 19.2.7
+    'react': 19.3.1
+    'react-dom': 19.3.1
+    '@types/react': 19.3.4
+    '@types/react-dom': 19.3.0
 
 # Keep this value lower than or equal to the `minimumReleaseAge` in /renovate.json.
 # If Renovate proposed a version younger than this cooldown, pnpm would refuse to
@@ -66,7 +65,11 @@ peerDependencyRules:
 
 overrides:
   browserslist: '>=4.27.0'
-  form-data@>=4.0.0 <4.0.4: 4.0.6
+  form-data@>=4.0.0 <4.0.4: 4.0.7
+  replace>minimatch: 11.0.10
+  get-uri@6>basic-ftp: 6.2.6
+  source-map-resolve>decode-uri-component: 0.5.1
+  '@gulp-sourcemaps/identity-map>postcss': 8.5.35
 
 allowBuilds:
   '@bundled-es-modules/glob': false

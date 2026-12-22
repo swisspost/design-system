@@ -56,9 +56,9 @@ Type: `Promise<void>`
 
 ## Slots
 
-| Slot        | Description                                                                      |
-| ----------- | -------------------------------------------------------------------------------- |
-| `"default"` | Slot for the navigation content (must be a `<nav>` landmark with proper heading) |
+| Slot | Description                                                                      |
+| ---- | -------------------------------------------------------------------------------- |
+|      | Slot for the navigation content (must be a `<nav>` landmark with proper heading) |
 
 
 ## Dependencies

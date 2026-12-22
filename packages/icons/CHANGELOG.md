@@ -1,5 +1,92 @@
 # @swisspost/design-system-icons
 
+## 10.12.0
+
+### Minor Changes
+
+- Added icons: `2809` (by [@swisspost-bot](https://github.com/swisspost-bot) with [#9101](https://github.com/swisspost/design-system/pull/9101))
+
+- Added icons:
+  - `aidatastreaming` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `apistreamingreplication` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `apistreaming` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `applicationservice` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `broker` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `cloudmanagement` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `connector` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `datalake` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `eventstreams` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `frameworks` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `kafkacluster` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `microservice` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `mobilelocked` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `onpremise` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `policiessla` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `publicar` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `restendpoint` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `restproxy` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `replicationprotocol` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `replication` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `replicator` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `sandbox` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `schemaregistry` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `siren` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `streamdesigner` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `streamprocessing` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `streams` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `theft` (line & solid): 16, 24, 32, 40, 48 and 64px (by [@swisspost-bot](https://github.com/swisspost-bot) with [#9101](https://github.com/swisspost/design-system/pull/9101))
+
+- Added icons:
+  - `compatibility` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `identitycard` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `intelligibility` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `operability` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `parcelresize` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `passport` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `perceptibility` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `url` (line & solid): 16, 24, 32, 40, 48 and 64px (by [@swisspost-bot](https://github.com/swisspost-bot) with [#9170](https://github.com/swisspost/design-system/pull/9170))
+
+- Added the `design-system-icons fetch` command to download and build icons into a required `--out <dir>`, using credentials from environment variables. The command warns when the output directory is not empty and preserves existing files except for matching generated filenames. To make the CLI usable, required dependencies have been moved from `devDependencies` to `dependencies` of the icons package. (by [@gfellerph](https://github.com/gfellerph), [@Copilot](https://github.com/Copilot) and [@oliverschuerch](https://github.com/oliverschuerch) with [#8892](https://github.com/swisspost/design-system/pull/8892))
+
+## 10.11.0
+
+### Minor Changes
+
+- Added icons: `2809` (by [@swisspost-bot](https://github.com/swisspost-bot) with [#9074](https://github.com/swisspost/design-system/pull/9074))
+
+- Added icons:
+  - `publicar` (line & solid): 16, 24, 32, 40, 48 and 64px (by [@swisspost-bot](https://github.com/swisspost-bot) with [#9074](https://github.com/swisspost/design-system/pull/9074))
+
+### Patch Changes
+
+- Reduce compressed CSS sizes by using percent-encoded SVG data URLs instead of base64. Decoded SVG content and icon rendering remain unchanged. (by [@gfellerph](https://github.com/gfellerph) and [@Copilot](https://github.com/Copilot) with [#8865](https://github.com/swisspost/design-system/pull/8865))
+
+## 10.10.0
+
+### Minor Changes
+
+- Added icons: `2808` (by [@swisspost-bot](https://github.com/swisspost-bot) and [@oliverschuerch](https://github.com/oliverschuerch) with [#8940](https://github.com/swisspost/design-system/pull/8940))
+
+- Added icons:
+  - `adressalternative` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `adressdatabase` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `bicycletransportrestricted` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `carrental` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `collectionnote` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `constructionlogisticshub` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `customsdocuments` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `epost` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `expenditurecontrol` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `kickbag` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `outage` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `promopostcalculator` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `pushbombing` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `searchservices` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `shipmentbrokenoverview` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `submarine` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `submitenquiries` (line & solid): 16, 24, 32, 40, 48 and 64px
+  - `systemoutage` (line & solid): 16, 24, 32, 40, 48 and 64px (by [@swisspost-bot](https://github.com/swisspost-bot) and [@oliverschuerch](https://github.com/oliverschuerch) with [#8940](https://github.com/swisspost/design-system/pull/8940))
+
 ## 10.9.0
 
 ### Minor Changes

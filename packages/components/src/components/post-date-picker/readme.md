@@ -46,6 +46,13 @@ Type: `Promise<void>`
 
 
 
+## Slots
+
+| Slot | Description                                         |
+| ---- | --------------------------------------------------- |
+|      | Slot for placing the native date `<input>` element. |
+
+
 ## Dependencies
 
 ### Depends on

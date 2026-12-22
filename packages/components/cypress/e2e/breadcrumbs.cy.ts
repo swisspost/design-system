@@ -188,6 +188,96 @@ describe('breadcrumbs', () => {
           .filter((_, el) => !el.closest('.invisible'))
           .should('not.match', '[standalone]:not([standalone="false"])');
       });
+
+      it('should keep reacting to viewport changes after being moved in the DOM', () => {
+        cy.viewport(1920, 800);
+        cy.get('@breadcrumbs').find('post-breadcrumb-item[variant="menuitem"]').should('not.exist');
+
+        cy.get('@breadcrumbs')
+          .its(0)
+          .then(element => element.parentElement.append(element));
+
+        cy.viewport(280, 400);
+        cy.get('@breadcrumbs')
+          .find('post-breadcrumb-item[variant="menuitem"]')
+          .should('have.length.greaterThan', 0);
+      });
+    });
+  });
+
+  describe('overflow menu trigger', () => {
+    const MIN_TARGET_SIZE = 32;
+
+    beforeEach(() => {
+      cy.getComponent('breadcrumbs', BREADCRUMBS_ID, 'concatenated');
+      cy.get('post-breadcrumbs[data-hydrated]', { timeout: 30000 }).as('breadcrumbs');
+      cy.viewport(375, 667);
+    });
+
+    it(`should have a clickable area of at least ${MIN_TARGET_SIZE}x${MIN_TARGET_SIZE}px`, () => {
+      cy.get('@breadcrumbs')
+        .shadow()
+        .find('nav:not(.invisible) .menu button')
+        .should('be.visible')
+        .then($button => {
+          const button = $button[0];
+          const shadowRoot = button.getRootNode() as ShadowRoot;
+          const { left, top, width, height } = button.getBoundingClientRect();
+          const centerX = left + width / 2;
+          const centerY = top + height / 2;
+
+          // Points just inside the edges of the minimum target area, centered on the button.
+          const offset = MIN_TARGET_SIZE / 2 - 1;
+          const points = [
+            [centerX - offset, centerY],
+            [centerX + offset, centerY],
+            [centerX, centerY - offset],
+            [centerX, centerY + offset],
+          ];
+
+          points.forEach(([x, y]) => {
+            expect(shadowRoot.elementFromPoint(x, y), `element at (${x}, ${y})`).to.equal(button);
+          });
+        });
+    });
+  });
+
+  describe('ids', () => {
+    beforeEach(() => {
+      cy.getComponent('breadcrumbs', BREADCRUMBS_ID, 'concatenated');
+      cy.get('post-breadcrumbs[data-hydrated]', { timeout: 30000 }).as('breadcrumbs');
+    });
+
+    it('should not render duplicated ids in its shadow root', () => {
+      cy.get('@breadcrumbs')
+        .shadow()
+        .then($shadow => {
+          const ids = $shadow
+            .find('[id]')
+            .toArray()
+            .map(element => element.id);
+
+          expect(ids).to.have.length.greaterThan(0);
+          expect(new Set(ids).size, `ids: ${ids.join(', ')}`).to.equal(ids.length);
+        });
+    });
+
+    it('should update the overflow menu id when the host id changes', () => {
+      cy.get('@breadcrumbs').invoke('attr', 'id', 'custom-breadcrumbs');
+      cy.get('@breadcrumbs')
+        .shadow()
+        .find('nav:not(.invisible)')
+        .within(() => {
+          cy.get('post-menu').should('have.attr', 'id', 'custom-breadcrumbs-menu');
+          cy.get('post-menu-trigger').should('have.attr', 'for', 'custom-breadcrumbs-menu');
+        });
+
+      cy.get('@breadcrumbs').invoke('removeAttr', 'id');
+      cy.get('@breadcrumbs')
+        .shadow()
+        .find('nav:not(.invisible) post-menu')
+        .invoke('attr', 'id')
+        .should('match', /^b.+-menu$/);
     });
   });
 

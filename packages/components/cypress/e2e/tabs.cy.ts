@@ -107,6 +107,53 @@ describe('tabs', () => {
     });
   });
 
+  describe('Page Tabs alignment', () => {
+    ['container', 'container-fluid', ''].forEach(containerClass => {
+      [320, 1440].forEach(width => {
+        it(`aligns with ${containerClass || 'uncontained'} content at ${width}px without page overflow`, () => {
+          cy.viewport(width, 800);
+          cy.getComponent('tabs', TABS_ID, 'pages-variant');
+          cy.document().then(doc => {
+            doc.body.style.minHeight = '200vh';
+          });
+          if (containerClass) {
+            cy.get('@tabs').parent().invoke('addClass', containerClass);
+          }
+
+          cy.get('@tabs').should($tabs => {
+            const tabs = $tabs[0];
+            const firstItem = tabs.querySelector('post-tab-item');
+            expect(firstItem).not.to.equal(null);
+            expect(firstItem!.getBoundingClientRect().left).to.be.closeTo(
+              tabs.getBoundingClientRect().left,
+              1,
+            );
+          });
+          cy.document().should(doc => {
+            expect(doc.documentElement.scrollWidth).to.be.at.most(doc.documentElement.clientWidth);
+          });
+        });
+      });
+    });
+
+    it('aligns with content next to the side navigation', () => {
+      cy.viewport(1440, 800);
+      cy.getComponent('tabs', TABS_ID, 'tabs-with-side-navigation');
+      cy.get('@tabs').should($tabs => {
+        const tabs = $tabs[0];
+        const firstItem = tabs.querySelector('post-tab-item');
+        expect(firstItem).not.to.equal(null);
+        expect(firstItem!.getBoundingClientRect().left).to.be.closeTo(
+          tabs.getBoundingClientRect().left,
+          1,
+        );
+      });
+      cy.document().should(doc => {
+        expect(doc.documentElement.scrollWidth).to.be.at.most(doc.documentElement.clientWidth);
+      });
+    });
+  });
+
   describe('active tab', () => {
     beforeEach(() => {
       cy.getComponent('tabs', TABS_ID, 'active-tab');
@@ -362,21 +409,19 @@ describe('Accessibility', () => {
     });
 
     it('should link tabs to panels with aria-controls and aria-labelledby', () => {
-      cy.get('@items')
-        .first()
-        .then($tab => {
-          const tabId = $tab.attr('id');
-          const ariaControls = $tab.attr('aria-controls');
+      cy.get('@items').each($tab => {
+        const tabId = $tab.attr('id');
+        const ariaControls = $tab.attr('aria-controls');
 
-          if (ariaControls) {
-            cy.get(`post-tab-panel[id="${ariaControls}"]`).should('exist');
-            cy.get(`post-tab-panel[id="${ariaControls}"]`).should(
-              'have.attr',
-              'aria-labelledby',
-              tabId,
-            );
-          }
-        });
+        expect(tabId, 'tab id').to.be.a('string').and.have.length.greaterThan(0);
+        expect(ariaControls, 'tab aria-controls').to.be.a('string').and.have.length.greaterThan(0);
+
+        cy.get(`post-tab-panel[id="${ariaControls}"]`).should(
+          'have.attr',
+          'aria-labelledby',
+          tabId,
+        );
+      });
     });
 
     it('should manage tabindex properly', () => {

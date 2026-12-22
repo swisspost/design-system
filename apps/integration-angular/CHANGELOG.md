@@ -1,5 +1,36 @@
 # @swisspost/design-system-integration-angular
 
+## 10.12.0
+
+### Patch Changes
+
+- Updated dependencies:
+  - @swisspost/design-system-icons@10.12.0
+  - @swisspost/design-system-styles@10.12.0
+  - @swisspost/internet-header@10.12.0
+  - @swisspost/design-system-components-angular@10.12.0
+  - @swisspost/design-system-styles-primeng@10.12.0
+
+## 10.11.0
+
+### Patch Changes
+
+- Updated dependencies:
+  - @swisspost/design-system-icons@10.11.0
+  - @swisspost/design-system-styles@10.11.0
+  - @swisspost/design-system-components-angular@10.11.0
+  - @swisspost/design-system-styles-primeng@10.11.0
+
+## 10.10.0
+
+### Patch Changes
+
+- Updated dependencies:
+  - @swisspost/design-system-icons@10.10.0
+  - @swisspost/design-system-styles@10.10.0
+  - @swisspost/design-system-components-angular@10.10.0
+  - @swisspost/design-system-styles-primeng@10.10.0
+
 ## 10.9.0
 
 ### Patch Changes

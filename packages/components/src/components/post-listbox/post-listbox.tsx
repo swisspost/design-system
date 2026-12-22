@@ -2,6 +2,10 @@ import { EventFrom } from '@/utils';
 import { version } from '@root/package.json';
 import { Component, Element, Event, EventEmitter, h, Host, Listen, Method } from '@stencil/core';
 
+/**
+ * @slot - Slot for placing `post-listbox-option` elements.
+ * @slot blank-slate - Slot for placing the content that is displayed when no option is visible, e.g. a "no results" message.
+ */
 @Component({
   tag: 'post-listbox',
   styleUrl: 'post-listbox.scss',
@@ -131,6 +135,9 @@ export class PostListbox {
     const activeOption = this.visibleOptions[this.highlightedIndex];
     activeOption.scrollIntoView({ behavior: 'smooth', block: 'end' });
     activeOption.highlighted = true;
+    // aria-activedescendant needs an id to reference, generated on demand to keep the server output deterministic
+    // eslint-disable-next-line no-restricted-syntax -- runs on user interaction only
+    activeOption.id ||= `post-listbox-option-${crypto.randomUUID()}`;
     this.postOptionActive.emit(activeOption.id);
   }
 
