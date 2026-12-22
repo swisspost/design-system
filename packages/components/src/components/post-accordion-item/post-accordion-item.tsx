@@ -1,4 +1,4 @@
-import { EventFrom, nanoid } from '@/utils';
+import { EventFrom } from '@/utils';
 import { version } from '@root/package.json';
 import { Component, Element, h, Host, Listen, Method, Prop, State } from '@stencil/core';
 
@@ -51,7 +51,8 @@ export class PostAccordionItem {
   }
 
   render() {
-    const collapsibleId = `c${nanoid(6)}`;
+    // a static id is unique, as it is scoped to the shadow root, and keeps the SSR output deterministic
+    const collapsibleId = 'collapsible';
 
     const headingLevel = this.host.closest('post-accordion')?.getAttribute('heading-level');
     const HeadingTag = `h${headingLevel ?? 2}`;

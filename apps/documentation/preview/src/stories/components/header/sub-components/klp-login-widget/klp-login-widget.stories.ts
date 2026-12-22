@@ -15,29 +15,28 @@ import {
   renderKlpLoginWidget,
 } from './klp-login-widget.renderer';
 
-interface KlpLoginWidgetArgs
-  extends Pick<
-    HTMLPostKlpLoginWidgetElement,
-    | 'environment'
-    | 'service'
-    | 'app'
-    | 'language'
-    | 'initialState'
-    | 'inIframe'
-    | 'textCurrentUser'
-    | 'textUserLinks'
-    | 'keepAliveDisabled'
-    | 'keepAliveUrl'
-    | 'keepAliveInterval'
-    | 'keepAliveEvents'
-    | 'urlLogin'
-    | 'urlAccountSwitch'
-    | 'urlCompanySwitch'
-    | 'urlMyProfile'
-    | 'urlMessages'
-    | 'urlSettings'
-    | 'urlLogout'
-  > {
+interface KlpLoginWidgetArgs extends Pick<
+  HTMLPostKlpLoginWidgetElement,
+  | 'environment'
+  | 'service'
+  | 'app'
+  | 'language'
+  | 'initialState'
+  | 'inIframe'
+  | 'textCurrentUser'
+  | 'textUserLinks'
+  | 'keepAliveDisabled'
+  | 'keepAliveUrl'
+  | 'keepAliveInterval'
+  | 'keepAliveEvents'
+  | 'urlLogin'
+  | 'urlAccountSwitch'
+  | 'urlCompanySwitch'
+  | 'urlMyProfile'
+  | 'urlMessages'
+  | 'urlSettings'
+  | 'urlLogout'
+> {
   session?: KlpFakeSession;
   unread?: number;
   texts?: NonNullable<KlpLoginWidgetRenderOptions['texts']>;

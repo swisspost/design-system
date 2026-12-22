@@ -69,13 +69,15 @@ export class PostDocsNavigationSidebar extends LitElement {
           .activePage=${this.activePage}
         ></post-docs-navigation-tree>
       </nav>
-      ${VERSION
-        ? html`
-            <p class="version flex-shrink-0 m-0 px-16 py-12 fs-11">
-              v${VERSION} (${docsPackage.version})
-            </p>
-          `
-        : nothing}
+      ${
+        VERSION
+          ? html`
+              <p class="version flex-shrink-0 m-0 px-16 py-12 fs-11">
+                v${VERSION} (${docsPackage.version})
+              </p>
+            `
+          : nothing
+      }
     `;
   }
 }

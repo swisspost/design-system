@@ -19,12 +19,8 @@ describe('autocomplete', { baseUrl: null, includeShadowDom: true }, () => {
         .and('have.attr', 'aria-autocomplete', 'list')
         .and('have.attr', 'aria-expanded', 'false');
 
-      cy.get('@listbox')
-        .invoke('attr', 'id')
-        .should('match', /^[0-9a-f-]{36}$/)
-        .then(listboxId => {
-          cy.get('@input').should('have.attr', 'aria-controls', listboxId);
-        });
+      cy.get('@listbox').should('have.attr', 'id', 'nested-input-listbox');
+      cy.get('@input').should('have.attr', 'aria-controls', 'nested-input-listbox');
     });
 
     it('should filter options and open the listbox after typing', () => {

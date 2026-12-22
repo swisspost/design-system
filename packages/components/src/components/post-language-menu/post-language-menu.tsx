@@ -1,4 +1,4 @@
-import { EventFrom, nanoid, OneOf, Pattern, Required, Type } from '@/utils';
+import { EventFrom, OneOf, Pattern, Required, Type } from '@/utils';
 import { version } from '@root/package.json';
 import {
   Component,
@@ -23,8 +23,9 @@ import { SWITCH_VARIANTS, SwitchVariant } from './switch-variants';
   shadow: true,
 })
 export class PostLanguageMenu {
-  private readonly menuId = `p${nanoid(11)}`;
-  private readonly listSpanId = `list-span-${nanoid(11)}`;
+  // static ids are unique, as they are scoped to the shadow root, and keep the SSR output deterministic
+  private readonly menuId = 'menu';
+  private readonly listSpanId = 'list-description';
   private menu: HTMLPostMenuElement;
   private get languageOptions(): HTMLPostLanguageMenuItemElement[] {
     return Array.from(
@@ -35,9 +36,10 @@ export class PostLanguageMenu {
   @Element() host: HTMLPostLanguageMenuElement;
 
   /**
-   * An event emitted when the active language changes. The payload is the ISO 639 code of the newly active language.
+   * An event emitted when the user selects a language. The payload is the ISO 639 code of the language.
+   * Call `preventDefault()` to keep the active language unchanged and to prevent link navigation.
    */
-  @Event() postChange: EventEmitter<string>;
+  @Event({ cancelable: true }) postChange: EventEmitter<string>;
 
   /**
    * A title for the list of language options
@@ -97,22 +99,23 @@ export class PostLanguageMenu {
   @Listen('postChange')
   @EventFrom('post-language-menu-item')
   handlePostChange(event: CustomEvent<string>) {
-    this.activeLang = event.detail;
-
-    // Update the active state in the children post-language-menu-item components
-    this.languageOptions.forEach(lang => {
-      if (lang.code && lang.code === this.activeLang) {
-        lang.setAttribute('active', '');
-      } else {
-        lang.removeAttribute('active');
-      }
-    });
-
-    // Hides the dropdown when an option has been clicked
     if (this.variant === 'menu') {
       const menu = this.host.shadowRoot.querySelector<HTMLPostMenuElement>('post-menu');
       menu.hide();
     }
+
+    queueMicrotask(() => {
+      if (event.defaultPrevented) return;
+
+      this.activeLang = event.detail;
+      this.languageOptions.forEach(lang => {
+        if (lang.code && lang.code === this.activeLang) {
+          lang.setAttribute('active', '');
+        } else {
+          lang.removeAttribute('active');
+        }
+      });
+    });
   }
 
   @Listen('scroll', { target: 'document', capture: true })

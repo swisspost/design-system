@@ -86,16 +86,16 @@ export function PageLayout({
           text-current-language="The currently selected language is {name}."
           slot="language-menu"
         >
-          <PostLanguageMenuItem code="de" name="German">
+          <PostLanguageMenuItem code="de" name="German" url="/ssr?lang=de">
             de
           </PostLanguageMenuItem>
-          <PostLanguageMenuItem code="fr" name="French">
+          <PostLanguageMenuItem code="fr" name="French" url="/ssr?lang=fr">
             fr
           </PostLanguageMenuItem>
-          <PostLanguageMenuItem code="it" name="Italian">
+          <PostLanguageMenuItem code="it" name="Italian" url="/ssr?lang=it">
             it
           </PostLanguageMenuItem>
-          <PostLanguageMenuItem active={true} code="en" name="English">
+          <PostLanguageMenuItem active={true} code="en" name="English" url="/ssr?lang=en">
             en
           </PostLanguageMenuItem>
         </PostLanguageMenu>
@@ -110,6 +110,7 @@ export function PageLayout({
           textCurrentUser="Signed in as {user}"
           textUserLinks="User menu"
         />
+
         {/* Main navigation */}
         <PostMainnavigation slot="main-nav" text-main="Main">
           <ul>
@@ -425,7 +426,7 @@ export function PageLayout({
           <span id="grid-4-titles" slot="grid-4-title">
             Title 4
           </span>
-          <ul slot="grid-4" aria-labelledby="grid-4-title">
+          <ul slot="grid-4" aria-labelledby="grid-4-titles">
             <li>
               <a href="#test">Text link 1</a>
             </li>
