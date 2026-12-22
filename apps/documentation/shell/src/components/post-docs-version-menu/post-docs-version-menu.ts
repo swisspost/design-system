@@ -41,13 +41,15 @@ export class PostDocsVersionMenu extends LitElement {
         <a href=${release.url} aria-current=${isCurrent ? 'true' : nothing}>
           <span class="flex-fill text-start">
             V.${major(release.version)}
-            ${dependencies.length > 0
-              ? html`
-                  <span class="d-flex flex-wrap row-gap-4 column-gap-12 fs-11">
-                    ${dependencies.map(dependency => renderDependency(dependency))}
-                  </span>
-                `
-              : nothing}
+            ${
+              dependencies.length > 0
+                ? html`
+                    <span class="d-flex flex-wrap row-gap-4 column-gap-12 fs-11">
+                      ${dependencies.map(dependency => renderDependency(dependency))}
+                    </span>
+                  `
+                : nothing
+            }
           </span>
           ${isCurrent ? html`<post-icon name="checkmark" aria-hidden="true"></post-icon>` : nothing}
         </a>

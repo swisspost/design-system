@@ -45,7 +45,7 @@
     "eslint-plugin-storybook": "9.1.22",
     "eslint-plugin-unicorn": "56.0.1",
     "globals": "17.15.0",
-    "typescript-eslint": "8.62.0"
+    "typescript-eslint": "8.76.0"
   },
   "peerDependencies": {
     "eslint": ">=9.0.0",

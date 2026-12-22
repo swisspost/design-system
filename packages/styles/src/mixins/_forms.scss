@@ -324,7 +324,7 @@
   }
 
   &:has(> input:not(:only-child)) {
-    @include utility-mx.focus-style();
+    @include utility-mx.focus-style(':not(:has(> label :focus-visible))');
 
     > input {
       @include utility-mx.focus-style-none();

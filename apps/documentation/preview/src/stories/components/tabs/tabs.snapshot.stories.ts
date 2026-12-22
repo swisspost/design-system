@@ -15,13 +15,16 @@ export default {
   },
 };
 
-type Story = StoryObj;
+type TabsArgs = Parameters<NonNullable<typeof meta.render>>[0];
+type Story = StoryObj<TabsArgs>;
+type TabSize = 'large' | 'small';
+const sizes: TabSize[] = ['large', 'small'];
 
 function renderPageTabsInContainer(
   containerClass: string,
-  size: string | undefined,
+  size: TabSize,
   tabContent: string,
-  context: StoryContext,
+  context: StoryContext<TabsArgs>,
 ) {
   return html`
     <div class="${containerClass}">
@@ -33,19 +36,19 @@ function renderPageTabsInContainer(
           size,
           tabContent,
           label: context.args.label ?? 'Page navigation',
-        } as never,
-        context as never,
+        },
+        context,
       )}
       <p>The quick brown fox jumps over the lazy dog.</p>
     </div>
   `;
 }
 
-function renderPageTabsInPalette(palette: string, scheme: string, context: StoryContext) {
+function renderPageTabsInPalette(palette: string, scheme: string, context: StoryContext<TabsArgs>) {
   return html`
     <div class="palette palette-${palette}" id="page-tabs_${palette}_${scheme}">
       <p class="fw-bold" style="text-transform: capitalize">Palette: ${palette}</p>
-      ${['large', 'small'].map(
+      ${sizes.map(
         size => html`
           <p class="mt-16">Size: ${size}</p>
           ${['text', 'icon', 'icon-text'].map(
@@ -62,7 +65,7 @@ function renderPageTabsInPalette(palette: string, scheme: string, context: Story
 }
 
 export const PageTabs: Story = {
-  render: (_args: Args, context: StoryContext) => {
+  render: (_args, context) => {
     return schemes(
       scheme => html`
         ${PALETTE_TEST_PALETTE_TYPES.map(palette =>
@@ -75,8 +78,8 @@ export const PageTabs: Story = {
 
 function renderContentTabsInContainer(
   containerClass: string,
-  size: string | undefined,
-  context: StoryContext,
+  size: TabSize,
+  context: StoryContext<TabsArgs>,
 ) {
   return html`
     <div class="${containerClass}">
@@ -88,7 +91,7 @@ function renderContentTabsInContainer(
       }).map(
         (args: Args) => html`
           <p class="mt-8">Tab content: ${args.tabContent}</p>
-          ${meta.render?.({ ...context.args, ...args, size } as never, context as never)}
+          ${meta.render?.({ ...context.args, ...args, size }, context)}
         `,
       )}
       <p>The quick brown fox jumps over the lazy dog.</p>
@@ -97,10 +100,10 @@ function renderContentTabsInContainer(
 }
 
 export const ContentTabs: Story = {
-  render: (_args: Args, context: StoryContext) => {
+  render: (_args, context) => {
     return schemes(
       () => html`
-        ${['large', 'small'].map(
+        ${sizes.map(
           size => html`
             <p class="mt-16 fw-bold">Size: ${size}</p>
             ${['container', 'container-fluid', ''].map(containerClass =>

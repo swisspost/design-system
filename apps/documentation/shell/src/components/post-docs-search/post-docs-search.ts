@@ -162,9 +162,11 @@ export class PostDocsSearch extends LitElement {
           <span class="d-flex flex-column min-w-0">
             <span class="fw-bold">${entry.name}</span>
             ${entry.context ? html`<span class="detail fs-9">${entry.context}</span>` : nothing}
-            ${result.keyword
-              ? html`<span class="detail fs-9">Keyword: “${result.keyword}”</span>`
-              : nothing}
+            ${
+              result.keyword
+                ? html`<span class="detail fs-9">Keyword: “${result.keyword}”</span>`
+                : nothing
+            }
           </span>
         </a>
       </li>
@@ -207,18 +209,20 @@ export class PostDocsSearch extends LitElement {
             @input=${this.handleInput}
             @keydown=${this.handleKeydown}
           />
-          ${this.isActive
-            ? html`
-                <button type="button" class="clear d-flex" @click=${this.handleClear}>
-                  <post-icon class="w-16 h-16" name="closex" aria-hidden="true"></post-icon>
-                  <span class="visually-hidden">Clear the search</span>
-                </button>
-              `
-            : html`
-                <kbd class="shortcut fs-11 fw-bold" aria-hidden="true"
-                  >${SEARCH_SHORTCUT.label}</kbd
-                >
-              `}
+          ${
+            this.isActive
+              ? html`
+                  <button type="button" class="clear d-flex" @click=${this.handleClear}>
+                    <post-icon class="w-16 h-16" name="closex" aria-hidden="true"></post-icon>
+                    <span class="visually-hidden">Clear the search</span>
+                  </button>
+                `
+              : html`
+                  <kbd class="shortcut fs-11 fw-bold" aria-hidden="true"
+                    >${SEARCH_SHORTCUT.label}</kbd
+                  >
+                `
+          }
         </div>
       </div>
 
@@ -232,9 +236,11 @@ export class PostDocsSearch extends LitElement {
         >
           ${this.results.map((result, index) => this.renderOption(result, index))}
         </ul>
-        ${this.isActive && !hasResults
-          ? html`<p class="px-16 py-8 m-0 fs-8">No pages found for “${this.query.trim()}”.</p>`
-          : nothing}
+        ${
+          this.isActive && !hasResults
+            ? html`<p class="px-16 py-8 m-0 fs-8">No pages found for “${this.query.trim()}”.</p>`
+            : nothing
+        }
       </div>
 
       <div class="visually-hidden" role="status">${this.renderStatus()}</div>

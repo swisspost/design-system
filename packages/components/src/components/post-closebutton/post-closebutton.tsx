@@ -85,7 +85,7 @@ export class PostClosebutton {
           onClick={this.handleClick}
         >
           <post-icon aria-hidden="true" name="closex"></post-icon>
-          <span ref={el => (this.visuallyHidden = el as HTMLSpanElement)} class="visually-hidden">
+          <span ref={el => (this.visuallyHidden = el)} class="visually-hidden">
             <slot></slot>
           </span>
         </button>

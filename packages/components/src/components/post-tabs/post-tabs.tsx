@@ -1,5 +1,5 @@
 import { fade } from '@/animations';
-import { componentOnReady, OneOf, Type } from '@/utils';
+import { componentOnReady, nanoid, OneOf, Type } from '@/utils';
 import { version } from '@root/package.json';
 
 import {
@@ -385,6 +385,34 @@ export class PostTabs {
     });
   }
 
+  private readonly wiredTabs = new WeakSet<HTMLPostTabItemElement>();
+
+  /**
+   * Ids are derived from the host id and the tab name when possible, so they are the same on the server and the client.
+   * Without a host id, they are only generated in the browser, to keep the server output deterministic.
+   */
+  private ensureId(el: HTMLElement, kind: 'tab' | 'panel', name: string) {
+    if (el.id) return;
+    if (this.host.id && name) {
+      el.id = `${this.host.id}-${kind}-${name.trim().replaceAll(/\s+/g, '-')}`;
+    } else if (!Build.isServer) {
+      // eslint-disable-next-line no-restricted-syntax -- browser only
+      el.id = `${kind}-${nanoid(6)}`;
+    }
+  }
+
+  private linkTabAndPanel(tab: HTMLPostTabItemElement) {
+    const tabPanel = this.getPanel(tab.name);
+    if (!tabPanel) return;
+
+    this.ensureId(tab, 'tab', tab.name);
+    this.ensureId(tabPanel, 'panel', tab.name);
+    if (!tab.id || !tabPanel.id) return;
+
+    tab.setAttribute('aria-controls', tabPanel.id);
+    tabPanel.setAttribute('aria-labelledby', tab.id);
+  }
+
   private enableTabs() {
     if (!this.tabs) return;
 
@@ -397,13 +425,10 @@ export class PostTabs {
       }
 
       // Content Tabs variant: set up ARIA relationships and event handlers
-      if (tab.getAttribute('aria-controls')) return;
+      this.linkTabAndPanel(tab);
 
-      const tabPanel = this.getPanel(tab.name);
-      if (tabPanel) {
-        tab.setAttribute('aria-controls', tabPanel.id);
-        tabPanel.setAttribute('aria-labelledby', tab.id);
-      }
+      if (this.wiredTabs.has(tab)) return;
+      this.wiredTabs.add(tab);
 
       tab.addEventListener('click', () => {
         void this.show(tab.name);
@@ -593,7 +618,7 @@ export class PostTabs {
             <post-icon name="chevronleft"></post-icon>
           </button>
           <TabsContainer
-            ref={el => (this.tabsContainer = el as HTMLElement)}
+            ref={el => (this.tabsContainer = el)}
             class="tabs"
             role={this.isPagesVariant ? undefined : 'tablist'}
             aria-label={this.isPagesVariant ? this.label : undefined}
@@ -619,7 +644,13 @@ export class PostTabs {
         </div>
         {!this.isPagesVariant && (
           <div class="tab-content" part="post-tabs-content">
-            <slot name="panels" onSlotchange={() => this.moveMisplacedPanels()} />
+            <slot
+              name="panels"
+              onSlotchange={() => {
+                this.moveMisplacedPanels();
+                this.enableTabs();
+              }}
+            />
           </div>
         )}
       </Host>
