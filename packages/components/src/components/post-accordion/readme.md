@@ -5,17 +5,17 @@
 
 ## Properties
 
-| Property                    | Attribute       | Description                                                                                        | Type                         | Default     |
-| --------------------------- | --------------- | -------------------------------------------------------------------------------------------------- | ---------------------------- | ----------- |
-| `headingLevel` _(required)_ | `heading-level` | Defines the hierarchical level of the `post-accordion-item` headers within the headings structure. | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `undefined` |
-| `multiple`                  | `multiple`      | If `true`, multiple `post-accordion-item` can be open at the same time.                            | `boolean`                    | `false`     |
+| Property                    | Attribute       | Description                                                     | Type                         | Default     |
+| --------------------------- | --------------- | --------------------------------------------------------------- | ---------------------------- | ----------- |
+| `headingLevel` _(required)_ | `heading-level` | The hierarchical level of the headings for the accordion items. | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `undefined` |
+| `multiple`                  | `multiple`      | Whether multiple accordion items can be open at the same time.  | `boolean`                    | `false`     |
 
 
 ## Methods
 
 ### `collapseAll() => Promise<void>`
 
-Collapses all `post-accordion-item`.
+Collapses all accordion items.
 
 #### Returns
 
@@ -25,10 +25,10 @@ Type: `Promise<void>`
 
 ### `expandAll() => Promise<void>`
 
-Expands all `post-accordion-item`.
+Expands all accordion items.
 
-If `multiple="true"` is not set and all items are closed, it will open the first one.
-Otherwise, it will keep the opened one.
+If `multiple` is `false`, keeps the currently expanded accordion item open, or expands the
+first one if there is none.
 
 #### Returns
 
@@ -36,21 +36,26 @@ Type: `Promise<void>`
 
 
 
-### `toggle(id: string) => Promise<void>`
+### `toggle(id: string, force?: boolean) => Promise<boolean>`
 
-Toggles the `post-accordion-item` with the given id.
+Toggles the accordion item with the given id from collapsed to expanded and vice versa.
+
+If `force` is specified, the accordion item is forced to be expanded if it is set to `true`, or
+collapsed if it is set to `false`.
 
 #### Parameters
 
-| Name | Type     | Description |
-| ---- | -------- | ----------- |
-| `id` | `string` |             |
+| Name    | Type      | Description                               |
+| ------- | --------- | ----------------------------------------- |
+| `id`    | `string`  | - The id of the accordion item to toggle. |
+| `force` | `boolean` | - The next state of the accordion item.   |
 
 #### Returns
 
-Type: `Promise<void>`
+Type: `Promise<boolean>`
 
-
+The new state of the accordion item: `true` if it is expanded, `false` if it is
+collapsed.
 
 
 ## Slots
