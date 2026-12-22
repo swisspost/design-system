@@ -59,9 +59,9 @@ export class PostTooltipTrigger {
 
   componentWillLoad() {
     if (Build.isBrowser) {
-      // Load ally.js lazily; setupTrigger uses optional chaining to handle the
-      // case where it hasn't loaded yet (falls back to adding tabindex="0").
-      import('ally.js/is/focusable').then(m => {
+      // Load ally.js lazily, but wait for it so that setupTrigger does not add an
+      // unneeded tabindex="0" to focusable content (which causes a hydration mismatch).
+      return import('ally.js/is/focusable').then(m => {
         isFocusable ??= m.default;
       });
     }
