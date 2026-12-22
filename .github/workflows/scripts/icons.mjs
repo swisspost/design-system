@@ -1,5 +1,5 @@
-import fs from 'fs';
-import path from 'path';
+import fs from 'node:fs';
+import path from 'node:path';
 
 /**
  * @typedef {Object} ParsedPath
@@ -45,10 +45,24 @@ function formatList(list, delimiter, lastDelimiter = delimiter) {
       return '';
     case 1:
       return items[0];
-    default:
-      const lastItem = items.sort().pop();
+    default: {
+      items.sort(compareCodeUnits);
+      const lastItem = items.pop();
       return `${items.join(delimiter)}${lastDelimiter}${lastItem}`;
+    }
   }
+}
+
+/**
+ * Compares strings using the same code-unit order as the default sort.
+ * @param {string} a
+ * @param {string} b
+ * @returns {number}
+ */
+function compareCodeUnits(a, b) {
+  if (a < b) return -1;
+  if (a > b) return 1;
+  return 0;
 }
 
 /**
@@ -61,7 +75,7 @@ function parseUiIconDetails(fileName) {
   const chunks = fileName.split('_');
   return {
     icon: chunks[0].toLowerCase(),
-    size: chunks[chunks.length - 1],
+    size: chunks.at(-1),
     variant: chunks.includes('Solid') ? 'solid' : 'line',
   };
 }
@@ -80,10 +94,10 @@ function processFiles(files) {
         const { postIconFiles, uiIconFiles } = icons;
         const parsedFilePath = path.parse(filePath);
 
-        if (parsedFilePath.dir.match(/\/post$/)) {
+        if (parsedFilePath.dir.endsWith(`${path.sep}post`)) {
           postIconFiles.push(parsedFilePath);
         }
-        if (parsedFilePath.dir.match(/\/ui$/)) uiIconFiles.push(parsedFilePath);
+        if (parsedFilePath.dir.endsWith(`${path.sep}ui`)) uiIconFiles.push(parsedFilePath);
 
         return icons;
       },
