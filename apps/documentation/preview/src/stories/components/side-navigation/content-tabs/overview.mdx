@@ -26,6 +26,10 @@ To integrate the side navigation with the header, add the `<post-side-navigation
 
 <Source of={SideNavigationStories.HeaderTrigger} />
 
+### Server-side rendering
+
+The trigger adds the `aria-controls` and `aria-expanded` attributes to its button. In server-side rendered applications (e.g. Next.js), this can happen before the framework hydrates the page and cause a hydration warning. To avoid it, add both attributes to the button yourself: `aria-controls` with the `id` of the side navigation and `aria-expanded="false"`. The trigger keeps them up to date.
+
 ## Page structure
 
 In order for your page content to not be partially hidden by the side navigation on desktop, the `.main-container` class needs to be added on the outside wrapper of your page's content.
