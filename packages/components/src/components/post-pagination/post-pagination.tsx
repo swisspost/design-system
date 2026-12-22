@@ -1,4 +1,4 @@
-import { nanoid, Required, Type } from '@/utils';
+import { Required, Type } from '@/utils';
 import { version } from '@root/package.json';
 import {
   Component,
@@ -49,7 +49,6 @@ type SectionType = 'none' | 'page' | 'ellipsis';
 export class PostPagination {
   @Element() host: HTMLPostPaginationElement;
 
-  @State() private paginationId: string;
   @State() private maxVisiblePages: number = 3;
   @State() private items: PaginationItem[] = [];
 
@@ -148,8 +147,6 @@ export class PostPagination {
   }
 
   componentWillLoad() {
-    this.paginationId = `pagination-${this.host.id || nanoid(6)}`;
-
     this.updatePagesWithValidation();
   }
 
@@ -828,12 +825,7 @@ export class PostPagination {
 
     return (
       <Host slot="post-pagination" data-version={version}>
-        <nav
-          class="pagination"
-          aria-label={this.label}
-          id={this.paginationId}
-          ref={el => (this.navRef = el)}
-        >
+        <nav class="pagination" aria-label={this.label} ref={el => (this.navRef = el)}>
           <ul class="pagination-list" role="list">
             {this.items.map((item, index) => this.renderItem(item, index))}
           </ul>
