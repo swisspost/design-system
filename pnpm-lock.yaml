@@ -671,8 +671,8 @@ importers:
         specifier: 0.2.13
         version: 0.2.13
       '@oddbird/popover-polyfill':
-        specifier: 0.6.0
-        version: 0.6.0
+        specifier: 0.7.3
+        version: 0.7.3
       '@stencil/core':
         specifier: 4.45.7
         version: 4.45.7
@@ -3614,8 +3614,8 @@ packages:
     resolution: {integrity: sha512-fDvd0c/hc1EG7bKmKlCYSjnLnZCONg5m425oR/suBOs/jVCpoKj3K2sCdCCw6VNJkWM6bnlPFZ9xfNB+5yLn2Q==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
 
-  '@oddbird/popover-polyfill@0.6.0':
-    resolution: {integrity: sha512-pbuLPpoGnAp2W0RIt5Wbinq0CHTAMm6qpYj4n/QfamFtmkgNS3R1hr58CikfBGuqSzeUkKxVtKuPnPD/4s7QXQ==}
+  '@oddbird/popover-polyfill@0.7.3':
+    resolution: {integrity: sha512-uOY7RLqS1M12u+EzZHQ8vPSh3NjwDlb4qwJ1WDzQ0inZ14+47Vv0NNs+1Lh4PtX1nLiiCbfJyIxPRHsgBTvhvg==}
 
   '@open-wc/lit-helpers@0.7.0':
     resolution: {integrity: sha512-4NBlx5ve0EvZplCRJbESm0MdMbRCw16alP2y76KAAAwzmFFXXrUj5hFwhw55+sSg5qaRRx6sY+s7usKgnNo3TQ==}
@@ -13986,7 +13986,7 @@ snapshots:
     dependencies:
       which: 7.0.0
 
-  '@oddbird/popover-polyfill@0.6.0': {}
+  '@oddbird/popover-polyfill@0.7.3': {}
 
   '@open-wc/lit-helpers@0.7.0(lit@3.3.3)':
     dependencies:
