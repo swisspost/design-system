@@ -180,7 +180,16 @@ const meta: MetaComponent = {
           </ul>
         </post-mainnavigation>
       </post-header>
-      ${fakeContent(17)}
+      <main>
+        <div class="container">
+          <h1>Back to top example</h1>
+          <a href="#page-end">Skip to the end of the content</a>
+        </div>
+        ${fakeContent(17)}
+        <div class="container" id="page-end">
+          <p>Use the back-to-top button to return to the start of the content.</p>
+        </div>
+      </main>
       <post-back-to-top text-back-to-top="Back to top" />
     </div>`,
   decorators: [

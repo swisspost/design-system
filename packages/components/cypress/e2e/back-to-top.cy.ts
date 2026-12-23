@@ -1,3 +1,5 @@
+import 'cypress-real-events';
+
 const BACK_TO_TOP_ID = '1a1b4cab-d0a8-4b01-bd85-b70e18668cb5';
 
 describe('Back-to-top', () => {
@@ -26,13 +28,11 @@ describe('Back-to-top', () => {
       cy.get('post-back-to-top').shadow().find('span.visually-hidden').should('exist');
     });
 
-    it('should scroll to top when clicked', () => {
-      cy.window().then(win => {
-        win.scrollTo(0, 3000); // Scroll down to simulate a user interaction
-        cy.get('post-back-to-top').shadow().find('.back-to-top').click();
-        cy.wait(500);
-        cy.window().its('scrollY').should('equal', 0);
-      });
+    it('should scroll to top and focus the main content when clicked', () => {
+      cy.scrollTo(0, 3000);
+      cy.get('post-back-to-top').shadow().find('.back-to-top').click();
+      cy.get('main').should('be.focused');
+      cy.window().its('scrollY').should('equal', 0);
     });
 
     it('should toggle visibility based on scroll position', () => {
@@ -63,6 +63,84 @@ describe('Back-to-top', () => {
           const animations = $el[0].getAnimations();
           expect(animations.length).to.be.greaterThan(0);
         });
+      });
+    });
+  });
+  describe('Focus navigation', () => {
+    beforeEach(() => {
+      cy.getComponent('post-back-to-top', BACK_TO_TOP_ID);
+      cy.scrollTo(0, 3000);
+    });
+
+    for (const key of ['Enter', 'Space'] as const) {
+      it(`should move focus to main content on ${key} and continue tabbing from there`, () => {
+        cy.get('post-back-to-top')
+          .shadow()
+          .find('button')
+          .should('be.visible')
+          .then($button => $button[0].focus({ preventScroll: true }));
+        cy.get('post-back-to-top').shadow().find('button').should('be.focused');
+        cy.realPress(key);
+        cy.get('main').should('be.focused').and('have.attr', 'tabindex', '-1');
+        cy.window().its('scrollY').should('equal', 0);
+
+        cy.press(Cypress.Keyboard.Keys.TAB);
+        cy.get('main a').first().should('be.focused');
+        cy.get('main').should('not.have.attr', 'tabindex');
+      });
+    }
+
+    it('should focus an ARIA main landmark when there is no main element', () => {
+      cy.get('main').then($main => {
+        const main = $main[0];
+        const content = main.ownerDocument.createElement('div');
+        content.setAttribute('role', 'main');
+        content.append(...main.childNodes);
+        main.replaceWith(content);
+      });
+
+      cy.get('post-back-to-top').shadow().find('button').click();
+      cy.get('[role="main"]').should('be.focused');
+      cy.window().its('scrollY').should('equal', 0);
+    });
+
+    it('should focus the body when there is no main landmark', () => {
+      cy.get('body').should('not.have.attr', 'tabindex');
+      cy.get('main').then($main => {
+        $main[0].replaceWith(...$main[0].childNodes);
+      });
+
+      cy.get('post-back-to-top').shadow().find('button').click();
+      cy.get('body')
+        .should($body => {
+          expect($body[0].ownerDocument.activeElement).to.equal($body[0]);
+        })
+        .and('have.attr', 'tabindex', '-1');
+      cy.window().its('scrollY').should('equal', 0);
+      cy.get('main').should('not.exist');
+    });
+
+    it('should ignore a hidden main landmark', () => {
+      cy.document().then(doc => {
+        const hiddenMain = doc.createElement('main');
+        hiddenMain.hidden = true;
+        doc.body.prepend(hiddenMain);
+      });
+
+      cy.get('post-back-to-top').shadow().find('button').click();
+      cy.get('main:not([hidden])').should('be.focused');
+    });
+
+    ['-1', '0'].forEach(tabindex => {
+      it(`should preserve an existing tabindex="${tabindex}" after focus leaves`, () => {
+        cy.get('main').invoke('attr', 'tabindex', tabindex);
+        cy.get('post-back-to-top').shadow().find('button').click();
+        cy.get('main').should('be.focused');
+        cy.window().its('scrollY').should('equal', 0);
+
+        cy.press(Cypress.Keyboard.Keys.TAB);
+        cy.get('main a').first().should('be.focused');
+        cy.get('main').should('have.attr', 'tabindex', tabindex);
       });
     });
   });
