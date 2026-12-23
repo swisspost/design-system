@@ -49,15 +49,22 @@ export class PostBackToTop {
 
     try {
       await this.currentAnimation.finished;
-      // only hide once the fade-out finished and we're still not below fold
-      if (!this.belowFold) this.host.hidden = true;
     } catch {
-      // animation got canceled, nothing to do
+      // A later scroll canceled this animation.
+      return;
+    }
+
+    // only hide once the fade-out finished and we're still not below fold
+    if (!this.belowFold) {
+      if (this.host.shadowRoot.activeElement === this.host.shadowRoot.querySelector('button')) {
+        this.focusMainContent();
+      }
+      this.host.hidden = true;
     }
   }
 
-  /** Moves focus to the start of the content without interrupting the scroll animation. */
-  private scrollToTop() {
+  /** Moves focus to the start of the content without changing the scroll position. */
+  private focusMainContent() {
     const target =
       document.querySelector<HTMLElement>(':where(main, [role="main"]):not([hidden], [inert])') ??
       document.body;
@@ -74,11 +81,16 @@ export class PostBackToTop {
     }
 
     target.focus({ preventScroll: true });
+  }
+
+  /** Moves focus to the start of the content and scrolls to the top. */
+  private readonly scrollToTop = () => {
+    this.focusMainContent();
     window.scrollTo({
       top: 0,
       behavior: 'smooth',
     });
-  }
+  };
 
   private getSecondPixelValue(parts: string[]) {
     for (const part of parts) {

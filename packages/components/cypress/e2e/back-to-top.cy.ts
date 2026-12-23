@@ -72,6 +72,50 @@ describe('Back-to-top', () => {
       cy.scrollTo(0, 3000);
     });
 
+    it('should move focus to main without scrolling when the focused button disappears', () => {
+      cy.get('post-back-to-top')
+        .shadow()
+        .find('button')
+        .should('be.visible')
+        .then($button => $button[0].focus({ preventScroll: true }));
+      cy.get('post-back-to-top').shadow().find('button').should('be.focused');
+
+      cy.window().then(win => win.scrollTo(0, win.innerHeight / 2));
+      cy.get('post-back-to-top').should('have.prop', 'hidden', true);
+      cy.get('main').should('be.focused').and('have.attr', 'tabindex', '-1');
+      cy.window().then(win => expect(win.scrollY).to.equal(Math.round(win.innerHeight / 2)));
+      cy.press(Cypress.Keyboard.Keys.TAB);
+      cy.get('main a').first().should('be.focused');
+      cy.get('main').should('not.have.attr', 'tabindex');
+    });
+
+    it('should not move focus when another element is focused as the button disappears', () => {
+      cy.get('post-back-to-top').shadow().find('button').should('be.visible');
+      cy.get('main a')
+        .first()
+        .then($link => $link[0].focus({ preventScroll: true }));
+      cy.window().then(win => win.scrollTo(0, win.innerHeight / 2));
+      cy.get('post-back-to-top').should('have.prop', 'hidden', true);
+      cy.get('main a').first().should('be.focused');
+    });
+
+    it('should not move focus if it leaves the button during the hide animation', () => {
+      cy.get('post-back-to-top')
+        .shadow()
+        .find('button')
+        .should('be.visible')
+        .then($button => $button[0].focus({ preventScroll: true }));
+      cy.get('main a')
+        .first()
+        .then($link => {
+          const win = $link[0].ownerDocument.defaultView;
+          win.scrollTo(0, win.innerHeight / 2);
+          $link[0].focus({ preventScroll: true });
+        });
+      cy.get('post-back-to-top').should('have.prop', 'hidden', true);
+      cy.get('main a').first().should('be.focused');
+    });
+
     for (const key of ['Enter', 'Space'] as const) {
       it(`should move focus to main content on ${key} and continue tabbing from there`, () => {
         cy.get('post-back-to-top')
