@@ -216,9 +216,9 @@ tokens.$default-map: utilities.$post-spacing;
         background-color: post.$white;
         box-shadow: none;
         font-family: post.$font-family-sans-serif;
-        font-size: 0.8125 !important;
+        font-size: 0.8125rem !important;
         font-weight: normal;
-        color: ç;
+        color: post.$sandgray-100;
       }
 
       textarea {
