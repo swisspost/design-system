@@ -131,6 +131,36 @@ describe('Back-to-top', () => {
       cy.get('main:not([hidden])').should('be.focused');
     });
 
+    it('should ignore an inert main landmark', () => {
+      cy.document().then(doc => {
+        const inertMain = doc.createElement('main');
+        inertMain.inert = true;
+        doc.body.prepend(inertMain);
+      });
+
+      cy.get('post-back-to-top').shadow().find('button').click();
+      cy.get('main:not([inert])').should('be.focused');
+      cy.get('main[inert]').should('not.have.attr', 'tabindex');
+    });
+
+    it('should ignore an inert ARIA main landmark', () => {
+      cy.get('main').then($main => {
+        const doc = $main[0].ownerDocument;
+        $main[0].replaceWith(...$main[0].childNodes);
+        const inertMain = doc.createElement('div');
+        inertMain.setAttribute('role', 'main');
+        inertMain.inert = true;
+        doc.body.prepend(inertMain);
+        const main = doc.createElement('div');
+        main.setAttribute('role', 'main');
+        doc.body.append(main);
+      });
+
+      cy.get('post-back-to-top').shadow().find('button').click();
+      cy.get('[role="main"]:not([inert])').should('be.focused');
+      cy.get('[role="main"][inert]').should('not.have.attr', 'tabindex');
+    });
+
     ['-1', '0'].forEach(tabindex => {
       it(`should preserve an existing tabindex="${tabindex}" after focus leaves`, () => {
         cy.get('main').invoke('attr', 'tabindex', tabindex);

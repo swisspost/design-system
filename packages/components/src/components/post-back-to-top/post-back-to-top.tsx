@@ -59,8 +59,8 @@ export class PostBackToTop {
   /** Moves focus to the start of the content without interrupting the scroll animation. */
   private scrollToTop() {
     const target =
-      document.querySelector<HTMLElement>('main:not([hidden])') ??
-      document.querySelector<HTMLElement>('[role="main"]:not([hidden])') ??
+      document.querySelector<HTMLElement>('main:not([hidden]):not([inert])') ??
+      document.querySelector<HTMLElement>('[role="main"]:not([hidden]):not([inert])') ??
       document.body;
 
     if (!target.hasAttribute('tabindex')) {
