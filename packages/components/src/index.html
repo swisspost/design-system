@@ -15,6 +15,11 @@
     <script src="/playground/klp-platform-mock.js"></script>
     <script type="module" src="/build/post-components.esm.js"></script>
     <script nomodule src="/build/post-components.js"></script>
+    <style>
+      .datepicker-modal-exploration .dialog-grid {
+        padding-inline: 0;
+      }
+    </style>
   </head>
 
   <body style="min-height: 200vh">
@@ -194,5 +199,50 @@
 
     <div id="KLPMockContainer"></div>
     <hr />
+    <section id="datepicker-modal-exploration" class="p-16">
+      <h2>Datepicker modal exploration</h2>
+      <p>Modal appearance exploration. The preview opens at any viewport size.</p>
+      <button id="open-modal-date" type="button" class="btn btn-secondary">Choose date</button>
+      <p>Selected date: <output id="modal-date-value"></output></p>
+      <dialog
+        id="modal-date-dialog"
+        class="post-dialog datepicker-modal-exploration"
+        data-size="small"
+        data-animation="none"
+        aria-labelledby="modal-date-title"
+      >
+        <div class="dialog-grid">
+          <h2 class="dialog-header px-16" id="modal-date-title">Choose date</h2>
+          <div class="dialog-body">
+            <post-date-picker
+              inline
+              locale="en"
+              text-next-decade="Next decade"
+              text-next-month="Next month"
+              text-next-year="Next year"
+              text-previous-decade="Previous decade"
+              text-previous-month="Previous month"
+              text-previous-year="Previous year"
+              text-switch-year="Switch to year view"
+            >
+              <input id="modal-date-input" type="hidden" />
+            </post-date-picker>
+          </div>
+          <form method="dialog" class="dialog-controls px-16">
+            <button class="btn btn-secondary">Close</button>
+          </form>
+        </div>
+      </dialog>
+    </section>
+    <script>
+      const dateDialog = document.getElementById('modal-date-dialog');
+      document.getElementById('open-modal-date').addEventListener('click', () => {
+        dateDialog.showModal();
+      });
+      document.getElementById('modal-date-input').addEventListener('change', event => {
+        document.getElementById('modal-date-value').textContent = event.target.value;
+        dateDialog.close();
+      });
+    </script>
   </body>
 </html>

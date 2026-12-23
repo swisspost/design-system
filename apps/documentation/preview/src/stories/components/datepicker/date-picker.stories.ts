@@ -315,62 +315,6 @@ export const InlineRange: Story = {
   },
 };
 
-export const ModalExploration: Story = {
-  render: (args: Args) => html`
-    <div>
-      <style>
-        .datepicker-modal-exploration .dialog-grid {
-          padding-inline: 0;
-        }
-      </style>
-      <p>Modal appearance exploration. The preview opens at any viewport size.</p>
-      <button
-        class="btn btn-secondary"
-        @click=${(event: Event) =>
-          (event.currentTarget as HTMLElement).parentElement?.querySelector('dialog')?.showModal()}
-      >
-        Choose date
-      </button>
-      <p>Selected date: <output></output></p>
-      <dialog
-        class="post-dialog datepicker-modal-exploration"
-        data-size="small"
-        data-animation="none"
-        aria-labelledby="modal-date-title"
-      >
-        <div class="dialog-grid">
-          <h2 class="dialog-header px-16" id="modal-date-title">Choose date</h2>
-          <div class="dialog-body">
-            <post-date-picker
-              inline
-              locale=${args.locale || nothing}
-              text-next-decade=${args.textNextDecade}
-              text-next-month=${args.textNextMonth}
-              text-next-year=${args.textNextYear}
-              text-previous-decade=${args.textPreviousDecade}
-              text-previous-month=${args.textPreviousMonth}
-              text-previous-year=${args.textPreviousYear}
-              text-switch-year=${args.textSwitchYear}
-              @change=${(event: Event) => {
-                const input = event.target as HTMLInputElement;
-                const dialog = input.closest('dialog');
-                const output = dialog?.parentElement?.querySelector('output');
-                if (output) output.textContent = input.value;
-                dialog?.close();
-              }}
-            >
-              <input type="hidden" />
-            </post-date-picker>
-          </div>
-          <form method="dialog" class="dialog-controls px-16">
-            <button class="btn btn-secondary">Close</button>
-          </form>
-        </div>
-      </dialog>
-    </div>
-  `,
-};
-
 export const Range: Story = {
   args: {
     inline: false,
