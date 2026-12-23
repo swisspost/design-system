@@ -104,6 +104,17 @@ describe('Back-to-top', () => {
       cy.window().its('scrollY').should('equal', 0);
     });
 
+    it('should focus the first main landmark in document order', () => {
+      cy.document().then(doc => {
+        const main = doc.createElement('div');
+        main.setAttribute('role', 'main');
+        doc.body.prepend(main);
+      });
+
+      cy.get('post-back-to-top').shadow().find('button').click();
+      cy.get('[role="main"]').should('be.focused');
+    });
+
     it('should focus the body when there is no main landmark', () => {
       cy.get('body').should('not.have.attr', 'tabindex');
       cy.get('main').then($main => {

@@ -34,12 +34,12 @@ import StyleImports from '@preview/authoring/blocks/style-imports';
 
 ## Accessibility
 
-Activating the button moves focus to the page's `<main>` element while scrolling to the top.
+Activating the button moves focus to the page's main landmark while scrolling to the top.
 The next Tab continues with the first interactive element in the main content, rather than at
 the bottom of the page.[^1][^2]
 
-Use one main landmark per page. If no `<main>` element is present, the component uses an element
-with `role="main"`, or the page body if neither exists. Main landmarks with a `hidden` or `inert`
+Use one main landmark per page. The component uses the first `<main>` or element with `role="main"`
+in document order, or the page body if neither exists. Main landmarks with a `hidden` or `inert`
 attribute are ignored. The component preserves existing `tabindex` values and temporarily adds
 `tabindex="-1"` when needed, removing it when focus leaves.
 
