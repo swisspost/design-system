@@ -20,7 +20,6 @@ describe('airDatepickerLocalePlugin', () => {
     });
 
     it('should return null for unrelated imports', () => {
-      expect(plugin.resolveId('imask')).toBeNull();
       expect(plugin.resolveId('@stencil/core')).toBeNull();
       expect(plugin.resolveId('./some-local-file')).toBeNull();
     });

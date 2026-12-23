@@ -351,17 +351,17 @@ describe('date-picker', { includeShadowDom: true }, () => {
       cy.get('@date-picker').shadow().find('[dir]').should('have.attr', 'dir', 'rtl');
     });
 
-    LOCALES_MAP.forEach(i18n => {
-      function haveDisplayValue(expected: string) {
-        return ($el: JQuery<HTMLElement>) => {
-          const nativeValue = Object.getOwnPropertyDescriptor(
-            HTMLInputElement.prototype,
-            'value',
-          )!.get!.call($el[0]);
-          expect(nativeValue).to.equal(expected);
-        };
-      }
+    function haveDisplayValue(expected: string) {
+      return ($el: JQuery<HTMLElement>) => {
+        const nativeValue = Object.getOwnPropertyDescriptor(
+          HTMLInputElement.prototype,
+          'value',
+        )!.get!.call($el[0]);
+        expect(nativeValue).to.equal(expected);
+      };
+    }
 
+    LOCALES_MAP.forEach(i18n => {
       describe(`Locales: ${i18n.locales.join(', ')}`, () => {
         it('should apply correct mask & date format based on the "locale" property', () => {
           const expectedStartDate = s.toLocaleDateString(i18n.locale, DATE_FORMAT_STRING_OPTIONS);
@@ -382,6 +382,99 @@ describe('date-picker', { includeShadowDom: true }, () => {
           cy.get('@input').should(
             haveDisplayValue(`${expectedStartDate}${separator}${expectedEndDate}`),
           );
+        });
+      });
+    });
+
+    describe('keyboard input', () => {
+      it('should format typed dates and expose the ISO value', () => {
+        cy.get('@date-picker').invoke('attr', 'locale', 'de');
+        cy.get('@input').should(haveDisplayValue('dd.mm.yyyy'));
+        cy.get('@input').type('01022026');
+
+        cy.get('@input').should($input => {
+          const input = $input[0] as HTMLInputElement;
+          const nativeValue = Object.getOwnPropertyDescriptor(
+            HTMLInputElement.prototype,
+            'value',
+          )!.get!.call(input);
+
+          expect(nativeValue).to.equal('01.02.2026');
+          expect(Reflect.get(input, 'value')).to.equal('2026-02-01');
+        });
+      });
+
+      it('should preserve bidi markers when typing RTL dates', () => {
+        cy.get('@date-picker').invoke('attr', 'locale', 'ar');
+        cy.get('@input').should(
+          haveDisplayValue(`dd${UNICODE_BIDI.rtl}/mm${UNICODE_BIDI.rtl}/yyyy`),
+        );
+        cy.get('@input').type('01022026');
+
+        cy.get('@input').should($input => {
+          const input = $input[0] as HTMLInputElement;
+          const nativeValue = Object.getOwnPropertyDescriptor(
+            HTMLInputElement.prototype,
+            'value',
+          )!.get!.call(input);
+
+          expect(nativeValue).to.equal(`01${UNICODE_BIDI.rtl}/02${UNICODE_BIDI.rtl}/2026`);
+          expect(Reflect.get(input, 'value')).to.equal('2026-02-01');
+        });
+      });
+
+      it('should keep locale suffixes when typing a date range', () => {
+        cy.get('@date-picker').invoke('attr', 'locale', 'bg');
+        cy.get('@input').should(haveDisplayValue('dd.mm.yyyy г.'));
+        cy.get('@date-picker').invoke('attr', 'range', true);
+        cy.get('@input').should(haveDisplayValue('dd.mm.yyyy г. - dd.mm.yyyy г.'));
+        cy.get('@input').type('0102202605022026');
+
+        cy.get('@input').should($input => {
+          const input = $input[0] as HTMLInputElement;
+          const nativeValue = Object.getOwnPropertyDescriptor(
+            HTMLInputElement.prototype,
+            'value',
+          )!.get!.call(input);
+
+          expect(nativeValue).to.equal('01.02.2026 г. - 05.02.2026 г.');
+          expect(Reflect.get(input, 'value')).to.deep.equal(['2026-02-01', '2026-02-05']);
+        });
+      });
+
+      it('should constrain typed dates to the configured minimum', () => {
+        cy.get('@date-picker').invoke('attr', 'locale', 'de');
+        cy.get('@input').should(haveDisplayValue('dd.mm.yyyy'));
+        cy.get('@date-picker').invoke('attr', 'min', '2026-02-01');
+        cy.get('@input').type('01012020');
+
+        cy.get('@input').should($input => {
+          const input = $input[0] as HTMLInputElement;
+          const nativeValue = Object.getOwnPropertyDescriptor(
+            HTMLInputElement.prototype,
+            'value',
+          )!.get!.call(input);
+
+          expect(nativeValue).to.equal('01.02.2026');
+          expect(Reflect.get(input, 'value')).to.equal('2026-02-01');
+        });
+      });
+
+      it('should constrain typed dates to the configured maximum', () => {
+        cy.get('@date-picker').invoke('attr', 'locale', 'de');
+        cy.get('@input').should(haveDisplayValue('dd.mm.yyyy'));
+        cy.get('@date-picker').invoke('attr', 'max', '2026-03-31');
+        cy.get('@input').type('01012030');
+
+        cy.get('@input').should($input => {
+          const input = $input[0] as HTMLInputElement;
+          const nativeValue = Object.getOwnPropertyDescriptor(
+            HTMLInputElement.prototype,
+            'value',
+          )!.get!.call(input);
+
+          expect(nativeValue).to.equal('31.03.2026');
+          expect(Reflect.get(input, 'value')).to.equal('2026-03-31');
         });
       });
     });

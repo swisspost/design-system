@@ -1,9 +1,11 @@
 import {
+  createNativeValueProxy,
   getNativeValue,
-  NativeInputMaskElement,
-} from '@/components/post-date-picker/native-mask-element';
+  setNativeValue,
+} from '@/components/post-date-picker/native-input-value';
 import {
   BUDDHIST_CALENDAR_LOCALES,
+  BUDDHIST_CALENDAR_YEAR_OFFSET,
   DateValue,
   FALLBACK_LANGUAGE_CODE,
   getFocusableChildren,
@@ -17,15 +19,16 @@ import {
 import { version } from '@root/package.json';
 import { Build, Component, Element, h, Host, Method, Prop, State, Watch } from '@stencil/core';
 import AirDatepicker, { AirDatepickerOptions, AirDatepickerViews } from 'air-datepicker';
-import type { InputMask } from 'imask';
-import IMask from 'imask';
+import { Maskito, type MaskitoPostprocessor, type MaskitoPreprocessor } from '@maskito/core';
+import {
+  maskitoDate,
+  maskitoDateRange,
+  maskitoWithPlaceholder,
+  type MaskitoDateMode,
+} from '@maskito/kit';
 import { mergeRenderCellResults, renderCellAccessibility } from './accessibility-utils';
 import { airDatepickerLocales } from './air-locales';
-import {
-  DATE_FORMAT_MAP,
-  DATE_FORMAT_RANGE_SEPARATOR,
-  DATE_FORMAT_SEPARATOR_REGEX,
-} from './constants';
+import { DATE_FORMAT_RANGE_SEPARATOR } from './constants';
 import {
   dateToIso,
   dateToString,
@@ -33,7 +36,6 @@ import {
   getMonthRowCount,
   isoToDate,
   isValidDate,
-  padIsoDate,
   stringToDate,
 } from './date-utils';
 
@@ -102,6 +104,7 @@ export class PostDatePicker {
   @Watch('min')
   updateMin() {
     this.dpInstance?.update({ minDate: this.min ? isoToDate(this.min) : false });
+    this.updateMask();
   }
 
   /**
@@ -114,6 +117,7 @@ export class PostDatePicker {
   @Watch('max')
   updateMax() {
     this.dpInstance?.update({ maxDate: this.max ? isoToDate(this.max) : false });
+    this.updateMask();
   }
 
   /**
@@ -257,8 +261,8 @@ export class PostDatePicker {
   private dpInstance: AirDatepicker<HTMLDivElement>;
   private dpContainer: HTMLDivElement;
 
-  private inputMask: InputMask;
-  private maskElement: NativeInputMaskElement;
+  private inputMask?: Maskito;
+  private allowInputEvents = false;
   private _isInternalUpdate = false;
   private _lastInputValue: string | null = null;
 
@@ -269,19 +273,6 @@ export class PostDatePicker {
   private gridObserver: MutationObserver;
   private navObserver: MutationObserver;
   private inputObserver: MutationObserver;
-
-  private singleMaskOptions!: {
-    lazy: boolean;
-    overwrite: boolean;
-    mask: typeof Date;
-    [key: string]: unknown;
-  };
-  private rangeMaskOptions!: {
-    lazy: boolean;
-    overwrite: boolean;
-    mask: string;
-    [key: string]: unknown;
-  };
 
   /**
    * Get the system locale (e.g.`en`, etc.) from the closest parent with a `lang` attribute,
@@ -511,7 +502,7 @@ export class PostDatePicker {
 
   private handleInputBlur = () => {
     if (this.range) {
-      const parts = this.inputMask.value.split(this.dateFormatRangeSeparator);
+      const parts = getNativeValue(this.dpInput).split(this.dateFormatRangeSeparator);
       const start = this.stringToDate(parts[0]);
       const end = this.stringToDate(parts[1]);
 
@@ -532,7 +523,7 @@ export class PostDatePicker {
         this.resetSelection();
       }
     } else {
-      const date = this.stringToDate(this.inputMask.value);
+      const date = this.stringToDate(getNativeValue(this.dpInput));
 
       if (isValidDate(date)) {
         this.skipOnSelectCount = 1;
@@ -544,7 +535,6 @@ export class PostDatePicker {
     }
 
     this.emitInputEvents();
-    if (this.hasFloatingLabel()) this.setMaskLazy(true); // Hides the mask only for the floating label
   };
 
   private readonly handleInputPointerDown = () => {
@@ -552,8 +542,6 @@ export class PostDatePicker {
   };
 
   private readonly handleInputFocus = () => {
-    if (this.hasFloatingLabel()) this.setMaskLazy(false); // Shows the mask only for the floating label
-
     // On keyboard focus (e.g. Tab), place the caret at the start instead of the browser default (end),
     // so the date can be typed right away.
     if (!this.isPointerDownOnInput) {
@@ -788,92 +776,230 @@ export class PostDatePicker {
    * Set up the masks on the inputs to reflect the date pickers
    */
   private setUpMask() {
-    // WARNING: using the DATE_FORMAT_SEPARATOR_REGEX is mandatory here,
-    // because `this.dateFormat` can possibly contain unicode bidi characters!
-    const maskPattern = this.dateFormat?.replace(DATE_FORMAT_SEPARATOR_REGEX, m => `${m}\``);
+    const dateSegments = [...this.dateFormat.matchAll(/[dmy]+/g)];
+    const toMaskSegment = (segment: string) => segment[0].repeat(segment[0] === 'y' ? 4 : 2);
+    const mode = dateSegments
+      .map(([segment]) => toMaskSegment(segment))
+      .join('/') as MaskitoDateMode;
+    const dateSeparators = dateSegments.slice(1).map((segment, index) => {
+      const previous = dateSegments[index];
+      return this.dateFormat.slice(previous.index! + previous[0].length, segment.index);
+    });
+    const lastSegment = dateSegments.at(-1)!;
+    const dateSuffix = this.dateFormat.slice(lastSegment.index! + lastSegment[0].length);
+    const rangeSeparator = `${dateSuffix}${this.dateFormatRangeSeparator}`;
+    const minDate = this.min ? isoToDate(this.min) : new Date(1000, 0, 1);
+    const maxDate = this.max ? isoToDate(this.max) : new Date(9999, 11, 31);
 
-    const baseMaskOptions = {
-      mask: Date,
-      pattern: maskPattern,
-      format: this.dateToString.bind(this),
-      parse: this.stringToDate.bind(this),
-      blocks: {
-        y: {
-          mask: IMask.MaskedRange,
-          from: 1000,
-          to: 9999,
-          maxLength: 4,
-          placeholderChar: Object.keys(DATE_FORMAT_MAP)[0],
+    if (minDate.getFullYear() < 1000) minDate.setFullYear(1000, 0, 1);
+    if (this.isBuddhistCalendar) {
+      minDate.setFullYear(minDate.getFullYear() + BUDDHIST_CALENDAR_YEAR_OFFSET);
+      maxDate.setFullYear(maxDate.getFullYear() + BUDDHIST_CALENDAR_YEAR_OFFSET);
+    }
+
+    const maskOptions = this.range
+      ? maskitoDateRange({
+          mode,
+          dateSeparator: '/',
+          rangeSeparator,
+          min: minDate,
+          max: maxDate,
+        })
+      : maskitoDate({
+          mode,
+          separator: '/',
+          min: minDate,
+          max: maxDate,
+        });
+    const dateMaskPlaceholder = this.dateFormat.replaceAll(/[dmy]+/g, toMaskSegment);
+    const maskPlaceholder = this.range
+      ? `${dateMaskPlaceholder}${this.dateFormatRangeSeparator}${dateMaskPlaceholder}`
+      : dateMaskPlaceholder;
+    const placeholderOptions = maskitoWithPlaceholder(maskPlaceholder, this.hasFloatingLabel());
+
+    const normalizeDatePart = (value: string) => {
+      const hasSuffix = Boolean(dateSuffix) && value.endsWith(dateSuffix);
+      const content = hasSuffix ? value.slice(0, -dateSuffix.length) : value;
+      const replacements: { start: number; end: number }[] = [];
+      let cursor = 0;
+
+      for (const separator of dateSeparators) {
+        const start = content.indexOf(separator, cursor);
+        if (start === -1 || !separator) continue;
+
+        replacements.push({ start, end: start + separator.length });
+        cursor = start + separator.length;
+      }
+
+      let normalized = '';
+      cursor = 0;
+      for (const replacement of replacements) {
+        normalized += `${content.slice(cursor, replacement.start)}/`;
+        cursor = replacement.end;
+      }
+      normalized += content.slice(cursor);
+
+      return {
+        value: `${normalized}${hasSuffix ? dateSuffix : ''}`,
+        mapOffset(offset: number) {
+          let adjustment = 0;
+          for (const replacement of replacements) {
+            if (offset <= replacement.start) break;
+            if (offset < replacement.end) {
+              return replacement.start - adjustment + 1;
+            }
+            adjustment += replacement.end - replacement.start - 1;
+          }
+          return offset - adjustment;
         },
-        m: {
-          mask: IMask.MaskedRange,
-          from: 1,
-          to: 12,
-          placeholderChar: Object.keys(DATE_FORMAT_MAP)[1],
-        },
-        d: {
-          mask: IMask.MaskedRange,
-          from: 1,
-          to: 31,
-          placeholderChar: Object.keys(DATE_FORMAT_MAP)[2],
-        },
-      },
-      min: this.min ? new Date(`${padIsoDate(this.min)}T00:00`) : null,
-      max: this.max ? new Date(`${padIsoDate(this.max)}T00:00`) : null,
-      autofix: true,
-      eager: true,
+      };
     };
 
-    this.singleMaskOptions = {
-      ...baseMaskOptions,
-      lazy: this.hasFloatingLabel(),
-      overwrite: true,
+    const normalizeSeparators: MaskitoPreprocessor = ({ elementState, data }) => {
+      const parts = elementState.value.split(this.dateFormatRangeSeparator);
+      const normalizedParts = parts.map(normalizeDatePart);
+      const value = normalizedParts.map(part => part.value).join(this.dateFormatRangeSeparator);
+      const mapOffset = (offset: number) => {
+        let inputOffset = 0;
+        let outputOffset = 0;
+
+        for (let index = 0; index < parts.length; index++) {
+          const part = parts[index];
+          const normalizedPart = normalizedParts[index];
+          if (offset <= inputOffset + part.length) {
+            return outputOffset + normalizedPart.mapOffset(offset - inputOffset);
+          }
+
+          inputOffset += part.length;
+          outputOffset += normalizedPart.value.length;
+          if (index < parts.length - 1) {
+            if (offset <= inputOffset + this.dateFormatRangeSeparator.length) {
+              return outputOffset + offset - inputOffset;
+            }
+            inputOffset += this.dateFormatRangeSeparator.length;
+            outputOffset += this.dateFormatRangeSeparator.length;
+          }
+        }
+
+        return outputOffset;
+      };
+
+      return {
+        elementState: {
+          value,
+          selection: elementState.selection.map(mapOffset) as [number, number],
+        },
+        data,
+      };
     };
 
-    this.rangeMaskOptions = {
-      mask: `from\`${this.dateFormatRangeSeparator}to`,
-      blocks: {
-        from: { ...baseMaskOptions },
-        to: { ...baseMaskOptions },
-      },
-      lazy: this.hasFloatingLabel(),
-      overwrite: true,
+    const restoreDatePart = (value: string) => {
+      const hasSuffix = Boolean(dateSuffix) && value.endsWith(dateSuffix);
+      const content = hasSuffix ? value.slice(0, -dateSuffix.length) : value;
+      let separatorIndex = 0;
+      const restored = [...content]
+        .map(character => {
+          if (character !== '/') return character;
+          return dateSeparators[separatorIndex++] ?? '/';
+        })
+        .join('');
+
+      return {
+        value: `${restored}${hasSuffix ? dateSuffix : ''}`,
+        mapOffset(offset: number) {
+          const contentOffset = Math.min(offset, content.length);
+          let restoredOffset = 0;
+          let currentSeparator = 0;
+
+          for (let index = 0; index < contentOffset; index++) {
+            if (content[index] === '/') {
+              restoredOffset += (dateSeparators[currentSeparator++] ?? '/').length;
+            } else {
+              restoredOffset++;
+            }
+          }
+
+          return restoredOffset + Math.max(0, offset - content.length);
+        },
+      };
     };
 
-    this.maskElement = new NativeInputMaskElement(this.dpInput);
-    this.inputMask = IMask(
-      this.maskElement,
-      this.range ? this.rangeMaskOptions : this.singleMaskOptions,
-    );
-  }
+    const restoreSeparators: MaskitoPostprocessor = ({ value, selection }) => {
+      const parts = value.split(this.dateFormatRangeSeparator);
+      const restoredParts = parts.map(restoreDatePart);
+      const restoredValue = restoredParts
+        .map(part => part.value)
+        .join(this.dateFormatRangeSeparator);
+      const mapOffset = (offset: number) => {
+        let inputOffset = 0;
+        let outputOffset = 0;
 
-  private setMaskLazy(lazy: boolean): void {
-    const baseOpts = this.range ? this.rangeMaskOptions : this.singleMaskOptions;
-    (this.inputMask as InputMask & { updateOptions(opts: { lazy: boolean }): void })?.updateOptions(
-      { ...(baseOpts as object), lazy },
-    );
+        for (let index = 0; index < parts.length; index++) {
+          const part = parts[index];
+          const restoredPart = restoredParts[index];
+          if (offset <= inputOffset + part.length) {
+            return outputOffset + restoredPart.mapOffset(offset - inputOffset);
+          }
+
+          inputOffset += part.length;
+          outputOffset += restoredPart.value.length;
+          if (index < parts.length - 1) {
+            if (offset <= inputOffset + this.dateFormatRangeSeparator.length) {
+              return outputOffset + offset - inputOffset;
+            }
+            inputOffset += this.dateFormatRangeSeparator.length;
+            outputOffset += this.dateFormatRangeSeparator.length;
+          }
+        }
+
+        return outputOffset;
+      };
+
+      return {
+        value: restoredValue,
+        selection: selection.map(mapOffset) as [number, number],
+      };
+    };
+
+    this.inputMask = new Maskito(createNativeValueProxy(this.dpInput), {
+      ...maskOptions,
+      plugins: [...maskOptions.plugins, ...placeholderOptions.plugins],
+      preprocessors: [
+        ...placeholderOptions.preprocessors,
+        normalizeSeparators,
+        ...maskOptions.preprocessors,
+      ],
+      postprocessors: [
+        ...maskOptions.postprocessors,
+        restoreSeparators,
+        ...placeholderOptions.postprocessors,
+      ],
+    });
+
+    if (!/\d/.test(getNativeValue(this.dpInput)) && !this.hasFloatingLabel()) {
+      setNativeValue(this.dpInput, maskPlaceholder);
+    }
   }
 
   private updateMask() {
-    if (!this.inline) {
+    if (!this.inline && this.dpInput) {
       const wasFocused = document.activeElement === this.dpInput;
-      this.inputMask.destroy();
+      this.inputMask?.destroy();
       this.setUpMask();
       this.setupValueOverride();
 
       if (this.dpInstance.selectedDates.length > 0) {
-        this.inputMask.value = this.formatDatesForMask(this.dpInstance.selectedDates);
+        setNativeValue(this.dpInput, this.formatDatesForMask(this.dpInstance.selectedDates));
       }
 
       // If the input was focused when the mask was recreated, keep the mask visible
       if (wasFocused && this.hasFloatingLabel()) {
-        this.setMaskLazy(false);
+        this.dpInput.dispatchEvent(new Event('focus'));
       }
     }
   }
 
-  // Override input.value so external consumers get ISO strings
-  // while iMask continues to work with locale-formatted display text via NativeInputMaskElement
+  // Override input.value so external consumers get ISO strings while the mask sees localized text.
   private setupValueOverride() {
     if (!this.dpInput) return;
 
@@ -943,13 +1069,13 @@ export class PostDatePicker {
       // `silent: true` keeps AirDatepicker from calling onSelect, which would move focus to the
       // toggle button. Because onSelect is skipped, the cells' aria-selected is updated here.
       if (dates.length === 0) {
-        this.inputMask.value = '';
+        setNativeValue(this.dpInput, '');
         this.dpInstance?.clear({ silent: true });
         this.updateCellsSelectedState();
         return;
       }
 
-      this.inputMask.value = this.formatDatesForMask(dates);
+      setNativeValue(this.dpInput, this.formatDatesForMask(dates));
 
       if (this.dpInstance) {
         this.updateGridWithoutFocus(() => {
@@ -988,8 +1114,7 @@ export class PostDatePicker {
       this.dpInput.placeholder = ' ';
     }
 
-    // Capture and clear initial value before mask setup, since iMask would
-    // interpret an ISO string as locale-formatted text and garble it
+    // Capture and clear initial value before mask setup, since it is an ISO string.
     const initialValue = this.dpInput.value;
     this.dpInput.value = '';
 
@@ -1038,7 +1163,7 @@ export class PostDatePicker {
         onSelect: ({ date }) => {
           // Handle deselection (clicking the same date again)
           if (!date || (Array.isArray(date) && date.length === 0)) {
-            this.inputMask.value = '';
+            setNativeValue(this.dpInput, '');
             this.emitInputEvents();
             return;
           }
@@ -1057,7 +1182,7 @@ export class PostDatePicker {
           const isPartialRange = this.range && dates.length === 1;
 
           // Update the input mask value and emit events
-          this.inputMask.value = this.formatDatesForMask(dates);
+          setNativeValue(this.dpInput, this.formatDatesForMask(dates));
           this.emitInputEvents();
 
           // If range & only one date has been selected, user should stay in the DP
@@ -1092,23 +1217,24 @@ export class PostDatePicker {
   }
 
   private emitInputEvents() {
-    this.inputMask.updateValue();
-
     const currentValue = this.serializeIsoValue();
     if (currentValue === this._lastInputValue) {
       return;
     }
     this._lastInputValue = currentValue;
 
-    this.maskElement.allowEvents = true;
-    this.dpInput.dispatchEvent(new InputEvent('input', { bubbles: true }));
-    this.dpInput.dispatchEvent(new InputEvent('change', { bubbles: true }));
-    this.maskElement.allowEvents = false;
+    this.allowInputEvents = true;
+    try {
+      this.dpInput.dispatchEvent(new InputEvent('input', { bubbles: true }));
+      this.dpInput.dispatchEvent(new InputEvent('change', { bubbles: true }));
+    } finally {
+      this.allowInputEvents = false;
+    }
   }
 
   // Suppress native input events fired while typing when the ISO value hasn't actually changed
   private handleInputEvent = (e: Event) => {
-    if (this.maskElement.allowEvents) return;
+    if (this.allowInputEvents) return;
 
     const currentValue = this.serializeIsoValue();
     if (currentValue === this._lastInputValue) {
@@ -1333,6 +1459,7 @@ export class PostDatePicker {
     this.dpInput?.removeEventListener('blur', this.handleInputBlur);
     this.dpInput?.removeEventListener('pointerdown', this.handleInputPointerDown);
     this.dpInput?.removeEventListener('input', this.handleInputEvent);
+    this.inputMask?.destroy();
 
     this.gridObserver?.disconnect();
     this.navObserver?.disconnect();
