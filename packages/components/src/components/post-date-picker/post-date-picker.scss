@@ -11,6 +11,39 @@ tokens.$default-map: components.$post-datepicker;
 
 $current-day-inset: calc(var(--adp-cell-border-width) * -1);
 
+.datepicker-dialog {
+  padding: 0;
+  margin: auto;
+  inset: 0;
+  border: tokens.get('dialog-border-width', components.$post-dialog)
+    tokens.get('dialog-border-style', components.$post-dialog)
+    tokens.get('dialog-color-stroke', components.$post-dialog);
+  border-radius: tokens.get('post-datepicker-border-radius');
+  background: tokens.get('post-datepicker-header-color-bg');
+  color: tokens.get('dialog-color-fg', components.$post-dialog);
+  box-shadow: tokens.get('dialog-elevation', components.$post-dialog);
+  max-height: 90dvh;
+  max-width: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+
+  &::backdrop {
+    background: tokens.get('backdrop-color-bg', components.$post-backdrop);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
+  .datepicker-dialog-header {
+    display: flex;
+    justify-content: flex-end;
+    padding: tokens.get('post-datepicker-header-nav-padding');
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    background: tokens.get('post-datepicker-header-color-bg');
+  }
+}
+
 /* Flyout Styles */
 
 .air-datepicker {

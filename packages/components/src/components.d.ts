@@ -220,7 +220,7 @@ export namespace Components {
     cellType: 'day' | 'month' | 'year',
   ) => { disabled?: boolean; classes?: string } | void;
         /**
-          * Hides the popover calendar.
+          * Hides the calendar, whether displayed as a modal or a popover.
          */
         "hide": () => Promise<void>;
         /**
@@ -247,9 +247,13 @@ export namespace Components {
          */
         "range"?: boolean;
         /**
-          * Displays the popover calendar, focusing the first calendar item.
+          * Displays the calendar in a modal on small viewports, or in a popover otherwise.
          */
         "show": () => Promise<void>;
+        /**
+          * Accessible label for the close button in the small-viewport calendar dialog.
+         */
+        "textClose"?: string;
         /**
           * Label for "Next decade" button.
          */
@@ -1656,6 +1660,10 @@ declare namespace LocalJSX {
          */
         "range"?: boolean;
         /**
+          * Accessible label for the close button in the small-viewport calendar dialog.
+         */
+        "textClose"?: string;
+        /**
           * Label for "Next decade" button.
          */
         "textNextDecade": string;
@@ -2326,6 +2334,7 @@ declare namespace LocalJSX {
         "textPreviousDecade": string;
         "textSwitchYear": string;
         "textToggleCalendar": string;
+        "textClose": string;
     }
     interface PostFooterAttributes {
         "textFooter": string;

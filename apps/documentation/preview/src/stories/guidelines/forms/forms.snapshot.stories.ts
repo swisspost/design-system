@@ -144,6 +144,7 @@ function renderControl(field: Field, id: string, variant: Variant) {
     case 'date-picker':
       return html`<post-date-picker
         text-toggle-calendar="Open calendar"
+        text-close="Close calendar"
         text-next-decade="Next decade"
         text-next-month="Next month"
         text-next-year="Next year"

@@ -23,6 +23,13 @@ import meta, * as DatePickerStories from './date-picker.stories';
 
 It is built on top of the AirDatepicker library and provides full keyboard navigation and accessible markup to ensure usability for all users.
 
+On viewports narrower than 780px or shorter than 600px, the calendar opens in a centered modal
+dialog with a darkened backdrop. Larger viewports use the anchored popover. The overlay is chosen
+each time the calendar opens. Inline calendars are unchanged.
+
+Provide `text-close` to label the modal's close button. Selecting a date (or completing a range),
+pressing Escape, or using the close button dismisses the modal.
+
 <Canvas sourceState="shown" of={DatePickerStories.Default} />
 <div className="hide-col-default">
   <Controls of={DatePickerStories.Default} />
@@ -30,11 +37,7 @@ It is built on top of the AirDatepicker library and provides full keyboard navig
 
 <ComponentsPackageInstall component="<post-date-picker>" />
 
-<StyleImports
-  stylesheets={['form-input']}
-  features={['form-hint', 'validation']}
-  webComponents
-/>
+<StyleImports stylesheets={['form-input']} features={['form-hint', 'validation']} webComponents />
 
 ## Examples
 
