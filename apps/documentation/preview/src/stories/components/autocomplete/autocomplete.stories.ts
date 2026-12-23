@@ -5,9 +5,9 @@ import { html, TemplateResult } from 'lit';
 
 const meta: MetaComponent = {
   id: '5ef3cb45-86f6-4baf-bdbf-35bd2ddf0f3d',
-  title: 'Raw Components/Form Autocomplete',
+  title: 'Components/Form Autocomplete',
   component: 'post-autocomplete',
-  tags: ['package:components', 'visibility:dev', 'status:new', 'keyword:Typeahead'],
+  tags: ['package:components', 'status:experimental', 'keyword:Typeahead'],
   render: createAutocompleteRenderer(),
   parameters: {
     badges: [],

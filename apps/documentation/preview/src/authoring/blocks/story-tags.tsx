@@ -24,7 +24,14 @@ export default function StoryTags({ meta }: { meta: MetaComponent }) {
     </PostTooltipTrigger>
   ) : null;
 
-  const tags = [newTag];
+  const experimentalTag = meta.tags.includes(`${STATUS_TAG_PREFIX}experimental`) ? (
+    <span className="tag tag-sm tag-warning">
+      <PostIcon name="labexperiment" aria-hidden="true"></PostIcon>
+      Experimental
+    </span>
+  ) : null;
+
+  const tags = [newTag, experimentalTag];
 
   for (const tag of meta.tags) {
     if (!tag.startsWith(PACKAGE_TAG_PREFIX)) continue;
@@ -38,11 +45,13 @@ export default function StoryTags({ meta }: { meta: MetaComponent }) {
       <a
         key={id}
         href={data.links.docs.href}
-        className="tag tag-sm mt-0 mb-24 text-decoration-none"
+        className="palette palette-alternate d-inline-flex rounded-4 mt-0 mb-24 text-decoration-none"
         aria-label={data.links.docs.ariaLabel}
       >
-        <PostIcon name="parcel"></PostIcon>
-        {data.npmName}
+        <span className="tag tag-sm">
+          <PostIcon name="parcel"></PostIcon>
+          {data.npmName}
+        </span>
       </a>,
     );
   }

@@ -3,7 +3,7 @@ export const PACKAGE_TAG_PREFIX = 'package:';
 export const VISIBILITY_TAG_PREFIX = 'visibility:';
 export const KEYWORD_TAG_PREFIX = 'keyword:';
 
-export type Status = 'new';
+export type Status = 'new' | 'experimental';
 
 export type Visibility = 'dev';
 
