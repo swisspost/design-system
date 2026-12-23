@@ -36,17 +36,13 @@ import StyleImports from '@preview/authoring/blocks/style-imports';
 
 Activating the button moves focus to the page's `<main>` element while scrolling to the top.
 The next Tab continues with the first interactive element in the main content, rather than at
-the bottom of the page.
+the bottom of the page ([W3C](https://www.w3.org/WAI/WCAG22/Techniques/general/G1),
+[Scottish Government](https://designsystem.gov.scot/components/back-to-top)).
 
 Use one main landmark per page. If no `<main>` element is present, the component uses an element
 with `role="main"`, or the page body if neither exists. Main landmarks with a `hidden` attribute
 are ignored. The component preserves existing `tabindex` values and temporarily adds
 `tabindex="-1"` when needed, removing it when focus leaves.
-
-This follows the focus-transfer principle in [W3C's main-content navigation technique](https://www.w3.org/WAI/WCAG22/Techniques/general/G1).
-That technique describes skip links, not a requirement that every back-to-top control targets
-main content. The [Scottish Government back-to-top pattern](https://designsystem.gov.scot/components/back-to-top)
-also uses an explicit destination near the page top.
 
 ## Examples
 
