@@ -21,6 +21,14 @@ for (const { width, height, modal } of [
       const bounds = await dialog.boundingBox();
       expect(bounds!.x).toBeGreaterThanOrEqual(0);
       expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(width);
+      const closeBounds = await picker
+        .getByRole('button', { name: 'Close calendar' })
+        .boundingBox();
+      expect(closeBounds!.y).toBeLessThan(bounds!.y);
+      expect(closeBounds!.y + closeBounds!.height).toBeGreaterThan(bounds!.y);
+      expect(closeBounds!.x).toBeLessThan(bounds!.x + bounds!.width);
+      expect(closeBounds!.x + closeBounds!.width).toBeGreaterThan(bounds!.x + bounds!.width);
+      expect(closeBounds!.x + closeBounds!.width).toBeLessThanOrEqual(width);
       for (let index = 0; index < 6; index++) {
         await page.keyboard.press('Tab');
         expect(

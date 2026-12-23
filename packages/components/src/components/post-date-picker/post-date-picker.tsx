@@ -1433,11 +1433,8 @@ export class PostDatePicker {
               aria-label={this.textToggleCalendar}
               ref={e => (this.dialogRef = e)}
             >
-              <div class="datepicker-dialog-content" ref={e => (this.dialogContentRef = e)}>
-                <div class="datepicker-dialog-header">
-                  <post-closebutton placement="manual">{this.textClose}</post-closebutton>
-                </div>
-              </div>
+              <div class="datepicker-dialog-content" ref={e => (this.dialogContentRef = e)}></div>
+              <post-closebutton>{this.textClose}</post-closebutton>
             </dialog>
           </div>
         )}

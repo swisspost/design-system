@@ -24,7 +24,7 @@ $current-day-inset: calc(var(--adp-cell-border-width) * -1);
   box-shadow: tokens.get('dialog-elevation', components.$post-dialog);
   max-height: 90dvh;
   max-width: 100%;
-  overflow: auto;
+  overflow: visible;
   overscroll-behavior: contain;
 
   &::backdrop {
@@ -33,14 +33,17 @@ $current-day-inset: calc(var(--adp-cell-border-width) * -1);
     overscroll-behavior: contain;
   }
 
-  .datepicker-dialog-header {
-    display: flex;
-    justify-content: flex-end;
-    padding: tokens.get('post-datepicker-header-nav-padding');
-    position: sticky;
-    inset-block-start: 0;
-    z-index: 1;
-    background: tokens.get('post-datepicker-header-color-bg');
+  .datepicker-dialog-content {
+    max-height: 90dvh;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  > post-closebutton {
+    transform: translate(
+      min(50%, calc((100vw - #{tokens.get('post-datepicker-width')}) / 2)),
+      -50%
+    );
   }
 }
 
