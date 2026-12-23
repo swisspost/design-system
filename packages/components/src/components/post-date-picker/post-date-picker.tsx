@@ -783,10 +783,10 @@ export class PostDatePicker {
       .join('/') as MaskitoDateMode;
     const dateSeparators = dateSegments.slice(1).map((segment, index) => {
       const previous = dateSegments[index];
-      return this.dateFormat.slice(previous.index! + previous[0].length, segment.index);
+      return this.dateFormat.slice(previous.index + previous[0].length, segment.index);
     });
-    const lastSegment = dateSegments.at(-1)!;
-    const dateSuffix = this.dateFormat.slice(lastSegment.index! + lastSegment[0].length);
+    const lastSegment = dateSegments.at(-1);
+    const dateSuffix = this.dateFormat.slice(lastSegment.index + lastSegment[0].length);
     const rangeSeparator = `${dateSuffix}${this.dateFormatRangeSeparator}`;
     const minDate = this.min ? isoToDate(this.min) : new Date(1000, 0, 1);
     const maxDate = this.max ? isoToDate(this.max) : new Date(9999, 11, 31);
