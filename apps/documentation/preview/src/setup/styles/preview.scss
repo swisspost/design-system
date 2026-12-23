@@ -15,7 +15,7 @@
 
 tokens.$default-map: utilities.$post-spacing;
 
-html body {
+html body:has(> #storybook-docs:not([hidden])) {
   --post-current-bg: #{post.$white};
 }
 
