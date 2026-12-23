@@ -40,7 +40,7 @@ nav {
   line-height: 1;
 
   &:hover {
-    @include button.button-variant-def('hover', 'primary');
+    @include button.button-variant-def('primary', 'hover');
   }
 
   &.scroll-left {

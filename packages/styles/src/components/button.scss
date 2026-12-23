@@ -28,13 +28,6 @@ tokens.$default-map: components.$post-button;
 // Type variants
 @each $variant in button.$btn-variants {
   .btn-#{$variant} {
-    $color: $variant;
-    @if $variant == 'default' {
-      $color: 'secondary';
-    } @else if $variant == 'link' {
-      $color: 'tertiary';
-    }
-
     @if ($variant != 'link' and $variant != 'tertiary') {
       box-shadow: tokens.get('button-elevation');
     }
@@ -56,14 +49,14 @@ tokens.$default-map: components.$post-button;
       }
     }
 
-    @include button-mx.button-variant-def('enabled', $color, $variant);
+    @include button-mx.button-variant-def($variant, 'enabled');
 
     &:disabled {
-      @include button-mx.button-variant-def('disabled', $color, $variant);
+      @include button-mx.button-variant-def($variant, 'disabled');
     }
 
     @include utilities.not-disabled-hover() {
-      @include button-mx.button-variant-def('hover', $color, $variant);
+      @include button-mx.button-variant-def($variant, 'hover');
     }
   }
 }
