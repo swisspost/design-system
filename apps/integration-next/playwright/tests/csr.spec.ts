@@ -15,6 +15,12 @@ test.describe('CSR compatibility', () => {
     }
   });
 
+  test('an error banner has the alert role after client-side rendering', async ({ page }) => {
+    const banner = page.locator('post-banner[type="error"]');
+    await expect(banner).toHaveAttribute('data-hydrated');
+    await expect(banner).toHaveAttribute('role', 'alert');
+  });
+
   // Hydration errors should, if at all, only occur on the /ssr route.
   // If a hydration error occurs here on the /csr route, something is wrongly implemented in general!
   test('should render without hydration errors', async ({ page }) => {

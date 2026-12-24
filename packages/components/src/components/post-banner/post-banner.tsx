@@ -11,7 +11,6 @@ import {
   Method,
   Prop,
   State,
-  Watch,
 } from '@stencil/core';
 import { BANNER_TYPES, BannerType } from './banner-types';
 
@@ -46,11 +45,6 @@ export class PostBanner {
 
   @Element() host: HTMLPostBannerElement;
 
-  /**
-   * The role last set by the component, used to tell it apart from a role set by the user.
-   */
-  private defaultRole: string;
-
   @State() hasActions = false;
 
   /**
@@ -60,17 +54,6 @@ export class PostBanner {
   @OneOf(BANNER_TYPES)
   readonly type: BannerType = 'info';
 
-  @Watch('type')
-  setDefaultRole() {
-    const currentRole = this.host.getAttribute('role');
-
-    // keep the role if it was set by the user
-    if (currentRole && currentRole !== this.defaultRole) return;
-
-    this.defaultRole = BANNER_ROLES[this.type] ?? 'status';
-    this.host.setAttribute('role', this.defaultRole);
-  }
-
   /**
    * An event emitted when the banner element is dismissed, after the transition.
    * It has no payload and only relevant for dismissible banners.
@@ -78,12 +61,20 @@ export class PostBanner {
   @Event() postDismissed: EventEmitter<void>;
 
   connectedCallback() {
-    this.setDefaultRole();
     this.mutationObserver.observe(this.host, { childList: true });
   }
 
   componentDidLoad() {
     this.checkContent();
+
+    /**
+     * Set banner role if it's not defined yet by the user. Default banner role
+     * is explicitly not changing when banner type updates, this is considered a rare edge case
+     * and users can update the role along with the type if it's required.
+     */
+    if (!this.host.hasAttribute('role')) {
+      this.host.setAttribute('role', BANNER_ROLES[this.type] ?? 'status');
+    }
   }
 
   disconnectedCallback() {

@@ -124,3 +124,9 @@ export const Dismissible: Story = {
     dismissible: true,
   },
 };
+
+export const ErrorBanner: Story = {
+  args: {
+    type: 'error',
+  },
+};
