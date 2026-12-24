@@ -1,5 +1,24 @@
 # @swisspost/design-system-documentation
 
+## 7.1.0
+
+### Minor Changes
+
+- Added icon support to selectable and dismissible chips, and removed the checkmark from selectable chips to align with the new design. (by [@myrtasakellariou](https://github.com/myrtasakellariou) and [@swisspost-bot](https://github.com/swisspost-bot) with [#9061](https://github.com/swisspost/design-system/pull/9061))
+
+### Patch Changes
+
+- Fixed the version switch, the version number in the navigation and the package versions on the developer page and package pages no longer being shown in the documentation. (by [@yomonom](https://github.com/yomonom) and [@Copilot](https://github.com/Copilot) with [#9224](https://github.com/swisspost/design-system/pull/9224))
+- Updated dependencies:
+  - @swisspost/design-system-components@10.13.0
+  - @swisspost/design-system-styles@10.13.0
+  - @swisspost/design-system-components-react@10.13.0
+  - @swisspost/internet-header@10.13.0
+  - @swisspost/design-system-styles-primeng@10.13.0
+  - @swisspost/design-system-icons@10.13.0
+  - @swisspost/design-system-theme-ag-grid@10.13.0
+  - @swisspost/design-system-tokens@10.13.0
+
 ## 7.0.0
 
 ### Major Changes

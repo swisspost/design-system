@@ -1,5 +1,68 @@
 # @swisspost/design-system-components
 
+## 10.13.0
+
+### Minor Changes
+
+- Added a `force` parameter to the `toggle()` method of the `post-accordion` to explicitly expand or collapse a specific `post-accordion-item`. The method now also resolves with the new state of the item: `true` if it is expanded, `false` if it is collapsed. (by [@yomonom](https://github.com/yomonom) and [@Copilot](https://github.com/Copilot) with [#9118](https://github.com/swisspost/design-system/pull/9118))
+
+- Added the option to cancel the `postChange` event of the `post-language-menu-item`, on the item itself or on the `post-language-menu`, to prevent a language change and the link navigation. The language can now be updated by setting the `active` property on the relevant `post-language-menu-item`. (by [@myrtasakellariou](https://github.com/myrtasakellariou) and [@alionazherdetska](https://github.com/alionazherdetska) with [#8957](https://github.com/swisspost/design-system/pull/8957))
+
+- Changed the `post-collapsible` to reflect its `collapsed` property as an attribute, so that the `collapsed` attribute always matches the current state of the collapsible. (by [@yomonom](https://github.com/yomonom) and [@Copilot](https://github.com/Copilot) with [#9118](https://github.com/swisspost/design-system/pull/9118))
+
+### Patch Changes
+
+- Fixed the `post-accordion-item` chevron icon not respecting the `prefers-reduced-motion` setting. When set, the chevron now rotates without animation. (by [@yomonom](https://github.com/yomonom) and [@Copilot](https://github.com/Copilot) with [#9118](https://github.com/swisspost/design-system/pull/9118))
+
+- Fixed the `post-collapsible` not reliably showing or hiding its content, nor updating its triggers, when its `collapsed` property is changed programmatically. (by [@yomonom](https://github.com/yomonom) and [@Copilot](https://github.com/Copilot) with [#9118](https://github.com/swisspost/design-system/pull/9118))
+
+- Fixed the `post-collapsible` clipping its overflowing content until it has been toggled for the first time. (by [@yomonom](https://github.com/yomonom) and [@Copilot](https://github.com/Copilot) with [#9118](https://github.com/swisspost/design-system/pull/9118))
+
+- Fixed the `post-collapsible` not respecting the `prefers-reduced-motion` setting. When set, the collapsible now expands and collapses without animation. (by [@yomonom](https://github.com/yomonom) and [@Copilot](https://github.com/Copilot) with [#9118](https://github.com/swisspost/design-system/pull/9118))
+
+- Fixed the `post-collapsible-trigger` only updating its `aria-expanded` attribute once the animation of its collapsible has finished, so assistive technologies now announce the new state as soon as the trigger is activated. (by [@yomonom](https://github.com/yomonom) and [@Copilot](https://github.com/Copilot) with [#9118](https://github.com/swisspost/design-system/pull/9118))
+
+- Fixed the `post-collapsible` not hiding its content while collapsing in Firefox. (by [@yomonom](https://github.com/yomonom) and [@Copilot](https://github.com/Copilot) with [#9118](https://github.com/swisspost/design-system/pull/9118))
+
+- Enabled screen readers to announce the step labels of the `post-stepper` component on mobile. (by [@myrtasakellariou](https://github.com/myrtasakellariou) with [#9084](https://github.com/swisspost/design-system/pull/9084))
+
+- Fixed `post-pagination` not re-measuring its available space when `page`, `pageSize` or `collectionSize` changed, so a stale number of visible pages could be shown until the next user interaction. (by [@AndrinAAF](https://github.com/AndrinAAF) with [#9150](https://github.com/swisspost/design-system/pull/9150))
+
+- Fixed the `post-accordion` affecting the items of nested accordions, such as when collapsing them on load or when calling `expandAll()` and `collapseAll()`. (by [@yomonom](https://github.com/yomonom) and [@Copilot](https://github.com/Copilot) with [#9118](https://github.com/swisspost/design-system/pull/9118))
+
+- Fixed the `post-accordion` without `multiple` keeping several items expanded when they are expanded in quick succession or through their `collapsed` property. (by [@yomonom](https://github.com/yomonom) and [@Copilot](https://github.com/Copilot) with [#9118](https://github.com/swisspost/design-system/pull/9118))
+
+- Fixed the collapsed items of a server-side rendered `post-accordion` without `multiple` remaining reachable by keyboard and screen readers until the components are hydrated in the browser. (by [@yomonom](https://github.com/yomonom) and [@Copilot](https://github.com/Copilot) with [#9118](https://github.com/swisspost/design-system/pull/9118))
+
+- Fixed `post-accordion-item` rendering a random id on the server, which made the server-side rendered (SSR) HTML differ on every render. The internal id is now static. (by [@oliverschuerch](https://github.com/oliverschuerch) and [@Copilot](https://github.com/Copilot) with [#9083](https://github.com/swisspost/design-system/pull/9083))
+
+- Fixed `post-autocomplete`, `post-listbox` and `post-listbox-option` rendering random ids on the server, which made the server-side rendered (SSR) HTML differ on every render.  
+  `post-autocomplete` now derives the ids of the listbox and the label from the `id` of the input (e.g. `country-listbox`), or generates them in the browser if there is none. `post-listbox-option` no longer renders an id, `post-listbox` adds the id needed for `aria-activedescendant` when an option becomes active. (by [@oliverschuerch](https://github.com/oliverschuerch) and [@Copilot](https://github.com/Copilot) with [#9083](https://github.com/swisspost/design-system/pull/9083))
+
+- Fixed `post-breadcrumbs` rendering a random id on the server, which made the server-side rendered (SSR) HTML differ on every render. The internal fallback id is now static. (by [@oliverschuerch](https://github.com/oliverschuerch) and [@Copilot](https://github.com/Copilot) with [#9083](https://github.com/swisspost/design-system/pull/9083))
+
+- Fixed `post-collapsible-trigger` generating a random id for a nested `post-collapsible` on the server, which made the server-side rendered (SSR) HTML differ on every render. The id is now only generated in the browser. (by [@oliverschuerch](https://github.com/oliverschuerch) and [@Copilot](https://github.com/Copilot) with [#9083](https://github.com/swisspost/design-system/pull/9083))
+
+- Fixed `post-date-picker` rendering a calendar based on the current date on the server, which made the server-side rendered (SSR) HTML differ on every render. The calendar is now only created in the browser. The inline variant renders a placeholder with the size of the calendar on the server and while it hydrates, so the layout does not shift or flash when the calendar appears. (by [@oliverschuerch](https://github.com/oliverschuerch) and [@Copilot](https://github.com/Copilot) with [#9083](https://github.com/swisspost/design-system/pull/9083))
+
+- Fixed `post-language-menu` rendering random ids on the server, which made the server-side rendered (SSR) HTML differ on every render. The internal ids are now static. (by [@oliverschuerch](https://github.com/oliverschuerch) and [@Copilot](https://github.com/Copilot) with [#9083](https://github.com/swisspost/design-system/pull/9083))
+
+- Fixed `post-pagination` rendering a random id on the server, which made the server-side rendered (SSR) HTML differ on every render. The unused id on the internal `nav` element was removed. (by [@oliverschuerch](https://github.com/oliverschuerch) and [@Copilot](https://github.com/Copilot) with [#9083](https://github.com/swisspost/design-system/pull/9083))
+
+- Fixed `post-popover-trigger` generating a random id for a nested `post-popover` on the server, which made the server-side rendered (SSR) HTML differ on every render. The id is now only generated in the browser, so the server-side rendered HTML keeps the `aria-*` attributes of the trigger and uses the id of the popover if it has one. `role` and `tabindex` for triggers that are not focusable are set in the browser. (by [@oliverschuerch](https://github.com/oliverschuerch) and [@Copilot](https://github.com/Copilot) with [#9083](https://github.com/swisspost/design-system/pull/9083))
+
+- Fixed `post-tabs`, `post-tab-item` and `post-tab-panel` rendering random ids and empty `aria-controls` / `aria-labelledby` values on the server, which made the server-side rendered (SSR) HTML differ on every render.  
+  `post-tabs` now sets the ids and the ARIA links of its tabs and panels. Existing ids are kept, otherwise they are derived from the `id` of the `post-tabs` and the tab name (e.g. `my-tabs-tab-first`), or generated in the browser if there is none. `post-tab-item` and `post-tab-panel` no longer render an `id` themselves, so an `id` set by the consumer is no longer replaced.
+
+  Behavior change: `post-tabs` now always sets `aria-controls` on the tabs and `aria-labelledby` on the panels. Values set by the consumer on these attributes are overwritten. (by [@oliverschuerch](https://github.com/oliverschuerch) and [@Copilot](https://github.com/Copilot) with [#9083](https://github.com/swisspost/design-system/pull/9083))
+
+- Fixed the `post-collapsible` ending up in the wrong state when it is toggled again before its animation has finished. (by [@yomonom](https://github.com/yomonom) and [@Copilot](https://github.com/Copilot) with [#9118](https://github.com/swisspost/design-system/pull/9118))
+
+- Limited rating star transitions to color changes. (by [@gfellerph](https://github.com/gfellerph) with [#9208](https://github.com/swisspost/design-system/pull/9208))
+- Updated dependencies:
+  - @swisspost/design-system-styles@10.13.0
+  - @swisspost/design-system-icons@10.13.0
+
 ## 10.12.0
 
 ### Minor Changes
