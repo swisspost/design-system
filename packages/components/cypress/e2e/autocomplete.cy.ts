@@ -1,9 +1,44 @@
+import 'cypress-real-events';
 import { POPOVER_OPEN_SELECTOR } from './helper/popovercontainer';
 
 const FIXTURE_PATH = './cypress/fixtures/post-autocomplete.test.html';
 const DEBOUNCE_TIMEOUT = 300;
 
 describe('autocomplete', { baseUrl: null, includeShadowDom: true }, () => {
+  [
+    { name: 'nested', autocomplete: '#autocomplete-nested', input: '#nested-input' },
+    { name: 'detached', autocomplete: '#autocomplete-detached', input: '#detached-input' },
+  ].forEach(({ name, autocomplete, input }) => {
+    it(`should reflect light dismiss and reopen the ${name} listbox`, () => {
+      cy.visit(FIXTURE_PATH);
+      cy.get(`post-autocomplete${autocomplete}[data-hydrated]`).as('autocomplete');
+      cy.get(input).as('input');
+      cy.get('@input')
+        .invoke('attr', 'aria-controls')
+        .then(id => cy.get(`post-listbox#${id}`).find('post-popovercontainer').as('popover'));
+
+      cy.get('@input').realClick();
+      cy.get('@popover').should('match', POPOVER_OPEN_SELECTOR);
+      cy.get('@autocomplete').should('have.attr', 'open');
+      cy.get('@input').should('have.attr', 'aria-expanded', 'true').type('{downarrow}');
+      cy.get('@input').should('have.attr', 'aria-activedescendant');
+
+      cy.get('@input').realClick();
+      cy.get('@popover').should('not.match', POPOVER_OPEN_SELECTOR);
+      cy.get('@autocomplete').should('not.have.attr', 'open');
+      cy.get('@input')
+        .should('have.attr', 'aria-expanded', 'false')
+        .and('not.have.attr', 'aria-activedescendant');
+      cy.get('@autocomplete').shadow().find('output').should('be.empty');
+
+      cy.wait(20);
+      cy.get('@input').realClick();
+      cy.get('@popover').should('match', POPOVER_OPEN_SELECTOR);
+      cy.get('@autocomplete').should('have.attr', 'open');
+      cy.get('@input').should('have.attr', 'aria-expanded', 'true');
+    });
+  });
+
   describe('nested listbox', () => {
     beforeEach(() => {
       cy.visit(FIXTURE_PATH);
@@ -21,6 +56,16 @@ describe('autocomplete', { baseUrl: null, includeShadowDom: true }, () => {
 
       cy.get('@listbox').should('have.attr', 'id', 'nested-input-listbox');
       cy.get('@input').should('have.attr', 'aria-controls', 'nested-input-listbox');
+    });
+
+    it('should resolve the lowercase chevron icon', () => {
+      cy.get('@autocomplete')
+        .shadow()
+        .find('post-icon.autocomplete-icon')
+        .shadow()
+        .find('span')
+        .should('have.css', 'mask-image')
+        .and('include', '/chevrondown.svg');
     });
 
     it('should filter options and open the listbox after typing', () => {
@@ -55,6 +100,14 @@ describe('autocomplete', { baseUrl: null, includeShadowDom: true }, () => {
       cy.get('@autocomplete').should('not.have.attr', 'open');
       cy.get('@input').should('have.attr', 'aria-expanded', 'false');
       cy.get('@popovercontainer').should('not.match', POPOVER_OPEN_SELECTOR);
+    });
+
+    it('should open the listbox when pressing the up arrow', () => {
+      cy.get('@input').focus().type('{uparrow}');
+
+      cy.get('@autocomplete').should('have.attr', 'open');
+      cy.get('@input').should('have.attr', 'aria-expanded', 'true');
+      cy.get('@popovercontainer').should('match', POPOVER_OPEN_SELECTOR);
     });
 
     it('should restore the selected value on blur', () => {
@@ -95,6 +148,82 @@ describe('autocomplete', { baseUrl: null, includeShadowDom: true }, () => {
       cy.get('@input').should('have.attr', 'aria-expanded', 'false');
       cy.get('@popovercontainer').should('not.match', POPOVER_OPEN_SELECTOR);
     });
+
+    it('should match the input width when opened and resized', () => {
+      cy.get('@input').invoke('css', 'width', '320px').click();
+      cy.get('@input').then($input => {
+        cy.get('@popovercontainer')
+          .shadow()
+          .find('[part="post-popovercontainer-content"]')
+          .as('content')
+          .should($content => {
+            expect($content[0].getBoundingClientRect().width).to.be.closeTo(
+              $input[0].getBoundingClientRect().width,
+              1,
+            );
+          });
+
+        cy.wrap($input).invoke('css', 'width', '240px');
+        cy.get('@content').should($content => {
+          expect($content[0].getBoundingClientRect().width).to.be.closeTo(
+            $input[0].getBoundingClientRect().width,
+            1,
+          );
+        });
+      });
+    });
+
+    it('should match an input that spans the viewport', () => {
+      cy.viewport(320, 480);
+      cy.get('@input').invoke(
+        'attr',
+        'style',
+        'position: fixed; top: 200px; left: 0; width: 100%; box-sizing: border-box',
+      );
+      cy.get('@input').click();
+      cy.get('@input').then($input => {
+        cy.get('@popovercontainer')
+          .shadow()
+          .find('[part="post-popovercontainer-content"]')
+          .should($content => {
+            const rect = $content[0].getBoundingClientRect();
+            expect(rect.width).to.be.closeTo($input[0].getBoundingClientRect().width, 1);
+            expect(rect.left).to.be.at.least(-1);
+            expect(rect.right).to.be.at.most(321);
+          });
+      });
+    });
+
+    [8, 180].forEach(top => {
+      it(`should scroll all options into view near viewport position ${top}`, () => {
+        cy.viewport(320, 240);
+        cy.get('@autocomplete').invoke(
+          'attr',
+          'style',
+          `position: fixed; top: ${top}px; left: 16px; width: 200px`,
+        );
+        cy.get('@input').click();
+        cy.get('@popovercontainer')
+          .shadow()
+          .find('[part="post-popovercontainer-content"]')
+          .as('content')
+          .should($content => {
+            expect($content[0].scrollHeight).to.be.greaterThan($content[0].clientHeight);
+          })
+          .scrollTo('bottom', { ensureScrollable: true });
+
+        cy.get('@content').then($content => {
+          cy.get('@listbox')
+            .find('post-listbox-option')
+            .last()
+            .should($option => {
+              expect($option[0].getBoundingClientRect().bottom).to.be.at.most(
+                $content[0].getBoundingClientRect().bottom + 1,
+              );
+            });
+        });
+      });
+    });
   });
 
   describe('detached listbox', () => {
@@ -125,6 +254,21 @@ describe('autocomplete', { baseUrl: null, includeShadowDom: true }, () => {
       cy.get('@input').should('have.value', 'France');
       cy.get('@autocomplete').should('not.have.attr', 'open');
       cy.get('@popovercontainer').should('not.match', POPOVER_OPEN_SELECTOR);
+    });
+
+    it('should match the detached input width', () => {
+      cy.get('@input').invoke('css', 'width', '280px').click();
+      cy.get('@input').then($input => {
+        cy.get('@popovercontainer')
+          .shadow()
+          .find('[part="post-popovercontainer-content"]')
+          .should($content => {
+            expect($content[0].getBoundingClientRect().width).to.be.closeTo(
+              $input[0].getBoundingClientRect().width,
+              1,
+            );
+          });
+      });
     });
   });
 
