@@ -56,7 +56,24 @@ export class PostBackToTop {
     }
   }
 
+  /** Moves focus to the start of the content without interrupting the scroll animation. */
   private scrollToTop() {
+    const target =
+      document.querySelector<HTMLElement>(':where(main, [role="main"]):not([hidden], [inert])') ??
+      document.body;
+
+    if (!target.hasAttribute('tabindex')) {
+      target.setAttribute('tabindex', '-1');
+      target.addEventListener(
+        'blur',
+        () => {
+          if (target.getAttribute('tabindex') === '-1') target.removeAttribute('tabindex');
+        },
+        { once: true },
+      );
+    }
+
+    target.focus({ preventScroll: true });
     window.scrollTo({
       top: 0,
       behavior: 'smooth',
