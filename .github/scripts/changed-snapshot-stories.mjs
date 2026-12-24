@@ -67,4 +67,12 @@ for (const file of changedFiles) {
 
 if (verbose) console.error(`\n${storyIds.size} snapshot stories from ${changedFiles.length} files`);
 
-process.stdout.write(JSON.stringify([...storyIds].sort()));
+process.stdout.write(
+  JSON.stringify(
+    [...storyIds].sort((a, b) => {
+      if (a < b) return -1;
+      if (a > b) return 1;
+      return 0;
+    }),
+  ),
+);

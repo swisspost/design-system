@@ -26,7 +26,7 @@ runs:
       shell: bash
       run: |
         if [[ ! -d "$FOLDER" ]]; then
-          echo "Error: Folder $FOLDER does not exist"
+          echo "Error: Folder $FOLDER does not exist" >&2
           exit 1
         fi
 
