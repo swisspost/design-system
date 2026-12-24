@@ -1,0 +1,53 @@
+import { Canvas } from '@storybook/addon-docs/blocks';
+import UsageSection from '@preview/authoring/blocks/usage-section';
+import * as SideNavigationStories from '../side-navigation.stories';
+
+<post-tab-panel for="usage" class="pt-24">
+
+<post-accordion heading-level="2" multiple>
+<UsageSection title="When to use" icon="signpost">
+
+Use the side navigation to let users navigate between different parts of a web application through a hierarchical structure.
+
+The `<post-side-navigation>` component has been designed to be used with the [application header](/bookmark?page=27a2e64d-55ba-492d-ab79-5f7c5e818498#application).
+
+</UsageSection>
+
+<UsageSection title="Content" icon="document" collapsed>
+
+- **The navigation can have up to 4 nested levels.** The section heading is optional.
+- **Use short, descriptive labels** that tell users where each item leads.
+- **Icons should only be set on the first level elements.** For usability reasons, all or none of the level 1 elements should have an icon.
+
+</UsageSection>
+
+<UsageSection title="Behaviour" icon="touch" collapsed>
+
+- **Expandable elements** can either always be `post-collapsible` elements, or never be `post-collapsible` elements - in which case they're always expanded by default.
+- **On desktop, it is always visible.** For smaller screens, a trigger needs to be added in order to let users open it manually.
+
+</UsageSection>
+
+<UsageSection title="Variants" icon="layers" collapsed>
+
+The side navigation comes with two size variants:
+
+- **Large (default):** for a flat and short navigation
+- **Small:** for deep and long navigation (set `size="small"` on the `<post-side-navigation>`)
+
+</UsageSection>
+
+<UsageSection title="Examples" icon="screen" collapsed>
+
+<h3 className="h6">Small navigation with no icons, always expanded</h3>
+
+<Canvas of={SideNavigationStories.Small} />
+
+<h3 className="h6">Large (default) navigation with icons, collapsible elements</h3>
+
+<Canvas of={SideNavigationStories.Large} />
+
+</UsageSection>
+</post-accordion>
+
+</post-tab-panel>
