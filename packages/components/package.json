@@ -116,13 +116,14 @@
   "dependencies": {
     "@floating-ui/dom": "1.8.1",
     "@floating-ui/utils": "0.2.13",
+    "@maskito/core": "5.7.0",
+    "@maskito/kit": "5.7.0",
     "@oddbird/popover-polyfill": "0.6.0",
     "@stencil/core": "4.45.7",
     "@swisspost/design-system-icons": "workspace:*",
     "@swisspost/design-system-styles": "workspace:*",
     "air-datepicker": "3.6.0",
-    "ally.js": "1.4.1",
-    "imask": "7.6.1"
+    "ally.js": "1.4.1"
   },
   "devDependencies": {
     "@percy/cypress": "3.1.9",
@@ -130,12 +131,12 @@
     "@stencil/angular-output-target": "1.6.0",
     "@stencil/react-output-target": "1.5.3",
     "@stencil/sass": "3.3.4",
-    "@swisspost/design-system-tokens": "workspace:*",
+    "@swisspost/design-system-cypress-config": "workspace:*",
     "@swisspost/design-system-eslint": "workspace:*",
     "@swisspost/design-system-eslint-config": "workspace:*",
     "@swisspost/design-system-prettier-config": "workspace:*",
     "@swisspost/design-system-stylelint-config": "workspace:*",
-    "@swisspost/design-system-cypress-config": "workspace:*",
+    "@swisspost/design-system-tokens": "workspace:*",
     "@swisspost/design-system-tsconfig": "workspace:*",
     "@types/jest": "catalog:stencil/jest",
     "@types/node": "catalog:node",
