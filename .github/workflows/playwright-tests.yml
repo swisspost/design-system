@@ -45,6 +45,19 @@ jobs:
       - name: Run tests
         run: pnpm --filter design-system-integration-next e2e
 
+      # Also when the tests failed, so known hydration errors are still shown next to a new one
+      - name: Report known hydration errors
+        if: ${{ !cancelled() }}
+        working-directory: apps/integration-next
+        run: |
+          report=playwright/results/known-hydration-errors.json
+          [ -f "$report" ] || exit 0
+          jq -r '.[] | "::warning title=Known hydration error::<\(.component)> still causes a hydration error on /ssr (\(.issue))"' "$report"
+          {
+            echo '### Known hydration errors on `/ssr`'
+            jq -r '.[] | "- `<\(.component)>`: \(.issue)"' "$report"
+          } >> "$GITHUB_STEP_SUMMARY"
+
   e2e-angular:
     runs-on: ubuntu-latest
 

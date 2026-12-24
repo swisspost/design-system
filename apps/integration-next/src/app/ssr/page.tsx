@@ -38,9 +38,17 @@ import {
   PostTooltipTrigger,
 } from '@swisspost/design-system-components-react/server';
 import Link from 'next/link';
+import { use } from 'react';
+import { pruneComponents } from '../exclude-components';
+import { getExcludedComponents } from '../excluded-components-params';
 
-export default function Home() {
-  return (
+type SearchParams = { exclude?: string | string[] };
+
+// `searchParams` is only given when rendered as a page; the client only `/csr` page renders it plain.
+export default function Home({ searchParams }: { readonly searchParams?: Promise<SearchParams> }) {
+  const excludedComponents = getExcludedComponents(searchParams ? use(searchParams).exclude : []);
+
+  return pruneComponents(
     <>
       <h1>Design System Components</h1>
       <p>
@@ -118,6 +126,42 @@ export default function Home() {
         <input className="form-control" type="text" />
         <p className="form-hint">Format: DD.MM.YYYY</p>
       </PostDatePicker>
+
+      <div className="d-flex flex-wrap gap-16">
+        <div>
+          <h2>Date Picker (inline)</h2>
+          <PostDatePicker
+            inline={true}
+            textNextDecade="Next decade"
+            textNextMonth="Next month"
+            textNextYear="Next year"
+            textPreviousDecade="Previous decade"
+            textPreviousMonth="Previous month"
+            textPreviousYear="Previous year"
+            textSwitchYear="Switch to year view"
+          >
+            <input className="form-control" type="text" />
+            <p className="form-hint">Format: DD.MM.YYYY</p>
+          </PostDatePicker>
+        </div>
+        <div>
+          <h2>Date Picker (inline, 6 rows)</h2>
+          <PostDatePicker
+            id="inline-date-picker-six-rows"
+            inline={true}
+            locale="en"
+            textNextDecade="Next decade"
+            textNextMonth="Next month"
+            textNextYear="Next year"
+            textPreviousDecade="Previous decade"
+            textPreviousMonth="Previous month"
+            textPreviousYear="Previous year"
+            textSwitchYear="Switch to year view"
+          >
+            <input className="form-control" type="text" defaultValue="2026-08-15" />
+          </PostDatePicker>
+        </div>
+      </div>
 
       <h2>Autocomplete</h2>
       <PostAutocomplete clearable={true} textAvailableSuggestions="{count} suggestions available">
@@ -417,6 +461,16 @@ export default function Home() {
         </PostTabPanel>
       </PostTabs>
 
+      <h2>Tabs - Panel Variant (with id)</h2>
+
+      <PostTabs id="tabs-with-id">
+        <PostTabItem name="one">One</PostTabItem>
+        <PostTabItem name="two">Two</PostTabItem>
+
+        <PostTabPanel for="one">Content of the first tab.</PostTabPanel>
+        <PostTabPanel for="two">Content of the second tab.</PostTabPanel>
+      </PostTabs>
+
       <h2>Tabs - Navigation Variant</h2>
       <div className="post-tabs-container">
         <PostTabs label="Tabs navigation">
@@ -450,6 +504,7 @@ export default function Home() {
       <PostTooltip id="tooltip-one" className="palette palette-accent" placement="top">
         Hi there 👋
       </PostTooltip>
-    </>
+    </>,
+    excludedComponents,
   );
 }

@@ -1,5 +1,27 @@
 # @swisspost/internet-header
 
+## 10.12.0
+
+### Minor Changes
+
+- Added the `klp-initial-state` property to the `swisspost-internet-header`. It is passed on to the login widget as `initial-state`, so a page that already knows whether the visitor is signed in can render the matching state right away. (by [@oliverschuerch](https://github.com/oliverschuerch) and [@Copilot](https://github.com/Copilot) with [#8801](https://github.com/swisspost/design-system/pull/8801))
+
+- The user menu in the `post-login` slot is now rendered by the new KLP login widget (`post-klp-login-widget`). The change is fully backwards compatible: a login link or user menu slotted into `post-login` by the project itself keeps working as before. (by [@oliverschuerch](https://github.com/oliverschuerch) and [@Copilot](https://github.com/Copilot) with [#8801](https://github.com/swisspost/design-system/pull/8801))
+
+### Patch Changes
+
+- Updated dependencies:
+  - @swisspost/design-system-components@10.12.0
+  - @swisspost/design-system-styles@10.12.0
+
+## 10.11.0
+
+### Patch Changes
+
+- Updated dependencies:
+  - @swisspost/design-system-components@10.11.0
+  - @swisspost/design-system-styles@10.11.0
+
 ## 10.10.0
 
 ### Patch Changes

@@ -139,8 +139,6 @@ describe('pagination', () => {
         ($el[0] as unknown as PaginationEl).page = 4;
       });
 
-      cy.wait(200);
-
       cy.get('.pagination-link-active').find('span[aria-hidden="true"]').should('contain', '4');
     });
 

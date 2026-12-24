@@ -409,21 +409,19 @@ describe('Accessibility', () => {
     });
 
     it('should link tabs to panels with aria-controls and aria-labelledby', () => {
-      cy.get('@items')
-        .first()
-        .then($tab => {
-          const tabId = $tab.attr('id');
-          const ariaControls = $tab.attr('aria-controls');
+      cy.get('@items').each($tab => {
+        const tabId = $tab.attr('id');
+        const ariaControls = $tab.attr('aria-controls');
 
-          if (ariaControls) {
-            cy.get(`post-tab-panel[id="${ariaControls}"]`).should('exist');
-            cy.get(`post-tab-panel[id="${ariaControls}"]`).should(
-              'have.attr',
-              'aria-labelledby',
-              tabId,
-            );
-          }
-        });
+        expect(tabId, 'tab id').to.be.a('string').and.have.length.greaterThan(0);
+        expect(ariaControls, 'tab aria-controls').to.be.a('string').and.have.length.greaterThan(0);
+
+        cy.get(`post-tab-panel[id="${ariaControls}"]`).should(
+          'have.attr',
+          'aria-labelledby',
+          tabId,
+        );
+      });
     });
 
     it('should manage tabindex properly', () => {

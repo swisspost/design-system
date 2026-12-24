@@ -205,6 +205,43 @@ describe('breadcrumbs', () => {
     });
   });
 
+  describe('overflow menu trigger', () => {
+    const MIN_TARGET_SIZE = 32;
+
+    beforeEach(() => {
+      cy.getComponent('breadcrumbs', BREADCRUMBS_ID, 'concatenated');
+      cy.get('post-breadcrumbs[data-hydrated]', { timeout: 30000 }).as('breadcrumbs');
+      cy.viewport(375, 667);
+    });
+
+    it(`should have a clickable area of at least ${MIN_TARGET_SIZE}x${MIN_TARGET_SIZE}px`, () => {
+      cy.get('@breadcrumbs')
+        .shadow()
+        .find('nav:not(.invisible) .menu button')
+        .should('be.visible')
+        .then($button => {
+          const button = $button[0];
+          const shadowRoot = button.getRootNode() as ShadowRoot;
+          const { left, top, width, height } = button.getBoundingClientRect();
+          const centerX = left + width / 2;
+          const centerY = top + height / 2;
+
+          // Points just inside the edges of the minimum target area, centered on the button.
+          const offset = MIN_TARGET_SIZE / 2 - 1;
+          const points = [
+            [centerX - offset, centerY],
+            [centerX + offset, centerY],
+            [centerX, centerY - offset],
+            [centerX, centerY + offset],
+          ];
+
+          points.forEach(([x, y]) => {
+            expect(shadowRoot.elementFromPoint(x, y), `element at (${x}, ${y})`).to.equal(button);
+          });
+        });
+    });
+  });
+
   describe('ids', () => {
     beforeEach(() => {
       cy.getComponent('breadcrumbs', BREADCRUMBS_ID, 'concatenated');

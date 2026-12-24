@@ -164,6 +164,11 @@ post-header#{slots.lacks($slot: 'main-nav')} {
   @include media.only(mobile) {
     --post-logo-expanded-offset: 8px;
     --post-logo-reduced-offset: 8px;
+    // Keep the burger button (24px icon) inside a compact global header
+    --post-burger-button-padding: min(
+      10px,
+      calc((var(--post-global-header-expanded-height) - 24px) / 2)
+    );
   }
 }
 
@@ -225,5 +230,12 @@ post-header#{slots.lacks($slot: 'main-nav')} {
     --post-header-height: (
       var(--post-global-header-expanded-height) + var(--post-local-header-expanded-height)
     );
+  }
+
+  // The opt-out on the root alone does not cover absolutely positioned elements without
+  // a positioned ancestor (e.g. .visually-hidden). They can still become the scroll anchor
+  // and make the header collapse and expand in a loop on slow scroll.
+  body {
+    overflow-anchor: none;
   }
 }

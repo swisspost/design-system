@@ -30,12 +30,16 @@ import {
   dateToIso,
   dateToString,
   getDateFormat,
+  getMonthRowCount,
   isoToDate,
   isValidDate,
   padIsoDate,
   stringToDate,
 } from './date-utils';
 
+/**
+ * @slot - Slot for placing the native date `<input>` element.
+ */
 @Component({
   tag: 'post-date-picker',
   styleUrl: 'post-date-picker.scss',
@@ -97,7 +101,7 @@ export class PostDatePicker {
   min?: string;
   @Watch('min')
   updateMin() {
-    this.dpInstance?.update({ minDate: this.min ? isoToDate(this.min)! : false });
+    this.dpInstance?.update({ minDate: this.min ? isoToDate(this.min) : false });
   }
 
   /**
@@ -109,7 +113,7 @@ export class PostDatePicker {
   max?: string;
   @Watch('max')
   updateMax() {
-    this.dpInstance?.update({ maxDate: this.max ? isoToDate(this.max)! : false });
+    this.dpInstance?.update({ maxDate: this.max ? isoToDate(this.max) : false });
   }
 
   /**
@@ -197,8 +201,14 @@ export class PostDatePicker {
   textToggleCalendar?: string;
 
   @State() inputDisabled = false;
+
+  @State() calendarReady = false;
+  @State() skeletonRows = 5;
+  // The calendar itself is browser only (see componentDidLoad), the server only uses the dates to size the skeleton
+  /* eslint-disable no-restricted-syntax */
   @State() today = new Date();
   @State() startDate = new Date();
+  /* eslint-enable no-restricted-syntax */
 
   /**
    * Displays the popover calendar, focusing the first calendar item.
@@ -734,21 +744,30 @@ export class PostDatePicker {
     this.gridObserver.observe(body, { childList: true, subtree: false });
   }
 
-  private enhanceAccessibility(focusOnDate: boolean = true) {
-    let body = this.dpContainer.querySelector('.air-datepicker-body--cells');
+  /**
+   * Get the cells container of the current view (days, months or years)
+   */
+  private getGridBody(): Element | null {
+    if (!this.dpContainer) return null;
 
     if (this.currentViewType === 'months') {
-      body = this.dpContainer.querySelector('.air-datepicker-body--cells.-months-');
-    } else if (this.currentViewType === 'years') {
-      body = this.dpContainer.querySelector('.air-datepicker-body--cells.-years-');
+      return this.dpContainer.querySelector('.air-datepicker-body--cells.-months-');
     }
+    if (this.currentViewType === 'years') {
+      return this.dpContainer.querySelector('.air-datepicker-body--cells.-years-');
+    }
+    return this.dpContainer.querySelector('.air-datepicker-body--cells');
+  }
+
+  private enhanceAccessibility(focusOnDate: boolean = true) {
+    const body = this.getGridBody();
     if (!body) return;
 
     body.setAttribute('role', 'grid');
     this.wrapCellsInRows(body);
 
+    this.updateCellsSelectedState();
     this.getCells().forEach(c => {
-      c.setAttribute('aria-selected', c.classList.contains('-selected-') ? 'true' : 'false');
       if (c.classList.contains('-current-')) {
         c.setAttribute('aria-current', 'date');
       }
@@ -918,20 +937,32 @@ export class PostDatePicker {
       const dates = isoValues
         .filter(Boolean)
         .map(iso => isoToDate(iso))
-        .filter(d => d && isValidDate(d)) as Date[];
+        .filter((d): d is Date => d !== null && isValidDate(d));
 
+      // This value comes from code, not from the user picking a date.
+      // `silent: true` keeps AirDatepicker from calling onSelect, which would move focus to the
+      // toggle button. Because onSelect is skipped, the cells' aria-selected is updated here.
       if (dates.length === 0) {
         this.inputMask.value = '';
-        this.dpInstance?.clear();
+        this.dpInstance?.clear({ silent: true });
+        this.updateCellsSelectedState();
         return;
       }
 
       this.inputMask.value = this.formatDatesForMask(dates);
 
-      this.dpInstance?.clear();
-      this.dpInstance?.selectDate(this.range ? dates : dates[0]);
-      this.dpInstance?.setViewDate(dates[0]);
+      if (this.dpInstance) {
+        this.updateGridWithoutFocus(() => {
+          this.dpInstance.clear({ silent: true });
+          this.dpInstance.selectDate(this.range ? dates : dates[0], { silent: true });
+          this.dpInstance.setViewDate(dates[0]);
+        });
+        this.updateCellsSelectedState();
+      }
     } finally {
+      // Remember the new value without emitting input/change events (like a native input),
+      // so the next user change is compared against it
+      this._lastInputValue = this.serializeIsoValue();
       this._isInternalUpdate = false;
     }
   }
@@ -946,9 +977,9 @@ export class PostDatePicker {
       return;
     }
 
-    if (this.inline) {
-      this.dpInput.type = 'hidden';
-    } else {
+    // The input of the inline variant is hidden with CSS, because React skips hidden inputs
+    // while hydrating, which would throw a hydration error.
+    if (!this.inline) {
       this.dpInput.type = 'text';
       this.dpInput.inputMode = 'numeric';
     }
@@ -987,8 +1018,8 @@ export class PostDatePicker {
         showOtherMonths: false,
         moveToOtherMonthsOnSelect: true,
         startDate: this.startDate,
-        minDate: this.min ? isoToDate(this.min)! : undefined,
-        maxDate: this.max ? isoToDate(this.max)! : undefined,
+        minDate: this.min ? isoToDate(this.min) : undefined,
+        maxDate: this.max ? isoToDate(this.max) : undefined,
         locale: locale,
         dateFormat: locale.dateFormat,
         firstDay: locale.firstDay,
@@ -1007,15 +1038,12 @@ export class PostDatePicker {
         onSelect: ({ date }) => {
           // Handle deselection (clicking the same date again)
           if (!date || (Array.isArray(date) && date.length === 0)) {
-            if (this._isInternalUpdate) return;
             this.inputMask.value = '';
             this.emitInputEvents();
             return;
           }
 
-          this.getCells().forEach(c => {
-            c.setAttribute('aria-selected', c.classList.contains('-selected-') ? 'true' : 'false');
-          });
+          this.updateCellsSelectedState();
 
           // If selected date is added dynamically after user has typed it in the input
           if (this.skipOnSelectCount > 0) {
@@ -1023,8 +1051,7 @@ export class PostDatePicker {
             return;
           }
 
-          // If this selection was triggered by the value setter, don't re-emit
-          if (this._isInternalUpdate) return;
+          // Values set from code never reach this point: they are selected with `silent: true`
 
           const dates = Array.isArray(date) ? date : [date];
           const isPartialRange = this.range && dates.length === 1;
@@ -1103,12 +1130,46 @@ export class PostDatePicker {
     const isoDates = this.getIsoDates();
     if (isoDates.length === 0) return;
 
-    const dates = isoDates.map(iso => isoToDate(iso)).filter(d => d && isValidDate(d)) as Date[];
+    const dates = isoDates
+      .map(iso => isoToDate(iso))
+      .filter((d): d is Date => d !== null && isValidDate(d));
 
     if (dates.length > 0) {
-      this.dpInstance.selectDate(this.range ? dates : dates[0]);
-      this.dpInstance.setViewDate(dates[0]);
+      // The date is already in the input (e.g. initial value), the user did not pick it.
+      // `silent: true` keeps AirDatepicker from calling onSelect, which would move focus to the
+      // toggle button. Because onSelect is skipped, the cells' aria-selected is updated here.
+      this.updateGridWithoutFocus(() => {
+        this.dpInstance.selectDate(this.range ? dates : dates[0], { silent: true });
+        this.dpInstance.setViewDate(dates[0]);
+      });
+      this.updateCellsSelectedState();
     }
+  }
+
+  /**
+   * Run a change made from code (select a date, show its month) without moving focus into the calendar.
+   * AirDatepicker redraws the grid synchronously when the visible month/year/decade changes,
+   * and `selectDate` already switches to the selected date's month (`moveToOtherMonthsOnSelect`),
+   * so the whole update is checked, not only `setViewDate`.
+   * gridObserver reacts to a redraw by focusing a cell, so it is told to skip focus for this redraw.
+   */
+  private updateGridWithoutFocus(update: () => void) {
+    const body = this.getGridBody();
+    const firstChildBefore = body?.firstElementChild;
+
+    update();
+
+    // Only set the flag if the grid really redrew and gridObserver is there to see it (not on first load),
+    // otherwise the flag would stay set and skip the focus on the user's next navigation
+    if (this.gridObserver && body && body.firstElementChild !== firstChildBefore) {
+      this.skipFocusOnNextRender = true;
+    }
+  }
+
+  private updateCellsSelectedState() {
+    this.getCells().forEach(c => {
+      c.setAttribute('aria-selected', c.classList.contains('-selected-') ? 'true' : 'false');
+    });
   }
 
   private attachTitleBtnListener() {
@@ -1198,8 +1259,52 @@ export class PostDatePicker {
     this.inputDisabled = this.dpInput.disabled;
   }
 
+  componentWillLoad() {
+    if (!this.inline) return;
+
+    const rowsUpdate = this.updateSkeletonRows();
+    // Server output is already shown: wait, so the first render keeps its row count.
+    // A new host has nothing to keep, so it renders the placeholder right away and adjusts the rows afterwards.
+    if (Build.isServer || this.host.shadowRoot?.hasChildNodes()) return rowsUpdate;
+  }
+
+  /**
+   * Size the skeleton like the month the calendar will show: the month of the value, else the current month.
+   * Without an explicit locale the server only knows the fallback locale, so the first day of the week
+   * would be a guess and the default of 5 rows is kept. The same applies without a value, because
+   * the current month would make the server output depend on the date.
+   */
+  private async updateSkeletonRows() {
+    if (Build.isServer && (!this.host.hasAttribute('locale') || !this.getValueDate())) return;
+
+    const { firstDay } = await this.airLocale();
+    this.skeletonRows = getMonthRowCount(this.getSkeletonMonth(), firstDay);
+  }
+
+  private getValueDate() {
+    // range values are comma-separated, the calendar opens on the first date
+    const value = this.host.querySelector('input')?.getAttribute('value')?.split(',')[0];
+    const valueDate = value ? isoToDate(value) : null;
+    return valueDate && isValidDate(valueDate) ? valueDate : null;
+  }
+
+  private getSkeletonMonth() {
+    const valueDate = this.getValueDate();
+    if (valueDate) return valueDate;
+
+    const min = this.min ? isoToDate(this.min) : null;
+    const max = this.max ? isoToDate(this.max) : null;
+    if (min && this.today < min) return min;
+    if (max && this.today > max) return max;
+    return this.today;
+  }
+
   async componentDidLoad() {
+    // the calendar depends on the current date, so it is only created in the browser to keep the server output deterministic
+    if (Build.isServer) return;
+
     await this.configDatePicker();
+    this.calendarReady = true;
     this.setupGridObserver();
     this.setupNavObserver();
     this.setupInputObserver();
@@ -1239,13 +1344,38 @@ export class PostDatePicker {
     }
   }
 
+  private renderSkeleton() {
+    return (
+      <div class="air-datepicker -inline- datepicker-skeleton" aria-hidden="true">
+        <div class="air-datepicker--navigation">
+          <div class="air-datepicker-nav">
+            <span class="datepicker-skeleton-nav"></span>
+          </div>
+        </div>
+        <div class="air-datepicker--content">
+          <div class="air-datepicker-body--day-names">
+            <div class="air-datepicker-body--day-name"></div>
+          </div>
+          <div class="air-datepicker-body--cells -days-">
+            {Array.from({ length: this.skeletonRows }, (_, i) => (
+              <span key={i} class="datepicker-skeleton-row"></span>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   render() {
     return (
       <Host data-version={version}>
         {this.inline && (
-          <div dir={this.textDirection}>
+          <div dir={this.textDirection} class="inline-calendar">
             <slot></slot>
-            <div class="datepicker-container"></div>
+            <div class="datepicker-stack">
+              <div class="datepicker-container"></div>
+              {!this.calendarReady && this.renderSkeleton()}
+            </div>
           </div>
         )}
         {!this.inline && (

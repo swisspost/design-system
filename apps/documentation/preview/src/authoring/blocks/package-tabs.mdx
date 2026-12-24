@@ -1,0 +1,17 @@
+import { Markdown } from '@storybook/addon-docs/blocks';
+import { CodeOrSourceMdx } from '@preview/authoring/blocks/code-or-source-mdx';
+
+<post-tabs className='post-docs-tabs-lg'>
+  <post-tab-item name="instructions">Instructions</post-tab-item>
+  <post-tab-panel for="instructions">
+    {props.children}
+  </post-tab-panel>
+
+<post-tab-item name="changelog">Changelog</post-tab-item>
+<post-tab-panel for="changelog">
+
+<Markdown className="post-docs-markdown-no-h1" options={{ overrides: { code: CodeOrSourceMdx } }}>
+{props.changelog}
+</Markdown>
+</post-tab-panel>
+</post-tabs>
