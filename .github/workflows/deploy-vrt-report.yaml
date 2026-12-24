@@ -38,7 +38,7 @@ jobs:
     steps:
       - name: Check if a report was uploaded
         id: artifact
-        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         with:
           script: |
             const { data } = await github.rest.actions.listWorkflowRunArtifacts({
@@ -57,7 +57,7 @@ jobs:
       - name: Resolve pull request number
         if: steps.artifact.outputs.exists == 'true'
         id: pr
-        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         with:
           script: |
             const run = context.payload.workflow_run;
@@ -120,7 +120,7 @@ jobs:
       # Uses the shared validation of netlify-config.mjs (also used by deploy-documentation and release-documentation).
       - name: Get and validate netlify config
         if: steps.status.outputs.status == 'changed'
-        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         with:
           script: |
             const fs = require('fs');
@@ -161,7 +161,7 @@ jobs:
 
       - name: Update pull request comment
         if: always() && steps.pr.outputs.number != ''
-        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         env:
           PR_NUMBER: ${{ steps.pr.outputs.number }}
           STATUS: ${{ steps.status.outputs.status }}

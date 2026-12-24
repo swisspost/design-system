@@ -210,17 +210,19 @@ export class PostDocsNavigationSheet extends LitElement {
             .activePage=${this.activePage}
           ></post-docs-navigation-tree>
         </nav>
-        ${this.isSearching
-          ? nothing
-          : html`
-              <post-docs-globals-menus
-                class="palette palette-alternate d-flex flex-wrap row-gap-16 column-gap-24 px-16 pt-16"
-                role="group"
-                aria-label="Preview settings"
-                id-prefix="sheet"
-                .globals=${this.globals}
-              ></post-docs-globals-menus>
-            `}
+        ${
+          this.isSearching
+            ? nothing
+            : html`
+                <post-docs-globals-menus
+                  class="palette palette-alternate d-flex flex-wrap row-gap-16 column-gap-24 px-16 pt-16"
+                  role="group"
+                  aria-label="Preview settings"
+                  id-prefix="sheet"
+                  .globals=${this.globals}
+                ></post-docs-globals-menus>
+              `
+        }
       </div>
     `;
   }

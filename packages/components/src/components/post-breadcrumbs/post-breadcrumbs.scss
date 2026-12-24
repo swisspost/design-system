@@ -77,6 +77,23 @@ post-menu-item > slot[name='home'] > a {
 
 .menu {
   margin-inline-end: calc(-1 * tokens.get('breadcrumb-gap-inline-outer'));
+
+  // Enlarges the clickable area of the "..." button without affecting the layout or visuals.
+  button {
+    $min-target-size: 32px;
+
+    // `button-base` clips overflow, which would also clip the enlarged area.
+    overflow: visible;
+
+    &::after {
+      content: '';
+      position: absolute;
+      // Stays above the next item's separator, which `mask-image` puts in its own stacking context.
+      z-index: 1;
+      // A negative inset grows the area evenly on all sides, so it stays centered.
+      inset: min(0px, calc((100% - #{$min-target-size}) / 2));
+    }
+  }
 }
 
 .menu.empty {

@@ -1,13 +1,15 @@
 import { version } from '@root/package.json';
 import { Component, Event, EventEmitter, h, Host, Prop } from '@stencil/core';
 
+/**
+ * @slot - Slot for placing the description of the option.
+ */
 @Component({
   tag: 'post-listbox-option',
   styleUrl: 'post-listbox-option.scss',
   shadow: true,
 })
 export class PostListboxOption {
-  private readonly optionId = crypto.randomUUID();
   /** A value string, similar to <option value="Value 1">Value 1 description</option> */
   @Prop({ reflect: true }) readonly value!: string;
 
@@ -30,7 +32,6 @@ export class PostListboxOption {
         /* Prevent focus change from triggering onblur event in post-autocomplete */
         onPointerDown={(e: PointerEvent) => e.preventDefault()}
         onClick={() => this.postOptionSelected.emit(this.value)}
-        id={`post-listbox-option-${this.optionId}`}
       >
         <span class="option-content">
           {this.value}

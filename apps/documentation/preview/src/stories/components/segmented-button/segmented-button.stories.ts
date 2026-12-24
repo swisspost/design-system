@@ -73,12 +73,14 @@ export const Default: Story = {
             return html`
               <label class="segmented-button-label">
                 <input name="${name}" type="radio" checked="${index === 0 ? '' : nothing}" />
-                ${showIcon
-                  ? html`<post-icon
-                      name="${ICON_NAMES[index % ICON_NAMES.length]}"
-                      aria-hidden="true"
-                    ></post-icon>`
-                  : nothing}
+                ${
+                  showIcon
+                    ? html`<post-icon
+                        name="${ICON_NAMES[index % ICON_NAMES.length]}"
+                        aria-hidden="true"
+                      ></post-icon>`
+                    : nothing
+                }
                 ${showText ? label : html`<span class="visually-hidden">${label}</span>`}
               </label>
             `;

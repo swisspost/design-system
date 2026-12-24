@@ -1,8 +1,11 @@
 import { Type } from '@/utils';
 import { version } from '@root/package.json';
-import { Component, Element, h, Host, Prop, State, Watch } from '@stencil/core';
+import { Build, Component, Element, h, Host, Prop, State, Watch } from '@stencil/core';
 import isFocusable from 'ally.js/is/focusable';
 
+/**
+ * @slot - Slot for the focusable element that toggles the popover, usually a `<button>`.
+ */
 @Component({
   tag: 'post-popover-trigger',
   styleUrl: 'post-popover-trigger.scss',
@@ -57,9 +60,15 @@ export class PostPopoverTrigger {
 
   // Gets the associated to the trigger popover element
   private get popover(): HTMLPostPopoverElement | null {
+    return this.findPopover(true);
+  }
+
+  private findPopover(logError: boolean): HTMLPostPopoverElement | null {
     const ref = this.host.querySelector('post-popover') ?? document.getElementById(this.for);
 
     if (!ref) {
+      if (!logError) return null;
+
       const target = this.for ? `with ID: ${this.for}` : 'inside the <post-popover-trigger>';
       console.error(`No post-popover found ${target}.`);
       return null;
@@ -78,8 +87,8 @@ export class PostPopoverTrigger {
       return;
     }
 
-    // check if its not focusable and add aria role and tabindex
-    if (!isFocusable(this.trigger)) {
+    // check if its not focusable and add aria role and tabindex (the focus check needs a browser)
+    if (!Build.isServer && !isFocusable(this.trigger)) {
       this.trigger.setAttribute('tabindex', '0');
       this.trigger.setAttribute('role', 'button');
     }
@@ -90,21 +99,30 @@ export class PostPopoverTrigger {
     this.trigger.setAttribute('aria-expanded', this.ariaExpanded.toString());
     this.trigger.setAttribute('aria-haspopup', 'true');
 
-    // Set aria-controls depending on the popover/trigger relationship
-
-    if (this.for) {
-      this.trigger.setAttribute('aria-controls', this.for);
-    } else {
-      if (this.hasAriaControlsElements(this.trigger)) {
-        this.trigger.ariaControlsElements = [popover];
-      } else {
-        popover.id ||= `popover-${crypto.randomUUID()}`;
-        this.trigger.setAttribute('aria-controls', popover.id);
-      }
-    }
+    this.setAriaControls(this.trigger, popover);
 
     this.trigger?.addEventListener('click', this.boundHandleToggle);
     this.trigger?.addEventListener('keydown', this.boundHandleKeyDown);
+  }
+
+  // Sets aria-controls depending on the popover/trigger relationship
+  private setAriaControls(trigger: HTMLElement, popover: HTMLPostPopoverElement) {
+    if (this.for) {
+      trigger.setAttribute('aria-controls', this.for);
+      return;
+    }
+
+    if (this.hasAriaControlsElements(trigger)) {
+      trigger.ariaControlsElements = [popover];
+      return;
+    }
+
+    // a generated id would differ on every render, so it is only created in the browser
+    if (!popover.id && !Build.isServer) {
+      // eslint-disable-next-line no-restricted-syntax -- browser only
+      popover.id = `popover-${crypto.randomUUID()}`;
+    }
+    if (popover.id) trigger.setAttribute('aria-controls', popover.id);
   }
 
   private handleToggle() {
@@ -143,7 +161,8 @@ export class PostPopoverTrigger {
   disconnectedCallback() {
     this.trigger?.removeEventListener('click', this.boundHandleToggle);
     this.trigger?.removeEventListener('keydown', this.boundHandleKeyDown);
-    this.popover?.removeEventListener('postToggle', this.boundHandlePostToggle);
+    // The popover may already be removed when the trigger gets disconnected, so don't log an error
+    this.findPopover(false)?.removeEventListener('postToggle', this.boundHandlePostToggle);
   }
 
   render() {
