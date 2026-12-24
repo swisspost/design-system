@@ -1,5 +1,22 @@
 # @swisspost/design-system-integration-next
 
+## 10.12.0
+
+### Patch Changes
+
+- Updated dependencies:
+  - @swisspost/design-system-styles@10.12.0
+  - @swisspost/internet-header@10.12.0
+  - @swisspost/design-system-components-react@10.12.0
+
+## 10.11.0
+
+### Patch Changes
+
+- Updated dependencies:
+  - @swisspost/design-system-styles@10.11.0
+  - @swisspost/design-system-components-react@10.11.0
+
 ## 10.10.0
 
 ### Patch Changes

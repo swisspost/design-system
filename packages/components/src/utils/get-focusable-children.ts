@@ -1,6 +1,6 @@
 import { getRoot } from '@/utils/get-root';
 
-const focusableSelector = `:where(${[
+export const focusableSelector = `:where(${[
   'button',
   'input:not([type="hidden"])',
   '[tabindex]',
@@ -15,7 +15,7 @@ const focusableSelector = `:where(${[
   'details > summary:first-of-type',
 ].join(',')})`;
 
-const focusDisablingSelector = `:where(${[
+export const focusDisablingSelector = `:where(${[
   '[inert]',
   '[inert] *',
   ':disabled',

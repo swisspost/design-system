@@ -15,7 +15,7 @@ import { getFocusableChildren, isFocusVisible, OneOf, Required, Type } from '@/u
 import { SIDE_NAVIGATION_SIZES, SideNavigationSize } from './side-navigation-styles';
 
 /**
- * @slot default - Slot for the navigation content (must be a `<nav>` landmark with proper heading)
+ * @slot - Slot for the navigation content (must be a `<nav>` landmark with proper heading)
  */
 @Component({
   tag: 'post-side-navigation',
@@ -71,8 +71,8 @@ export class PostSideNavigation {
     this.host.removeEventListener('keydown', this.handleKeyDown);
   }
 
-  get dialog(): HTMLDialogElement {
-    return this.host.shadowRoot?.querySelector('dialog') as HTMLDialogElement;
+  get dialog(): HTMLDialogElement | null | undefined {
+    return this.host.shadowRoot?.querySelector('dialog');
   }
 
   private get collapsibleTrigger(): HTMLPostCollapsibleTriggerElement | null {

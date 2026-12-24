@@ -1,0 +1,46 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as MigrationGuideStories from './migration-guide.stories';
+import './migration-global-state';
+import './migration-setup';
+import './migration-version-4-5';
+import './migration-version-5-6';
+import './migration-version-6-7';
+import './migration-version-7-8';
+import './migration-version-8-9';
+import './migration-version-9-10';
+import './code-block/code-block';
+
+<Meta of={MigrationGuideStories} />
+
+<div className="palette palette-accent py-40">
+  <div className="container">
+    {/* prettier-ignore */}
+    <h1 className="mb-0"><post-icon className="fs-3 me-16" name="magicwand"></post-icon> Migration guide</h1>
+  </div>
+</div>
+
+<migration-global-state>
+
+  <div className="palette palette-brand py-40">
+    <div className="container">
+      ## Setup for migration instructions
+
+      <migration-setup></migration-setup>
+
+    </div>
+
+  </div>
+
+<migration-version-4-5></migration-version-4-5>
+
+<migration-version-5-6></migration-version-5-6>
+
+<migration-version-6-7></migration-version-6-7>
+
+<migration-version-7-8></migration-version-7-8>
+
+<migration-version-8-9></migration-version-8-9>
+
+<migration-version-9-10></migration-version-9-10>
+
+</migration-global-state>

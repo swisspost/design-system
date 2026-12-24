@@ -1,5 +1,43 @@
 # @swisspost/design-system-styles
 
+## 10.12.0
+
+### Patch Changes
+
+- Added the `post-klp-login-widget` component to simplify KLP session handling for applications. Existing `post-menu` implementations remain supported with 100% backwards compatibility. (by [@oliverschuerch](https://github.com/oliverschuerch) and [@Copilot](https://github.com/Copilot) with [#8801](https://github.com/swisspost/design-system/pull/8801))
+
+- Fixed the `post-header` repeatedly collapsing and expanding when scrolling slowly on pages with absolutely positioned elements near the top. (by [@alionazherdetska](https://github.com/alionazherdetska) with [#9076](https://github.com/swisspost/design-system/pull/9076))
+
+- Changed the styling of the "Cookie Settings" button so it looks like the other links in the footer. (by [@AndrinAAF](https://github.com/AndrinAAF) and [@yomonom](https://github.com/yomonom) with [#9116](https://github.com/swisspost/design-system/pull/9116))
+
+- Added styles to properly size and align the icon in the small date picker input, and adjusted the input’s end padding to prevent the date icon from overlapping the validation icon. (by [@myrtasakellariou](https://github.com/myrtasakellariou) and [@alionazherdetska](https://github.com/alionazherdetska) with [#8967](https://github.com/swisspost/design-system/pull/8967))
+- Updated dependencies:
+  - @swisspost/design-system-icons@10.12.0
+  - @swisspost/design-system-tokens@10.12.0
+
+## 10.11.0
+
+### Patch Changes
+
+- Added support for segmented button segments that combine an icon and a label. (by [@leagrdv](https://github.com/leagrdv) with [#8875](https://github.com/swisspost/design-system/pull/8875))
+
+- Fixed the global header and `post-logo` being too tall (64/72px instead of 32px) in the `compact` and `condensed` bundles, when a `post-header` has a `main-nav` and a `title` but none of the other global header slots. (by [@oliverschuerch](https://github.com/oliverschuerch) and [@Copilot](https://github.com/Copilot) with [#9070](https://github.com/swisspost/design-system/pull/9070))
+
+- Fixed styles of disabled fieldsets containing radio buttons or checkboxes. (by [@leagrdv](https://github.com/leagrdv) with [#8721](https://github.com/swisspost/design-system/pull/8721))
+
+- Reduce compressed CSS sizes by using percent-encoded SVG data URLs instead of base64. Decoded SVG content and icon rendering remain unchanged. (by [@gfellerph](https://github.com/gfellerph) and [@Copilot](https://github.com/Copilot) with [#8865](https://github.com/swisspost/design-system/pull/8865))
+
+- Fixed the validation icon position and the stray native button text of the validated `input[type="file"]` on Safari. (by [@oliverschuerch](https://github.com/oliverschuerch), [@Copilot](https://github.com/Copilot) and [@yomonom](https://github.com/yomonom) with [#8983](https://github.com/swisspost/design-system/pull/8983))
+
+- Added a scroll margin for hash-references (www.example.com#hash-reference) so the targeted element is not hidden by the sticky header. (by [@gfellerph](https://github.com/gfellerph) and [@Copilot](https://github.com/Copilot) with [#8982](https://github.com/swisspost/design-system/pull/8982))
+
+- Fixed the documented style imports (tokens file required with `basics`, non-existing component files) and added them to the component pages that depend on global styles. Added the fonts import to `basics`, so components use the correct font without importing it separately. (by [@leagrdv](https://github.com/leagrdv), [@oliverschuerch](https://github.com/oliverschuerch) and [@Copilot](https://github.com/Copilot) with [#8768](https://github.com/swisspost/design-system/pull/8768))
+
+- Fixed the validation icons of the `select` element being rendered tiny on iOS (all browsers) and Safari versions prior to 18. (by [@oliverschuerch](https://github.com/oliverschuerch), [@Copilot](https://github.com/Copilot) and [@yomonom](https://github.com/yomonom) with [#8983](https://github.com/swisspost/design-system/pull/8983))
+- Updated dependencies:
+  - @swisspost/design-system-icons@10.11.0
+  - @swisspost/design-system-tokens@10.11.0
+
 ## 10.10.0
 
 ### Minor Changes

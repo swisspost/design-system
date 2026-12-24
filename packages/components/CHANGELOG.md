@@ -1,5 +1,48 @@
 # @swisspost/design-system-components
 
+## 10.12.0
+
+### Minor Changes
+
+- Added the `post-klp-login-widget` component to simplify KLP session handling for applications. Existing `post-menu` implementations remain supported with 100% backwards compatibility. (by [@oliverschuerch](https://github.com/oliverschuerch) and [@Copilot](https://github.com/Copilot) with [#8801](https://github.com/swisspost/design-system/pull/8801))
+
+### Patch Changes
+
+- Fixed tree-shaking of the components in Angular applications. Apps that import single standalone components (e.g. `PostBanner`) no longer bundle every component of the design system. (by [@oliverschuerch](https://github.com/oliverschuerch) and [@Copilot](https://github.com/Copilot) with [#9085](https://github.com/swisspost/design-system/pull/9085))
+
+- Fixed a bold text flash on header megadropdowns during server-side rendering. (by [@myrtasakellariou](https://github.com/myrtasakellariou) with [#9086](https://github.com/swisspost/design-system/pull/9086))
+
+- Fixed `post-date-picker` moving focus when its value is set on page load or from code. Focus no longer moves to the calendar toggle button or, in the inline date picker, into the calendar grid. Setting the value from code also no longer dispatches `input` and `change` events, matching native inputs. (by [@alionazherdetska](https://github.com/alionazherdetska) with [#8950](https://github.com/swisspost/design-system/pull/8950))
+
+- Fixed the `post-popover-trigger` logging a "No post-popover found" console error when it is removed from the DOM after its linked popover. (by [@renovate](https://github.com/apps/renovate), [@oliverschuerch](https://github.com/oliverschuerch) and [@Copilot](https://github.com/Copilot) with [#9063](https://github.com/swisspost/design-system/pull/9063))
+
+- Added styles to properly size and align the icon in the small date picker input, and adjusted the input’s end padding to prevent the date icon from overlapping the validation icon. (by [@myrtasakellariou](https://github.com/myrtasakellariou) and [@alionazherdetska](https://github.com/alionazherdetska) with [#8967](https://github.com/swisspost/design-system/pull/8967))
+
+- Fixed the `post-breadcrumbs` overflow menu button being too small to tap on touch devices. (by [@alionazherdetska](https://github.com/alionazherdetska) with [#9092](https://github.com/swisspost/design-system/pull/9092))
+- Updated dependencies:
+  - @swisspost/design-system-icons@10.12.0
+  - @swisspost/design-system-styles@10.12.0
+
+## 10.11.0
+
+### Minor Changes
+
+- Enabled client-side routing in the `post-logo` and `post-language-menu-item` components by allowing a routing-aware `<a>` (e.g. a Next.js `Link`) to be slotted inside instead of using the `url` property, so navigation no longer triggers a full page reload. (by [@leagrdv](https://github.com/leagrdv) with [#8565](https://github.com/swisspost/design-system/pull/8565))
+
+- Added the `.post-tabs-container` wrapper class so page tabs size according to their nearest container. (by [@myrtasakellariou](https://github.com/myrtasakellariou) with [#8647](https://github.com/swisspost/design-system/pull/8647))
+
+### Patch Changes
+
+- Fixed `post-banner` always using `role="alert"`, which made screen readers interrupt the user for every banner. Only error banners now use `role="alert"`, all other types use `role="status"` and are announced politely. (by [@alionazherdetska](https://github.com/alionazherdetska) with [#9050](https://github.com/swisspost/design-system/pull/9050))
+
+- Collapsibles actually hide their content now when they are collapsed, fixing accessibility issues with hidden but active elements within accordions and collapsibles. (by [@gfellerph](https://github.com/gfellerph) and [@Copilot](https://github.com/Copilot) with [#9067](https://github.com/swisspost/design-system/pull/9067))
+
+- Fixed `post-breadcrumbs` rendering a duplicated `id` for its overflow `post-menu`, caused by the off-screen measurement clone of the navigation.  
+  Documented the `id` attribute for `post-breadcrumbs`, including how it determines the overflow menu's `id` and when to set a stable, unique value. (by [@oliverschuerch](https://github.com/oliverschuerch) with [#8961](https://github.com/swisspost/design-system/pull/8961))
+- Updated dependencies:
+  - @swisspost/design-system-icons@10.11.0
+  - @swisspost/design-system-styles@10.11.0
+
 ## 10.10.0
 
 ### Minor Changes

@@ -13,9 +13,9 @@
 
 ## Slots
 
-| Slot        | Description                                                                                                                                                                                            |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `"default"` | Content to trigger the tooltip. Can contain any focusable element or will be made focusable automatically. A `<post-tooltip>` can also be placed here, in which case the `for` property is not needed. |
+| Slot | Description                                                                                                                                                                                            |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+|      | Content to trigger the tooltip. Can contain any focusable element or will be made focusable automatically. A `<post-tooltip>` can also be placed here, in which case the `for` property is not needed. |
 
 
 ----------------------------------------------
