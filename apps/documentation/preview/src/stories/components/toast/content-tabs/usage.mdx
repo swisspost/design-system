@@ -7,7 +7,9 @@ import * as ToastStories from '../toast.stories';
 <post-accordion heading-level="2" multiple>
 <UsageSection title="When to use" icon="signpost">
 
-Use another component instead:
+Use the toast to show users a short message triggered by their own action or by the system. The message relates to the current context, not to a specific task.
+
+For other types of messages, use another component instead:
 
 - **[Banner](/bookmark?page=105e67d8-31e9-4d0b-87ff-685aba31fd4c)** for general information about a product or system, which can persist across sessions.
 - **[Inline notification](/bookmark?page=bf4826ad-450e-4d8a-8b2d-796c31758349)** for the status of an action within a task flow, or information that should stay visible on the page.
@@ -30,11 +32,9 @@ Use another component instead:
 - **When using auto-dismissal,** give users a way to extend or disable the timer, and pause it while the toast is hovered or keyboard-focused. If the toast is the only way to access its information, pausing on interaction alone is not enough; users need a way to keep or retrieve that information.
 
 <div className="inline-notification inline-notification-info mt-16">
-  <p>
-    <strong>Assume that users can miss a toast,</strong> for example when they zoom in or use a
-    screen reader. Missing it should not keep them from completing their task, so only show a toast
-    when the message is needed.
-  </p>
+  <strong>Assume that users can miss a toast,</strong> for example when they zoom in or use a screen
+  reader. Missing it should not keep them from completing their task, so only show a toast when the
+  message is needed.
 </div>
 
 </UsageSection>
