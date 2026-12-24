@@ -19,6 +19,27 @@ describe('Pre-configured Header docs', () => {
     cy.get('@storyInternetHeader').find('post-header[data-hydrated]').as('storyHeader');
   };
 
+  [NON_DESKTOP_VIEWPORT_WIDTH, 1920].forEach(viewportWidth => {
+    it(`should scroll the iframe without overflowing its canvas at ${viewportWidth}px`, () => {
+      visitDocs(viewportWidth);
+
+      cy.get(`iframe[src*="id=${STORY_ID}"]`)
+        .closest('.docs-story')
+        .children()
+        .first()
+        .should($wrapper => {
+          expect($wrapper[0].scrollHeight).to.equal($wrapper[0].clientHeight);
+        });
+
+      cy.get('@storyWindow').then(win => {
+        const doc = win.document.documentElement;
+        expect(doc.scrollHeight).to.be.greaterThan(doc.clientHeight);
+        win.scrollTo(0, 100);
+        expect(win.scrollY).to.be.greaterThan(0);
+      });
+    });
+  });
+
   it('should show the non-desktop header when the preview is narrower than the desktop breakpoint', () => {
     visitDocs(NON_DESKTOP_VIEWPORT_WIDTH);
 
