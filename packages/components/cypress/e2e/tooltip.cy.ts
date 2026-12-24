@@ -18,6 +18,14 @@ describe('post-tooltip', { baseUrl: null, includeShadowDom: true }, () => {
   // prettier-ignore
   const shouldBeOpen = () => cy.get(POPOVER_OPEN_SELECTOR).should('exist');
   const shouldBeClosed = (alias: string) => cy.get(alias).should('not.be.visible');
+  // A wrapped tooltip is linked as an element, so the aria-describedby attribute itself stays empty
+  const shouldBeDescribedByElement = (trigger: string, tooltip: string) =>
+    cy.get(tooltip).then($tooltip => {
+      cy.get(trigger).should($trigger => {
+        const elements = [...($trigger[0].ariaDescribedByElements ?? [])];
+        expect(elements).to.have.ordered.members([$tooltip[0]]);
+      });
+    });
 
   // Suppress ResizeObserver errors that fire during animations in every test.
   // cy.on (not Cypress.on) binds to the window of the current test's page,
@@ -153,21 +161,35 @@ describe('post-tooltip', { baseUrl: null, includeShadowDom: true }, () => {
       cy.get('@consoleError').should('not.be.calledWithMatch', /No tooltip linked/);
     });
 
-    it('should link the trigger to the wrapped tooltip with a generated id', () => {
-      cy.get('@wrappedTooltip')
-        .invoke('attr', 'id')
-        .should('match', /^tooltip-/)
-        .then(id => {
-          cy.get('@target').should('have.attr', 'aria-describedby', id);
-        });
+    it('should link the trigger to the wrapped tooltip without an id', () => {
+      shouldBeDescribedByElement('@target', '@wrappedTooltip');
+      cy.get('@wrappedTooltip').should('not.have.attr', 'id');
     });
 
     it('should keep an existing id on the wrapped tooltip', () => {
-      cy.get('#wrapped-first-trigger').should(
+      shouldBeDescribedByElement('#wrapped-first-trigger', '#tooltip-wrapped-first');
+    });
+
+    it('should stay linked when the id of the wrapped tooltip changes', () => {
+      shouldBeDescribedByElement('@target', '@wrappedTooltip');
+      cy.get('@wrappedTooltip').invoke('attr', 'id', 'changed-id');
+      shouldBeDescribedByElement('@target', '#changed-id');
+    });
+
+    it('should keep the ids of an existing aria-describedby', () => {
+      cy.get('#wrapped-described-trigger').should(
         'have.attr',
         'aria-describedby',
-        'tooltip-wrapped-first',
+        'existing-value tooltip-wrapped-described',
       );
+    });
+
+    it('should find a tooltip that is nested deeper', () => {
+      cy.get('[data-cy-id="trigger-wrapped-nested"] post-tooltip').as('nestedTooltip');
+
+      shouldBeDescribedByElement('#wrapped-nested-trigger', '@nestedTooltip');
+      cy.get('#wrapped-nested-trigger').focus();
+      cy.get('@nestedTooltip').should('have.attr', 'open');
     });
 
     it('should use the first element that is not the tooltip as trigger', () => {
@@ -228,7 +250,7 @@ describe('post-tooltip', { baseUrl: null, includeShadowDom: true }, () => {
         doc.getElementById('wrapped-added-later').after(tooltip);
       });
 
-      cy.get('#wrapped-added-later').should('have.attr', 'aria-describedby', 'tooltip-added-later');
+      shouldBeDescribedByElement('#wrapped-added-later', '#tooltip-added-later');
       cy.get('#wrapped-added-later').focus();
       cy.get('#tooltip-added-later').should('have.attr', 'open');
     });
@@ -246,6 +268,23 @@ describe('post-tooltip', { baseUrl: null, includeShadowDom: true }, () => {
     });
   });
 
+  describe('wrapped tooltip in a browser without ariaDescribedByElements', () => {
+    it('should link the trigger to the wrapped tooltip with a generated id', () => {
+      cy.visit('./cypress/fixtures/post-tooltip.test.html', {
+        onBeforeLoad(win) {
+          Reflect.deleteProperty(win.Element.prototype, 'ariaDescribedByElements');
+        },
+      });
+
+      cy.get('post-tooltip-trigger[data-hydrated][data-cy-id="trigger-wrapped"] post-tooltip')
+        .invoke('attr', 'id')
+        .should('match', /^tooltip-/)
+        .then(id => {
+          cy.get('#wrapped-trigger').should('have.attr', 'aria-describedby', id);
+        });
+    });
+  });
+
   describe('dynamic changes', () => {
     beforeEach(() => {
       cy.visit('./cypress/fixtures/post-tooltip.test.html');
@@ -258,13 +297,15 @@ describe('post-tooltip', { baseUrl: null, includeShadowDom: true }, () => {
         $trigger[0].ownerDocument.body.prepend($trigger[0]);
       });
 
-      cy.get('@wrappedTooltip')
-        .invoke('attr', 'id')
-        .then(id => {
-          cy.get('#wrapped-trigger').should('have.attr', 'aria-describedby', id);
-        });
+      shouldBeDescribedByElement('#wrapped-trigger', '@wrappedTooltip');
       cy.get('#wrapped-trigger').focus();
       cy.get('@wrappedTooltip').should('have.attr', 'open');
+    });
+
+    it('should remove the link when the wrapped tooltip is removed', () => {
+      shouldBeDescribedByElement('#wrapped-trigger', '@wrappedTooltip');
+      cy.get('@wrappedTooltip').invoke('remove');
+      cy.get('#wrapped-trigger').should('not.have.attr', 'aria-describedby');
     });
 
     it('should link the new tooltip when the for property changes', () => {

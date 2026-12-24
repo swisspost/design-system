@@ -46,6 +46,12 @@ export class PostTooltipTrigger {
   private describedById: string | null = null;
 
   /**
+   * Tooltip that was added to the `ariaDescribedByElements` of the trigger,
+   * kept so that exactly this element can be removed again.
+   */
+  private describedByElement: HTMLPostTooltipElement | null = null;
+
+  /**
    * Tooltip on which the pointer listeners are currently registered.
    */
   private listenedTooltip: HTMLPostTooltipElement | null = null;
@@ -71,13 +77,17 @@ export class PostTooltipTrigger {
     this.boundTooltipHandler = this.handleTooltipEvent.bind(this);
   }
 
+  private hasAriaDescribedByElements(
+    el: HTMLElement,
+  ): el is HTMLElement & { ariaDescribedByElements: Element[] } {
+    return 'ariaDescribedByElements' in el;
+  }
+
   /**
-   * Tooltip placed directly inside the trigger, if any.
+   * Tooltip placed inside the trigger, if any.
    */
   private get wrappedTooltip(): HTMLPostTooltipElement | null {
-    // `children` instead of `:scope > post-tooltip`, which the SSR mock document does not support
-    const wrapped = Array.from(this.host.children).find(el => el.localName === 'post-tooltip');
-    return (wrapped as HTMLPostTooltipElement) ?? null;
+    return this.host.querySelector('post-tooltip');
   }
 
   /**
@@ -114,6 +124,9 @@ export class PostTooltipTrigger {
   }
 
   componentDidLoad() {
+    // Attributes added on the server (like a generated id) would cause a hydration mismatch
+    if (Build.isServer) return;
+
     this.isLoaded = true;
     this.attachListeners();
     this.refresh();
@@ -122,7 +135,7 @@ export class PostTooltipTrigger {
       console.warn(
         'No content found in the post-tooltip-trigger slot. Please insert a focusable element or content that can receive focus.',
       );
-    } else if (!this.describedById) {
+    } else if (!this.wrappedTooltip && !this.for) {
       console.error(
         'No tooltip linked to the <post-tooltip-trigger>. Either set its `for` property to the ID of a <post-tooltip>, or place the <post-tooltip> inside the <post-tooltip-trigger>.',
       );
@@ -150,24 +163,10 @@ export class PostTooltipTrigger {
   }
 
   private cleanupTrigger() {
-    if (this.trigger) {
-      if (this.describedById) {
-        const newDescribedBy = (this.trigger.getAttribute('aria-describedby') || '')
-          .split(/\s+/)
-          .filter(id => id && id !== this.describedById)
-          .join(' ');
+    if (!this.trigger) return;
 
-        if (newDescribedBy) {
-          this.trigger.setAttribute('aria-describedby', newDescribedBy);
-        } else {
-          this.trigger.removeAttribute('aria-describedby');
-        }
-      }
-
-      this.trigger = null;
-    }
-
-    this.describedById = null;
+    this.removeAriaDescribedBy(this.trigger);
+    this.trigger = null;
   }
 
   private setupTrigger() {
@@ -182,28 +181,61 @@ export class PostTooltipTrigger {
       this.trigger.setAttribute('tabindex', '0');
     }
 
-    const tooltipId = this.getTooltipId();
+    this.setAriaDescribedBy(this.trigger);
+  }
+
+  /**
+   * Adds the tooltip to the description of the trigger, depending on the tooltip/trigger relationship.
+   */
+  private setAriaDescribedBy(trigger: HTMLElement) {
+    const wrapped = this.wrappedTooltip;
+    const describedBy = trigger.getAttribute('aria-describedby') || '';
+
+    // Setting the elements replaces an existing `aria-describedby`, including the IDs of elements that
+    // are not in the DOM yet. A trigger that already has one therefore gets the ID of the tooltip.
+    if (wrapped && !describedBy && this.hasAriaDescribedByElements(trigger)) {
+      trigger.ariaDescribedByElements = [...(trigger.ariaDescribedByElements ?? []), wrapped];
+      this.describedByElement = wrapped;
+      return;
+    }
+
+    if (wrapped) {
+      // eslint-disable-next-line no-restricted-syntax -- browser only
+      wrapped.id ||= `tooltip-${nanoid(6)}`;
+    }
+
+    const tooltipId = wrapped ? wrapped.id : this.for;
     if (!tooltipId) return;
 
-    const describedBy = this.trigger.getAttribute('aria-describedby') || '';
     if (!describedBy.split(/\s+/).includes(tooltipId)) {
-      this.trigger.setAttribute('aria-describedby', `${describedBy} ${tooltipId}`.trim());
+      trigger.setAttribute('aria-describedby', `${describedBy} ${tooltipId}`.trim());
     }
     this.describedById = tooltipId;
   }
 
-  /**
-   * Returns the ID used to reference the tooltip from the trigger's `aria-describedby`.
-   * A wrapped tooltip without an ID gets a generated one.
-   */
-  private getTooltipId(): string | null {
-    const wrapped = this.wrappedTooltip;
-    if (wrapped) {
-      wrapped.id ||= `tooltip-${nanoid(6)}`;
-      return wrapped.id;
+  private removeAriaDescribedBy(trigger: HTMLElement) {
+    const describedBy = trigger.getAttribute('aria-describedby') || '';
+
+    // The attribute is empty as long as the elements are set
+    if (this.describedByElement && !describedBy && this.hasAriaDescribedByElements(trigger)) {
+      const elements = (trigger.ariaDescribedByElements ?? []).filter(
+        el => el !== this.describedByElement,
+      );
+      trigger.ariaDescribedByElements = elements.length > 0 ? elements : null;
     }
 
-    return this.for || null;
+    if (this.describedById) {
+      const ids = describedBy.split(/\s+/).filter(id => id && id !== this.describedById);
+
+      if (ids.length > 0) {
+        trigger.setAttribute('aria-describedby', ids.join(' '));
+      } else {
+        trigger.removeAttribute('aria-describedby');
+      }
+    }
+
+    this.describedByElement = null;
+    this.describedById = null;
   }
 
   private attachListeners() {

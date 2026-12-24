@@ -38,8 +38,8 @@ export class PostTooltip {
   @Prop({ reflect: true, mutable: true }) open = false;
 
   componentDidLoad() {
-    // A tooltip wrapped in a <post-tooltip-trigger> gets its id from the trigger
-    const isWrapped = this.host.parentElement?.localName === 'post-tooltip-trigger';
+    // A tooltip wrapped in a <post-tooltip-trigger> does not need an id
+    const isWrapped = this.host.closest('post-tooltip-trigger') !== null;
 
     if (!this.host.id && !isWrapped) {
       console.error(
