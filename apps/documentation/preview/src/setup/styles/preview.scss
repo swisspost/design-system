@@ -7,6 +7,7 @@
 @use '@swisspost/design-system-styles/mixins/media';
 @use '@swisspost/design-system-styles/mixins/tokens' as token-mx;
 @use '@swisspost/design-system-styles/mixins/utilities' as utilities-mx;
+@use '@swisspost/design-system-styles/tokens/components';
 @use '@swisspost/design-system-styles/tokens/elements';
 @use '@swisspost/design-system-styles/tokens/utilities';
 @use '@swisspost/design-system-tokens/device';
@@ -91,7 +92,9 @@ tokens.$default-map: utilities.$post-spacing;
   // Story previews inside an accordion use the full width, without the accordion's inline padding,
   // so stories that render a whole page (header, side navigation) get the same space as elsewhere.
   post-accordion-item .sbdocs-preview {
-    margin-inline: calc(-1 * #{tokens.get('utility-gap-16')});
+    margin-inline: calc(
+      -1 * #{tokens.get('accordion-content-padding-inline', components.$post-accordion)}
+    );
   }
 
   // Style buttons related to the current page next to the tile
