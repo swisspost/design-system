@@ -35,6 +35,28 @@ export default defineConfig(
     },
   },
   {
+    // Random or time-based values differ on every server render (see #8901).
+    // Derive them from props, or generate them in the browser only (`!Build.isServer`) and disable the rule with a reason.
+    files: ['src/components/**/*.{ts,tsx}'],
+    ignores: ['**/*.{spec,e2e}.{ts,tsx}', '**/stories/**'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        ...[
+          "CallExpression[callee.name='nanoid']",
+          "CallExpression[callee.object.name='crypto'][callee.property.name=/^(randomUUID|getRandomValues)$/]",
+          "CallExpression[callee.object.name='Math'][callee.property.name='random']",
+          "CallExpression[callee.object.name='Date'][callee.property.name='now']",
+          "NewExpression[callee.name='Date'][arguments.length=0]",
+        ].map(selector => ({
+          selector,
+          message:
+            'Not deterministic on the server. Derive the value from props, or generate it only when `!Build.isServer`.',
+        })),
+      ],
+    },
+  },
+  {
     // `getFocusableElements()` returns a jQuery object, which does not support `.at()`.
     files: ['cypress/**/*.{js,ts}'],
     rules: {

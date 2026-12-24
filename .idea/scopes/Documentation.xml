@@ -1,3 +1,0 @@
-<component name="DependencyValidationManager">
-  <scope name="Documentation" pattern="file[design-system]:packages/documentation//*" />
-</component>

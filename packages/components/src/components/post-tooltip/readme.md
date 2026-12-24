@@ -60,6 +60,13 @@ Type: `Promise<void>`
 
 
 
+## Slots
+
+| Slot | Description                                  |
+| ---- | -------------------------------------------- |
+|      | Slot for placing the content of the tooltip. |
+
+
 ## Dependencies
 
 ### Depends on

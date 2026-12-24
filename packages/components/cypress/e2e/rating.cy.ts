@@ -14,6 +14,15 @@ describe('Rating', () => {
       cy.get('@stars').should('exist');
     });
 
+    it('should only transition the star colors', () => {
+      cy.get('@stars')
+        .first()
+        .find('.stroke, .fill')
+        .each($icon => {
+          cy.wrap($icon).should('have.css', 'transition-property', 'color');
+        });
+    });
+
     it('should set stars length according to the "stars" prop', () => {
       cy.get('@rating').should('not.have.attr', 'stars');
       cy.get('@stars')
@@ -40,11 +49,10 @@ describe('Rating', () => {
       cy.get('@stars').should('not.have.class', 'active');
 
       cy.wrap([0, 1, 2, 3, 4, 5]).each((currentRating: number) => {
+        cy.get('@rating').invoke('attr', 'current-rating', currentRating);
         cy.get('@rating')
-          .invoke('attr', 'current-rating', currentRating)
-          .wait(100)
           .find('.star')
-          .then($stars => {
+          .should($stars => {
             expect($stars.filter('.active').length).to.equal(currentRating);
           });
       });

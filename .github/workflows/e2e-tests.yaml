@@ -125,7 +125,7 @@ jobs:
         env:
           PACKAGES: ${{ matrix.packages }}
           SPECS: ${{ matrix.specs }}
-        run: pnpm exec start-server-and-test 'pnpm docs:headless' 9001 'bash .github/scripts/e2e-run.sh'
+        run: pnpm exec start-server-and-test 'pnpm docs:headless' http://127.0.0.1:9001/iframe.html 'bash .github/scripts/e2e-run.sh'
 
       - name: Upload screenshots
         uses: actions/upload-artifact@6027e3dd177782cd8ab9af838c04fd81a07f1d47

@@ -4,7 +4,7 @@ import { AttachInternals, Component, Element, h, Host, Prop } from '@stencil/cor
 import { BUTTON_TYPES, ButtonType, Placement, PLACEMENT, SIZE, Size } from './types';
 
 /**
- * @slot default - Slot for placing visually hidden label in the close button.
+ * @slot - Slot for placing visually hidden label in the close button.
  */
 @Component({
   tag: 'post-closebutton',
@@ -85,7 +85,7 @@ export class PostClosebutton {
           onClick={this.handleClick}
         >
           <post-icon aria-hidden="true" name="closex"></post-icon>
-          <span ref={el => (this.visuallyHidden = el as HTMLSpanElement)} class="visually-hidden">
+          <span ref={el => (this.visuallyHidden = el)} class="visually-hidden">
             <slot></slot>
           </span>
         </button>

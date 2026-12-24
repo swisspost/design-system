@@ -1,0 +1,11 @@
+@use '@swisspost/design-system-styles/mixins/media';
+@use '@swisspost/design-system-styles/mixins/utilities';
+
+post-docs-toolbar {
+  // the values only, until there is room for the labels
+  post-docs-globals-menus .label {
+    @include media.max(lg) {
+      @include utilities.visuallyhidden;
+    }
+  }
+}
