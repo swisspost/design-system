@@ -1,5 +1,18 @@
 # @swisspost/design-system-styles
 
+## 10.13.0
+
+### Minor Changes
+
+- Added icon support to selectable and dismissible chips, and removed the checkmark from selectable chips to align with the new design. (by [@myrtasakellariou](https://github.com/myrtasakellariou) and [@swisspost-bot](https://github.com/swisspost-bot) with [#9061](https://github.com/swisspost/design-system/pull/9061))
+
+### Patch Changes
+
+- Updated Form checkbox, radio and switch to prevent the label focus ring from appearing when an interactive element inside them receives focus. (by [@myrtasakellariou](https://github.com/myrtasakellariou) with [#9152](https://github.com/swisspost/design-system/pull/9152))
+- Updated dependencies:
+  - @swisspost/design-system-icons@10.13.0
+  - @swisspost/design-system-tokens@10.13.0
+
 ## 10.12.0
 
 ### Patch Changes

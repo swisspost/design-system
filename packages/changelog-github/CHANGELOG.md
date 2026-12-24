@@ -1,5 +1,7 @@
 # @swisspost/design-system-changelog-github
 
+## 10.13.0
+
 ## 10.12.0
 
 ## 10.11.0
