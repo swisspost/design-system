@@ -46,24 +46,15 @@ To keep it aligned with the rest of your page content, place it inside a `.conta
 
 The following examples show the different characteristics of the component. These can differ in the type of visualization, the HTML structure, as well as when, how and why they are displayed.
 
-<post-tabs size="large">
-  <post-tab-item name="auto-dismissal">Optional auto-dismissal</post-tab-item>
-  <post-tab-item name="stacked">Stacked</post-tab-item>
-
-<post-tab-panel for="auto-dismissal" class="pt-24">
+<h3 className="h6">Optional auto-dismissal</h3>
 
 <Canvas of={ToastStories.AutoClose} />
 
-</post-tab-panel>
-
-<post-tab-panel for="stacked" class="pt-24">
+<h3 className="h6">Stacked</h3>
 
 You can stack toasts by wrapping them in a `.toast-container`, which will vertically add some spacing.
 
 <Canvas of={ToastStories.Stacked} />
-
-</post-tab-panel>
-</post-tabs>
 
 </UsageSection>
 </post-accordion>
