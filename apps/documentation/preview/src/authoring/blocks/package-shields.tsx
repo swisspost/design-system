@@ -10,20 +10,7 @@ export const PackageShields: React.FC<PackageShieldsProps> = ({ packageName }) =
   const [loading, setLoading] = useState<boolean>(true);
   const [releases, setReleases] = useState<Release[]>([]);
   const [currentRelease, setCurrentRelease] = useState<Release | null>(null);
-  const [dialogOpen, setDialogOpen] = useState<boolean>(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-
-    const handleToggle = (event: Event) => {
-      setDialogOpen((event as Event & { newState?: string }).newState === 'open');
-    };
-
-    dialog.addEventListener('toggle', handleToggle);
-    return () => dialog.removeEventListener('toggle', handleToggle);
-  }, []);
 
   useEffect(() => {
     setLoading(true);
@@ -188,10 +175,9 @@ export const PackageShields: React.FC<PackageShieldsProps> = ({ packageName }) =
             Package History
           </h3>
           <div className="dialog-body">
-            {dialogOpen &&
-              releases
-                .filter(v => getReleasePackageVersion(v))
-                .map((v, i) => renderRelease(v, i === 0))}
+            {releases
+              .filter(v => getReleasePackageVersion(v))
+              .map((v, i) => renderRelease(v, i === 0))}
           </div>
           <post-closebutton button-type="button">Close</post-closebutton>
         </div>
