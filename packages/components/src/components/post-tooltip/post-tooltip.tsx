@@ -38,10 +38,12 @@ export class PostTooltip {
   @Prop({ reflect: true, mutable: true }) open = false;
 
   componentDidLoad() {
-    if (!this.host.id) {
+    // A tooltip wrapped in a <post-tooltip-trigger> does not need an id
+    const isWrapped = this.host.closest('post-tooltip-trigger') !== null;
+
+    if (!this.host.id && !isWrapped) {
       console.error(
-        /*prettier-ignore*/
-        'No id set: <post-tooltip> must have an id, linking it to it\'s target element with a <post-tooltip-trigger> element.',
+        'No id set: <post-tooltip> must either have an id, linking it to its target element with a <post-tooltip-trigger> element, or be placed inside a <post-tooltip-trigger>.',
       );
     }
   }

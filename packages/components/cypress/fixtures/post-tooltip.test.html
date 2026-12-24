@@ -71,6 +71,32 @@
     <post-tooltip id="tooltip-arrow" arrow>Arrow tooltip</post-tooltip>
     <post-tooltip id="tooltip-methods" placement="bottom">Methods tooltip</post-tooltip>
 
+    <!-- wrapped tooltip: no for/id reference -->
+    <post-tooltip-trigger data-cy-id="trigger-wrapped">
+      <button id="wrapped-trigger">wrapped <span id="wrapped-trigger-child">child</span></button>
+      <post-tooltip>Wrapped tooltip</post-tooltip>
+    </post-tooltip-trigger>
+
+    <!-- wrapped tooltip placed before the trigger element, with its own id -->
+    <post-tooltip-trigger data-cy-id="trigger-wrapped-first">
+      <post-tooltip id="tooltip-wrapped-first">Wrapped tooltip placed first</post-tooltip>
+      <button id="wrapped-first-trigger">wrapped, tooltip first</button>
+    </post-tooltip-trigger>
+
+    <!-- wrapped tooltip nested inside another element -->
+    <post-tooltip-trigger data-cy-id="trigger-wrapped-nested">
+      <button id="wrapped-nested-trigger">wrapped, nested tooltip</button>
+      <span><post-tooltip>Wrapped tooltip nested deeper</post-tooltip></span>
+    </post-tooltip-trigger>
+
+    <!-- wrapped tooltip, the trigger element already has an aria-describedby -->
+    <post-tooltip-trigger data-cy-id="trigger-wrapped-described">
+      <button id="wrapped-described-trigger" aria-describedby="existing-value">
+        wrapped, already described
+      </button>
+      <post-tooltip id="tooltip-wrapped-described">Wrapped tooltip</post-tooltip>
+    </post-tooltip-trigger>
+
     <div
       id="constrained-container"
       style="
