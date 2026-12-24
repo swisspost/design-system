@@ -15,6 +15,10 @@
 
 tokens.$default-map: utilities.$post-spacing;
 
+html body:has(> #storybook-docs:not([hidden])) {
+  --post-current-bg: #{post.$white};
+}
+
 #storybook-root,
 #storybook-docs {
   .sbdocs-content *:not(.section) > .container >,
@@ -130,6 +134,49 @@ tokens.$default-map: utilities.$post-spacing;
     }
   }
 
+  :is(.docblock-source, .docs-story + div) {
+    pre {
+      color: post.$sandgray-2;
+    }
+
+    .token {
+      &.tag,
+      &.selector {
+        color: #55e543;
+      }
+
+      &.atrule,
+      &.keyword,
+      &.attr-value {
+        color: #cb94ff;
+      }
+
+      &.punctuation,
+      &.operator,
+      &.function {
+        color: post.$sandgray-2;
+      }
+
+      &.attr-name,
+      &.property,
+      &.regex,
+      &.entity {
+        color: #68b4ff;
+      }
+    }
+
+    > div:last-child > button {
+      height: 32px;
+      padding: 0 16px;
+      border: 0 none;
+      border-radius: 4px 4px 0 0;
+      background-color: post.$sandgray-100;
+      color: post.$sandgray-20;
+      font-family: post.$font-family-sans-serif;
+      font-size: 0.875rem;
+    }
+  }
+
   small {
     font-size: 90%;
   }
@@ -146,7 +193,7 @@ tokens.$default-map: utilities.$post-spacing;
     }
 
     .post-docs-container {
-      padding-top: 4rem;
+      padding-top: 5rem;
       margin-bottom: tokens.get('utility-gap-64');
     }
   }
@@ -162,6 +209,7 @@ tokens.$default-map: utilities.$post-spacing;
 
     > :last-child {
       display: flex;
+      gap: 8px;
       width: 100%;
       justify-content: space-between;
       background: transparent;
@@ -180,38 +228,16 @@ tokens.$default-map: utilities.$post-spacing;
           z-index: 1;
         }
 
-        &:nth-of-type(2) {
-          border-top-left-radius: 4px;
-        }
-
+        display: flex;
+        align-items: center;
+        height: 32px;
+        padding: 2px 10px 0;
+        border-style: solid;
+        border-radius: 4px 4px 0 0;
+        font-family: post.$font-family-sans-serif;
         font-size: 0.875rem;
       }
     }
-  }
-
-  .docblock-argstable-head tr th span {
-    font-size: 0.875rem !important;
-  }
-
-  .docblock-argstable-body td a,
-    // targets only the visible buttons
-  .docblock-argstable-body td button:not([tabindex='-1']):not([tabindex='0']) {
-    color: #0073bc;
-    font-size: 0.875rem;
-  }
-
-  .docblock-argstable-body tr td textarea,
-  .docblock-argstable-body tr td select {
-    font-size: 0.875rem;
-  }
-
-  .docblock-argstable-body tr td button {
-    font-size: 0.8125rem;
-  }
-
-  .docblock-argstable-body tr td span,
-  .docblock-argstable-body tr td p {
-    font-size: 0.9375rem;
   }
 
   // Compact style on inline notifications when in the args table
@@ -250,9 +276,10 @@ tokens.$default-map: utilities.$post-spacing;
       @include media.min(md) {
         &::before {
           content: '';
-          margin-right: 0.5rem;
-          width: 1em;
-          height: 1em;
+          flex-shrink: 0;
+          margin-right: 6px;
+          width: 18px;
+          height: 18px;
           @include post.mask-image($icon-name);
         }
       }
@@ -261,8 +288,6 @@ tokens.$default-map: utilities.$post-spacing;
 
   .docblock-code-toggle {
     margin-right: auto;
-    border-radius: 0 4px 0 0;
-    font-size: 0.875rem;
 
     @include media.min(md) {
       &::before {
@@ -369,6 +394,10 @@ tokens.$default-map: utilities.$post-spacing;
 
 .sbdocs-preview {
   .docs-story {
+    > div:first-child {
+      margin-block-end: 3rem;
+    }
+
     > div:last-child {
       background: none !important;
 
@@ -390,11 +419,11 @@ tokens.$default-map: utilities.$post-spacing;
     .docs-story {
       > div:last-child {
         button {
-          background-color: light-dark(#efefef, #4b4b4b);
-          border-color: light-dark(#ccc, #5d5d5d);
+          background-color: light-dark(post.$sandgray-12, #4b4b4b);
+          border-color: light-dark(post.$sandgray-40, #5d5d5d);
 
           &:hover {
-            background-color: light-dark(#e2e2e2, #424242);
+            background-color: light-dark(post.$sandgray-20, #424242);
           }
         }
       }
