@@ -100,6 +100,13 @@
       "matchUpdateTypes": ["digest", "patch", "minor", "major"]
     },
     {
+      "description": "Vite and Vitest from the catalog are updated together, also across major versions. The documentation is not part of this group, because its Vite version depends on what Storybook supports.",
+      "groupName": "Vite",
+      "matchPackageNames": ["vite", "vitest", "@vitest/*"],
+      "matchFileNames": ["pnpm-workspace.yaml"],
+      "matchUpdateTypes": ["digest", "patch", "minor", "major"]
+    },
+    {
       "groupName": "parse5",
       "matchPackageNames": ["parse5", "/^parse5-/"],
       "matchUpdateTypes": ["digest", "patch", "minor", "major"]

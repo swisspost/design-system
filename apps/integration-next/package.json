@@ -54,7 +54,8 @@
     "rimraf": "6.1.5",
     "tailwindcss": "4.3.5",
     "typescript": "catalog:",
-    "vitest": "4.1.12"
+    "vite": "catalog:vite",
+    "vitest": "catalog:vite"
   },
   "prettier": "@swisspost/design-system-prettier-config",
   "keywords": [
