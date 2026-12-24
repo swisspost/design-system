@@ -194,5 +194,28 @@
 
     <div id="KLPMockContainer"></div>
     <hr />
+    <section id="datepicker-modal-exploration" class="p-16">
+      <h2>Datepicker modal exploration</h2>
+      <p>
+        Open the calendar below 780px viewport width or 600px viewport height to use a centered
+        dialog. Larger viewports use the anchored popover.
+      </p>
+      <label class="form-label" for="modal-date-input">Date</label>
+      <post-date-picker
+        id="responsive-date-picker"
+        locale="en"
+        text-toggle-calendar="Open calendar"
+        text-close="Close calendar"
+        text-next-decade="Next decade"
+        text-next-month="Next month"
+        text-next-year="Next year"
+        text-previous-decade="Previous decade"
+        text-previous-month="Previous month"
+        text-previous-year="Previous year"
+        text-switch-year="Switch to year view"
+      >
+        <input id="modal-date-input" type="text" class="form-control" />
+      </post-date-picker>
+    </section>
   </body>
 </html>

@@ -143,6 +143,7 @@ export const FormGrid: Story = {
           <post-date-picker
             id="grid-pickup-date"
             text-toggle-calendar="Open calendar"
+            text-close="Close calendar"
             text-next-decade="Next decade"
             text-next-month="Next month"
             text-next-year="Next year"

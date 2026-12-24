@@ -200,6 +200,14 @@ export class PostDatePicker {
   @Type('string')
   textToggleCalendar?: string;
 
+  /**
+   * Accessible label for the close button in the small-viewport calendar dialog.
+   */
+  @Prop()
+  @Required({ when: 'inline', truthy: false })
+  @Type('string')
+  textClose?: string;
+
   @State() inputDisabled = false;
 
   @State() calendarReady = false;
@@ -211,13 +219,21 @@ export class PostDatePicker {
   /* eslint-enable no-restricted-syntax */
 
   /**
-   * Displays the popover calendar, focusing the first calendar item.
+   * Displays the calendar in a modal on small viewports, or in a popover otherwise.
    */
   @Method()
   async show() {
-    if (this.popoverRef) {
+    if (this.popoverRef && this.dialogRef) {
       this.dpInstance?.setCurrentView('days');
-      await this.popoverRef.show(this.dpInput);
+      if (globalThis.matchMedia('(width < 780px), (height < 600px)').matches) {
+        await this.popoverRef.hide();
+        this.dialogContentRef.append(this.dpContainer);
+        this.dialogRef.showModal();
+      } else {
+        this.dialogRef.close();
+        this.popoverRef.append(this.dpContainer);
+        await this.popoverRef.show(this.dpInput);
+      }
       this.enhanceAccessibility();
       this.host.shadowRoot.removeEventListener('keydown', this.handleTab, true); // remove before adding
       this.host.shadowRoot.addEventListener('keydown', this.handleTab, true);
@@ -227,10 +243,14 @@ export class PostDatePicker {
   }
 
   /**
-   * Hides the popover calendar.
+   * Hides the calendar, whether displayed as a modal or a popover.
    */
   @Method()
   async hide() {
+    if (this.dialogRef?.open) {
+      this.dialogRef.close();
+      return;
+    }
     if (this.popoverRef) {
       await this.popoverRef.hide();
     } else {
@@ -252,6 +272,8 @@ export class PostDatePicker {
   private currentViewType: AirDatepickerViews = 'days';
 
   private popoverRef: HTMLPostPopovercontainerElement;
+  private dialogRef: HTMLDialogElement;
+  private dialogContentRef: HTMLDivElement;
   private dpInput: HTMLInputElement;
   private dpTrigger: HTMLButtonElement;
   private dpInstance: AirDatepicker<HTMLDivElement>;
@@ -591,11 +613,11 @@ export class PostDatePicker {
    * so focus can't escape even while a grid cell is briefly untabbable mid-render.
    */
   private handleTab = (e: KeyboardEvent) => {
-    if (this.inline || (e.key !== 'Tab' && e.key !== 'Escape')) return;
+    if (this.inline || this.dialogRef?.open || (e.key !== 'Tab' && e.key !== 'Escape')) return;
 
     // Explicitly close the popover on Escape
     if (e.key === 'Escape') {
-      this.popoverRef?.hide();
+      this.hide();
       this.dpInput.focus();
       return;
     }
@@ -1066,7 +1088,7 @@ export class PostDatePicker {
           }
 
           if (!this.inline) {
-            this.popoverRef?.hide();
+            this.hide();
             requestAnimationFrame(() => this.dpTrigger.focus());
           }
         },
@@ -1321,6 +1343,7 @@ export class PostDatePicker {
   }
 
   disconnectedCallback() {
+    this.dialogRef?.close();
     this.host.shadowRoot?.removeEventListener('keydown', this.handleTab, true);
     this.titleBtn?.removeEventListener('click', this.forceTitleClickToYear);
 
@@ -1405,6 +1428,14 @@ export class PostDatePicker {
             >
               <div class="datepicker-container"></div>
             </post-popovercontainer>
+            <dialog
+              class="datepicker-dialog"
+              aria-label={this.textToggleCalendar}
+              ref={e => (this.dialogRef = e)}
+            >
+              <div class="datepicker-dialog-content" ref={e => (this.dialogContentRef = e)}></div>
+              <post-closebutton>{this.textClose}</post-closebutton>
+            </dialog>
           </div>
         )}
       </Host>
