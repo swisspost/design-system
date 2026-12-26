@@ -15,6 +15,9 @@ permissions:
 
 jobs:
   autofill-time-spent:
+    # "closed" fires for every close reason, so skip "not planned" and duplicates here (trigger filters can't)
+    # Manual dispatches are unfiltered since the person triggering it already made the call
+    if: github.event_name == 'workflow_dispatch' || github.event.issue.state_reason == 'completed'
     runs-on: ubuntu-latest
     steps:
       - name: Copy "Hours" into "Time Spent (h)" if empty
