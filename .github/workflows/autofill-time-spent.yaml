@@ -24,22 +24,28 @@ jobs:
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue-number }}
+          PROJECT_NUMBER: ${{ vars.PROJECT_NUMBER || '3' }}
         with:
           github-token: ${{ secrets.SWISSPOSTDEVS_ACCESS_TOKEN }}
           script: |
             const ESTIMATE_FIELD = 'Hours';
             const SPENT_FIELD = 'Time Spent (h)';
             const issueNumber = Number(process.env.ISSUE_NUMBER);
+            const projectNumber = Number(process.env.PROJECT_NUMBER);
 
             const { repository } = await github.graphql(
               `query ($owner: String!, $repo: String!, $number: Int!, $estimate: String!, $spent: String!) {
                 repository(owner: $owner, name: $repo) {
                   issue(number: $number) {
-                    projectItems(first: 1) {
+                    projectItems(first: 20) {
                       nodes {
                         id
                         project {
                           id
+                          number
+                          owner {
+                            ... on Organization { login }
+                          }
                           spentField: field(name: $spent) {
                             ... on ProjectV2Field { id }
                           }
@@ -64,11 +70,14 @@ jobs:
               },
             );
 
-            // The org tracks all work on a single project, so the issue's first project is the one we want.
-            const item = repository.issue?.projectItems.nodes[0];
+            // An issue can be on several projects, so pick the item that belongs to the configured one.
+            const item = repository.issue?.projectItems.nodes.find(
+              ({ project }) =>
+                project.number === projectNumber && project.owner?.login === context.repo.owner,
+            );
 
             if (!item) {
-              core.info(`#${issueNumber} is not on a project. Skipping.`);
+              core.info(`#${issueNumber} is not on project ${context.repo.owner}/${projectNumber}. Skipping.`);
               return;
             }
 
