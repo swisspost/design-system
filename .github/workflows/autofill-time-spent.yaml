@@ -97,6 +97,16 @@ jobs:
               return;
             }
 
+            // The field is null if missing, and has no id if it isn't a plain field (e.g. single select).
+            const spentFieldId = item.project.spentField?.id;
+
+            if (!spentFieldId) {
+              core.setFailed(
+                `Project ${context.repo.owner}/${projectNumber} has no usable "${SPENT_FIELD}" field (missing, or a single select/iteration field). Add a Number field with that name in the project settings.`,
+              );
+              return;
+            }
+
             await github.graphql(
               `mutation ($project: ID!, $item: ID!, $field: ID!, $value: Float!) {
                 updateProjectV2ItemFieldValue(
@@ -108,7 +118,7 @@ jobs:
               {
                 project: item.project.id,
                 item: item.id,
-                field: item.project.spentField.id,
+                field: spentFieldId,
                 value: item.estimate.number,
               },
             );
