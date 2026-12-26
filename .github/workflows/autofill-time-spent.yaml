@@ -13,6 +13,12 @@ on:
 permissions:
   issues: read
 
+# Serialize same-issue runs; queued runs then find the field filled and do nothing
+# Don't cancel in-progress runs as that could interrupt a write halfway
+concurrency:
+  group: autofill-time-spent-${{ github.event.issue.number || inputs.issue-number }}
+  cancel-in-progress: false
+
 jobs:
   autofill-time-spent:
     # "closed" fires for every close reason, so skip "not planned" and duplicates here (trigger filters can't)
