@@ -369,6 +369,10 @@ tokens.$default-map: utilities.$post-spacing;
 
 .sbdocs-preview {
   .docs-story {
+    .sb-story > div > iframe[id^='iframe--'] {
+      display: block;
+    }
+
     > div:last-child {
       background: none !important;
 
