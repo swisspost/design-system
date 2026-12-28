@@ -24,14 +24,7 @@ export default function StoryTags({ meta }: { meta: MetaComponent }) {
     </PostTooltipTrigger>
   ) : null;
 
-  const experimentalTag = meta.tags.includes(`${STATUS_TAG_PREFIX}experimental`) ? (
-    <span className="tag tag-sm tag-warning">
-      <PostIcon name="labexperiment" aria-hidden="true"></PostIcon>
-      Experimental
-    </span>
-  ) : null;
-
-  const tags = [newTag, experimentalTag];
+  const tags = [newTag];
 
   for (const tag of meta.tags) {
     if (!tag.startsWith(PACKAGE_TAG_PREFIX)) continue;

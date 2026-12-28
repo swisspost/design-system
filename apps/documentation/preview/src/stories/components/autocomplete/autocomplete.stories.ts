@@ -7,7 +7,7 @@ const meta: MetaComponent = {
   id: '5ef3cb45-86f6-4baf-bdbf-35bd2ddf0f3d',
   title: 'Components/Form Autocomplete',
   component: 'post-autocomplete',
-  tags: ['package:components', 'status:experimental', 'keyword:Typeahead'],
+  tags: ['package:components', 'status:new', 'keyword:Typeahead'],
   render: createAutocompleteRenderer(),
   parameters: {
     badges: [],
