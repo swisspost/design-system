@@ -376,6 +376,7 @@ describe('pagination', () => {
       cy.get('@pagination')
         .find('.pagination-link')
         .not('.pagination-control-button')
+        .should('have.length.at.least', 3)
         .then($narrowButtons => {
           const narrowCount = $narrowButtons.length;
 
