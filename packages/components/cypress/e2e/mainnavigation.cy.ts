@@ -168,13 +168,16 @@ describe('mainnavigation', { baseUrl: null, includeShadowDom: true }, () => {
       });
 
       it('should mark the navbar inert while a scroll button is held, and release it afterward', () => {
+        cy.clock(undefined, ['setTimeout', 'clearTimeout']);
         const rightScrollPosition: [number, number] = [Cypress.config('viewportWidth') - 5, 5];
         cy.get('@mainnavigation').trigger('mousedown', ...rightScrollPosition, { button: 0 });
 
         cy.get('@mainnavigation').shadow().find('nav').should('have.attr', 'inert');
 
         cy.get('@mainnavigation').trigger('mouseup');
-
+        cy.tick(399);
+        cy.get('@mainnavigation').shadow().find('nav').should('have.attr', 'inert');
+        cy.tick(1);
         cy.get('@mainnavigation').shadow().find('nav').should('not.have.attr', 'inert');
       });
 
