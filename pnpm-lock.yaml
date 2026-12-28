@@ -339,6 +339,9 @@ importers:
       '@swisspost/design-system-icons':
         specifier: workspace:*
         version: link:../../packages/icons
+      '@swisspost/design-system-optimusui-theme':
+        specifier: workspace:*
+        version: link:../../packages/optimusui-theme
       '@swisspost/design-system-styles':
         specifier: workspace:*
         version: link:../../packages/styles/dist
@@ -496,24 +499,24 @@ importers:
       '@angular/router':
         specifier: catalog:angular
         version: 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4)))(rxjs@7.8.2)
+      '@openng/optimus-ui':
+        specifier: 2.2.3
+        version: 2.2.3(29165bb6c1f71b2693f992abe48ff9b4)
       '@swisspost/design-system-components-angular':
         specifier: workspace:*
         version: link:../../packages/components-angular/dist
       '@swisspost/design-system-icons':
         specifier: workspace:*
         version: link:../../packages/icons
+      '@swisspost/design-system-optimusui-theme':
+        specifier: workspace:*
+        version: link:../../packages/optimusui-theme
       '@swisspost/design-system-styles':
         specifier: workspace:*
         version: link:../../packages/styles/dist
-      '@swisspost/design-system-styles-primeng':
-        specifier: workspace:*
-        version: link:../../packages/styles-primeng
       '@swisspost/internet-header':
         specifier: workspace:*
         version: link:../../packages/internet-header
-      primeng:
-        specifier: 21.1.10
-        version: 21.1.10(55e5f9417fb0553f40ef7baf6b1e5999)
       rxjs:
         specifier: catalog:angular
         version: 7.8.2
@@ -1116,6 +1119,34 @@ importers:
         specifier: 'catalog:'
         version: 6.0.3
 
+  packages/optimusui-theme:
+    dependencies:
+      '@openng/optimus-ui':
+        specifier: ^2.0.0
+        version: 2.2.3(29165bb6c1f71b2693f992abe48ff9b4)
+      '@openng/optimus-ui-themes':
+        specifier: 2.2.3
+        version: 2.2.3
+      '@swisspost/design-system-styles':
+        specifier: workspace:*
+        version: link:../styles/dist
+      tslib:
+        specifier: 2.9.1
+        version: 2.9.1
+    devDependencies:
+      '@swisspost/design-system-prettier-config':
+        specifier: workspace:*
+        version: link:../../tooling/prettier
+      '@swisspost/design-system-tsconfig':
+        specifier: workspace:*
+        version: link:../../tooling/typescript
+      prettier:
+        specifier: 'catalog:'
+        version: 3.10.3
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+
   packages/styles:
     dependencies:
       '@swisspost/design-system-icons':
@@ -1184,14 +1215,14 @@ importers:
   packages/styles-primeng:
     dependencies:
       '@primeuix/themes':
-        specifier: 3.1.1
-        version: 3.1.1
+        specifier: 2.0.3
+        version: 2.0.3
       '@swisspost/design-system-styles':
         specifier: workspace:*
         version: link:../styles/dist
       primeng:
         specifier: ^21.0.0
-        version: 21.1.10(d146d4f22c120e21d51ee2c78d002f75)
+        version: 21.1.10(426c9ba5a901c7fb98c3f16b45ff10ab)
       tslib:
         specifier: 2.9.1
         version: 2.9.1
@@ -1526,16 +1557,25 @@ packages:
       '@angular/platform-browser': ^21.0.0 || ^22.0.0
       rxjs: ^6.5.3 || ^7.4.0
 
+  '@angular/cdk@22.3.5':
+    resolution: {integrity: sha512-XPLu1B5G0SQ4tuu+c0gi7IkrOeoGdtUQKEBL4+h0ZiMd8+agYTxLWl1792xAL50TARlh/KvmvwO9YlIBn1abhQ==}
+    peerDependencies:
+      '@angular/common': ^22.0.0 || ^23.0.0
+      '@angular/core': ^22.0.0 || ^23.0.0
+      '@angular/forms': ^22.0.0 || ^23.0.0
+      '@angular/platform-browser': ^22.0.0 || ^23.0.0
+      rxjs: ^6.5.3 || ^7.4.0
+
   '@angular/cli@22.3.2':
     resolution: {integrity: sha512-PLNATH/Dnd9Tx/AzjYH6eFm3/mpk3rukNOxlgA+n8xmYTPeDvsYqR37yAY7/RzJn07QDapMS1ovYdy6TOcVLpQ==}
     engines: {node: ^22.22.3 || ^24.15.0 || >=26.0.0, npm: ^6.11.0 || ^7.5.6 || >=8.0.0, yarn: '>= 1.13.0'}
     hasBin: true
 
-  '@angular/common@21.2.26':
-    resolution: {integrity: sha512-2lnNdImIHaeTmYqW+lEKeU9vPauNLz8NgM2MoZs7kV9D+CfPMi90F5VwRg0q16J/UiKS8uiYIYmUeaoo2wu4Pg==}
+  '@angular/common@21.2.28':
+    resolution: {integrity: sha512-8gnN6AHkB5Y0U2FmRzhZOVcV0tLgurQ8kB6C7DZO4xGk2aFolM1pZCpeEmv2VkV7AZ2q6MJcweMk4f2VFSy7zg==}
     engines: {node: ^20.19.0 || ^22.12.0 || >=24.0.0}
     peerDependencies:
-      '@angular/core': 21.2.26
+      '@angular/core': 21.2.28
       rxjs: ^6.5.3 || ^7.4.0
 
   '@angular/common@22.3.4':
@@ -1560,11 +1600,11 @@ packages:
     resolution: {integrity: sha512-CRW1Ce7HFJzW35JHdK5YDwbvKN8I3sFs8liGN/eAWVqqWr9goCDKGRm6TRtRlmTHWNJhfsjkBhGDKIF9hM8prQ==}
     engines: {node: ^22.22.3 || ^24.15.0 || >=26.0.0}
 
-  '@angular/core@21.2.26':
-    resolution: {integrity: sha512-EXALAnHRhhBj9WAYend5IIpFlpqPq+HM3OrHxBiWNQoqxOfFKnmRKGERLlX3FEDSzWQt+iZcZHpd2569Xo0pMA==}
+  '@angular/core@21.2.28':
+    resolution: {integrity: sha512-rPHSPgcLV/5uElv+eL71bRr6DVCdBl9NbInsbN3VnQ8gtmYgBUUHAk03nysLVhQioZ87ETX8QmYINOR0ng+D3A==}
     engines: {node: ^20.19.0 || ^22.12.0 || >=24.0.0}
     peerDependencies:
-      '@angular/compiler': 21.2.26
+      '@angular/compiler': 21.2.28
       rxjs: ^6.5.3 || ^7.4.0
       zone.js: ~0.15.0 || ~0.16.0
     peerDependenciesMeta:
@@ -1586,13 +1626,13 @@ packages:
       zone.js:
         optional: true
 
-  '@angular/forms@21.2.26':
-    resolution: {integrity: sha512-FnQ8LQu5liO5afYaCeRz0TMJW82oiEWo9h7g/KrvjCsgCHW9kY7uLFc3WxFCppVycl0kZLJtYXprkkRIJfMsbw==}
+  '@angular/forms@21.2.28':
+    resolution: {integrity: sha512-alDyMMncZdsQIjYp8z3T7h7pVvmYRRJh+SYA8wD1FfDmsyLp6BaRXUsDVi6gBn8/tb9ZbKUpFgM3OMLMnr9KTw==}
     engines: {node: ^20.19.0 || ^22.12.0 || >=24.0.0}
     peerDependencies:
-      '@angular/common': 21.2.26
-      '@angular/core': 21.2.26
-      '@angular/platform-browser': 21.2.26
+      '@angular/common': 21.2.28
+      '@angular/core': 21.2.28
+      '@angular/platform-browser': 21.2.28
       rxjs: ^6.5.3 || ^7.4.0
 
   '@angular/forms@22.3.4':
@@ -1604,13 +1644,13 @@ packages:
       '@angular/platform-browser': 22.3.4
       rxjs: ^6.5.3 || ^7.4.0
 
-  '@angular/platform-browser@21.2.26':
-    resolution: {integrity: sha512-0yJN5FZX88SqdAnsmZC5E0MGpkQyG4CXjdWN3wTX3vFMsnetvm9MqyZKalxNFneucXV0KLrb8oRma5San3Hmeg==}
+  '@angular/platform-browser@21.2.28':
+    resolution: {integrity: sha512-9bQCsvECqdgxn3x7eK2wTye8p3rQjgmqUuDc3jfelmOrLTezm/mHIqGo0MhPRIkLCoGNZhN3DCnLtwNQNQlm3g==}
     engines: {node: ^20.19.0 || ^22.12.0 || >=24.0.0}
     peerDependencies:
-      '@angular/animations': 21.2.26
-      '@angular/common': 21.2.26
-      '@angular/core': 21.2.26
+      '@angular/animations': 21.2.28
+      '@angular/common': 21.2.28
+      '@angular/core': 21.2.28
     peerDependenciesMeta:
       '@angular/animations':
         optional: true
@@ -1626,13 +1666,13 @@ packages:
       '@angular/animations':
         optional: true
 
-  '@angular/router@21.2.26':
-    resolution: {integrity: sha512-GSaSVW1y6SxKVAseszFzzREhxRnFbVtjE4w3acQpBg1SjgKflFrJ87U1vh39GagSfi8n0N8sswdZym4jHxet9w==}
+  '@angular/router@21.2.28':
+    resolution: {integrity: sha512-f4O1yS2qhWpScy90M01596/YJM4BFODT0QJXpBJLtloDJs86v5JHaMCQDSJlVw9Ppgl02G0zaz/k/UGBO7SUbg==}
     engines: {node: ^20.19.0 || ^22.12.0 || >=24.0.0}
     peerDependencies:
-      '@angular/common': 21.2.26
-      '@angular/core': 21.2.26
-      '@angular/platform-browser': 21.2.26
+      '@angular/common': 21.2.28
+      '@angular/core': 21.2.28
+      '@angular/platform-browser': 21.2.28
       rxjs: ^6.5.3 || ^7.4.0
 
   '@angular/router@22.3.4':
@@ -3629,6 +3669,39 @@ packages:
     peerDependencies:
       lit: ^2.0.0 || ^3.0.0
 
+  '@openng/optimus-ui-motion@2.2.3':
+    resolution: {integrity: sha512-usJtu27YIsdzxGsrx4QZSGO1aa0HluU2Cs5maMkk1vekuKsXLNRlz/GzlZd7xBAyck5lUz4/kQuOluU21uosQw==}
+    engines: {node: '>=12.11.0'}
+
+  '@openng/optimus-ui-styled@2.2.3':
+    resolution: {integrity: sha512-tv8Ouq2zY/C6J0T1EeXTsroS26EH6A3ZS4YoC5U4B6zMvhe8rs3ir/lqMB89Mgnp0QGSI87r1lCy97fr/3o3BQ==}
+    engines: {node: '>=12.11.0'}
+
+  '@openng/optimus-ui-styles@2.2.3':
+    resolution: {integrity: sha512-beESqE1p/y1zjb2d9S0d6THp+N7VkgP7y2c6/ezmZObI4NUjguA+uZk2mq/yBuY8TI3K6O4xkFZgLoTx0ptEJQ==}
+
+  '@openng/optimus-ui-themes@2.2.3':
+    resolution: {integrity: sha512-iLr6SYkHAuTMTZtbrPFmGp0GT6dhH1RGOFlFWFowWKbiEW4Vi5rQB3fvPAeb0OQez4sgrkB1W1fnQS7PkhDnbw==}
+
+  '@openng/optimus-ui-utils@2.2.3':
+    resolution: {integrity: sha512-yhSgEw2QOa3aTVoSuivdtdnizU/CdkNdgvnb10aa+TYdslVx7US52jQghfGQo6/W7UMeqI4X+f29q6ix3nL1ww==}
+    engines: {node: '>=12.11.0'}
+
+  '@openng/optimus-ui@2.2.3':
+    resolution: {integrity: sha512-9OBRtZh9xTuNMt3MVtFwPCsTOwqJqZro4ngAiNmes2YsUfLFENx9LXMRRGku5ErRuzHo4x4+R9kHq2RgCc2xcA==}
+    peerDependencies:
+      '@angular/cdk': ^22.3.0
+      '@angular/common': ^22.3.0
+      '@angular/core': ^22.3.0
+      '@angular/forms': ^22.3.0
+      '@angular/platform-browser': ^22.3.0
+      '@angular/router': ^22.3.0
+      chart.js: ^4.0.0
+      rxjs: ^6.0.0 || ^7.8.1
+    peerDependenciesMeta:
+      chart.js:
+        optional: true
+
   '@oxc-parser/binding-android-arm-eabi@0.158.0':
     resolution: {integrity: sha512-eZ4sHtg/u9mzPaRPWXZ7MmJ3tSFYPDCoDrnAJEXBOIQfdAy0TnzlaJx7nq0HZwE8DkYLQg6GqGZlcjaJrnijKg==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -3965,15 +4038,11 @@ packages:
     resolution: {integrity: sha512-QSO/NpOQg8e9BONWRBx9y8VGMCMYz0J/uKfNJEya/RGEu7ARx0oYW0ugI1N3/KB1AAvyGxzKBzGImbwg0KUiOQ==}
     engines: {node: '>=12.11.0'}
 
-  '@primeuix/styled@1.2.0':
-    resolution: {integrity: sha512-PaZ2CMkMGcW03XO3CawHbCCxB9rj0IFKj/7lOmNLYw9s4UqgeleJVii2BJ7P0Un3OxIG7oU9wnjsamrp1QFchQ==}
-    engines: {node: '>=12.11.0'}
-
   '@primeuix/styles@2.0.3':
     resolution: {integrity: sha512-2ykAB6BaHzR/6TwF8ShpJTsZrid6cVIEBVlookSdvOdmlWuevGu5vWOScgIwqWwlZcvkFYAGR/SUV3OHCTBMdw==}
 
-  '@primeuix/themes@3.1.1':
-    resolution: {integrity: sha512-NDempN4bFl3ZYh8ZX/f3lUuvOPwgmmTV/tD44SOfUYJ3yX+UD5umwCjU40Y4TWjUsdbEvQZa/FtUXIWqbr6aZA==}
+  '@primeuix/themes@2.0.3':
+    resolution: {integrity: sha512-3fS1883mtCWhgUgNf/feiaaDSOND4EBIOu9tZnzJlJ8QtYyL6eFLcA6V3ymCWqLVXQ1+lTVEZv1gl47FIdXReg==}
 
   '@primeuix/utils@0.6.4':
     resolution: {integrity: sha512-pZ5f+vj7wSzRhC7KoEQRU5fvYAe+RP9+m39CTscZ3UywCD1Y2o6Fe1rRgklMPSkzUcty2jzkA0zMYkiJBD1hgg==}
@@ -3981,10 +4050,6 @@ packages:
 
   '@primeuix/utils@0.7.2':
     resolution: {integrity: sha512-pmEbSfP0Phf9W9RweiM66zXnkn73ZeKyYINElbX3uZ2+stzzaba2svLAl3B1pHVcRw5t43O0VciaGe4ye2EXKw==}
-    engines: {node: '>=12.11.0'}
-
-  '@primeuix/utils@0.8.3':
-    resolution: {integrity: sha512-UyFtnzxHfG7UqbOqUsjMXpe96h36eDre9Iw+zkZuJHsplHdoXNWgovDkoGZNxw4V5ZUHP1Y3pIu0kJw0OhmT0g==}
     engines: {node: '>=12.11.0'}
 
   '@protobufjs/aspromise@1.1.2':
@@ -11498,19 +11563,20 @@ snapshots:
       - vue-tsc
       - yaml
 
-  '@angular/cdk@21.2.14(@angular/common@21.2.26(@angular/core@21.2.26(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@21.2.26(rxjs@7.8.2)(zone.js@0.16.4))(@angular/platform-browser@21.2.26(@angular/common@21.2.26(@angular/core@21.2.26(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@21.2.26(rxjs@7.8.2)(zone.js@0.16.4)))(rxjs@7.8.2)':
+  '@angular/cdk@21.2.14(@angular/common@21.2.28(@angular/core@21.2.28(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@21.2.28(rxjs@7.8.2)(zone.js@0.16.4))(@angular/platform-browser@21.2.28(@angular/common@21.2.28(@angular/core@21.2.28(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@21.2.28(rxjs@7.8.2)(zone.js@0.16.4)))(rxjs@7.8.2)':
     dependencies:
-      '@angular/common': 21.2.26(@angular/core@21.2.26(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2)
-      '@angular/core': 21.2.26(rxjs@7.8.2)(zone.js@0.16.4)
-      '@angular/platform-browser': 21.2.26(@angular/common@21.2.26(@angular/core@21.2.26(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@21.2.26(rxjs@7.8.2)(zone.js@0.16.4))
+      '@angular/common': 21.2.28(@angular/core@21.2.28(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2)
+      '@angular/core': 21.2.28(rxjs@7.8.2)(zone.js@0.16.4)
+      '@angular/platform-browser': 21.2.28(@angular/common@21.2.28(@angular/core@21.2.28(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@21.2.28(rxjs@7.8.2)(zone.js@0.16.4))
       parse5: 8.1.1
       rxjs: 7.8.2
       tslib: 2.9.1
 
-  '@angular/cdk@21.2.14(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4)))(rxjs@7.8.2)':
+  '@angular/cdk@22.3.5(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(@angular/forms@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4)))(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4)))(rxjs@7.8.2)':
     dependencies:
       '@angular/common': 22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2)
       '@angular/core': 22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4)
+      '@angular/forms': 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4)))(rxjs@7.8.2)
       '@angular/platform-browser': 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))
       parse5: 8.1.1
       rxjs: 7.8.2
@@ -11536,9 +11602,9 @@ snapshots:
       - '@types/node'
       - chokidar
 
-  '@angular/common@21.2.26(@angular/core@21.2.26(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2)':
+  '@angular/common@21.2.28(@angular/core@21.2.28(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2)':
     dependencies:
-      '@angular/core': 21.2.26(rxjs@7.8.2)(zone.js@0.16.4)
+      '@angular/core': 21.2.28(rxjs@7.8.2)(zone.js@0.16.4)
       rxjs: 7.8.2
       tslib: 2.9.1
 
@@ -11566,7 +11632,7 @@ snapshots:
     dependencies:
       tslib: 2.9.1
 
-  '@angular/core@21.2.26(rxjs@7.8.2)(zone.js@0.16.4)':
+  '@angular/core@21.2.28(rxjs@7.8.2)(zone.js@0.16.4)':
     dependencies:
       rxjs: 7.8.2
       tslib: 2.9.1
@@ -11581,11 +11647,11 @@ snapshots:
       '@angular/compiler': 22.3.4
       zone.js: 0.16.4
 
-  '@angular/forms@21.2.26(@angular/common@21.2.26(@angular/core@21.2.26(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@21.2.26(rxjs@7.8.2)(zone.js@0.16.4))(@angular/platform-browser@21.2.26(@angular/common@21.2.26(@angular/core@21.2.26(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@21.2.26(rxjs@7.8.2)(zone.js@0.16.4)))(rxjs@7.8.2)':
+  '@angular/forms@21.2.28(@angular/common@21.2.28(@angular/core@21.2.28(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@21.2.28(rxjs@7.8.2)(zone.js@0.16.4))(@angular/platform-browser@21.2.28(@angular/common@21.2.28(@angular/core@21.2.28(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@21.2.28(rxjs@7.8.2)(zone.js@0.16.4)))(rxjs@7.8.2)':
     dependencies:
-      '@angular/common': 21.2.26(@angular/core@21.2.26(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2)
-      '@angular/core': 21.2.26(rxjs@7.8.2)(zone.js@0.16.4)
-      '@angular/platform-browser': 21.2.26(@angular/common@21.2.26(@angular/core@21.2.26(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@21.2.26(rxjs@7.8.2)(zone.js@0.16.4))
+      '@angular/common': 21.2.28(@angular/core@21.2.28(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2)
+      '@angular/core': 21.2.28(rxjs@7.8.2)(zone.js@0.16.4)
+      '@angular/platform-browser': 21.2.28(@angular/common@21.2.28(@angular/core@21.2.28(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@21.2.28(rxjs@7.8.2)(zone.js@0.16.4))
       '@standard-schema/spec': 1.1.0
       rxjs: 7.8.2
       tslib: 2.9.1
@@ -11600,10 +11666,10 @@ snapshots:
       tslib: 2.9.1
       zod: 4.6.7
 
-  '@angular/platform-browser@21.2.26(@angular/common@21.2.26(@angular/core@21.2.26(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@21.2.26(rxjs@7.8.2)(zone.js@0.16.4))':
+  '@angular/platform-browser@21.2.28(@angular/common@21.2.28(@angular/core@21.2.28(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@21.2.28(rxjs@7.8.2)(zone.js@0.16.4))':
     dependencies:
-      '@angular/common': 21.2.26(@angular/core@21.2.26(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2)
-      '@angular/core': 21.2.26(rxjs@7.8.2)(zone.js@0.16.4)
+      '@angular/common': 21.2.28(@angular/core@21.2.28(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2)
+      '@angular/core': 21.2.28(rxjs@7.8.2)(zone.js@0.16.4)
       tslib: 2.9.1
 
   '@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))':
@@ -11612,11 +11678,11 @@ snapshots:
       '@angular/core': 22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4)
       tslib: 2.9.1
 
-  '@angular/router@21.2.26(@angular/common@21.2.26(@angular/core@21.2.26(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@21.2.26(rxjs@7.8.2)(zone.js@0.16.4))(@angular/platform-browser@21.2.26(@angular/common@21.2.26(@angular/core@21.2.26(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@21.2.26(rxjs@7.8.2)(zone.js@0.16.4)))(rxjs@7.8.2)':
+  '@angular/router@21.2.28(@angular/common@21.2.28(@angular/core@21.2.28(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@21.2.28(rxjs@7.8.2)(zone.js@0.16.4))(@angular/platform-browser@21.2.28(@angular/common@21.2.28(@angular/core@21.2.28(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@21.2.28(rxjs@7.8.2)(zone.js@0.16.4)))(rxjs@7.8.2)':
     dependencies:
-      '@angular/common': 21.2.26(@angular/core@21.2.26(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2)
-      '@angular/core': 21.2.26(rxjs@7.8.2)(zone.js@0.16.4)
-      '@angular/platform-browser': 21.2.26(@angular/common@21.2.26(@angular/core@21.2.26(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@21.2.26(rxjs@7.8.2)(zone.js@0.16.4))
+      '@angular/common': 21.2.28(@angular/core@21.2.28(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2)
+      '@angular/core': 21.2.28(rxjs@7.8.2)(zone.js@0.16.4)
+      '@angular/platform-browser': 21.2.28(@angular/common@21.2.28(@angular/core@21.2.28(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@21.2.28(rxjs@7.8.2)(zone.js@0.16.4))
       rxjs: 7.8.2
       tslib: 2.9.1
 
@@ -13900,6 +13966,39 @@ snapshots:
     dependencies:
       lit: 3.3.3
 
+  '@openng/optimus-ui-motion@2.2.3':
+    dependencies:
+      '@openng/optimus-ui-utils': 2.2.3
+
+  '@openng/optimus-ui-styled@2.2.3':
+    dependencies:
+      '@openng/optimus-ui-utils': 2.2.3
+
+  '@openng/optimus-ui-styles@2.2.3':
+    dependencies:
+      '@openng/optimus-ui-styled': 2.2.3
+
+  '@openng/optimus-ui-themes@2.2.3':
+    dependencies:
+      '@openng/optimus-ui-styled': 2.2.3
+
+  '@openng/optimus-ui-utils@2.2.3': {}
+
+  '@openng/optimus-ui@2.2.3(29165bb6c1f71b2693f992abe48ff9b4)':
+    dependencies:
+      '@angular/cdk': 22.3.5(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(@angular/forms@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4)))(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4)))(rxjs@7.8.2)
+      '@angular/common': 22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2)
+      '@angular/core': 22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4)
+      '@angular/forms': 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4)))(rxjs@7.8.2)
+      '@angular/platform-browser': 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))
+      '@angular/router': 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4)))(rxjs@7.8.2)
+      '@openng/optimus-ui-motion': 2.2.3
+      '@openng/optimus-ui-styled': 2.2.3
+      '@openng/optimus-ui-styles': 2.2.3
+      '@openng/optimus-ui-utils': 2.2.3
+      rxjs: 7.8.2
+      tslib: 2.9.1
+
   '@oxc-parser/binding-android-arm-eabi@0.158.0':
     optional: true
 
@@ -14280,23 +14379,17 @@ snapshots:
     dependencies:
       '@primeuix/utils': 0.6.4
 
-  '@primeuix/styled@1.2.0':
-    dependencies:
-      '@primeuix/utils': 0.8.3
-
   '@primeuix/styles@2.0.3':
     dependencies:
       '@primeuix/styled': 0.7.4
 
-  '@primeuix/themes@3.1.1':
+  '@primeuix/themes@2.0.3':
     dependencies:
-      '@primeuix/styled': 1.2.0
+      '@primeuix/styled': 0.7.4
 
   '@primeuix/utils@0.6.4': {}
 
   '@primeuix/utils@0.7.2': {}
-
-  '@primeuix/utils@0.8.3': {}
 
   '@protobufjs/aspromise@1.1.2': {}
 
@@ -20904,29 +20997,14 @@ snapshots:
       '@jest/schemas': 30.5.0
       ansi-styles: 5.2.0
 
-  primeng@21.1.10(55e5f9417fb0553f40ef7baf6b1e5999):
+  primeng@21.1.10(426c9ba5a901c7fb98c3f16b45ff10ab):
     dependencies:
-      '@angular/cdk': 21.2.14(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4)))(rxjs@7.8.2)
-      '@angular/common': 22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2)
-      '@angular/core': 22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4)
-      '@angular/forms': 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4)))(rxjs@7.8.2)
-      '@angular/platform-browser': 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))
-      '@angular/router': 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4)))(rxjs@7.8.2)
-      '@primeuix/motion': 0.0.10
-      '@primeuix/styled': 0.7.4
-      '@primeuix/styles': 2.0.3
-      '@primeuix/utils': 0.7.2
-      rxjs: 7.8.2
-      tslib: 2.9.1
-
-  primeng@21.1.10(d146d4f22c120e21d51ee2c78d002f75):
-    dependencies:
-      '@angular/cdk': 21.2.14(@angular/common@21.2.26(@angular/core@21.2.26(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@21.2.26(rxjs@7.8.2)(zone.js@0.16.4))(@angular/platform-browser@21.2.26(@angular/common@21.2.26(@angular/core@21.2.26(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@21.2.26(rxjs@7.8.2)(zone.js@0.16.4)))(rxjs@7.8.2)
-      '@angular/common': 21.2.26(@angular/core@21.2.26(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2)
-      '@angular/core': 21.2.26(rxjs@7.8.2)(zone.js@0.16.4)
-      '@angular/forms': 21.2.26(@angular/common@21.2.26(@angular/core@21.2.26(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@21.2.26(rxjs@7.8.2)(zone.js@0.16.4))(@angular/platform-browser@21.2.26(@angular/common@21.2.26(@angular/core@21.2.26(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@21.2.26(rxjs@7.8.2)(zone.js@0.16.4)))(rxjs@7.8.2)
-      '@angular/platform-browser': 21.2.26(@angular/common@21.2.26(@angular/core@21.2.26(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@21.2.26(rxjs@7.8.2)(zone.js@0.16.4))
-      '@angular/router': 21.2.26(@angular/common@21.2.26(@angular/core@21.2.26(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@21.2.26(rxjs@7.8.2)(zone.js@0.16.4))(@angular/platform-browser@21.2.26(@angular/common@21.2.26(@angular/core@21.2.26(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@21.2.26(rxjs@7.8.2)(zone.js@0.16.4)))(rxjs@7.8.2)
+      '@angular/cdk': 21.2.14(@angular/common@21.2.28(@angular/core@21.2.28(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@21.2.28(rxjs@7.8.2)(zone.js@0.16.4))(@angular/platform-browser@21.2.28(@angular/common@21.2.28(@angular/core@21.2.28(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@21.2.28(rxjs@7.8.2)(zone.js@0.16.4)))(rxjs@7.8.2)
+      '@angular/common': 21.2.28(@angular/core@21.2.28(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2)
+      '@angular/core': 21.2.28(rxjs@7.8.2)(zone.js@0.16.4)
+      '@angular/forms': 21.2.28(@angular/common@21.2.28(@angular/core@21.2.28(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@21.2.28(rxjs@7.8.2)(zone.js@0.16.4))(@angular/platform-browser@21.2.28(@angular/common@21.2.28(@angular/core@21.2.28(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@21.2.28(rxjs@7.8.2)(zone.js@0.16.4)))(rxjs@7.8.2)
+      '@angular/platform-browser': 21.2.28(@angular/common@21.2.28(@angular/core@21.2.28(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@21.2.28(rxjs@7.8.2)(zone.js@0.16.4))
+      '@angular/router': 21.2.28(@angular/common@21.2.28(@angular/core@21.2.28(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@21.2.28(rxjs@7.8.2)(zone.js@0.16.4))(@angular/platform-browser@21.2.28(@angular/common@21.2.28(@angular/core@21.2.28(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@21.2.28(rxjs@7.8.2)(zone.js@0.16.4)))(rxjs@7.8.2)
       '@primeuix/motion': 0.0.10
       '@primeuix/styled': 0.7.4
       '@primeuix/styles': 2.0.3

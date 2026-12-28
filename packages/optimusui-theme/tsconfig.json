@@ -1,0 +1,9 @@
+{
+  "extends": "@swisspost/design-system-tsconfig/browser.tsconfig.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": "src",
+    "declaration": true
+  },
+  "include": ["src"]
+}

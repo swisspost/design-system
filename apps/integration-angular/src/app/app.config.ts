@@ -1,8 +1,8 @@
 import { ApplicationConfig } from '@angular/core';
 import { provideRouter, Routes } from '@angular/router';
 import { providePostComponents } from '@swisspost/design-system-components-angular';
-import { providePrimeNG } from 'primeng/config';
-import { swissPostPreset } from '@swisspost/design-system-styles-primeng';
+import { provideOptimus } from '@openng/optimus-ui/config';
+import { swissPostPreset } from '@swisspost/design-system-optimusui-theme';
 import { App } from './app';
 
 const routes: Routes = [
@@ -17,7 +17,7 @@ const routes: Routes = [
         loadComponent: () => import('./routes/home/home').then(m => m.Home),
       },
       {
-        title: 'PrimeNg',
+        title: 'Optimus UI',
         path: 'primeng',
         loadComponent: () => import('./routes/primeng/primeng').then(m => m.PrimeNg),
       },
@@ -48,6 +48,6 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideRouter(routes),
     providePostComponents(),
-    providePrimeNG({ theme: { preset: swissPostPreset } }),
+    provideOptimus({ theme: { preset: swissPostPreset } }),
   ],
 };

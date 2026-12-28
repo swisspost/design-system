@@ -1,0 +1,58 @@
+{
+  "name": "@swisspost/design-system-optimusui-theme",
+  "version": "10.12.0",
+  "description": "The Swiss Post Design System theme for Optimus UI",
+  "author": "Swiss Post <design-system@post.ch>",
+  "license": "Apache-2.0",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/swisspost/design-system.git",
+    "directory": "packages/optimusui-theme"
+  },
+  "homepage": "https://design-system.post.ch",
+  "bugs": {
+    "url": "https://github.com/swisspost/design-system/issues"
+  },
+  "files": [
+    "dist",
+    "package.json",
+    "LICENSE",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "linkDirectory": true
+  },
+  "private": false,
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier . --write --ignore-path .gitignore --ignore-path ../../.gitignore",
+    "format:check": "prettier . --check --ignore-path .gitignore --ignore-path ../../.gitignore"
+  },
+  "peerDependencies": {
+    "@openng/optimus-ui": "^2.0.0"
+  },
+  "dependencies": {
+    "@openng/optimus-ui-themes": "2.2.3",
+    "@swisspost/design-system-styles": "workspace:*",
+    "tslib": "2.9.1"
+  },
+  "devDependencies": {
+    "@swisspost/design-system-prettier-config": "workspace:*",
+    "@swisspost/design-system-tsconfig": "workspace:*",
+    "prettier": "catalog:",
+    "typescript": "catalog:"
+  },
+  "prettier": "@swisspost/design-system-prettier-config",
+  "keywords": [
+    "design-system",
+    "optimus-ui",
+    "datatable",
+    "angular",
+    "ui",
+    "frontend"
+  ]
+}

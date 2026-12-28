@@ -1,7 +1,7 @@
 {
   "name": "@swisspost/design-system-styles-primeng",
   "version": "10.12.0",
-  "description": "The Swiss Post styles for PrimeNG datatable",
+  "description": "Deprecated Swiss Post styles for PrimeNG v21 datatable",
   "author": "Swiss Post <design-system@post.ch>",
   "license": "Apache-2.0",
   "main": "dist/index.js",
@@ -36,7 +36,7 @@
     "primeng": "^21.0.0"
   },
   "dependencies": {
-    "@primeuix/themes": "3.1.1",
+    "@primeuix/themes": "2.0.3",
     "@swisspost/design-system-styles": "workspace:*",
     "tslib": "2.9.1"
   },

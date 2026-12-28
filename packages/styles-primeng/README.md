@@ -4,16 +4,18 @@
 
 Swiss Post theme for the PrimeNG Datatable component.
 
+**Deprecated:** This package supports PrimeNG v21 only. For new projects, use [@swisspost/design-system-optimusui-theme](https://www.npmjs.com/package/@swisspost/design-system-optimusui-theme) with Optimus UI instead.
+
 ## Documentation
 
 - Technical docs: [Swiss Post Design System](https://design-system.post.ch/?path=/docs/d2112bed-c611-4098-a1ad-e654f7d622e7--docs)
 
 ## Installation
 
-Install the Theme PrimeNG package
+Install the theme and PrimeNG v21
 
 ```bash
-npm install @swisspost/design-system-styles-primeng
+npm install @swisspost/design-system-styles-primeng primeng@^21
 ```
 
 ## Usage
@@ -22,13 +24,13 @@ To use the theme, simply import it from the package and add it in the `app.confi
 
 ```javascript
 import { providePrimeNG } from 'primeng/config';
-import SwissPostPreset from '@swisspost/design-system-styles-primeng';
+import { swissPostPreset } from '@swisspost/design-system-styles-primeng';
 
 export const appConfig: ApplicationConfig = {
     providers: [
         providePrimeNG({
             theme: {
-                preset: SwissPostPreset
+                preset: swissPostPreset
             }
         })
     ]
