@@ -150,7 +150,7 @@
     "jest-cli": "catalog:stencil/jest",
     "memfs": "4.80.1",
     "prettier": "catalog:",
-    "rimraf": "6.1.5",
+    "rimraf": "6.1.6",
     "sass": "1.109.0",
     "stylelint": "catalog:",
     "throttle-debounce": "5.0.2",

@@ -48,7 +48,7 @@
     "postcss": "8.5.35",
     "postcss-scss": "4.0.9",
     "prettier": "catalog:",
-    "rimraf": "6.1.5",
+    "rimraf": "6.1.6",
     "sass-embedded": "1.109.0",
     "stylelint": "catalog:",
     "typescript": "catalog:",
