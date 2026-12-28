@@ -102,12 +102,27 @@ describe('autocomplete', { baseUrl: null, includeShadowDom: true }, () => {
       cy.get('@popovercontainer').should('not.match', POPOVER_OPEN_SELECTOR);
     });
 
-    it('should open the listbox when pressing the up arrow', () => {
+    it('should open the listbox and select the last option with the up arrow', () => {
       cy.get('@input').focus().type('{uparrow}');
 
       cy.get('@autocomplete').should('have.attr', 'open');
       cy.get('@input').should('have.attr', 'aria-expanded', 'true');
       cy.get('@popovercontainer').should('match', POPOVER_OPEN_SELECTOR);
+      cy.get('@listbox')
+        .find('post-listbox-option[value="Sweden"]')
+        .should($option => expect($option).to.have.attr('highlighted'))
+        .invoke('attr', 'id')
+        .then(id => cy.get('@input').should('have.attr', 'aria-activedescendant', id));
+
+      cy.get('@input').type('{uparrow}');
+      cy.get('@listbox')
+        .find('post-listbox-option[value="Belgium"]')
+        .should('have.attr', 'highlighted');
+      cy.get('@input').type('{enter}').should('have.value', 'Belgium');
+    });
+
+    it('should select the last option when pressing enter after opening with the up arrow', () => {
+      cy.get('@input').focus().type('{uparrow}{enter}').should('have.value', 'Sweden');
     });
 
     it('should restore the selected value on blur', () => {

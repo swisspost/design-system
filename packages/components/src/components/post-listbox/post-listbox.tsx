@@ -126,7 +126,7 @@ export class PostListbox {
         break;
       case 'up':
         this.highlightedIndex =
-          (this.highlightedIndex - 1 + this.visibleOptions.length) % this.visibleOptions.length;
+          this.highlightedIndex > 0 ? this.highlightedIndex - 1 : this.visibleOptions.length - 1;
         break;
       case 'down':
         this.highlightedIndex = (this.highlightedIndex + 1) % this.visibleOptions.length;
