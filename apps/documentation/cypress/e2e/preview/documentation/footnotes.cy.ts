@@ -1,3 +1,5 @@
+export {};
+
 const DOCS_PAGE = '/iframe.html?id=1a1b4cab-d0a8-4b01-bd85-b70e18668cb5--docs&viewMode=docs';
 
 describe('MDX footnotes', () => {

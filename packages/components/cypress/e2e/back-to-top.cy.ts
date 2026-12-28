@@ -198,6 +198,38 @@ describe('Back-to-top', () => {
       cy.get('main[inert]').should('not.have.attr', 'tabindex');
     });
 
+    for (const attribute of ['hidden', 'inert']) {
+      it(`should ignore main landmarks inside a container with ${attribute}`, () => {
+        cy.document().then(doc => {
+          const wrapper = doc.createElement('div');
+          wrapper.setAttribute(attribute, '');
+          wrapper.innerHTML = '<main></main><div role="main"></div>';
+          doc.body.prepend(wrapper);
+        });
+
+        cy.get('post-back-to-top').shadow().find('button').click();
+        cy.get('main').last().should('be.focused');
+        cy.get(`[${attribute}] :where(main, [role="main"])`).should('not.have.attr', 'tabindex');
+      });
+
+      it(`should focus the body when the only main landmark is inside a container with ${attribute}`, () => {
+        cy.document().then(doc => {
+          const main = doc.querySelector('main');
+          main.replaceWith(...main.childNodes);
+          const wrapper = doc.createElement('div');
+          wrapper.setAttribute(attribute, '');
+          wrapper.innerHTML = '<main></main>';
+          doc.body.prepend(wrapper);
+        });
+
+        cy.get('post-back-to-top').shadow().find('button').click();
+        cy.get('body').should($body => {
+          expect($body[0].ownerDocument.activeElement).to.equal($body[0]);
+        });
+        cy.get(`[${attribute}] main`).should('not.have.attr', 'tabindex');
+      });
+    }
+
     it('should ignore an inert ARIA main landmark', () => {
       cy.get('main').then($main => {
         const doc = $main[0].ownerDocument;

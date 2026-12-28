@@ -43,7 +43,7 @@ the button still has focus. This does not change the scroll position.
 
 Use one main landmark per page. The component uses the first `<main>` or element with `role="main"`
 in document order, or the page body if neither exists. Main landmarks with a `hidden` or `inert`
-attribute are ignored. The component preserves existing `tabindex` values and temporarily adds
+attribute, or inside an element with either attribute, are ignored. The component preserves existing `tabindex` values and temporarily adds
 `tabindex="-1"` when needed, removing it when focus leaves.
 
 ## Examples

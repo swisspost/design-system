@@ -66,8 +66,11 @@ export class PostBackToTop {
   /** Moves focus to the start of the content without changing the scroll position. */
   private focusMainContent() {
     const target =
-      document.querySelector<HTMLElement>(':where(main, [role="main"]):not([hidden], [inert])') ??
-      document.body;
+      Array.from(
+        document.querySelectorAll<HTMLElement>(
+          ':where(main, [role="main"]):not([hidden], [inert])',
+        ),
+      ).find(main => !main.closest('[hidden], [inert]')) ?? document.body;
 
     if (!target.hasAttribute('tabindex')) {
       target.setAttribute('tabindex', '-1');
