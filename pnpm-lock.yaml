@@ -1320,8 +1320,8 @@ importers:
         specifier: catalog:angular
         version: 22.8.0(chokidar@6.0.1)(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript-eslint@8.76.0(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(typescript@6.0.3)
       eslint-plugin-cypress:
-        specifier: 4.3.0
-        version: 4.3.0(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))
+        specifier: 7.3.0
+        version: 7.3.0(@typescript-eslint/parser@8.76.0(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))
       eslint-plugin-jest:
         specifier: 29.18.3
         version: 29.18.3(@typescript-eslint/eslint-plugin@8.76.0(@typescript-eslint/parser@8.76.0(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(jest@30.5.2(@types/node@26.6.12)(esbuild-register@3.6.0(esbuild@0.28.2)(supports-color@10.2.2))(supports-color@10.2.2)(ts-node@10.9.2(@types/node@26.6.12)(typescript@6.0.3)))(supports-color@10.2.2)(typescript@6.0.3)
@@ -6534,10 +6534,14 @@ packages:
       '@types/estree':
         optional: true
 
-  eslint-plugin-cypress@4.3.0:
-    resolution: {integrity: sha512-CgS/S940MJlT8jtnWGKI0LvZQBGb/BB0QCpgBOxFMM/Z6znD+PZUwBhCTwHKN2GEr5AOny3xB92an0QfzBGooQ==}
+  eslint-plugin-cypress@7.3.0:
+    resolution: {integrity: sha512-sOQ2eCJU3Alv5Y5cNLb+1aGoP5cIWfMxgl8xqtSngYWtzvor8rgkHnvefKWx7O84F0IzAeNy2wNAoMiWEaim8g==}
     peerDependencies:
-      eslint: '>=9'
+      '@typescript-eslint/parser': '>=8'
+      eslint: '>=10'
+    peerDependenciesMeta:
+      '@typescript-eslint/parser':
+        optional: true
 
   eslint-plugin-jest@29.18.3:
     resolution: {integrity: sha512-XO6gTY6cy2u3/loe9efN1g5bvJ95nBZZQGCmQDh1wNetHeLIpmNUxAlqNR4w/KZZgv2iV5EdfdV37XvQCBlK1w==}
@@ -17089,10 +17093,12 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  eslint-plugin-cypress@4.3.0(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2)):
+  eslint-plugin-cypress@7.3.0(@typescript-eslint/parser@8.76.0(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2)):
     dependencies:
       eslint: 9.39.5(jiti@2.7.0)(supports-color@10.2.2)
-      globals: 15.15.0
+      globals: 17.15.1
+    optionalDependencies:
+      '@typescript-eslint/parser': 8.76.0(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
 
   eslint-plugin-jest@29.18.3(@typescript-eslint/eslint-plugin@8.76.0(@typescript-eslint/parser@8.76.0(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(jest@30.5.2(@types/node@26.6.12)(esbuild-register@3.6.0(esbuild@0.28.2)(supports-color@10.2.2))(supports-color@10.2.2)(ts-node@10.9.2(@types/node@26.6.12)(typescript@6.0.3)))(supports-color@10.2.2)(typescript@6.0.3):
     dependencies:
