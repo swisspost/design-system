@@ -355,11 +355,11 @@ importers:
         specifier: workspace:*
         version: link:../../packages/internet-header
       ag-charts-community:
-        specifier: 14.3.0
-        version: 14.3.0
+        specifier: 15.0.0
+        version: 15.0.0
       ag-charts-react:
-        specifier: 14.3.0
-        version: 14.3.0(react@19.3.1)
+        specifier: 15.0.0
+        version: 15.0.0(react@19.3.1)
       fuse.js:
         specifier: 7.5.0
         version: 7.5.0
@@ -5233,25 +5233,25 @@ packages:
     resolution: {integrity: sha512-Xwrja8nx9e5o2N1my4DsKCeKpdrnACyr1wtbPxBDgGzKzKyE9kRtBFA8mWldI+RVlD7CBZNWY/wQ2+ydwOR6kQ==}
     engines: {node: '>=14.0'}
 
-  ag-charts-community@14.3.0:
-    resolution: {integrity: sha512-rrvL9hSEFOJ9Y3vKrChlekX4c4wV/zevNGdtufuSIgyDAEh6v8SVRz9DuUdZKhjo8xEXGEfdhbUNmjMHzyYFMQ==}
+  ag-charts-community@15.0.0:
+    resolution: {integrity: sha512-KQ4hco+mYP+lRjbgADx7PxEJ9sIgWTI5TB1+BZOYAPOkc/TNQFRELw9DUZumBzJoWv037LX1H76DYONlnNswFw==}
 
-  ag-charts-core@14.3.0:
-    resolution: {integrity: sha512-8RRcQlIplanR55Y+9x1Mg991zKpY/Wd+v5VyLEgpo7/ZM+1EwfqNf2vur0uj/QqTOUAbA5zJFTqArhOpOLMfKw==}
+  ag-charts-core@15.0.0:
+    resolution: {integrity: sha512-v8KCcM+GUatzRaMXhmFXwJ3X7lLJc9ZYNV8igl2tRaM0vHVSEFNUNPKSYQv3tu03OLxg4mKUS/YJYjoOpHj5QQ==}
 
-  ag-charts-locale@14.3.0:
-    resolution: {integrity: sha512-GnvnGooJyMjAVw3UxtzADsCi2aJQ9p+GsidmHC5KQcEvQCWEatzJ7Y1HFqpv05koM49caILtq1MLr7rYayzilQ==}
+  ag-charts-locale@15.0.0:
+    resolution: {integrity: sha512-t0vTn0c/BpzkWmF6Eww3bH+yGiDl4u7aJIZiFa52d5A+6kEZ4VZ3fT+4udI6lYfLylW9L9Yn7OezsQ9zI7lFng==}
 
-  ag-charts-react@14.3.0:
-    resolution: {integrity: sha512-f5g9nWFZdgg2+IUtZ7IB4JXlRq7QBIBjgkB1ZHyjoUHGibywN6UzzeCRROGn67qE9h9QKW2lRib5N4dXlBRFlg==}
+  ag-charts-react@15.0.0:
+    resolution: {integrity: sha512-6eTk5rn6bo3FDL5ykKIBYbWJ48LicxhUdxUtMDDp53r5ATPRsGjJoz69x7cDhisJW2mUeZXghjQTmUyo9pH2JA==}
     peerDependencies:
       react: ^18.0.0 || ^19.0.0
 
   ag-charts-types@11.3.2:
     resolution: {integrity: sha512-trPGqgGYiTeLgtf9nLuztDYOPOFOLbqHn1g2D99phf7QowcwdX0TPx0wfWG8Hm90LjB8IH+G2s3AZe2vrdAtMQ==}
 
-  ag-charts-types@14.3.0:
-    resolution: {integrity: sha512-6VtzUYBKN5mFY24/Eye3RUn1AAq7s+/B4hEu83ZOK/Pjqx26tHq2MoxiXlBE8F7oQO0VpjV5rZZaw6wxSpMNJg==}
+  ag-charts-types@15.0.0:
+    resolution: {integrity: sha512-L4f3T+Lh4ae8fTMN6eHkwxd4UYb4M1STNSZuBXpbMBJc0qVLTx23nUlvjbJ7aoFtkLoHlV0WnEgizfLJP4m/PQ==}
 
   ag-grid-community@33.3.2:
     resolution: {integrity: sha512-9bx0e/+ykOyLvUxHqmdy0cRVANH6JAtv0yZdnBZEXYYqBAwN+G5a4NY+2I1KvoOCYzbk8SnStG7y4hCdVAAWOQ==}
@@ -15458,26 +15458,26 @@ snapshots:
 
   adm-zip@0.6.1: {}
 
-  ag-charts-community@14.3.0:
+  ag-charts-community@15.0.0:
     dependencies:
-      ag-charts-core: 14.3.0
-      ag-charts-locale: 14.3.0
-      ag-charts-types: 14.3.0
+      ag-charts-core: 15.0.0
+      ag-charts-locale: 15.0.0
+      ag-charts-types: 15.0.0
 
-  ag-charts-core@14.3.0:
+  ag-charts-core@15.0.0:
     dependencies:
-      ag-charts-types: 14.3.0
+      ag-charts-types: 15.0.0
 
-  ag-charts-locale@14.3.0: {}
+  ag-charts-locale@15.0.0: {}
 
-  ag-charts-react@14.3.0(react@19.3.1):
+  ag-charts-react@15.0.0(react@19.3.1):
     dependencies:
-      ag-charts-community: 14.3.0
+      ag-charts-community: 15.0.0
       react: 19.3.1
 
   ag-charts-types@11.3.2: {}
 
-  ag-charts-types@14.3.0: {}
+  ag-charts-types@15.0.0: {}
 
   ag-grid-community@33.3.2:
     dependencies:
