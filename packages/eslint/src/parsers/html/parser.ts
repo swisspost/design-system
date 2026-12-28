@@ -1,4 +1,4 @@
-import { Scope, ScopeManager } from 'eslint-scope';
+import { analyze, ScopeManager } from 'eslint-scope';
 import type { TSESTree } from '@typescript-eslint/utils';
 import * as cheerio from 'cheerio';
 import { type CheerioAPI } from 'cheerio';
@@ -6,14 +6,12 @@ import { AnyNode, ChildNode, ParentNode } from 'domhandler';
 import { type Token } from 'parse5';
 import { HtmlNode } from './html-node';
 
-interface HtmlToken extends HtmlNode {
-  value: string;
-}
-
 interface AST extends HtmlNode {
   type: 'Program';
-  comments: HtmlToken[];
-  tokens: HtmlToken[];
+  body: [];
+  sourceType: 'module';
+  comments: [];
+  tokens: [];
 }
 
 type VisitorKeys = Record<string, 'children'[]>;
@@ -180,14 +178,13 @@ export function parseForESLint(code: string): {
   const ast: AST = {
     ...getAST($),
     type: 'Program',
+    body: [],
+    sourceType: 'module',
     comments: [],
     tokens: [],
   };
 
-  const scopeManager = new ScopeManager({});
-
-  // @ts-expect-error Create a global scope for the ScopeManager, the types for Scope also seem to be wrong: https://github.com/eslint/js/blob/main/packages/eslint-scope/lib/scope.js#L141
-  new Scope(scopeManager, 'module', null, ast, false);
+  const scopeManager = analyze(ast, { ecmaVersion: 2022, sourceType: 'module' });
 
   return {
     ast: ast,
