@@ -20,13 +20,13 @@ import {
   hide,
   inline,
   limitShift,
+  Middleware,
+  offset,
   Placement,
   shift,
   size,
-  offset,
-  Middleware,
 } from '@floating-ui/dom';
-import { Side, getSide, Dimensions } from '@floating-ui/utils';
+import { Dimensions, getSide, Side } from '@floating-ui/utils';
 import { flip } from '@/utils/floating-ui/middleware/flip';
 import { getOppositeSide } from '@/utils/floating-ui/util';
 import { computePositionWithSafeArea } from '@/utils/floating-ui/platform/safe-area';
@@ -195,7 +195,7 @@ export class PostPopovercontainer {
 
   /**
    * Shows the popover.
-   * @param anchor the element that the popover is visually anchored to.
+   * @param anchor - The element that the popover is visually anchored to.
    */
   @Method()
   async show(anchor: HTMLElement) {
@@ -220,12 +220,12 @@ export class PostPopovercontainer {
   /**
    * Toggles the popover's state from hidden to showing and vice versa.
    *
-   * If `state` is specified, the popover is forced to be shown if the is set to `true`, or hidden
-   * if it is set to `false`.
+   * If `force` is specified, the popover is forced to be shown if it is set to `true`, or hidden if
+   * it is set to `false`.
    *
-   * @param anchor the element that the popover is visually anchored to.
-   * @param force the next state of the popover.
-   * @returns the new state of the popover: `true` if it is shown, `false` if it is hidden.
+   * @param anchor - The element that the popover is visually anchored to.
+   * @param force - The next state of the popover.
+   * @returns The new state of the popover: `true` if it is shown, `false` if it is hidden.
    */
   @Method()
   async toggle(anchor: HTMLElement, force?: boolean): Promise<boolean> {
@@ -313,7 +313,7 @@ export class PostPopovercontainer {
 
   /**
    * Updates the position of the popover based on the anchor's position and the specified placement.
-   * @param withSize whether to resize the popover based on the available space.
+   * @param withSize - Whether to resize the popover based on the available space.
    */
   private async updatePosition(withSize: boolean = false) {
     const { x, y, middlewareData, placement } = await this.computePosition(withSize);

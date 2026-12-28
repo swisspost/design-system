@@ -1,6 +1,6 @@
 import { Type } from '@/utils';
 import { version } from '@root/package.json';
-import { Component, Element, h, Host, Prop, State, Watch } from '@stencil/core';
+import { Build, Component, Element, h, Host, Prop, State, Watch } from '@stencil/core';
 import isFocusable from 'ally.js/is/focusable';
 
 /**
@@ -87,8 +87,8 @@ export class PostPopoverTrigger {
       return;
     }
 
-    // check if its not focusable and add aria role and tabindex
-    if (!isFocusable(this.trigger)) {
+    // check if its not focusable and add aria role and tabindex (the focus check needs a browser)
+    if (!Build.isServer && !isFocusable(this.trigger)) {
       this.trigger.setAttribute('tabindex', '0');
       this.trigger.setAttribute('role', 'button');
     }
@@ -99,21 +99,30 @@ export class PostPopoverTrigger {
     this.trigger.setAttribute('aria-expanded', this.ariaExpanded.toString());
     this.trigger.setAttribute('aria-haspopup', 'true');
 
-    // Set aria-controls depending on the popover/trigger relationship
-
-    if (this.for) {
-      this.trigger.setAttribute('aria-controls', this.for);
-    } else {
-      if (this.hasAriaControlsElements(this.trigger)) {
-        this.trigger.ariaControlsElements = [popover];
-      } else {
-        popover.id ||= `popover-${crypto.randomUUID()}`;
-        this.trigger.setAttribute('aria-controls', popover.id);
-      }
-    }
+    this.setAriaControls(this.trigger, popover);
 
     this.trigger?.addEventListener('click', this.boundHandleToggle);
     this.trigger?.addEventListener('keydown', this.boundHandleKeyDown);
+  }
+
+  // Sets aria-controls depending on the popover/trigger relationship
+  private setAriaControls(trigger: HTMLElement, popover: HTMLPostPopoverElement) {
+    if (this.for) {
+      trigger.setAttribute('aria-controls', this.for);
+      return;
+    }
+
+    if (this.hasAriaControlsElements(trigger)) {
+      trigger.ariaControlsElements = [popover];
+      return;
+    }
+
+    // a generated id would differ on every render, so it is only created in the browser
+    if (!popover.id && !Build.isServer) {
+      // eslint-disable-next-line no-restricted-syntax -- browser only
+      popover.id = `popover-${crypto.randomUUID()}`;
+    }
+    if (popover.id) trigger.setAttribute('aria-controls', popover.id);
   }
 
   private handleToggle() {

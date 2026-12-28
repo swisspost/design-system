@@ -81,7 +81,6 @@ describe('post-tooltip', { baseUrl: null, includeShadowDom: true }, () => {
       it('should show tooltip on trigger hover', () => {
         cy.get('@tooltip').should('not.be.visible');
         cy.get('@trigger').first().trigger('pointerenter');
-        cy.wait(100);
         cy.get(POPOVER_OPEN_SELECTOR).should('exist');
       });
 

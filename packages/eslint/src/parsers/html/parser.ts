@@ -1,4 +1,4 @@
-import { Scope, ScopeManager } from 'eslint-scope';
+import { analyze, ScopeManager } from 'eslint-scope';
 import type { TSESTree } from '@typescript-eslint/utils';
 import * as cheerio from 'cheerio';
 import { type CheerioAPI } from 'cheerio';
@@ -6,19 +6,15 @@ import { AnyNode, ChildNode, ParentNode } from 'domhandler';
 import { type Token } from 'parse5';
 import { HtmlNode } from './html-node';
 
-interface HtmlToken extends HtmlNode {
-  value: string;
-}
-
 interface AST extends HtmlNode {
   type: 'Program';
-  comments: HtmlToken[];
-  tokens: HtmlToken[];
+  body: [];
+  sourceType: 'module';
+  comments: [];
+  tokens: [];
 }
 
-interface VisitorKeys {
-  [nodeName: string]: string[];
-}
+type VisitorKeys = Record<string, 'children'[]>;
 
 const VISITOR_KEYS: VisitorKeys = {
   Program: ['children'],
@@ -99,17 +95,6 @@ function getEndSourceCodeLocationFromChildren(node: ParentNode) {
 }
 
 /**
- * Checks whether the value is a node with a defined type.
- */
-function isNode(node: unknown): node is AnyNode {
-  return (
-    node !== null &&
-    typeof node === 'object' &&
-    typeof (node as { type?: unknown }).type === 'string'
-  );
-}
-
-/**
  * Returns an AST object that matches ESLint specifications and adds a `.toCheerio()`
  * method to all nodes, enabling retrieval of their Cheerio class.
  *
@@ -125,17 +110,9 @@ function getAST($: CheerioAPI, node: AnyNode = $.root()[0]): HtmlNode {
 
   // loop through the configured properties to create nested AST objects.
   const visitorKeys = VISITOR_KEYS[node.type] || [];
-  visitorKeys.forEach(key => {
-    if (key in node) {
-      const child = node[key as keyof typeof node];
-
-      if (Array.isArray(child)) {
-        astNode[key] = child.map(child => getAST($, child));
-      } else if (isNode(child)) {
-        astNode[key] = getAST($, child);
-      }
-    }
-  });
+  if (visitorKeys.includes('children') && 'children' in node) {
+    astNode.children = node.children.map(child => getAST($, child));
+  }
 
   // calculate source code location when possible
   if (!node.sourceCodeLocation && 'children' in node) {
@@ -201,14 +178,13 @@ export function parseForESLint(code: string): {
   const ast: AST = {
     ...getAST($),
     type: 'Program',
+    body: [],
+    sourceType: 'module',
     comments: [],
     tokens: [],
   };
 
-  const scopeManager = new ScopeManager({});
-
-  // @ts-expect-error Create a global scope for the ScopeManager, the types for Scope also seem to be wrong: https://github.com/eslint/js/blob/main/packages/eslint-scope/lib/scope.js#L141
-  new Scope(scopeManager, 'module', null, ast, false);
+  const scopeManager = analyze(ast, { ecmaVersion: 2022, sourceType: 'module' });
 
   return {
     ast: ast,
