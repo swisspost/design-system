@@ -30,7 +30,6 @@ describe('Back-to-top', () => {
       cy.window().then(win => {
         win.scrollTo(0, 3000); // Scroll down to simulate a user interaction
         cy.get('post-back-to-top').shadow().find('.back-to-top').click();
-        cy.wait(500);
         cy.window().its('scrollY').should('equal', 0);
       });
     });

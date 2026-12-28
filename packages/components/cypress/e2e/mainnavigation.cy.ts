@@ -175,8 +175,6 @@ describe('mainnavigation', { baseUrl: null, includeShadowDom: true }, () => {
 
         cy.get('@mainnavigation').trigger('mouseup');
 
-        // NAVBAR_DISABLE_DURATION is 400ms
-        cy.wait(450);
         cy.get('@mainnavigation').shadow().find('nav').should('not.have.attr', 'inert');
       });
 
@@ -215,7 +213,7 @@ describe('mainnavigation', { baseUrl: null, includeShadowDom: true }, () => {
 
         cy.get('@mainnavigation').shadow().find('.scroll-left').as('leftScroll');
 
-        cy.wait(0); // wait for rendering
+        cy.get('@leftScroll').should('be.visible');
       });
 
       it('should correctly show the left scroll button', () => {
