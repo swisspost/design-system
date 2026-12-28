@@ -707,6 +707,9 @@ importers:
       '@stencil/sass':
         specifier: 3.3.4
         version: 3.3.4(@stencil/core@4.45.8)
+      '@swisspost/design-system-copy-files':
+        specifier: workspace:*
+        version: link:../../tooling/copy-files
       '@swisspost/design-system-cypress-config':
         specifier: workspace:*
         version: link:../../tooling/cypress
@@ -813,6 +816,9 @@ importers:
       '@angular/forms':
         specifier: catalog:angular
         version: 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4)))(rxjs@7.8.2)
+      '@swisspost/design-system-copy-files':
+        specifier: workspace:*
+        version: link:../../tooling/copy-files
       '@swisspost/design-system-eslint-config':
         specifier: workspace:*
         version: link:../../tooling/eslint
@@ -857,6 +863,9 @@ importers:
         specifier: workspace:*
         version: link:../components
     devDependencies:
+      '@swisspost/design-system-copy-files':
+        specifier: workspace:*
+        version: link:../../tooling/copy-files
       '@swisspost/design-system-eslint-config':
         specifier: workspace:*
         version: link:../../tooling/eslint
@@ -1221,6 +1230,9 @@ importers:
 
   packages/tokens:
     devDependencies:
+      '@swisspost/design-system-copy-files':
+        specifier: workspace:*
+        version: link:../../tooling/copy-files
       '@swisspost/design-system-eslint-config':
         specifier: workspace:*
         version: link:../../tooling/eslint
@@ -1252,6 +1264,8 @@ importers:
         specifier: 'catalog:'
         version: 6.0.3
     publishDirectory: ./dist
+
+  tooling/copy-files: {}
 
   tooling/cypress:
     dependencies:

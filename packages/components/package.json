@@ -108,10 +108,10 @@
     "vrt:safari": "node vrt/generate-header-html.js && playwright test --project=webkit",
     "generate": "stencil generate",
     "prebuild:script": "node --loader ts-node/esm prebuild.ts",
-    "copy:hydrate-stub": "node ../../tooling/scripts/copy-files.mjs \"src/hydrate-stub/*\" hydrate/",
-    "copy:component-names": "node ../../tooling/scripts/copy-files.mjs src/_generated/component-names.json dist/",
-    "copy:styles:components-react": "node ../../tooling/scripts/copy-files.mjs www/build/post-components.css ../components-react/src/stencil-generated/",
-    "copy:styles:components-angular": "node ../../tooling/scripts/copy-files.mjs www/build/post-components.css ../components-angular/src/stencil-generated/"
+    "copy:hydrate-stub": "copy-files \"src/hydrate-stub/*\" hydrate/",
+    "copy:component-names": "copy-files src/_generated/component-names.json dist/",
+    "copy:styles:components-react": "copy-files www/build/post-components.css ../components-react/src/stencil-generated/",
+    "copy:styles:components-angular": "copy-files www/build/post-components.css ../components-angular/src/stencil-generated/"
   },
   "dependencies": {
     "@floating-ui/dom": "1.8.1",
@@ -130,6 +130,7 @@
     "@stencil/angular-output-target": "1.6.0",
     "@stencil/react-output-target": "1.5.3",
     "@stencil/sass": "3.3.4",
+    "@swisspost/design-system-copy-files": "workspace:*",
     "@swisspost/design-system-tokens": "workspace:*",
     "@swisspost/design-system-eslint": "workspace:*",
     "@swisspost/design-system-eslint-config": "workspace:*",

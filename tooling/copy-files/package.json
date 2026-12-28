@@ -1,0 +1,10 @@
+{
+  "name": "@swisspost/design-system-copy-files",
+  "private": true,
+  "bin": {
+    "copy-files": "./copy-files.mjs"
+  },
+  "scripts": {
+    "test": "node --test copy-files.test.mjs"
+  }
+}

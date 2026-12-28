@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import { copyFile, glob, mkdir, stat } from 'node:fs/promises';
 import { basename, join } from 'node:path';
 

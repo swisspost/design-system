@@ -6,7 +6,8 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 
-const scriptPath = fileURLToPath(new URL('./copy-files.mjs', import.meta.url));
+const packageJson = JSON.parse(await readFile(new URL('./package.json', import.meta.url), 'utf8'));
+const scriptPath = fileURLToPath(new URL(packageJson.bin['copy-files'], import.meta.url));
 
 test('copies globbed files flat, overwrites outputs, and silently ignores no matches', async t => {
   const cwd = await mkdtemp(join(tmpdir(), 'copy-files-'));

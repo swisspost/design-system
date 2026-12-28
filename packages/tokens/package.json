@@ -30,9 +30,10 @@
     "lint:fix": "eslint --fix",
     "format": "prettier . --write --ignore-path .gitignore --ignore-path ../../.gitignore --ignore-path .prettierignore",
     "format:check": "prettier . --check --ignore-path .gitignore --ignore-path ../../.gitignore --ignore-path .prettierignore",
-    "copy-files": "node ../../tooling/scripts/copy-files.mjs package.json README.md CONTRIBUTING.md CHANGELOG.md LICENSE dist"
+    "copy-files": "copy-files package.json README.md CONTRIBUTING.md CHANGELOG.md LICENSE dist"
   },
   "devDependencies": {
+    "@swisspost/design-system-copy-files": "workspace:*",
     "@swisspost/design-system-eslint-config": "workspace:*",
     "@swisspost/design-system-prettier-config": "workspace:*",
     "@swisspost/design-system-tsconfig": "workspace:*",

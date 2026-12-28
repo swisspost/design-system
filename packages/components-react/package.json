@@ -79,13 +79,14 @@
     "lint:fix": "eslint --fix",
     "format": "prettier . --write --ignore-path .gitignore --ignore-path ../../.gitignore",
     "format:check": "prettier . --check --ignore-path .gitignore --ignore-path ../../.gitignore",
-    "copy:styles:dist": "node ../../tooling/scripts/copy-files.mjs src/stencil-generated/post-components.css dist/"
+    "copy:styles:dist": "copy-files src/stencil-generated/post-components.css dist/"
   },
   "dependencies": {
     "@stencil/react-output-target": "1.5.3",
     "@swisspost/design-system-components": "workspace:*"
   },
   "devDependencies": {
+    "@swisspost/design-system-copy-files": "workspace:*",
     "@swisspost/design-system-eslint-config": "workspace:*",
     "@swisspost/design-system-icons": "workspace:*",
     "@swisspost/design-system-prettier-config": "workspace:*",
