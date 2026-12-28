@@ -49,7 +49,7 @@
     "postcss-scss": "4.0.9",
     "prettier": "catalog:",
     "rimraf": "6.1.6",
-    "sass-embedded": "1.109.0",
+    "sass-embedded": "2.3.0",
     "stylelint": "catalog:",
     "typescript": "catalog:",
     "vite": "8.4.6"
