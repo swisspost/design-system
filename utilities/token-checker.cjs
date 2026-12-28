@@ -52,6 +52,7 @@ async function getTokens(inputFile, includedMaps) {
     return allTokens;
   } catch (err) {
     console.error(`Error reading file ${inputFile}:`, err);
+    process.exitCode = 1;
     return [];
   }
 }
