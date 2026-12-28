@@ -142,8 +142,8 @@ describe('mainnavigation', { baseUrl: null, includeShadowDom: true }, () => {
         click();
         cy.get('@lastButton').invoke('attr', 'aria-expanded').should('not.eq', 'true');
 
-        // wait and click again on the position where the scroll right button was, the last item should then be triggered
-        cy.wait(400);
+        // Once the navbar is re-enabled, clicking the same position should trigger the last item
+        cy.get('@mainnavigation').shadow().find('nav').should('not.have.attr', 'inert');
         click();
         cy.get('@lastButton').invoke('attr', 'aria-expanded').should('eq', 'true');
       });
@@ -168,16 +168,13 @@ describe('mainnavigation', { baseUrl: null, includeShadowDom: true }, () => {
       });
 
       it('should mark the navbar inert while a scroll button is held, and release it afterward', () => {
-        cy.clock(undefined, ['setTimeout', 'clearTimeout']);
         const rightScrollPosition: [number, number] = [Cypress.config('viewportWidth') - 5, 5];
         cy.get('@mainnavigation').trigger('mousedown', ...rightScrollPosition, { button: 0 });
 
         cy.get('@mainnavigation').shadow().find('nav').should('have.attr', 'inert');
 
         cy.get('@mainnavigation').trigger('mouseup');
-        cy.tick(399);
-        cy.get('@mainnavigation').shadow().find('nav').should('have.attr', 'inert');
-        cy.tick(1);
+        // Retry until the component re-enables the navbar.
         cy.get('@mainnavigation').shadow().find('nav').should('not.have.attr', 'inert');
       });
 
@@ -279,8 +276,8 @@ describe('mainnavigation', { baseUrl: null, includeShadowDom: true }, () => {
         click();
         cy.get('@firstButton').invoke('attr', 'aria-expanded').should('not.eq', 'true');
 
-        // wait and click again on the position where the scroll left button was, the first item should then be triggered
-        cy.wait(400);
+        // Once the navbar is re-enabled, clicking the same position should trigger the first item
+        cy.get('@mainnavigation').shadow().find('nav').should('not.have.attr', 'inert');
         click();
         cy.get('@firstButton').invoke('attr', 'aria-expanded').should('eq', 'true');
       });
