@@ -68,7 +68,7 @@
     "cypress-storybook": "catalog:cypress",
     "eslint": "catalog:",
     "jest": "catalog:jest",
-    "jest-environment-jsdom": "29.7.0",
+    "jest-environment-jsdom": "30.5.2",
     "prettier": "catalog:",
     "rimraf": "6.1.6",
     "sass": "2.3.0",
