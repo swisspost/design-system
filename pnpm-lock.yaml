@@ -1136,9 +1136,6 @@ importers:
       '@swisspost/design-system-styles':
         specifier: workspace:*
         version: link:../styles/dist
-      tslib:
-        specifier: 2.9.1
-        version: 2.9.1
     devDependencies:
       '@swisspost/design-system-prettier-config':
         specifier: workspace:*
@@ -1229,9 +1226,6 @@ importers:
       primeng:
         specifier: ^21.0.0
         version: 21.1.10(426c9ba5a901c7fb98c3f16b45ff10ab)
-      tslib:
-        specifier: 2.9.1
-        version: 2.9.1
     devDependencies:
       '@swisspost/design-system-prettier-config':
         specifier: workspace:*
