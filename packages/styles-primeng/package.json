@@ -33,7 +33,7 @@
     "format:check": "prettier . --check --ignore-path .gitignore --ignore-path ../../.gitignore"
   },
   "peerDependencies": {
-    "primeng": "^21.0.0"
+    "primeng": "^21.0.0 || ^22.0.0"
   },
   "dependencies": {
     "@primeuix/themes": "3.1.1",
