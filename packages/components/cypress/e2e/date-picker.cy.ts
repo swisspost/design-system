@@ -17,7 +17,6 @@ const LABEL_PROPERTIES = [
   'text-previous-decade',
   'text-switch-year',
   'text-toggle-calendar',
-  'text-close',
 ];
 
 describe('date-picker', { includeShadowDom: true }, () => {

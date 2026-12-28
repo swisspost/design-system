@@ -202,9 +202,9 @@ export class PostDatePicker {
 
   /**
    * Accessible label for the close button in the small-viewport calendar dialog.
+   * Defaults to a translated label for German, French, Italian and English, or English for other locales.
    */
   @Prop()
-  @Required({ when: 'inline', truthy: false })
   @Type('string')
   textClose?: string;
 
@@ -328,6 +328,16 @@ export class PostDatePicker {
 
   private get languageCode() {
     return this.localeCode.split('-')[0];
+  }
+
+  private get closeLabel() {
+    const labels: Record<string, string> = {
+      de: 'Kalender schliessen',
+      fr: 'Fermer le calendrier',
+      it: 'Chiudi calendario',
+      en: 'Close calendar',
+    };
+    return this.textClose?.trim() || labels[this.languageCode.toLowerCase()] || labels.en;
   }
 
   /**
@@ -1434,7 +1444,7 @@ export class PostDatePicker {
               ref={e => (this.dialogRef = e)}
             >
               <div class="datepicker-dialog-content" ref={e => (this.dialogContentRef = e)}></div>
-              <post-closebutton>{this.textClose}</post-closebutton>
+              <post-closebutton>{this.closeLabel}</post-closebutton>
             </dialog>
           </div>
         )}

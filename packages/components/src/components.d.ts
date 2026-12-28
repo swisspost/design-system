@@ -251,7 +251,7 @@ export namespace Components {
          */
         "show": () => Promise<void>;
         /**
-          * Accessible label for the close button in the small-viewport calendar dialog.
+          * Accessible label for the close button in the small-viewport calendar dialog. Defaults to a translated label for German, French, Italian and English, or English for other locales.
          */
         "textClose"?: string;
         /**
@@ -1660,7 +1660,7 @@ declare namespace LocalJSX {
          */
         "range"?: boolean;
         /**
-          * Accessible label for the close button in the small-viewport calendar dialog.
+          * Accessible label for the close button in the small-viewport calendar dialog. Defaults to a translated label for German, French, Italian and English, or English for other locales.
          */
         "textClose"?: string;
         /**
