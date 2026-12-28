@@ -1,5 +1,6 @@
 import { defineConfig } from 'eslint/config';
 
+import { fixupPluginRules } from '@eslint/compat';
 import next from '@next/eslint-plugin-next';
 import react from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
@@ -15,7 +16,7 @@ export default defineConfig({
     },
   },
   plugins: {
-    'react': react,
+    'react': fixupPluginRules(react),
     'react-hooks': reactHooks,
     '@next/next': next,
   },
