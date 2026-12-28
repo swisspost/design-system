@@ -942,9 +942,6 @@ importers:
       '@swisspost/design-system-tsconfig':
         specifier: workspace:*
         version: link:../../tooling/typescript
-      '@types/eslint-scope':
-        specifier: 9.1.0
-        version: 9.1.0
       '@types/jest':
         specifier: catalog:jest
         version: 30.0.0
@@ -4760,10 +4757,6 @@ packages:
 
   '@types/deep-eql@4.0.2':
     resolution: {integrity: sha512-c9h9dVVMigMPc4bwTvC5dxqtqJZwQPePsWjPlpSOnojbor6pGqdk541lfA7AqFQr5pB1BRdq0juY9db81BwyFw==}
-
-  '@types/eslint-scope@9.1.0':
-    resolution: {integrity: sha512-ZdRd/C3bTObl4fZ6d7iXN2AVv20waMU2tPy1W24e6ECLbB8T9fBxtONKZUpIpYHShMVk6cDNP9QMVw7Qdqsd/w==}
-    deprecated: This is a stub types definition. eslint-scope provides its own type definitions, so you do not need this installed.
 
   '@types/esrecurse@4.3.1':
     resolution: {integrity: sha512-xJBAbDifo5hpffDBuHl0Y8ywswbiAp/Wi7Y/GtAgSlZyIABppyurxVueOPE8LUQOxdlgi6Zqce7uoEpqNTeiUw==}
@@ -15008,10 +15001,6 @@ snapshots:
       '@types/ms': 2.1.0
 
   '@types/deep-eql@4.0.2': {}
-
-  '@types/eslint-scope@9.1.0':
-    dependencies:
-      eslint-scope: 9.1.3
 
   '@types/esrecurse@4.3.1': {}
 
