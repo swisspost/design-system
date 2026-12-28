@@ -16,9 +16,7 @@ interface AST extends HtmlNode {
   tokens: HtmlToken[];
 }
 
-interface VisitorKeys {
-  [nodeName: string]: string[];
-}
+type VisitorKeys = Record<string, 'children'[]>;
 
 const VISITOR_KEYS: VisitorKeys = {
   Program: ['children'],
@@ -99,17 +97,6 @@ function getEndSourceCodeLocationFromChildren(node: ParentNode) {
 }
 
 /**
- * Checks whether the value is a node with a defined type.
- */
-function isNode(node: unknown): node is AnyNode {
-  return (
-    node !== null &&
-    typeof node === 'object' &&
-    typeof (node as { type?: unknown }).type === 'string'
-  );
-}
-
-/**
  * Returns an AST object that matches ESLint specifications and adds a `.toCheerio()`
  * method to all nodes, enabling retrieval of their Cheerio class.
  *
@@ -125,17 +112,9 @@ function getAST($: CheerioAPI, node: AnyNode = $.root()[0]): HtmlNode {
 
   // loop through the configured properties to create nested AST objects.
   const visitorKeys = VISITOR_KEYS[node.type] || [];
-  visitorKeys.forEach(key => {
-    if (key in node) {
-      const child = node[key as keyof typeof node];
-
-      if (Array.isArray(child)) {
-        astNode[key] = child.map(child => getAST($, child));
-      } else if (isNode(child)) {
-        astNode[key] = getAST($, child);
-      }
-    }
-  });
+  if (visitorKeys.includes('children') && 'children' in node) {
+    astNode.children = node.children.map(child => getAST($, child));
+  }
 
   // calculate source code location when possible
   if (!node.sourceCodeLocation && 'children' in node) {

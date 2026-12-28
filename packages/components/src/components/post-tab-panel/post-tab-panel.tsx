@@ -1,6 +1,6 @@
-import { nanoid, Required, Type } from '@/utils';
+import { Required, Type } from '@/utils';
 import { version } from '@root/package.json';
-import { Component, Element, h, Host, Prop, State, Build } from '@stencil/core';
+import { Component, h, Host, Prop, Build } from '@stencil/core';
 
 /**
  * @slot - Slot for placing the content of the tab panel.
@@ -12,10 +12,6 @@ import { Component, Element, h, Host, Prop, State, Build } from '@stencil/core';
   shadow: true,
 })
 export class PostTabPanel {
-  @Element() host!: HTMLPostTabPanelElement;
-
-  @State() panelId?: string;
-
   /**
    * The name of the tab that this panel is associated with.
    */
@@ -24,17 +20,11 @@ export class PostTabPanel {
   @Type('string')
   readonly for!: string;
 
-  componentWillLoad() {
-    // get the id set on the host element or use a random id by default
-    this.panelId = `panel-${this.host.id || nanoid(6)}`;
-  }
-
   render() {
     const isSSR = Build.isServer;
     return (
       <Host
         data-version={version}
-        id={this.panelId}
         role="tabpanel"
         slot="panels"
         style={isSSR ? { display: `var(--post-tab-panel-${this.for}, none)` } : undefined}

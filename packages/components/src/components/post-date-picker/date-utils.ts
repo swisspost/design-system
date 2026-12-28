@@ -21,9 +21,9 @@ export function padIsoDate(isoDateString: string): string {
 /**
  * Convert an ISO 8601 formatted date string (YYYY-MM-DD) to a localtime date object.
  * @param isoDateString An ISO formatted, localtime date string.
- * @returns A localtime date object.
+ * @returns A localtime date object, which may be invalid if the input cannot be parsed.
  */
-export function isoToDate(isoDateString: string): Date | null {
+export function isoToDate(isoDateString: string): Date {
   return new Date(`${padIsoDate(isoDateString)}T00:00`);
 }
 
@@ -130,4 +130,18 @@ export function getDateFormat(localeCode: string, isBuddhistCalendar: boolean): 
  */
 export function isValidDate(date: Date): boolean {
   return date instanceof Date && !Number.isNaN(date.getTime()) && date.getFullYear() >= 1000;
+}
+
+/**
+ * Get the number of week rows a month needs in the calendar grid.
+ * @param date Any date of the month.
+ * @param firstDay The first day of the week (0 = Sunday, 1 = Monday, etc.).
+ * @returns The number of rows (4 to 6).
+ */
+export function getMonthRowCount(date: Date, firstDay: number): number {
+  const year = date.getFullYear();
+  const month = date.getMonth();
+  const offset = (new Date(year, month, 1).getDay() - firstDay + 7) % 7;
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  return Math.ceil((offset + daysInMonth) / 7);
 }

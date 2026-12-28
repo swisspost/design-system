@@ -81,15 +81,19 @@ export class IconsMigrationMap extends LitElement {
           icon => html`
             <dt>
               ${this.wrapIcon('code', icon.old)}
-              ${Array.isArray(icon.new)
-                ? icon.new.map(newIcon => this.wrapIcon('code', newIcon))
-                : this.wrapIcon('code', icon.new)}
+              ${
+                Array.isArray(icon.new)
+                  ? icon.new.map(newIcon => this.wrapIcon('code', newIcon))
+                  : this.wrapIcon('code', icon.new)
+              }
             </dt>
             <dd>
               ${this.wrapIcon('post-icon', icon.old)}
-              ${Array.isArray(icon.new)
-                ? icon.new.map(newIcon => this.wrapIcon('post-icon', newIcon))
-                : this.wrapIcon('post-icon', icon.new)}
+              ${
+                Array.isArray(icon.new)
+                  ? icon.new.map(newIcon => this.wrapIcon('post-icon', newIcon))
+                  : this.wrapIcon('post-icon', icon.new)
+              }
             </dd>
           `,
         )}

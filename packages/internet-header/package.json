@@ -52,7 +52,7 @@
   },
   "devDependencies": {
     "@percy/cypress": "3.1.9",
-    "@stencil/core": "4.45.6",
+    "@stencil/core": "4.45.8",
     "@stencil/sass": "3.3.4",
     "@stencil/store": "2.2.5",
     "@swisspost/design-system-cypress-config": "workspace:*",
@@ -70,7 +70,7 @@
     "jest": "catalog:jest",
     "jest-environment-jsdom": "29.7.0",
     "prettier": "catalog:",
-    "rimraf": "6.1.5",
+    "rimraf": "6.1.6",
     "sass": "1.109.0",
     "ts-jest": "catalog:jest",
     "typescript": "catalog:"

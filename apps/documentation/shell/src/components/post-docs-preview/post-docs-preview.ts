@@ -79,17 +79,19 @@ export class PostDocsPreview extends LitElement {
         allow="clipboard-write"
         src=${this.src}
       ></iframe>
-      ${isCovered
-        ? html`
-            <div class="spinner-bg palette palette-default">
-              <div class="spinner-modal">
-                <div class="spinner spinner-40 m-auto" role="status" aria-live="polite">
-                  <span class="visually-hidden">Loading the page…</span>
+      ${
+        isCovered
+          ? html`
+              <div class="spinner-bg palette palette-default">
+                <div class="spinner-modal">
+                  <div class="spinner spinner-40 m-auto" role="status" aria-live="polite">
+                    <span class="visually-hidden">Loading the page…</span>
+                  </div>
                 </div>
               </div>
-            </div>
-          `
-        : nothing}
+            `
+          : nothing
+      }
     `;
   }
 }

@@ -33,6 +33,7 @@ ol {
   font-size: tokens.get('stepper-step-label-font-size');
   font-weight: tokens.get('stepper-step-label-selected-font-weight');
   color: tokens.get('stepper-text-enabled-fg');
+  @include utilities.word-break();
 
   .active-step-label:has(+ span:empty) {
     visibility: hidden;

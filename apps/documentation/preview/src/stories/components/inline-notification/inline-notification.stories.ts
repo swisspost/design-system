@@ -129,9 +129,9 @@ function renderInlineNotification(args: Args) {
 
   return html`
     <div
-      class="inline-notification inline-notification-${variant}${!args.multiline
-        ? ' inline-notification-singleline'
-        : ''}"
+      class="inline-notification inline-notification-${variant}${
+        !args.multiline ? ' inline-notification-singleline' : ''
+      }"
       role="${role}"
     >
       ${unsafeHTML(titleHTML)}

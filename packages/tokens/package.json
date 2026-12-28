@@ -30,7 +30,7 @@
     "lint:fix": "eslint --fix",
     "format": "prettier . --write --ignore-path .gitignore --ignore-path ../../.gitignore --ignore-path .prettierignore",
     "format:check": "prettier . --check --ignore-path .gitignore --ignore-path ../../.gitignore --ignore-path .prettierignore",
-    "copy-files": "node ../../tooling/scripts/copy-files.mjs package.json README.md CONTRIBUTING.md CHANGELOG.md LICENSE \"*.scss\" dist"
+    "copy-files": "node ../../tooling/scripts/copy-files.mjs package.json README.md CONTRIBUTING.md CHANGELOG.md LICENSE dist"
   },
   "devDependencies": {
     "@swisspost/design-system-eslint-config": "workspace:*",
@@ -40,7 +40,7 @@
     "@types/node": "catalog:node",
     "eslint": "catalog:",
     "prettier": "catalog:",
-    "rimraf": "6.1.5",
+    "rimraf": "6.1.6",
     "style-dictionary": "5.8.1",
     "typescript": "catalog:"
   },

@@ -50,6 +50,7 @@ export function createStorage({
       getStorage().setItem(
         PERSISTED_STATE_KEY,
         JSON.stringify({
+          // eslint-disable-next-line no-restricted-syntax -- browser only
           ttl: Date.now() + ttl,
           sessionData: PLACEHOLDER,
           address: PLACEHOLDER,

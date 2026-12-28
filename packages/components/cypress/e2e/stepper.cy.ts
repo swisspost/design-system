@@ -225,4 +225,88 @@ describe('stepper', { baseUrl: null }, () => {
         });
       });
   });
+
+  // Temporary tests for links and buttons support until the official interactive stepper is implemented
+  describe('with links and buttons', () => {
+    const longLabel = 'Step 1 with a very long label that wraps onto several lines';
+
+    beforeEach(() => {
+      cy.get('post-stepper[data-hydrated] post-stepper-item').then($items => {
+        $items[0].innerHTML = `<a href="#step-1">${longLabel}</a>`;
+        $items[1].innerHTML = '<button type="button">Step 2</button>';
+      });
+
+      // Content changes inside the items do not trigger an update, setting the indexes does
+      cy.get('post-stepper')
+        .invoke('attr', 'current-index', 2)
+        .invoke('attr', 'selected-index', 0)
+        .wait(100);
+    });
+
+    it('should mark only steps containing a link or button as interactive', () => {
+      cy.get('post-stepper-item').then($items => {
+        expect($items[0]).to.have.class('stepper-item-interactive');
+        expect($items[1]).to.have.class('stepper-item-interactive');
+        expect($items.filter('.stepper-item-interactive').length).to.equal(2);
+      });
+    });
+
+    it('should copy only the text of a step containing a link into the mobile caption', () => {
+      cy.get('post-stepper')
+        .find('.active-step')
+        .should('contain.text', longLabel)
+        .find('a, button')
+        .should('not.exist');
+    });
+
+    describe('on desktop', () => {
+      beforeEach(() => {
+        cy.viewport(1280, 800);
+      });
+
+      it('should make the links and buttons reachable by keyboard', () => {
+        cy.get('body').focus();
+        cy.press(Cypress.Keyboard.Keys.TAB);
+        cy.focused().should('have.prop', 'tagName', 'A');
+        cy.press(Cypress.Keyboard.Keys.TAB);
+        cy.focused().should('have.prop', 'tagName', 'BUTTON');
+      });
+
+      it('should not scroll the clamped label when a long link is focused', () => {
+        cy.get('post-stepper-item').first().find('a').focus();
+        cy.get('post-stepper-item')
+          .first()
+          .shadow()
+          .find('.stepper-item-content')
+          .should('have.prop', 'scrollTop', 0);
+      });
+    });
+
+    describe('on mobile', () => {
+      beforeEach(() => {
+        cy.viewport(375, 800);
+      });
+
+      it('should cover the step indicator with the link', () => {
+        cy.get('post-stepper-item')
+          .first()
+          .then($item => {
+            const indicator = $item[0].shadowRoot.querySelector('.stepper-item-content');
+            const { left, top } = indicator.getBoundingClientRect();
+            const elementAtIndicator = $item[0].ownerDocument.elementFromPoint(left + 16, top + 16);
+
+            expect(elementAtIndicator).to.equal($item[0].querySelector('a'));
+          });
+      });
+
+      it('should keep plain text step labels available to assistive technologies', () => {
+        cy.get('post-stepper-item')
+          .last()
+          .shadow()
+          .find('.label')
+          .should('have.css', 'display')
+          .and('not.equal', 'none');
+      });
+    });
+  });
 });

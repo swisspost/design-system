@@ -74,13 +74,15 @@ const meta: MetaComponent = {
   decorators: [
     // The header prefers a `#PPM_HEADER_DATA` config over the API, so the page renders without any request.
     (story, { args }) => html`
-      ${args.localData
-        ? html`<script
-            id="PPM_HEADER_DATA"
-            type="application/json"
-            .textContent=${JSON.stringify(getLocalizedTestConfiguration(args.language))}
-          ></script>`
-        : nothing}
+      ${
+        args.localData
+          ? html`<script
+              id="PPM_HEADER_DATA"
+              type="application/json"
+              .textContent=${JSON.stringify(getLocalizedTestConfiguration(args.language))}
+            ></script>`
+          : nothing
+      }
       ${story()} ${fakeContent()}
     `,
   ],

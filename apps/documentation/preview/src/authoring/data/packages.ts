@@ -7,15 +7,10 @@ import metaIcons from '@preview/stories/packages/icons/package-icons.stories';
 import metaTokens from '@preview/stories/packages/tokens/tokens.stories';
 import metaThemeAGGrid from '@preview/stories/packages/theme-ag-grid/theme-ag-grid.stories';
 import { bookmarkUrl } from '@shared/urls';
-import { getPackageVersion } from '@shared/versions';
+import { RELEASE_VERSION } from '@shared/versions';
 
 export type PackageType =
-  | 'Styles'
-  | 'WebComponents'
-  | 'React'
-  | 'Angular'
-  | 'Assets'
-  | 'Typescript';
+  'Styles' | 'WebComponents' | 'React' | 'Angular' | 'Assets' | 'Typescript';
 
 export interface Package {
   type: PackageType;
@@ -83,21 +78,16 @@ function definePackage(
   metaId: string,
 ): Package {
   const npmName = `@swisspost/${dependencyName}`;
-  const version = getPackageVersion(npmName);
 
   return {
     type,
     name,
     npmName,
-    version: version !== null ? `v${version}` : '',
+    version: `v${RELEASE_VERSION}`,
     links: {
       github: {
         ariaLabel: `Source of ${name} package`,
-        href:
-          'https://github.com/swisspost/design-system/tree/' +
-          (version !== null
-            ? `@swisspost/${dependencyName}@${version}/packages/${packageName}`
-            : `main/packages/${packageName}`),
+        href: `https://github.com/swisspost/design-system/tree/${npmName}@${RELEASE_VERSION}/packages/${packageName}`,
       },
       docs: {
         ariaLabel: `Getting started with ${name} package`,
