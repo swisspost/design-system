@@ -1,9 +1,8 @@
 import { ApplicationConfig } from '@angular/core';
 import { provideRouter, Routes } from '@angular/router';
 import { providePostComponents } from '@swisspost/design-system-components-angular';
-import { provideOptimus } from '@openng/optimus-ui/config';
-import { swissPostPreset } from '@swisspost/design-system-optimusui-theme';
 import { App } from './app';
+import { uiProvider, uiRoute } from './ui-integration';
 
 const routes: Routes = [
   {
@@ -16,11 +15,7 @@ const routes: Routes = [
         path: 'home',
         loadComponent: () => import('./routes/home/home').then(m => m.Home),
       },
-      {
-        title: 'Optimus UI',
-        path: 'primeng',
-        loadComponent: () => import('./routes/primeng/primeng').then(m => m.PrimeNg),
-      },
+      uiRoute,
     ],
   },
   // Outside of `App`, as the pre-configured header replaces the self-managed one.
@@ -45,9 +40,5 @@ const routes: Routes = [
 ];
 
 export const appConfig: ApplicationConfig = {
-  providers: [
-    provideRouter(routes),
-    providePostComponents(),
-    provideOptimus({ theme: { preset: swissPostPreset } }),
-  ],
+  providers: [provideRouter(routes), providePostComponents(), uiProvider],
 };

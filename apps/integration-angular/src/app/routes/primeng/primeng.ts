@@ -1,6 +1,6 @@
 import { CurrencyPipe, DatePipe, LowerCasePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { TableModule } from '@openng/optimus-ui/table';
+import { TableModule } from 'primeng/table';
 
 interface Product {
   id: string;
