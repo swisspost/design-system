@@ -1,4 +1,4 @@
-import { nanoid, Required, Type } from '@/utils';
+import { Required, Type } from '@/utils';
 import { version } from '@root/package.json';
 import { Component, Element, h, Host, Prop, State, Build } from '@stencil/core';
 
@@ -15,7 +15,6 @@ export class PostTabItem {
 
   @Element() host!: HTMLPostTabItemElement;
 
-  @State() tabId!: string;
   @State() isPagesVariant = false;
 
   /**
@@ -40,7 +39,6 @@ export class PostTabItem {
   }
 
   componentWillLoad() {
-    this.tabId = `tab-${this.host.id || nanoid(6)}`;
     this.checkPagesVariant();
   }
 
@@ -59,7 +57,6 @@ export class PostTabItem {
     const isSSR = Build.isServer;
     return (
       <Host
-        id={this.tabId}
         role={this.isPagesVariant ? undefined : 'tab'}
         data-version={version}
         data-pages-variant={this.isPagesVariant.toString()}

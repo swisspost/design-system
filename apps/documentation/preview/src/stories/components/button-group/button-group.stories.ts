@@ -179,7 +179,7 @@ function CreateButtonTemplate(args: Args, context: StoryContext, index: number) 
           ?checked="${isSelected}"
           .checked="${isSelected}"
           @change="${(e: Event) => {
-            let isChecked = [];
+            let isChecked: number[];
             if ((e.target as HTMLInputElement).checked) {
               if (args.selected) {
                 isChecked = Array.from(new Set(args.selected.concat(position)));

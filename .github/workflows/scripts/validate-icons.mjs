@@ -5,8 +5,8 @@
  * were properly downloaded and meet quality standards.
  */
 
-import fs from 'fs';
-import path from 'path';
+import fs from 'node:fs';
+import path from 'node:path';
 
 const REPORT_PATH = 'packages/icons/public/report.json';
 const MAX_ICONS_TO_DISPLAY = 10;

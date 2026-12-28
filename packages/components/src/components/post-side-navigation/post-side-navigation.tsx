@@ -71,8 +71,8 @@ export class PostSideNavigation {
     this.host.removeEventListener('keydown', this.handleKeyDown);
   }
 
-  get dialog(): HTMLDialogElement {
-    return this.host.shadowRoot?.querySelector('dialog') as HTMLDialogElement;
+  get dialog(): HTMLDialogElement | null | undefined {
+    return this.host.shadowRoot?.querySelector('dialog');
   }
 
   private get collapsibleTrigger(): HTMLPostCollapsibleTriggerElement | null {

@@ -1,6 +1,6 @@
 {
   "name": "@swisspost/design-system-styles",
-  "version": "10.11.0",
+  "version": "10.12.0",
   "description": "Design System Styles for the Swiss Post web platform.",
   "author": "Swiss Post <design-system@post.ch>",
   "license": "Apache-2.0",
@@ -48,11 +48,11 @@
     "postcss": "8.5.35",
     "postcss-scss": "4.0.9",
     "prettier": "catalog:",
-    "rimraf": "6.1.5",
+    "rimraf": "6.1.6",
     "sass-embedded": "1.109.0",
     "stylelint": "catalog:",
     "typescript": "catalog:",
-    "vite": "7.3.8"
+    "vite": "8.4.6"
   },
   "prettier": "@swisspost/design-system-prettier-config",
   "sass": {

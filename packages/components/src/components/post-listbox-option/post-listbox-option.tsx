@@ -10,7 +10,6 @@ import { Component, Event, EventEmitter, h, Host, Prop } from '@stencil/core';
   shadow: true,
 })
 export class PostListboxOption {
-  private readonly optionId = crypto.randomUUID();
   /** A value string, similar to <option value="Value 1">Value 1 description</option> */
   @Prop({ reflect: true }) readonly value!: string;
 
@@ -33,7 +32,6 @@ export class PostListboxOption {
         /* Prevent focus change from triggering onblur event in post-autocomplete */
         onPointerDown={(e: PointerEvent) => e.preventDefault()}
         onClick={() => this.postOptionSelected.emit(this.value)}
-        id={`post-listbox-option-${this.optionId}`}
       >
         <span class="option-content">
           {this.value}

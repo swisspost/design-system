@@ -5,28 +5,32 @@
 
 ## Properties
 
-| Property    | Attribute   | Description                                                    | Type      | Default |
-| ----------- | ----------- | -------------------------------------------------------------- | --------- | ------- |
-| `collapsed` | `collapsed` | If `true`, the element is collapsed otherwise it is displayed. | `boolean` | `false` |
+| Property    | Attribute   | Description                              | Type      | Default |
+| ----------- | ----------- | ---------------------------------------- | --------- | ------- |
+| `collapsed` | `collapsed` | Whether the accordion item is collapsed. | `boolean` | `false` |
 
 
 ## Methods
 
 ### `toggle(force?: boolean) => Promise<boolean>`
 
-Triggers the collapse programmatically.
+Toggles the accordion item's state from collapsed to expanded and vice versa.
+
+If `force` is specified, the accordion item is forced to be expanded if it is set to `true`, or
+collapsed if it is set to `false`.
 
 #### Parameters
 
-| Name    | Type      | Description |
-| ------- | --------- | ----------- |
-| `force` | `boolean` |             |
+| Name    | Type      | Description                             |
+| ------- | --------- | --------------------------------------- |
+| `force` | `boolean` | - The next state of the accordion item. |
 
 #### Returns
 
 Type: `Promise<boolean>`
 
-
+The new state of the accordion item: `true` if it is expanded, `false` if it is
+collapsed.
 
 
 ## Slots
@@ -40,10 +44,11 @@ Type: `Promise<boolean>`
 
 ## Shadow Parts
 
-| Part                      | Description                                                  |
-| ------------------------- | ------------------------------------------------------------ |
-| `"post-accordion-body"`   | The element that holds the accordion item's content.         |
-| `"post-accordion-button"` | The element that toggles the accordion item (header button). |
+| Part                      | Description                                                                      |
+| ------------------------- | -------------------------------------------------------------------------------- |
+| `"post-accordion-body"`   | The element that holds the accordion item's content.                             |
+| `"post-accordion-button"` | The element that toggles the accordion item (header button).                     |
+| `"post-accordion-icon"`   | The chevron icon indicating whether the accordion item is expanded or collapsed. |
 
 
 ## Dependencies

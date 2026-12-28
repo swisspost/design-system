@@ -72,9 +72,11 @@ export class PostDocsGlobalsMenus extends LitElement {
                 @click=${() => this.select(name, value)}
               >
                 <span class="flex-fill text-start">${label}</span>
-                ${isCurrent
-                  ? html`<post-icon name="checkmark" aria-hidden="true"></post-icon>`
-                  : nothing}
+                ${
+                  isCurrent
+                    ? html`<post-icon name="checkmark" aria-hidden="true"></post-icon>`
+                    : nothing
+                }
               </button>
             </post-menu-item>
           `;

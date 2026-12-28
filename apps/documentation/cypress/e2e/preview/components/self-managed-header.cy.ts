@@ -43,7 +43,8 @@ describe('Self-managed Header docs', () => {
     cy.get('.main-story pre').as('source');
     cy.get('@source').should('contain.text', '<post-header text-menu="Menu">');
 
-    getControlRow('textMenu').find('textarea').clear().type('Menü');
+    getControlRow('textMenu').find('textarea').clear();
+    getControlRow('textMenu').find('textarea').type('Menü');
     getControlRow('Application title').find('textarea').type('[Application Title]');
 
     cy.get('@storyHeader').should('have.attr', 'text-menu', 'Menü');

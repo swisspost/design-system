@@ -1,5 +1,20 @@
 # @swisspost/design-system-styles
 
+## 10.12.0
+
+### Patch Changes
+
+- Added the `post-klp-login-widget` component to simplify KLP session handling for applications. Existing `post-menu` implementations remain supported with 100% backwards compatibility. (by [@oliverschuerch](https://github.com/oliverschuerch) and [@Copilot](https://github.com/Copilot) with [#8801](https://github.com/swisspost/design-system/pull/8801))
+
+- Fixed the `post-header` repeatedly collapsing and expanding when scrolling slowly on pages with absolutely positioned elements near the top. (by [@alionazherdetska](https://github.com/alionazherdetska) with [#9076](https://github.com/swisspost/design-system/pull/9076))
+
+- Changed the styling of the "Cookie Settings" button so it looks like the other links in the footer. (by [@AndrinAAF](https://github.com/AndrinAAF) and [@yomonom](https://github.com/yomonom) with [#9116](https://github.com/swisspost/design-system/pull/9116))
+
+- Added styles to properly size and align the icon in the small date picker input, and adjusted the input’s end padding to prevent the date icon from overlapping the validation icon. (by [@myrtasakellariou](https://github.com/myrtasakellariou) and [@alionazherdetska](https://github.com/alionazherdetska) with [#8967](https://github.com/swisspost/design-system/pull/8967))
+- Updated dependencies:
+  - @swisspost/design-system-icons@10.12.0
+  - @swisspost/design-system-tokens@10.12.0
+
 ## 10.11.0
 
 ### Patch Changes

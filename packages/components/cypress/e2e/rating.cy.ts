@@ -14,6 +14,15 @@ describe('Rating', () => {
       cy.get('@stars').should('exist');
     });
 
+    it('should only transition the star colors', () => {
+      cy.get('@stars')
+        .first()
+        .find('.stroke, .fill')
+        .each($icon => {
+          cy.wrap($icon).should('have.css', 'transition-property', 'color');
+        });
+    });
+
     it('should set stars length according to the "stars" prop', () => {
       cy.get('@rating').should('not.have.attr', 'stars');
       cy.get('@stars')

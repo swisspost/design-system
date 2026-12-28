@@ -28,6 +28,7 @@ function randomInt(bound: number): number {
   const draw = new Uint32Array(1);
   let value: number;
   do {
+    // eslint-disable-next-line no-restricted-syntax -- browser only
     value = crypto.getRandomValues(draw)[0] & mask;
   } while (value >= bound);
   return value;

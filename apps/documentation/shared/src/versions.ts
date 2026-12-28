@@ -1,5 +1,5 @@
-import { coerce, gt, major, prerelease, rcompare } from 'semver';
-import docsPackage from '../../package.json';
+import { gt, major, prerelease, rcompare } from 'semver';
+import stylesPackage from '@swisspost/design-system-styles/package.json';
 
 const LOCAL_VERSIONS_URL = '/assets/versions.json';
 const REMOTE_VERSIONS_URL = 'https://design-system.post.ch/assets/versions.json';
@@ -18,10 +18,12 @@ export interface Release {
 
 type ReleaseEntry = Omit<Release, 'distTag'>;
 
-const docsDependencies: Record<string, string> = {
-  ...docsPackage.dependencies,
-  ...docsPackage.devDependencies,
-};
+/**
+ * The documented release. All the `@swisspost` packages share its version
+ * (changesets `fixed` group). The dependency ranges can't be used, they're
+ * `workspace:*`.
+ */
+export const RELEASE_VERSION = stylesPackage.version;
 
 let request: Promise<Release[]> | null = null;
 
@@ -48,17 +50,9 @@ export function getReleases(): Promise<Release[]> {
   return request;
 }
 
-export function getPackageVersion(name: string): string | null {
-  const range = docsDependencies[name];
-  return range ? (coerce(range, { includePrerelease: true })?.version ?? null) : null;
-}
-
 export async function getLatestRelease(): Promise<Release | null> {
-  const currentVersion = getPackageVersion('@swisspost/design-system-styles');
-  if (!currentVersion) return null;
-
   const releases = await getReleases();
-  return releases.find(release => major(release.version) === major(currentVersion)) ?? null;
+  return releases.find(release => major(release.version) === major(RELEASE_VERSION)) ?? null;
 }
 
 function getDistTag(release: ReleaseEntry, releases: ReleaseEntry[]): string {
