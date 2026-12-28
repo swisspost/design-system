@@ -198,6 +198,95 @@ test.describe('SSR compatibility', () => {
   });
 });
 
+// Relies on the @stencil/core patch in /patches, which scopes the hydration ids to each render call.
+test.describe('SSR hydration ids', () => {
+  const getHydrationIds = (html: string) =>
+    html.match(/\s(?:s-id|c-id)="[^"]*"|<!--[a-z]\.[^>]*-->/g)?.join('') ?? '';
+
+  test('should be identical for every request', async ({ request }) => {
+    const sequential = [];
+    for (let i = 0; i < 2; i++) {
+      sequential.push(await (await request.get('/ssr')).text());
+    }
+    const concurrent = await Promise.all(
+      [0, 1, 2].map(async () => (await request.get('/ssr')).text()),
+    );
+    const [first, ...others] = [...sequential, ...concurrent].map(getHydrationIds);
+
+    expect(first).not.toBe('');
+    for (const ids of others) expect(ids).toBe(first);
+  });
+
+  // Each component wrapper is a separate render call, so identical components get the same ids.
+  test.describe('with identical components', () => {
+    test.beforeEach(async ({ page, request }) => {
+      const html = await (await request.get('/ssr-ids')).text();
+      expect(html.match(/<post-accordion-item[^>]*\ss-id="1"/g)).toHaveLength(6);
+      expect(html.match(/<post-language-menu-item[^>]*\ss-id="1"/g)).toHaveLength(6);
+
+      // Stencil only hydrates server rendered elements, not ones React re-rendered on the client.
+      // Stencil removes the `s-id` of every element it hydrates, whenever the scripts run.
+      await page.addInitScript(() => {
+        const serverNodes = new WeakSet<Node>();
+        const collect = (records: MutationRecord[]) => {
+          records.forEach(record => {
+            if (record.oldValue !== null) serverNodes.add(record.target);
+          });
+        };
+        const observer = new MutationObserver(collect);
+        observer.observe(document, {
+          subtree: true,
+          attributeFilter: ['s-id'],
+          attributeOldValue: true,
+        });
+        Object.assign(window, {
+          isServerNode: (el: Element) => {
+            collect(observer.takeRecords());
+            return serverNodes.has(el);
+          },
+        });
+      });
+      await page.goto('/ssr-ids');
+      await expect(page.locator('post-language-menu-item[data-hydrated] a')).toHaveCount(6);
+      await expect(page.locator('post-accordion-item post-collapsible[data-hydrated]')).toHaveCount(
+        6,
+      );
+
+      const isServerNode = await page
+        .locator('post-accordion-item, post-language-menu-item')
+        .evaluateAll(elements =>
+          elements.map(el =>
+            (window as unknown as { isServerNode: (el: Element) => boolean }).isServerNode(el),
+          ),
+        );
+      expect(isServerNode).not.toContain(false);
+    });
+
+    test('should keep the slotted content in its own component', async ({ page }) => {
+      const links = page.locator('post-language-menu-item a');
+      await expect(links).toHaveText([
+        'deGerman',
+        'frFrench',
+        'enEnglish',
+        'deGerman',
+        'frFrench',
+        'enEnglish',
+      ]);
+    });
+
+    test('should handle the interactions of each component separately', async ({ page }) => {
+      const [first, second] = [0, 1].map(index =>
+        page.locator('post-accordion').nth(index).locator('post-accordion-item'),
+      );
+
+      await second.nth(1).locator('button').click();
+      await expect(second.nth(1)).not.toHaveAttribute('collapsed');
+      await expect(second.nth(0)).toHaveAttribute('collapsed');
+      await expect(first.nth(1)).toHaveAttribute('collapsed');
+    });
+  });
+});
+
 test.describe('SSR compatibility without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
