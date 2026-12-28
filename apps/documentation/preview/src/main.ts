@@ -3,6 +3,7 @@ import { dirname, join } from 'node:path';
 import type { StorybookConfig } from '@storybook/web-components-vite';
 import type { InlineConfig } from 'vite';
 import { mergeConfig } from 'vite';
+import remarkGfm from 'remark-gfm';
 import rehypeSlug from 'rehype-slug';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import { NODE_MODULES, PUBLIC_DIR } from '../../paths';
@@ -34,6 +35,7 @@ const config: StorybookConfig = {
       options: {
         mdxPluginOptions: {
           mdxCompileOptions: {
+            remarkPlugins: [remarkGfm],
             rehypePlugins: [
               rehypeSlug,
               [
