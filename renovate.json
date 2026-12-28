@@ -60,6 +60,12 @@
       "matchUpdateTypes": ["digest", "patch", "minor", "major"]
     },
     {
+      "matchPackageNames": ["eslint-plugin-react"],
+      "prBodyNotes": [
+        "Check whether eslint-plugin-react supports ESLint 10. If it does, remove the React compatibility wrappers and @eslint/compat when no longer needed. See https://github.com/jsx-eslint/eslint-plugin-react/pull/4022."
+      ]
+    },
+    {
       "extends": ["monorepo:nextjs"],
       "groupName": "nextjs monorepo",
       "matchUpdateTypes": ["digest", "patch", "minor", "major"]
