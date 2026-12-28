@@ -227,8 +227,8 @@ catalogs:
       version: 0.16.4
   cypress:
     cypress:
-      specifier: 16.6.0
-      version: 16.6.0
+      specifier: 16.7.0
+      version: 16.7.0
     cypress-axe:
       specifier: 1.7.0
       version: 1.7.0
@@ -378,7 +378,7 @@ importers:
         version: 1.33.2(supports-color@8.1.1)(typescript@6.0.3)
       '@percy/cypress':
         specifier: 3.1.9
-        version: 3.1.9(cypress@16.6.0)(supports-color@8.1.1)
+        version: 3.1.9(cypress@16.7.0)(supports-color@8.1.1)
       '@storybook/addon-docs':
         specifier: 9.1.22
         version: 9.1.22(@types/react@19.3.4)(storybook@9.1.22(@testing-library/dom@10.4.2)(prettier@3.10.3)(supports-color@8.1.1)(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(less@4.9.1(supports-color@8.1.1))(lightningcss@1.33.0)(sass-embedded@1.109.0)(sass@1.109.0)(yaml@2.9.1)))
@@ -423,10 +423,10 @@ importers:
         version: 10.1.0
       cypress:
         specifier: catalog:cypress
-        version: 16.6.0
+        version: 16.7.0
       cypress-axe:
         specifier: catalog:cypress
-        version: 1.7.0(axe-core@4.14.0)(cypress@16.6.0)
+        version: 1.7.0(axe-core@4.14.0)(cypress@16.7.0)
       eslint:
         specifier: 'catalog:'
         version: 9.39.5(jiti@2.7.0)(supports-color@8.1.1)
@@ -694,7 +694,7 @@ importers:
     devDependencies:
       '@percy/cypress':
         specifier: 3.1.9
-        version: 3.1.9(cypress@16.6.0)(supports-color@10.2.2)
+        version: 3.1.9(cypress@16.7.0)(supports-color@10.2.2)
       '@playwright/test':
         specifier: 'catalog:'
         version: 1.66.1
@@ -739,16 +739,16 @@ importers:
         version: 2.4.1
       cypress:
         specifier: catalog:cypress
-        version: 16.6.0
+        version: 16.7.0
       cypress-axe:
         specifier: catalog:cypress
-        version: 1.7.0(axe-core@4.14.0)(cypress@16.6.0)
+        version: 1.7.0(axe-core@4.14.0)(cypress@16.7.0)
       cypress-real-events:
         specifier: catalog:cypress
-        version: 1.15.1(cypress@16.6.0)
+        version: 1.15.1(cypress@16.7.0)
       cypress-storybook:
         specifier: catalog:cypress
-        version: 1.0.0(cypress@16.6.0)
+        version: 1.0.0(cypress@16.7.0)
       eslint:
         specifier: 'catalog:'
         version: 9.39.5(jiti@2.7.0)(supports-color@10.2.2)
@@ -1051,7 +1051,7 @@ importers:
     devDependencies:
       '@percy/cypress':
         specifier: 3.1.9
-        version: 3.1.9(cypress@16.6.0)(supports-color@10.2.2)
+        version: 3.1.9(cypress@16.7.0)(supports-color@10.2.2)
       '@stencil/core':
         specifier: 4.45.8
         version: 4.45.8
@@ -1087,13 +1087,13 @@ importers:
         version: 26.6.12
       cypress:
         specifier: catalog:cypress
-        version: 16.6.0
+        version: 16.7.0
       cypress-real-events:
         specifier: catalog:cypress
-        version: 1.15.1(cypress@16.6.0)
+        version: 1.15.1(cypress@16.7.0)
       cypress-storybook:
         specifier: catalog:cypress
-        version: 1.0.0(cypress@16.6.0)
+        version: 1.0.0(cypress@16.7.0)
       eslint:
         specifier: 'catalog:'
         version: 9.39.5(jiti@2.7.0)(supports-color@10.2.2)
@@ -1291,7 +1291,7 @@ importers:
         version: 26.6.12
       cypress:
         specifier: catalog:cypress
-        version: 16.6.0
+        version: 16.7.0
       eslint:
         specifier: 'catalog:'
         version: 9.39.5(jiti@2.7.0)(supports-color@10.2.2)
@@ -6121,8 +6121,8 @@ packages:
     peerDependencies:
       cypress: '*'
 
-  cypress@16.6.0:
-    resolution: {integrity: sha512-a/abeiS3Knz+V7WJU7pXGfgBoQTOP2T2Syq0y5pFStHZ7a92ojE0xw9v1L8fXCnUuPEsv+Hb300HRDPjizDKXw==}
+  cypress@16.7.0:
+    resolution: {integrity: sha512-GB/Zt4xxoQgnM5ha0nKusIQe8wZavYBY/KWxpaqiqP9TR5z/QcfgyTf4Vi6JXBdxy0Awhp4rciqPIlNdI0M+Dg==}
     engines: {node: ^22.0.0 || ^24.0.0 || >=26.0.0}
     hasBin: true
 
@@ -14312,17 +14312,17 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  '@percy/cypress@3.1.9(cypress@16.6.0)(supports-color@10.2.2)':
+  '@percy/cypress@3.1.9(cypress@16.7.0)(supports-color@10.2.2)':
     dependencies:
       '@percy/sdk-utils': 1.32.3-beta.1(supports-color@10.2.2)
-      cypress: 16.6.0
+      cypress: 16.7.0
     transitivePeerDependencies:
       - supports-color
 
-  '@percy/cypress@3.1.9(cypress@16.6.0)(supports-color@8.1.1)':
+  '@percy/cypress@3.1.9(cypress@16.7.0)(supports-color@8.1.1)':
     dependencies:
       '@percy/sdk-utils': 1.32.3-beta.1(supports-color@8.1.1)
-      cypress: 16.6.0
+      cypress: 16.7.0
     transitivePeerDependencies:
       - supports-color
 
@@ -16473,20 +16473,20 @@ snapshots:
 
   csstype@3.2.3: {}
 
-  cypress-axe@1.7.0(axe-core@4.14.0)(cypress@16.6.0):
+  cypress-axe@1.7.0(axe-core@4.14.0)(cypress@16.7.0):
     dependencies:
       axe-core: 4.14.0
-      cypress: 16.6.0
+      cypress: 16.7.0
 
-  cypress-real-events@1.15.1(cypress@16.6.0):
+  cypress-real-events@1.15.1(cypress@16.7.0):
     dependencies:
-      cypress: 16.6.0
+      cypress: 16.7.0
 
-  cypress-storybook@1.0.0(cypress@16.6.0):
+  cypress-storybook@1.0.0(cypress@16.7.0):
     dependencies:
-      cypress: 16.6.0
+      cypress: 16.7.0
 
-  cypress@16.6.0:
+  cypress@16.7.0:
     dependencies:
       '@cypress/request': 4.0.1
       '@cypress/xvfb': 1.2.4(supports-color@8.1.1)
