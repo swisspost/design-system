@@ -45,6 +45,17 @@ describe('config.service.ts', () => {
   });
 
   describe('generateConfigUrl', () => {
+    it('preserves the cause of an invalid config URL', () => {
+      let caught: unknown;
+      try {
+        generateConfigUrl('topos', 'prod', 'de', 'invalid host');
+      } catch (error) {
+        caught = error;
+      }
+      expect(caught).toHaveProperty('message', 'Internet Header: Config URL is invalid.');
+      expect(caught).toHaveProperty('cause.name', 'TypeError');
+    });
+
     it('should return a test URL', () => {
       expect(generateConfigUrl('test', 'int01', 'de')).toEqual(
         'assets/config/test-configuration.json',

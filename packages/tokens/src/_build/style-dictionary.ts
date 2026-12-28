@@ -38,9 +38,8 @@ StyleDictionary.registerTransform({
   name: 'swisspost/scss-no-unitless-zero-values',
   type: 'value',
   filter: token => {
-    let transformType = false;
     const typeToCheck = token.$type as string;
-    transformType = NO_UNITLESS_ZERO_VALUE_TOKEN_TYPES.includes(typeToCheck);
+    const transformType = NO_UNITLESS_ZERO_VALUE_TOKEN_TYPES.includes(typeToCheck);
     if (transformType) {
       return token.$value === '0';
     } else {
