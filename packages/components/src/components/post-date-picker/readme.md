@@ -13,6 +13,7 @@
 | `max`                             | `max`                  | Maximum possible date to select. Must be a valid date in ISO 8601 format (YYYY-MM-DD).                                                                                                                                                                                                                  | `string`                                                                                                  | `undefined`         |
 | `min`                             | `min`                  | Minimum possible date to select. Must be a valid date in ISO 8601 format (YYYY-MM-DD).                                                                                                                                                                                                                  | `string`                                                                                                  | `undefined`         |
 | `range`                           | `range`                | Whether the date picker expects a range selection or a single date selection.                                                                                                                                                                                                                           | `boolean`                                                                                                 | `false`             |
+| `textClose`                       | `text-close`           | Accessible label for the close button in the small-viewport calendar dialog. Defaults to a translated label for German, French, Italian and English, or English for other locales.                                                                                                                      | `string`                                                                                                  | `undefined`         |
 | `textNextDecade` _(required)_     | `text-next-decade`     | Label for "Next decade" button.                                                                                                                                                                                                                                                                         | `string`                                                                                                  | `undefined`         |
 | `textNextMonth` _(required)_      | `text-next-month`      | Label for "Next month" button.                                                                                                                                                                                                                                                                          | `string`                                                                                                  | `undefined`         |
 | `textNextYear` _(required)_       | `text-next-year`       | Label for "Next year" button.                                                                                                                                                                                                                                                                           | `string`                                                                                                  | `undefined`         |
@@ -27,7 +28,7 @@
 
 ### `hide() => Promise<void>`
 
-Hides the popover calendar.
+Hides the calendar, whether displayed as a modal or a popover.
 
 #### Returns
 
@@ -37,7 +38,7 @@ Type: `Promise<void>`
 
 ### `show() => Promise<void>`
 
-Displays the popover calendar, focusing the first calendar item.
+Displays the calendar in a modal on small viewports, or in a popover otherwise.
 
 #### Returns
 
@@ -59,12 +60,15 @@ Type: `Promise<void>`
 
 - [post-icon](../post-icon)
 - [post-popovercontainer](../post-popovercontainer)
+- [post-closebutton](../post-closebutton)
 
 ### Graph
 ```mermaid
 graph TD;
   post-date-picker --> post-icon
   post-date-picker --> post-popovercontainer
+  post-date-picker --> post-closebutton
+  post-closebutton --> post-icon
   style post-date-picker fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

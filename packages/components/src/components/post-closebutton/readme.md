@@ -23,6 +23,7 @@
 
 ### Used by
 
+ - [post-date-picker](../post-date-picker)
  - [post-megadropdown](../post-megadropdown)
  - [post-popover](../post-popover)
  - [post-side-navigation](../post-side-navigation)
@@ -35,6 +36,7 @@
 ```mermaid
 graph TD;
   post-closebutton --> post-icon
+  post-date-picker --> post-closebutton
   post-megadropdown --> post-closebutton
   post-popover --> post-closebutton
   post-side-navigation --> post-closebutton
