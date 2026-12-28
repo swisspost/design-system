@@ -51,7 +51,6 @@
     "@swisspost/design-system-eslint-config": "workspace:*",
     "@swisspost/design-system-prettier-config": "workspace:*",
     "@swisspost/design-system-tsconfig": "workspace:*",
-    "@types/eslint-scope": "3.7.7",
     "@types/jest": "catalog:jest",
     "@typescript-eslint/rule-tester": "8.76.0",
     "concurrently": "10.1.0",
