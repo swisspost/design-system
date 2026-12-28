@@ -31,7 +31,7 @@ describe('Pre-configured Header docs', () => {
           expect($wrapper[0].scrollHeight).to.equal($wrapper[0].clientHeight);
         });
 
-      cy.get('@storyWindow').then(win => {
+      cy.get('@storyWindow').should(win => {
         const doc = win.document.documentElement;
         expect(doc.scrollHeight).to.be.greaterThan(doc.clientHeight);
         win.scrollTo(0, 100);
