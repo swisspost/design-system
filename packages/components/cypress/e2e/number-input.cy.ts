@@ -27,6 +27,20 @@ describe('number-input', () => {
     cy.get('@step-buttons').should('have.class', 'disabled');
   });
 
+  it('keeps the step buttons in sync after the component is moved in the DOM', () => {
+    cy.get('@number-input').then($numberInput => {
+      const target = $numberInput[0].ownerDocument.createElement('div');
+      $numberInput[0].parentElement.append(target);
+      target.append($numberInput[0]);
+    });
+
+    cy.get('@number-input').find('.step-button').should('have.length', 2);
+
+    cy.get('@input').invoke('attr', 'disabled', '');
+
+    cy.get('@number-input').find('.step-button').should('have.class', 'disabled');
+  });
+
   describe('increment', () => {
     const val = 0;
     const max = 5;
