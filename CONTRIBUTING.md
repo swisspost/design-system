@@ -234,7 +234,9 @@ A new component must meet the following criteria before it can be released.
 - It has unit tests, if applicable
 - It has integration tests in Angular, React (Next.js) and vanilla fixtures with Playwright
 - It is documented in Storybook with all variants, accessibility guidance and installation instructions
+#### Expected investment
 
+Changes to the Design System affect a lot of teams, therefore we're carefully reviewing each change. Expect at least one round of fixes, potentially more for more complex contributions.
 ### CSS Custom Properties
 
 As per resolution of the [discussion about sass variables vs. CSS custom properties](https://github.com/swisspost/design-system/discussions/1380), CSS custom properties should be used if they provide meaningful ways to interact with the component. Per default, not every possible value should be a custom property.
