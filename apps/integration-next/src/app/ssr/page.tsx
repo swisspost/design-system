@@ -357,7 +357,14 @@ export default function Home({ searchParams }: { readonly searchParams?: Promise
       <h2>Menu</h2>
       {/* Throws Hydration Errors */}
       <PostMenuTrigger for="menu-one">
-        <button className="btn btn-primary">Menu button</button>
+        <button
+          className="btn btn-primary"
+          type="button"
+          aria-haspopup="menu"
+          aria-expanded="false"
+        >
+          Menu button
+        </button>
       </PostMenuTrigger>
       <PostMenu id="menu-one" label="Menu">
         <PostMenuItem>
