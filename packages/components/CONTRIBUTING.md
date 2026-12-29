@@ -27,7 +27,7 @@ To run the tests in watch mode, run:
 pnpm components:unit:watch
 ```
 
-The unit tests use Vitest with Stencil's `mock-doc` DOM environment. To update snapshots, run:
+The unit tests use Vitest with the jsdom environment. To update snapshots, run:
 
 ```bash
 pnpm --filter design-system-components unit:updatesnapshot

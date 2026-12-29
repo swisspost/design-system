@@ -745,6 +745,9 @@ importers:
       http-server:
         specifier: 14.1.1
         version: 14.1.1(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
+      jsdom:
+        specifier: 27.4.0
+        version: 27.4.0(supports-color@10.2.2)
       memfs:
         specifier: 4.80.1
         version: 4.80.1

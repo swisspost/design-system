@@ -29,12 +29,7 @@ export default defineVitestConfig({
         test: {
           name: 'spec',
           include: ['src/**/*.spec.{ts,tsx}'],
-          environment: 'stencil',
-          environmentOptions: {
-            stencil: {
-              domEnvironment: 'mock-doc',
-            },
-          },
+          environment: 'jsdom',
           globals: true,
           unstubGlobals: true,
           setupFiles: ['./src/test-setup.ts'],

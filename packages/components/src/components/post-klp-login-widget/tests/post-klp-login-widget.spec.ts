@@ -85,7 +85,14 @@ describe('post-klp-login-widget', () => {
     Object.defineProperty(navigator, 'language', { value: languages[0], configurable: true });
   }
 
-  beforeEach(() => setBrowserLanguages([]));
+  beforeEach(() => {
+    setBrowserLanguages([]);
+    // The platform never answers a spec; tests resolve it explicitly.
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() => new Promise(() => {})),
+    );
+  });
 
   afterEach(() => {
     delete (navigator as { languages?: readonly string[] }).languages;

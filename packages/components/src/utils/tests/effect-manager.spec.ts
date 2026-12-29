@@ -128,12 +128,17 @@ describe('EffectManager', () => {
 
       it('should remove a `once` listener even when the callback throws', () => {
         callback.mockImplementation(throwError);
+        // Like browsers, jsdom reports listener exceptions instead of throwing them from dispatch.
+        const onError = vi.fn((event: ErrorEvent) => event.preventDefault());
+        globalThis.addEventListener('error', onError);
 
         manager.addEventListener(target, 'click', callback, { once: true });
         target.dispatchEvent(new Event('click'));
         target.dispatchEvent(new Event('click'));
+        globalThis.removeEventListener('error', onError);
 
         expect(callback).toHaveBeenCalledTimes(1);
+        expect(onError).toHaveBeenCalledTimes(1);
         expect(manager.effectCount).toBe(0);
       });
     });
