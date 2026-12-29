@@ -110,7 +110,7 @@ export class PostDatePicker {
   @Watch('min')
   updateMin() {
     this.dpInstance?.update({ minDate: this.min ? isoToDate(this.min) : false });
-    this.updateMask();
+    this.updateMask(true);
   }
 
   /**
@@ -123,7 +123,7 @@ export class PostDatePicker {
   @Watch('max')
   updateMax() {
     this.dpInstance?.update({ maxDate: this.max ? isoToDate(this.max) : false });
-    this.updateMask();
+    this.updateMask(true);
   }
 
   /**
@@ -1022,14 +1022,21 @@ export class PostDatePicker {
     }
   }
 
-  private updateMask() {
+  private updateMask(preserveInput = false) {
     if (this.dpInput) {
       const wasFocused = document.activeElement === this.dpInput;
+      const state = {
+        value: getNativeValue(this.dpInput),
+        selection: [this.dpInput.selectionStart, this.dpInput.selectionEnd] as [number, number],
+      };
       this.inputMask?.destroy();
       this.setUpMask();
       this.setupValueOverride();
 
-      if (this.dpInstance.selectedDates.length > 0) {
+      if (preserveInput) {
+        setNativeValue(this.dpInput, maskitoTransform(state.value, this.maskOptions));
+        this.dpInput.setSelectionRange(...state.selection);
+      } else if (this.dpInstance.selectedDates.length > 0) {
         setNativeValue(this.dpInput, this.formatDatesForMask(this.dpInstance.selectedDates));
       }
 

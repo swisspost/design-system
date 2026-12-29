@@ -518,6 +518,47 @@ describe('date-picker', { includeShadowDom: true }, () => {
         });
       });
 
+      (['min', 'max'] as const).forEach(bound => {
+        it(`should preserve edited text and selection when ${bound} changes`, () => {
+          cy.get('@date-picker').invoke('attr', 'locale', 'de');
+          cy.get('@input').should(haveDisplayValue('dd.mm.yyyy'));
+          cy.get('@input').then($input => {
+            ($input[0] as HTMLInputElement).value = '2026-03-10';
+          });
+          cy.get('@input').should(haveDisplayValue('10.03.2026'));
+          cy.get('@input')
+            .focus()
+            .then($input => {
+              ($input[0] as HTMLInputElement).setSelectionRange(0, 2);
+            });
+          cy.get('@input').type('20');
+          cy.get('@input').should(haveDisplayValue('20.03.2026'));
+          cy.get('@input').then($input => {
+            ($input[0] as HTMLInputElement).setSelectionRange(3, bound === 'min' ? 3 : 5);
+          });
+          if (bound === 'max') cy.get('@date-picker').invoke('addClass', 'form-floating');
+          cy.get('@date-picker').invoke(
+            'attr',
+            bound,
+            bound === 'min' ? '2026-01-01' : '2026-12-31',
+          );
+          cy.get('@input').should($input => {
+            const input = $input[0] as HTMLInputElement;
+            expect(input.ownerDocument.activeElement).to.equal(input);
+            expect(input.selectionStart).to.equal(3);
+            expect(input.selectionEnd).to.equal(bound === 'min' ? 3 : 5);
+          });
+          cy.get('@input').should(haveDisplayValue('20.03.2026'));
+          cy.get('@input').should('have.value', '2026-03-20');
+          cy.get('@date-picker').invoke(
+            'attr',
+            bound,
+            bound === 'min' ? '2026-03-25' : '2026-03-15',
+          );
+          cy.get('@input').should(haveDisplayValue(bound === 'min' ? '25.03.2026' : '15.03.2026'));
+        });
+      });
+
       it('should constrain typed dates to the configured maximum', () => {
         cy.get('@date-picker').invoke('attr', 'locale', 'de');
         cy.get('@input').should(haveDisplayValue('dd.mm.yyyy'));
