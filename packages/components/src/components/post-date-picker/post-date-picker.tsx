@@ -5,7 +5,6 @@ import {
 } from '@/components/post-date-picker/native-input-value';
 import {
   BUDDHIST_CALENDAR_LOCALES,
-  BUDDHIST_CALENDAR_YEAR_OFFSET,
   DateValue,
   FALLBACK_LANGUAGE_CODE,
   getFocusableChildren,
@@ -792,10 +791,6 @@ export class PostDatePicker {
     const maxDate = this.max ? isoToDate(this.max) : new Date(9999, 11, 31);
 
     if (minDate.getFullYear() < 1000) minDate.setFullYear(1000, 0, 1);
-    if (this.isBuddhistCalendar) {
-      minDate.setFullYear(minDate.getFullYear() + BUDDHIST_CALENDAR_YEAR_OFFSET);
-      maxDate.setFullYear(maxDate.getFullYear() + BUDDHIST_CALENDAR_YEAR_OFFSET);
-    }
 
     const maskOptions = this.range
       ? maskitoDateRange({

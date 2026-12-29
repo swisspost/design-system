@@ -488,6 +488,21 @@ describe('date-picker', { includeShadowDom: true }, () => {
           expect(Reflect.get(input, 'value')).to.equal('2026-03-31');
         });
       });
+
+      it('should keep Thai leap-day bounds in the Gregorian calendar', () => {
+        cy.get('@date-picker').invoke('attr', 'locale', 'th-TH').wait(500);
+        cy.get('@date-picker').invoke('attr', 'min', '2024-02-29');
+        cy.get('@date-picker').invoke('attr', 'max', '2024-02-29');
+        cy.get('@date-picker').invoke('attr', 'value', '2024-02-29');
+        cy.get('@toggle').click();
+
+        cy.get('@container')
+          .find('[data-iso-date="2024-02-28"]')
+          .should('have.class', '-disabled-');
+        cy.get('@container')
+          .find('[data-iso-date="2024-02-29"]')
+          .should('not.have.class', '-disabled-');
+      });
     });
   });
 
