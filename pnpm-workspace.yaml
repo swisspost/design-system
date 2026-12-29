@@ -7,7 +7,7 @@ catalog:
   '@playwright/test': 1.66.1
   'eslint': 10.17.0
   'prettier': 3.10.3
-  'stylelint': 17.16.0
+  'stylelint': 18.3.0
   'typescript': 6.0.3
 
 catalogs:
