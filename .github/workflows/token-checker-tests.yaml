@@ -4,6 +4,7 @@ on:
     paths:
       - 'utilities/token-checker.cjs'
       - 'utilities/token-checker.test.cjs'
+      - '.github/workflows/token-checker-tests.yaml'
 
 permissions:
   contents: read

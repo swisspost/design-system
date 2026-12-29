@@ -42,6 +42,24 @@ const runWithScanFailure = location => {
   });
 };
 
+const runWithMapFailure = () => {
+  const script = `
+    const fs = require('node:fs').promises;
+    fs.readFile = async file => {
+      if (String(file).endsWith('_components.scss')) {
+        throw new Error('map read failure');
+      }
+      return '$post-test: (token: value);';
+    };
+    fs.readdir = async () => [];
+    require(process.argv[1]);
+  `;
+  return spawnSync(process.execPath, ['-e', script, checker], {
+    cwd: path.join(__dirname, '..'),
+    encoding: 'utf8',
+  });
+};
+
 test('reports unexpected rejection before the main loop and exits unsuccessfully', () => {
   const result = runWithFailure('No specific maps');
   assert.equal(result.status, 1);
@@ -64,4 +82,11 @@ test('exits unsuccessfully when a stylesheet file cannot be read', () => {
   const result = runWithScanFailure('file');
   assert.equal(result.status, 1);
   assert.match(result.stderr, /Error reading file/);
+});
+
+test('exits unsuccessfully when a token map cannot be read and stylesheet scanning succeeds', () => {
+  const result = runWithMapFailure();
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /Error reading file \.\/packages\/tokens\/dist\/_components\.scss/);
+  assert.match(result.stdout, /Overall Summary/);
 });
