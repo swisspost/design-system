@@ -2,6 +2,7 @@
 
 @use '@swisspost/design-system-styles/functions/tokens';
 @use '@swisspost/design-system-styles/tokens/utilities';
+@use '@swisspost/design-system-styles/core' as post;
 
 tokens.$default-map: utilities.$post-spacing;
 
@@ -43,6 +44,34 @@ tokens.$default-map: utilities.$post-spacing;
     post-icon {
       color: var(--post-core-color-brand-white);
     }
+  }
+}
+
+// Stretches a section inside the docs container to the full viewport width, keeping its content aligned with the container.
+.docs-section {
+  margin-inline: calc(50% - 50vw);
+  padding-inline: calc(50vw - 50%);
+
+  > :first-child {
+    margin-block-start: 0;
+  }
+
+  > :last-child {
+    margin-block-end: 0;
+  }
+
+  // styles for new component page design
+
+  &.lightgray {
+    --docs-section-bg: #{post.$sandgray-2};
+    --docs-table-header-bg: #{post.$gray};
+    background-color: var(--docs-section-bg);
+  }
+
+  &.gray {
+    --docs-section-bg: #{post.$gray};
+    --docs-table-header-bg: #{post.$sandgray-2};
+    background-color: var(--docs-section-bg);
   }
 }
 

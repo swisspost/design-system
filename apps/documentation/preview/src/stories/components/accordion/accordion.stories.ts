@@ -42,10 +42,7 @@ function getAccordionItemContent(position: number | string, headingLevel?: numbe
   const level = headingLevel ? html` <code>h${headingLevel}</code>` : nothing;
   return html`
     <span slot="header">Title ${position}${level}</span>
-    <p>
-      Example content for accordion item ${position}. This is a sample text demonstrating how the
-      accordion component works.
-    </p>
+    <p class="fake-content"></p>
   `;
 }
 
