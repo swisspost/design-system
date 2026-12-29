@@ -33,6 +33,17 @@ describe('popover', { baseUrl: null, includeShadowDom: true }, () => {
         .and('have.attr', 'role', 'button');
     });
 
+    it('preserves the tabindex and role of a focusable trigger', () => {
+      cy.get('@triggerButton').invoke(
+        'replaceWith',
+        '<button id="focusable-popover-trigger" tabindex="-1">Trigger</button>',
+      );
+      cy.get('#focusable-popover-trigger')
+        .should('have.attr', 'aria-expanded', 'false')
+        .and('have.attr', 'tabindex', '-1')
+        .and('not.have.attr', 'role');
+    });
+
     it('if the trigger is empty', () => {
       cy.window().then(win => {
         cy.spy(win.console, 'error').as('consoleError');

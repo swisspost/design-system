@@ -121,8 +121,8 @@
     "@swisspost/design-system-icons": "workspace:*",
     "@swisspost/design-system-styles": "workspace:*",
     "air-datepicker": "3.6.0",
-    "ally.js": "1.4.1",
-    "imask": "7.6.1"
+    "imask": "7.6.1",
+    "tabbable": "6.5.3"
   },
   "devDependencies": {
     "@percy/cypress": "3.1.9",

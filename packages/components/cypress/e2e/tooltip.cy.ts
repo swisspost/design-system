@@ -65,6 +65,19 @@ describe('post-tooltip', { baseUrl: null, includeShadowDom: true }, () => {
       cy.get('#added-later').should('exist').and('have.attr', 'aria-describedby', 'tooltip-one');
     });
 
+    it('preserves the tabindex of a focusable trigger', () => {
+      cy.document().then(doc => {
+        const trigger = doc.createElement('post-tooltip-trigger');
+        trigger.setAttribute('for', 'tooltip-one');
+        trigger.innerHTML = '<button id="focusable-tooltip-trigger" tabindex="-1">Trigger</button>';
+        doc.body.append(trigger);
+      });
+
+      cy.get('#focusable-tooltip-trigger')
+        .should('have.attr', 'aria-describedby', 'tooltip-one')
+        .and('have.attr', 'tabindex', '-1');
+    });
+
     describe('trigger behavior', () => {
       it('should initialize trigger with correct attributes', () => {
         cy.get('@trigger')
