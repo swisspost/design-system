@@ -426,7 +426,7 @@ const localesMap = [
   { locale: 'zu-ZA', name: 'Zulu (South Africa)' },                                    // | 'yyyy-mm-dd'                 | ltr          | Language not supported by Air-DatePicker |
 ];
 
-// A mock of the post-date-picker dateFormat getter and the iMask date format logic
+// A mock of the post-date-picker dateFormat getter and the date format logic
 function dateFormat(locale: string) {
   const date = new Date(Object.values(DATE_FORMAT_MAP).join('-'));
   let localeDateString = date.toLocaleDateString(locale, DATE_FORMAT_STRING_OPTIONS);

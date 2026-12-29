@@ -673,6 +673,12 @@ importers:
       '@floating-ui/utils':
         specifier: 0.2.13
         version: 0.2.13
+      '@maskito/core':
+        specifier: 5.7.0
+        version: 5.7.0
+      '@maskito/kit':
+        specifier: 5.7.0
+        version: 5.7.0(@maskito/core@5.7.0)
       '@oddbird/popover-polyfill':
         specifier: 0.6.0
         version: 0.6.0
@@ -691,9 +697,6 @@ importers:
       ally.js:
         specifier: 1.4.1
         version: 1.4.1
-      imask:
-        specifier: 7.6.1
-        version: 7.6.1
     devDependencies:
       '@percy/cypress':
         specifier: 3.1.9
@@ -1853,10 +1856,6 @@ packages:
     engines: {node: '>=6.9.0'}
     peerDependencies:
       '@babel/core': ^7.0.0-0
-
-  '@babel/runtime-corejs3@7.29.20':
-    resolution: {integrity: sha512-fVN8GeOl+sFlesM8UMQRbZD/OyYSoMT7BJVK0Co6o5Zc0e3SsyXTDWNdRQ3B58OrxvXNkY892+taqRoSQOmDRA==}
-    engines: {node: '>=6.9.0'}
 
   '@babel/runtime@7.29.20':
     resolution: {integrity: sha512-Q7uQeXR2XfuvErVZpkPQR71QDIuQ7jNCDgERD8JWLWyREcNj3MGHnt8DMstJPlCnwx5SwNcDsg7ZB/5GqcW+LQ==}
@@ -3220,6 +3219,14 @@ packages:
   '@manypkg/tools@2.1.2':
     resolution: {integrity: sha512-6QEf6yqFbETdwGITKq57aYoPfX/3K8XFNwsAlx0C1M7o8cb79sv1M3w+tWuWvIcSbNqrLF7OD7YpZMVVz335hQ==}
     engines: {node: '>=20.0.0'}
+
+  '@maskito/core@5.7.0':
+    resolution: {integrity: sha512-HXJ0n1HsqAgCtCX+/1mvQiFSdr9CH0KNAyQznUy0lEZ7X8HW0ebbqE/+dR+HYlxrq/Q75EZzCk05xOu1hvhVXA==}
+
+  '@maskito/kit@5.7.0':
+    resolution: {integrity: sha512-knRLHjbFmum2L/LkxATE7HOZCGZh9kNRUDL5qKHEKYKZmJ41HucWN+pt+yzHRde4shpg5qxjVYkmH1RA0yRjTQ==}
+    peerDependencies:
+      '@maskito/core': ^5.7.0
 
   '@mdx-js/react@3.1.1':
     resolution: {integrity: sha512-f++rKLQgUVYDAtECQ6fn/is15GkEH9+nZPM3MS0RcxVqoTfawHvDlSCH7JbMhAM6uJ32v3eXLvLmLvjGu7PTQw==}
@@ -5932,9 +5939,6 @@ packages:
     resolution: {integrity: sha512-Lms1atqlfKPJyc4eB3hMYNoRUWBa8lyg2TyZwff2NdnGTLciuOLpJfnvaurfb/5L3pZDiqiXvJ6VHj2SQhVUuw==}
     engines: {node: '>=6.4.0'}
 
-  core-js-pure@3.52.0:
-    resolution: {integrity: sha512-X6SB0nPr4k21i2We4CaWdbFdLHGqhSqc9OI/ZjwAgswEaTZgEJt7Jy3KmmXCWsrA0B8C5NWr/4Z958YwdJzfFg==}
-
   core-util-is@1.0.2:
     resolution: {integrity: sha512-3lqz5YjWTYnW6dlDa5TLaTCcShfar1e40rmcJVwCBJC6mWlFuj0eCHIElmG1g5kyuJ/GD+8Wn4FFCcz4gJPfaQ==}
 
@@ -7219,10 +7223,6 @@ packages:
   ignore@7.0.18:
     resolution: {integrity: sha512-bI/oTzsM5+A0ZoAToYlhqkGAsbmxf8P2umUxhZXW12h2OzBYmy5BqRITFzd7FIzbS7fK15X4t6JmyzXgzdel+g==}
     engines: {node: '>= 4'}
-
-  imask@7.6.1:
-    resolution: {integrity: sha512-sJlIFM7eathUEMChTh9Mrfw/IgiWgJqBKq2VNbyXvBZ7ev/IlO6/KQTKlV/Fm+viQMLrFLG/zCuudrLIwgK2dg==}
-    engines: {npm: '>=4.0.0'}
 
   immutable@5.2.1:
     resolution: {integrity: sha512-CgXNM1BhKqpMjFHTyqQSk09OWqzHNJ/U4BdeBgXoBdR2DdgBdOSv131cO1/YMgzopqnka3B/i949UaMLEKUxOA==}
@@ -11991,10 +11991,6 @@ snapshots:
       '@babel/core': 7.29.21(supports-color@5.5.0)
       '@babel/helper-plugin-utils': 7.29.17
 
-  '@babel/runtime-corejs3@7.29.20':
-    dependencies:
-      core-js-pure: 3.52.0
-
   '@babel/runtime@7.29.20': {}
 
   '@babel/template@7.29.17':
@@ -13549,6 +13545,12 @@ snapshots:
       jju: 1.4.0
       tinyglobby: 0.2.17
       yaml: 2.9.1
+
+  '@maskito/core@5.7.0': {}
+
+  '@maskito/kit@5.7.0(@maskito/core@5.7.0)':
+    dependencies:
+      '@maskito/core': 5.7.0
 
   '@mdx-js/react@3.1.1(@types/react@19.3.4)(react@19.3.1)':
     dependencies:
@@ -16173,8 +16175,6 @@ snapshots:
     dependencies:
       browserslist: 4.30.0
 
-  core-js-pure@3.52.0: {}
-
   core-util-is@1.0.2: {}
 
   core-util-is@1.0.3: {}
@@ -17995,10 +17995,6 @@ snapshots:
   ignore@7.0.17: {}
 
   ignore@7.0.18: {}
-
-  imask@7.6.1:
-    dependencies:
-      '@babel/runtime-corejs3': 7.29.20
 
   immutable@5.2.1: {}
 
