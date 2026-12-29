@@ -1,3 +1,5 @@
+@use 'sass:map';
+
 // importing the global component styles
 @use '@swisspost/design-system-components/post-components.css';
 
@@ -9,6 +11,7 @@
 @use '@swisspost/design-system-styles/mixins/utilities' as utilities-mx;
 @use '@swisspost/design-system-styles/tokens/elements';
 @use '@swisspost/design-system-styles/tokens/utilities';
+@use '@swisspost/design-system-styles/utilities/variables' as utility-variables;
 @use '@swisspost/design-system-tokens/device';
 @use './variables' as sb;
 @use './partials';
@@ -132,6 +135,10 @@ tokens.$default-map: utilities.$post-spacing;
 
   small {
     font-size: 90%;
+  }
+
+  [data-footnotes] {
+    font-size: map.get(utility-variables.$utilities, 'small', 'values', 'small');
   }
 
   .sbdocs-wrapper {
