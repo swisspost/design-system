@@ -104,7 +104,7 @@ export class PostTooltipTrigger {
     this.trigger = this.host.querySelector('*');
 
     if (this.trigger) {
-      if (Build.isBrowser && !isFocusable(this.trigger)) {
+      if (Build.isBrowser && !this.trigger.hasAttribute('tabindex') && !isFocusable(this.trigger)) {
         this.trigger.setAttribute('tabindex', '0');
       }
 
