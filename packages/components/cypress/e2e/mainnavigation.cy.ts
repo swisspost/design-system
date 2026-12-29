@@ -142,8 +142,8 @@ describe('mainnavigation', { baseUrl: null, includeShadowDom: true }, () => {
         click();
         cy.get('@lastButton').invoke('attr', 'aria-expanded').should('not.eq', 'true');
 
-        // wait and click again on the position where the scroll right button was, the last item should then be triggered
-        cy.wait(400);
+        // Once the navbar is re-enabled, clicking the same position should trigger the last item
+        cy.get('@mainnavigation').shadow().find('nav').should('not.have.attr', 'inert');
         click();
         cy.get('@lastButton').invoke('attr', 'aria-expanded').should('eq', 'true');
       });
@@ -174,9 +174,7 @@ describe('mainnavigation', { baseUrl: null, includeShadowDom: true }, () => {
         cy.get('@mainnavigation').shadow().find('nav').should('have.attr', 'inert');
 
         cy.get('@mainnavigation').trigger('mouseup');
-
-        // NAVBAR_DISABLE_DURATION is 400ms
-        cy.wait(450);
+        // Retry until the component re-enables the navbar.
         cy.get('@mainnavigation').shadow().find('nav').should('not.have.attr', 'inert');
       });
 
@@ -215,7 +213,7 @@ describe('mainnavigation', { baseUrl: null, includeShadowDom: true }, () => {
 
         cy.get('@mainnavigation').shadow().find('.scroll-left').as('leftScroll');
 
-        cy.wait(0); // wait for rendering
+        cy.get('@leftScroll').should('be.visible');
       });
 
       it('should correctly show the left scroll button', () => {
@@ -278,8 +276,8 @@ describe('mainnavigation', { baseUrl: null, includeShadowDom: true }, () => {
         click();
         cy.get('@firstButton').invoke('attr', 'aria-expanded').should('not.eq', 'true');
 
-        // wait and click again on the position where the scroll left button was, the first item should then be triggered
-        cy.wait(400);
+        // Once the navbar is re-enabled, clicking the same position should trigger the first item
+        cy.get('@mainnavigation').shadow().find('nav').should('not.have.attr', 'inert');
         click();
         cy.get('@firstButton').invoke('attr', 'aria-expanded').should('eq', 'true');
       });

@@ -1,6 +1,11 @@
 describe('stepper', { baseUrl: null }, () => {
   beforeEach(() => {
     cy.visit('./cypress/fixtures/post-stepper.test.html');
+    cy.get('post-stepper[data-hydrated]').its('0.selectedIndex').should('equal', -1);
+    cy.get('post-stepper[data-hydrated] post-stepper-item').should($items => {
+      expect($items).to.have.length(5);
+      expect($items[0].style.getPropertyValue('--step-number')).to.equal('"1"');
+    });
   });
 
   afterEach(() => {
@@ -48,32 +53,29 @@ describe('stepper', { baseUrl: null }, () => {
   // Dynamic classes
 
   it('should set all inactive classes when current-index is negative', () => {
+    cy.get('post-stepper').invoke('attr', 'current-index', -1);
     cy.get('post-stepper')
-      .invoke('attr', 'current-index', -1)
-      .wait(100)
       .find('post-stepper-item')
-      .then($items => {
+      .should($items => {
         expect($items.filter('.stepper-item-inactive').length).to.equal(5);
       });
   });
 
   it('should set first step as active when current-index is 0', () => {
+    cy.get('post-stepper').invoke('attr', 'current-index', 0);
     cy.get('post-stepper')
-      .invoke('attr', 'current-index', 0)
-      .wait(100)
       .find('post-stepper-item')
-      .then($items => {
+      .should($items => {
         expect($items[0]).to.have.class('stepper-item-current');
         expect($items.filter('.stepper-item-inactive').length).to.equal(4);
       });
   });
 
   it('should set third step as active when current-index is 2', () => {
+    cy.get('post-stepper').invoke('attr', 'current-index', 2);
     cy.get('post-stepper')
-      .invoke('attr', 'current-index', 2)
-      .wait(100)
       .find('post-stepper-item')
-      .then($items => {
+      .should($items => {
         expect($items[2]).to.have.class('stepper-item-current');
         expect($items.filter('.stepper-item-completed').length).to.equal(2);
         expect($items.filter('.stepper-item-inactive').length).to.equal(2);
@@ -81,11 +83,10 @@ describe('stepper', { baseUrl: null }, () => {
   });
 
   it('should set all steps as complete but the last when current-index is last element', () => {
+    cy.get('post-stepper').invoke('attr', 'current-index', 4);
     cy.get('post-stepper')
-      .invoke('attr', 'current-index', 4)
-      .wait(100)
       .find('post-stepper-item')
-      .then($items => {
+      .should($items => {
         expect($items[4]).to.have.class('stepper-item-current');
         expect($items.filter('.stepper-item-completed').length).to.equal(4);
         expect($items.filter('.stepper-item-inactive').length).to.equal(0);
@@ -93,8 +94,8 @@ describe('stepper', { baseUrl: null }, () => {
   });
 
   it('should set all steps as complete when current-index is bigger than the steps length', () => {
-    cy.get('post-stepper[data-hydrated]')
-      .invoke('attr', 'current-index', 5)
+    cy.get('post-stepper').invoke('attr', 'current-index', 5);
+    cy.get('post-stepper')
       .find('post-stepper-item')
       .should($items => {
         expect($items.filter('.stepper-item-current').length).to.equal(0);
@@ -106,36 +107,34 @@ describe('stepper', { baseUrl: null }, () => {
   // Accessibility and labels
 
   it('should set aria-current="step" on the current step', () => {
+    cy.get('post-stepper').invoke('attr', 'current-index', 1);
+    cy.get('post-stepper').invoke('attr', 'selected-index', 1);
     cy.get('post-stepper')
-      .invoke('attr', 'current-index', 1)
-      .wait(100)
       .find('post-stepper-item')
       .eq(1)
       .should('have.attr', 'aria-current', 'step');
   });
 
   it('should set aria-live="polite" on the current step', () => {
+    cy.get('post-stepper').invoke('attr', 'current-index', 1);
+    cy.get('post-stepper').invoke('attr', 'selected-index', 1);
     cy.get('post-stepper')
-      .invoke('attr', 'current-index', 1)
-      .wait(100)
       .find('post-stepper-item')
       .eq(1)
       .should('have.attr', 'aria-live', 'polite');
   });
 
   it('should not have aria-live="polite" on future step', () => {
-    cy.get('post-stepper')
-      .invoke('attr', 'current-index', 1)
-      .wait(100)
-      .find('post-stepper-item')
-      .eq(2)
-      .should('not.have.attr', 'aria-live');
+    cy.get('post-stepper').invoke('attr', 'current-index', 1);
+    cy.get('post-stepper').invoke('attr', 'selected-index', 1);
+    cy.get('post-stepper-item').eq(1).should('have.attr', 'aria-live', 'polite');
+    cy.get('post-stepper').find('post-stepper-item').eq(2).should('not.have.attr', 'aria-live');
   });
 
   it('should set current label on the current step', () => {
+    cy.get('post-stepper').invoke('attr', 'current-index', 1);
+    cy.get('post-stepper').invoke('attr', 'selected-index', 1);
     cy.get('post-stepper')
-      .invoke('attr', 'current-index', 1)
-      .wait(100)
       .find('post-stepper-item')
       .eq(1)
       .find('.step-hidden-label')
@@ -143,9 +142,8 @@ describe('stepper', { baseUrl: null }, () => {
   });
 
   it('should set completed label on completed step', () => {
+    cy.get('post-stepper').invoke('attr', 'current-index', 1);
     cy.get('post-stepper')
-      .invoke('attr', 'current-index', 1)
-      .wait(100)
       .find('post-stepper-item')
       .eq(0)
       .find('.step-hidden-label')
@@ -153,10 +151,9 @@ describe('stepper', { baseUrl: null }, () => {
   });
 
   it('should set current label on a completed and active step', () => {
+    cy.get('post-stepper').invoke('attr', 'current-index', 3);
+    cy.get('post-stepper').invoke('attr', 'selected-index', 1);
     cy.get('post-stepper')
-      .invoke('attr', 'current-index', 3)
-      .invoke('attr', 'selected-index', 1)
-      .wait(100)
       .find('post-stepper-item')
       .eq(1)
       .find('.step-hidden-label')
@@ -164,17 +161,22 @@ describe('stepper', { baseUrl: null }, () => {
   });
 
   it('should set correct mobile label on stepper', () => {
-    cy.get('post-stepper')
-      .invoke('attr', 'current-index', 1)
-      .wait(100)
-      .find('.active-step')
-      .should('have.text', 'Step 2: Step 2');
+    cy.get('post-stepper').invoke('attr', 'current-index', 1);
+    cy.get('post-stepper').invoke('attr', 'selected-index', 1);
+    cy.get('post-stepper').find('.active-step').should('have.text', 'Step 2: Step 2');
   });
 
-  it('should default selected step to current step when selected-index is not set', () => {
-    cy.get('post-stepper')
-      .invoke('attr', 'current-index', 2)
-      .wait(100)
+  it('should default selected step to the initial current step when selected-index is not set', () => {
+    cy.get('post-stepper').then($original => {
+      const stepper = $original[0].ownerDocument.createElement('post-stepper');
+      stepper.setAttribute('text-current-step', 'Current step');
+      stepper.setAttribute('text-completed-step', 'Completed step');
+      stepper.setAttribute('text-step-number', 'Step {number}:');
+      stepper.setAttribute('current-index', '2');
+      stepper.innerHTML = $original[0].innerHTML;
+      $original[0].replaceWith(stepper);
+    });
+    cy.get('post-stepper[data-hydrated]')
       .find('post-stepper-item')
       .eq(2)
       .should('have.class', 'stepper-item-selected')
@@ -186,12 +188,11 @@ describe('stepper', { baseUrl: null }, () => {
   it('should add correct class and step number when a new step is added dynamically', () => {
     cy.get('post-stepper').find('post-stepper-item').should('have.length', 5);
     cy.get('post-stepper').then($stepper => {
-      $stepper[0].append(document.createElement('post-stepper-item'));
+      $stepper[0].append($stepper[0].ownerDocument.createElement('post-stepper-item'));
       cy.get('post-stepper')
-        .wait(100)
         .find('post-stepper-item')
-        .should('have.length', 6)
-        .then($items => {
+        .should($items => {
+          expect($items).to.have.length(6);
           expect($items[5]).to.have.class('stepper-item-inactive');
           expect($items[5].style.getPropertyValue('--step-number')).to.equal('"6"');
         });
@@ -215,11 +216,11 @@ describe('stepper', { baseUrl: null }, () => {
   });
 
   it('should set --step-number CSS custom property with correct sequential values on each step', () => {
+    cy.get('post-stepper').invoke('attr', 'current-index', 2);
+    cy.get('post-stepper-item').eq(2).should('have.class', 'stepper-item-current');
     cy.get('post-stepper')
-      .invoke('attr', 'current-index', 2)
-      .wait(100)
       .find('post-stepper-item')
-      .then($items => {
+      .should($items => {
         $items.each((i, el) => {
           expect(el.style.getPropertyValue('--step-number')).to.equal(`"${i + 1}"`);
         });
@@ -237,14 +238,13 @@ describe('stepper', { baseUrl: null }, () => {
       });
 
       // Content changes inside the items do not trigger an update, setting the indexes does
-      cy.get('post-stepper')
-        .invoke('attr', 'current-index', 2)
-        .invoke('attr', 'selected-index', 0)
-        .wait(100);
+      cy.get('post-stepper').invoke('attr', 'current-index', 2);
+      cy.get('post-stepper').invoke('attr', 'selected-index', 0);
+      cy.get('post-stepper-item').first().should('have.class', 'stepper-item-selected');
     });
 
     it('should mark only steps containing a link or button as interactive', () => {
-      cy.get('post-stepper-item').then($items => {
+      cy.get('post-stepper-item').should($items => {
         expect($items[0]).to.have.class('stepper-item-interactive');
         expect($items[1]).to.have.class('stepper-item-interactive');
         expect($items.filter('.stepper-item-interactive').length).to.equal(2);

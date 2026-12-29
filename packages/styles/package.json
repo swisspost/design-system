@@ -39,7 +39,7 @@
     "@swisspost/design-system-stylelint-config": "workspace:*",
     "@types/node": "catalog:node",
     "autoprefixer": "10.7.1",
-    "glob": "14.0.9",
+    "glob": "15.0.15",
     "gulp": "5.0.1",
     "gulp-newer": "1.4.0",
     "gulp-postcss": "10.0.0",
@@ -49,10 +49,10 @@
     "postcss-scss": "4.0.9",
     "prettier": "catalog:",
     "rimraf": "6.1.6",
-    "sass-embedded": "1.109.0",
+    "sass-embedded": "2.3.0",
     "stylelint": "catalog:",
     "typescript": "catalog:",
-    "vite": "7.3.8"
+    "vite": "catalog:"
   },
   "prettier": "@swisspost/design-system-prettier-config",
   "sass": {

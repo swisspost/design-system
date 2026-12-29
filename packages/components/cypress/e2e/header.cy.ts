@@ -317,10 +317,8 @@ describe('header', () => {
           $title[0].remove();
         });
 
-        cy.wait(300);
-
-        cy.get('@header').shadow().find(localNavNextToTitle).should('not.exist');
         cy.get('@header').shadow().find(localNavNextToMainNav).should('exist');
+        cy.get('@header').shadow().find(localNavNextToTitle).should('not.exist');
       });
 
       it('should show the local navigation in the mobile menu when the page is scrolled', () => {
@@ -347,7 +345,13 @@ describe('header', () => {
         cy.get('@header').shadow().find('.local-header').should('be.visible');
 
         cy.scrollTo(0, 500);
-        cy.wait(300);
+        cy.document()
+          .its('documentElement')
+          .should($html => {
+            expect(
+              Number.parseFloat($html.style.getPropertyValue('--post-header-scroll-top')),
+            ).to.be.greaterThan(0);
+          });
 
         // per design, a header with a title intentionally keeps the local header expanded on scroll
         cy.get('@header').should('not.have.attr', 'data-expanded');
