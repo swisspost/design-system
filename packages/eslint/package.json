@@ -36,8 +36,8 @@
     "lint:fix": "eslint --fix",
     "format": "prettier . --write --ignore-path .gitignore --ignore-path ../../.gitignore",
     "format:check": "prettier . --check --ignore-path .gitignore --ignore-path ../../.gitignore",
-    "unit": "jest",
-    "unit:watch": "jest --watchAll"
+    "unit": "vitest run",
+    "unit:watch": "vitest"
   },
   "dependencies": {
     "@typescript-eslint/utils": "8.77.0",
@@ -51,18 +51,16 @@
     "@swisspost/design-system-eslint-config": "workspace:*",
     "@swisspost/design-system-prettier-config": "workspace:*",
     "@swisspost/design-system-tsconfig": "workspace:*",
-    "@types/jest": "catalog:jest",
     "@typescript-eslint/rule-tester": "8.77.0",
     "concurrently": "10.1.0",
     "domhandler": "6.0.1",
     "eslint": "catalog:",
-    "jest": "catalog:jest",
     "parse5": "7.3.0",
     "prettier": "catalog:",
     "rimraf": "6.1.6",
-    "ts-jest": "catalog:jest",
     "typescript": "catalog:",
-    "typescript-eslint": "8.77.0"
+    "typescript-eslint": "8.77.0",
+    "vitest": "5.1.2"
   },
   "prettier": "@swisspost/design-system-prettier-config",
   "peerDependencies": {

@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import { updateReport, writeReport } from './../report';
 import fs from 'fs';
 import path from 'path';
@@ -18,15 +19,15 @@ import {
   expectIconsSortedByBasename,
 } from '../../../../tests/helpers/test-utils';
 
-jest.mock('fs');
+vi.mock('fs');
 
 describe('download/report', () => {
   const mockIconSet = createMockIconSet();
   const mockIcon = createMockSourceIcon({}, 1000);
 
   beforeEach(() => {
-    jest.clearAllMocks();
-    jest.spyOn(fs, 'writeFileSync').mockImplementation();
+    vi.clearAllMocks();
+    vi.spyOn(fs, 'writeFileSync').mockImplementation(() => {});
   });
 
   describe('updateReport', () => {
@@ -151,7 +152,7 @@ describe('download/report', () => {
 
         writeReport(mockIconSet, report);
 
-        const reportData = getReportJsonData(fs.writeFileSync as jest.Mock);
+        const reportData = getReportJsonData(fs.writeFileSync as Mock);
 
         expectReportJsonStructure(reportData);
         expect(reportData).toHaveProperty('errored');
@@ -169,7 +170,7 @@ describe('download/report', () => {
 
         writeReport(mockIconSet, report);
 
-        const reportData = getReportJsonData(fs.writeFileSync as jest.Mock);
+        const reportData = getReportJsonData(fs.writeFileSync as Mock);
 
         expectDownloadStatsStructure(reportData.stats);
       });
@@ -182,7 +183,7 @@ describe('download/report', () => {
 
         writeReport(mockIconSet, report);
 
-        const reportData = getReportJsonData(fs.writeFileSync as jest.Mock);
+        const reportData = getReportJsonData(fs.writeFileSync as Mock);
         const icon = reportData.icons[0];
 
         expectIconStructure(icon);
@@ -198,7 +199,7 @@ describe('download/report', () => {
 
         writeReport(mockIconSet, report);
 
-        const reportData = getReportJsonData(fs.writeFileSync as jest.Mock);
+        const reportData = getReportJsonData(fs.writeFileSync as Mock);
         const icon = reportData.icons[0];
 
         expectMetaStructure(icon.meta);
@@ -213,7 +214,7 @@ describe('download/report', () => {
 
         writeReport(mockIconSet, report);
 
-        const reportData = getReportJsonData(fs.writeFileSync as jest.Mock);
+        const reportData = getReportJsonData(fs.writeFileSync as Mock);
         const icon = reportData.icons[0];
 
         expectFileStructure(icon.file);
@@ -236,7 +237,7 @@ describe('download/report', () => {
 
       writeReport(mockIconSet, report);
 
-      const reportData = getReportJsonData(fs.writeFileSync as jest.Mock);
+      const reportData = getReportJsonData(fs.writeFileSync as Mock);
 
       expectIconsSortedByBasename(reportData.icons);
       expect(reportData.icons[0].file.basename).toBe('apple');
@@ -257,7 +258,7 @@ describe('download/report', () => {
 
       writeReport(mockIconSet, report);
 
-      const reportData = getReportJsonData(fs.writeFileSync as jest.Mock);
+      const reportData = getReportJsonData(fs.writeFileSync as Mock);
 
       expect(reportData.stats.success).toBe(2);
       expect(reportData.stats.errors).toBe(1);

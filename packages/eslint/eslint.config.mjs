@@ -1,12 +1,12 @@
 import { defineConfig, globalIgnores } from 'eslint/config';
 
 import post from '@swisspost/design-system-eslint-config/base';
-import postJest from '@swisspost/design-system-eslint-config/jest';
+import postVitest from '@swisspost/design-system-eslint-config/vitest';
 
 export default defineConfig(
   globalIgnores(['dist/', 'out-tsc/', 'eslint.play.js']),
   post,
-  postJest,
+  postVitest,
 
   // Pre-existing debt. Drop once sources are clean.
   {

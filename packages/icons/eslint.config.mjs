@@ -1,16 +1,16 @@
 import { defineConfig, globalIgnores } from 'eslint/config';
 
 import post from '@swisspost/design-system-eslint-config/base';
-import postJest from '@swisspost/design-system-eslint-config/jest';
+import postVitest from '@swisspost/design-system-eslint-config/vitest';
 
 export default defineConfig(
   globalIgnores(['dist/', 'public/']),
   post,
-  postJest,
+  postVitest,
   {
     files: ['**/*.{spec,test}.{js,jsx,mjs,cjs,ts,tsx,mts,cts}'],
     rules: {
-      'jest/expect-expect': [
+      'vitest/expect-expect': [
         'warn',
         {
           assertFunctionNames: [

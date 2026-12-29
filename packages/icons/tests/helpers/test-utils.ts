@@ -1,13 +1,14 @@
 /**
  * Common test utilities for icon tests
  */
+import { vi, type Mock, type MockInstance } from 'vitest';
 
 import fs from 'node:fs';
 
 /**
  * Extract the report.json write call from fs.writeFileSync mock
  */
-export function getReportJsonCall(mockWriteFileSync: jest.Mock) {
+export function getReportJsonCall(mockWriteFileSync: Mock) {
   const call = mockWriteFileSync.mock.calls.find(
     call => call[0].includes('report.json') && !call[0].includes('report.min.json'),
   );
@@ -17,7 +18,7 @@ export function getReportJsonCall(mockWriteFileSync: jest.Mock) {
 /**
  * Extract and parse the report.json data from fs.writeFileSync mock
  */
-export function getReportJsonData(mockWriteFileSync: jest.Mock) {
+export function getReportJsonData(mockWriteFileSync: Mock) {
   const call = getReportJsonCall(mockWriteFileSync);
   return call ? JSON.parse(call[1]) : null;
 }
@@ -25,7 +26,7 @@ export function getReportJsonData(mockWriteFileSync: jest.Mock) {
 /**
  * Extract the report.min.json write call from fs.writeFileSync mock
  */
-export function getMinReportJsonCall(mockWriteFileSync: jest.Mock) {
+export function getMinReportJsonCall(mockWriteFileSync: Mock) {
   const call = mockWriteFileSync.mock.calls.find(call => call[0].includes('report.min.json'));
   return call;
 }
@@ -33,7 +34,7 @@ export function getMinReportJsonCall(mockWriteFileSync: jest.Mock) {
 /**
  * Extract and parse the report.min.json data from fs.writeFileSync mock
  */
-export function getMinReportJsonData(mockWriteFileSync: jest.Mock) {
+export function getMinReportJsonData(mockWriteFileSync: Mock) {
   const call = getMinReportJsonCall(mockWriteFileSync);
   return call ? JSON.parse(call[1]) : null;
 }
@@ -44,13 +45,13 @@ export function getMinReportJsonData(mockWriteFileSync: jest.Mock) {
  */
 export function setupFsMocks() {
   return {
-    existsSync: jest.spyOn(fs, 'existsSync').mockReturnValue(false),
-    mkdirSync: jest.spyOn(fs, 'mkdirSync').mockImplementation(() => undefined),
-    rmSync: jest.spyOn(fs, 'rmSync').mockImplementation(() => {}),
-    unlinkSync: jest.spyOn(fs, 'unlinkSync').mockImplementation(() => {}),
-    writeFileSync: jest.spyOn(fs, 'writeFileSync').mockImplementation(() => {}),
-    readFileSync: jest.spyOn(fs, 'readFileSync').mockReturnValue(''),
-    readdirSync: jest.spyOn(fs, 'readdirSync').mockImplementation(() => []),
+    existsSync: vi.spyOn(fs, 'existsSync').mockReturnValue(false),
+    mkdirSync: vi.spyOn(fs, 'mkdirSync').mockImplementation(() => undefined),
+    rmSync: vi.spyOn(fs, 'rmSync').mockImplementation(() => {}),
+    unlinkSync: vi.spyOn(fs, 'unlinkSync').mockImplementation(() => {}),
+    writeFileSync: vi.spyOn(fs, 'writeFileSync').mockImplementation(() => {}),
+    readFileSync: vi.spyOn(fs, 'readFileSync').mockReturnValue(''),
+    readdirSync: vi.spyOn(fs, 'readdirSync').mockImplementation(() => []),
   };
 }
 
@@ -151,21 +152,21 @@ export function expectIconsSortedByBasename(icons: Array<Record<string, unknown>
 /**
  * Verify that a directory was removed with recursive option
  */
-export function expectDirectoryRemoved(fsMock: jest.SpyInstance, dirPath: string) {
+export function expectDirectoryRemoved(fsMock: MockInstance, dirPath: string) {
   expect(fsMock).toHaveBeenCalledWith(dirPath, { recursive: true });
 }
 
 /**
  * Verify that a directory was created with recursive option
  */
-export function expectDirectoryCreated(fsMock: jest.SpyInstance, dirPath: string) {
+export function expectDirectoryCreated(fsMock: MockInstance, dirPath: string) {
   expect(fsMock).toHaveBeenCalledWith(dirPath, { recursive: true });
 }
 
 /**
  * Verify that a file was removed
  */
-export function expectFileRemoved(fsMock: jest.SpyInstance, filePath: string) {
+export function expectFileRemoved(fsMock: MockInstance, filePath: string) {
   expect(fsMock).toHaveBeenCalledWith(filePath);
 }
 

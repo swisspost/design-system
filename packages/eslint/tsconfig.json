@@ -7,7 +7,7 @@
     "pretty": true,
     "rootDir": ".",
     "sourceMap": true,
-    "types": ["jest"]
+    "types": ["vitest/globals"]
   },
-  "include": ["src", "test"]
+  "include": ["src", "test", "vitest.config.ts"]
 }

@@ -1,9 +1,10 @@
+import type { Mock } from 'vitest';
 import { createSvgs } from './../createSvgs';
 import fs from 'fs';
 import path from 'path';
 import { createMockIconSetGroupsReportTest } from '../../../../tests/helpers/test-mocks';
 
-jest.mock('fs');
+vi.mock('fs');
 
 describe('createSvgs', () => {
   const mockIconOutputDirectory = '/test/output/icons';
@@ -11,10 +12,10 @@ describe('createSvgs', () => {
   const mockIconSetGroups = createMockIconSetGroupsReportTest();
 
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
 
     // Mock file reading for SVG content
-    jest.spyOn(fs, 'readFileSync').mockImplementation(filePath => {
+    vi.spyOn(fs, 'readFileSync').mockImplementation(filePath => {
       if (typeof filePath === 'string') {
         if (filePath.includes('1000.svg')) {
           return '<svg viewBox="0 0 32 32"><path d="M10 10h12v12H10z"/></svg>';
@@ -26,7 +27,7 @@ describe('createSvgs', () => {
       return '';
     });
 
-    jest.spyOn(fs, 'writeFileSync').mockImplementation();
+    vi.spyOn(fs, 'writeFileSync').mockImplementation(() => {});
   });
 
   it('should create SVG files for post icons', () => {
@@ -50,10 +51,11 @@ describe('createSvgs', () => {
   it('should generate proper symbol IDs for icons', () => {
     createSvgs(mockIconOutputDirectory, mockIconSetGroups);
 
-    const postIconCall = (fs.writeFileSync as jest.Mock).mock.calls.find(call =>
+    const postIconCall = (fs.writeFileSync as Mock).mock.calls.find(call =>
       call[0].includes('1000.svg'),
     );
-    expect(postIconCall[1]).toContain('id="i-1000"');
+    expect(postIconCall).toBeDefined();
+    expect(postIconCall![1]).toContain('id="i-1000"');
   });
 
   it('should handle multiple icon set groups', () => {
@@ -65,17 +67,18 @@ describe('createSvgs', () => {
   it('should preserve SVG content structure', () => {
     createSvgs(mockIconOutputDirectory, mockIconSetGroups);
 
-    const postIconCall = (fs.writeFileSync as jest.Mock).mock.calls.find(call =>
+    const postIconCall = (fs.writeFileSync as Mock).mock.calls.find(call =>
       call[0].includes('1000.svg'),
     );
+    expect(postIconCall).toBeDefined();
 
-    expect(postIconCall[1]).toContain('<svg');
-    expect(postIconCall[1]).toContain('</svg>');
-    expect(postIconCall[1]).toContain('<defs>');
+    expect(postIconCall![1]).toContain('<svg');
+    expect(postIconCall![1]).toContain('</svg>');
+    expect(postIconCall![1]).toContain('<defs>');
   });
 
   it('should handle icons with missing SVG files gracefully', () => {
-    jest.spyOn(fs, 'readFileSync').mockImplementation(() => {
+    vi.spyOn(fs, 'readFileSync').mockImplementation(() => {
       throw new Error('File not found');
     });
 

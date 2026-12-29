@@ -267,7 +267,7 @@ These testing guidelines are a loose set of rules that should be considered when
 
 ### Unit tests
 
-Generally, `ts-jest` should be used for this kind of test. The styles package even has a custom jest transformer for sass files.
+Generally, [Vitest](https://vitest.dev/) should be used for this kind of test.
 
 #### Do
 

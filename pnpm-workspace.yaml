@@ -20,10 +20,6 @@ catalogs:
   node:
     '@types/node': 26.6.12
     'ts-node': 10.9.2
-  jest:
-    '@types/jest': 30.0.0
-    'jest': 30.5.2
-    'ts-jest': 29.4.15
   angular:
     '@angular/build': 22.3.2
     '@angular/cli': 22.3.2
