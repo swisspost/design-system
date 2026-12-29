@@ -737,9 +737,6 @@ importers:
       '@types/node':
         specifier: catalog:node
         version: 26.6.12
-      copyfiles:
-        specifier: 2.4.1
-        version: 2.4.1
       cypress:
         specifier: catalog:cypress
         version: 16.7.0
@@ -831,9 +828,6 @@ importers:
       angular-eslint:
         specifier: catalog:angular
         version: 22.9.0(chokidar@6.0.1)(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0))(supports-color@11.0.0)(typescript-eslint@8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0))(supports-color@11.0.0)(typescript@6.0.3))(typescript@6.0.3)
-      copyfiles:
-        specifier: 2.4.1
-        version: 2.4.1
       eslint:
         specifier: 'catalog:'
         version: 10.17.0(jiti@2.7.0)(supports-color@11.0.0)
@@ -887,9 +881,6 @@ importers:
       '@types/react-dom':
         specifier: catalog:react
         version: 19.3.0(@types/react@19.3.4)
-      copyfiles:
-        specifier: 2.4.1
-        version: 2.4.1
       eslint:
         specifier: 'catalog:'
         version: 10.17.0(jiti@2.7.0)(supports-color@11.0.0)
@@ -1248,9 +1239,6 @@ importers:
       '@types/node':
         specifier: catalog:node
         version: 26.6.12
-      copyfiles:
-        specifier: 2.4.1
-        version: 2.4.1
       eslint:
         specifier: 'catalog:'
         version: 10.17.0(jiti@2.7.0)(supports-color@11.0.0)
