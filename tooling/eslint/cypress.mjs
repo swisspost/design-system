@@ -1,6 +1,6 @@
 import { defineConfig } from 'eslint/config';
 
-import cypress from 'eslint-plugin-cypress/flat';
+import cypress from 'eslint-plugin-cypress';
 
 export default defineConfig({
   name: 'post/cypress',

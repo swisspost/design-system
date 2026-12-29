@@ -147,18 +147,15 @@ describe('pagination', () => {
         ($el[0] as unknown as PaginationEl).pageSize = 1;
         ($el[0] as unknown as PaginationEl).collectionSize = 50;
       });
-      cy.wait(300);
-
       cy.get('.pagination-link')
         .not('.pagination-control-button')
+        .should('contain.text', '50')
         .then($initial => {
           const initialCount = $initial.length;
 
           cy.get('@pagination').then($el => {
             ($el[0] as unknown as PaginationEl).collectionSize = 2;
           });
-          cy.wait(300);
-
           cy.get('.pagination-link')
             .not('.pagination-control-button')
             .should('have.length.at.most', initialCount - 1);
@@ -303,8 +300,6 @@ describe('pagination', () => {
     it('should adapt to narrow viewport', () => {
       cy.viewport(375, 667);
       cy.getComponent('pagination', PAGINATION_ID, 'many-pages');
-      cy.wait(200); // Wait for debounced resize handler
-
       cy.get('.pagination-link').not('.pagination-control-button').should('exist');
       cy.get('.pagination-ellipsis').should('exist');
     });
@@ -312,8 +307,6 @@ describe('pagination', () => {
     it('should maintain minimum visible pages on narrow viewport', () => {
       cy.viewport(375, 667);
       cy.getComponent('pagination', PAGINATION_ID, 'many-pages');
-      cy.wait(200);
-
       // Should have at least first page + last page + MIN_VISIBLE_PAGES
       cy.get('.pagination-link')
         .not('.pagination-control-button')
@@ -323,30 +316,26 @@ describe('pagination', () => {
     it('should recalculate visible pages on resize', () => {
       cy.getComponent('pagination', PAGINATION_ID, 'many-pages');
       cy.viewport(1920, 1080);
-      cy.wait(200);
-
       cy.get('.pagination-link')
         .not('.pagination-control-button')
+        .should('have.length.greaterThan', 5)
         .then($wideButtons => {
           const wideCount = $wideButtons.length;
 
           cy.viewport(375, 667);
-          cy.wait(200);
-
           cy.get('.pagination-link')
             .not('.pagination-control-button')
-            .should('have.length.at.most', wideCount);
+            .should('have.length.lessThan', wideCount);
         });
     });
 
     it('should keep reacting to viewport changes after being moved in the DOM', () => {
       cy.getComponent('pagination', PAGINATION_ID, 'many-pages');
       cy.viewport(1920, 1080);
-      cy.wait(200);
-
       cy.get('@pagination')
         .find('.pagination-link')
         .not('.pagination-control-button')
+        .should('have.length.greaterThan', 5)
         .then($wideButtons => {
           const wideCount = $wideButtons.length;
 
@@ -355,8 +344,6 @@ describe('pagination', () => {
             .then(element => element.parentElement.append(element));
 
           cy.viewport(375, 667);
-          cy.wait(200);
-
           cy.get('@pagination')
             .find('.pagination-link')
             .not('.pagination-control-button')
@@ -367,11 +354,10 @@ describe('pagination', () => {
     it('should recalculate visible pages when only its container is resized', () => {
       cy.getComponent('pagination', PAGINATION_ID, 'many-pages');
       cy.viewport(1920, 1080);
-      cy.wait(200);
-
       cy.get('@pagination')
         .find('.pagination-link')
         .not('.pagination-control-button')
+        .should('have.length.greaterThan', 5)
         .then($wideButtons => {
           const wideCount = $wideButtons.length;
 
@@ -387,11 +373,10 @@ describe('pagination', () => {
     it('should recalculate visible pages when shown after the viewport changed while hidden', () => {
       cy.viewport(375, 667);
       cy.getComponent('pagination', PAGINATION_ID, 'many-pages');
-      cy.wait(200);
-
       cy.get('@pagination')
         .find('.pagination-link')
         .not('.pagination-control-button')
+        .should('have.length.at.least', 3)
         .then($narrowButtons => {
           const narrowCount = $narrowButtons.length;
 
