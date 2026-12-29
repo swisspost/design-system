@@ -429,7 +429,10 @@ const localesMap = [
 // A mock of the post-date-picker dateFormat getter and the date format logic
 function dateFormat(locale: string) {
   const date = new Date(Object.values(DATE_FORMAT_MAP).join('-'));
-  let localeDateString = date.toLocaleDateString(locale, DATE_FORMAT_STRING_OPTIONS);
+  let localeDateString = date.toLocaleDateString(locale, {
+    ...DATE_FORMAT_STRING_OPTIONS,
+    numberingSystem: 'latn',
+  });
 
   for (const [key, value] of Object.entries(DATE_FORMAT_MAP)) {
     localeDateString = localeDateString.replace(
