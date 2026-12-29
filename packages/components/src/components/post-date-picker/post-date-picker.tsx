@@ -989,7 +989,9 @@ export class PostDatePicker {
 
       // If the input was focused when the mask was recreated, keep the mask visible
       if (wasFocused && this.hasFloatingLabel()) {
+        this.dpInput.removeEventListener('focus', this.handleInputFocus);
         this.dpInput.dispatchEvent(new Event('focus'));
+        this.dpInput.addEventListener('focus', this.handleInputFocus);
       }
     }
   }
