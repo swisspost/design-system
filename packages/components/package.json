@@ -108,10 +108,10 @@
     "vrt:safari": "node vrt/generate-header-html.js && playwright test --project=webkit",
     "generate": "stencil generate",
     "prebuild:script": "node --loader ts-node/esm prebuild.ts",
-    "copy:hydrate-stub": "node ../../tooling/scripts/copy-files.mjs \"src/hydrate-stub/*\" hydrate/",
-    "copy:component-names": "node ../../tooling/scripts/copy-files.mjs src/_generated/component-names.json dist/",
-    "copy:styles:components-react": "node ../../tooling/scripts/copy-files.mjs www/build/post-components.css ../components-react/src/stencil-generated/",
-    "copy:styles:components-angular": "node ../../tooling/scripts/copy-files.mjs www/build/post-components.css ../components-angular/src/stencil-generated/"
+    "copy:hydrate-stub": "node --experimental-strip-types ../../utilities/copy-files.mts \"src/hydrate-stub/*\" hydrate/",
+    "copy:component-names": "node --experimental-strip-types ../../utilities/copy-files.mts src/_generated/component-names.json dist/",
+    "copy:styles:components-react": "node --experimental-strip-types ../../utilities/copy-files.mts www/build/post-components.css ../components-react/src/stencil-generated/",
+    "copy:styles:components-angular": "node --experimental-strip-types ../../utilities/copy-files.mts www/build/post-components.css ../components-angular/src/stencil-generated/"
   },
   "dependencies": {
     "@floating-ui/dom": "1.8.1",

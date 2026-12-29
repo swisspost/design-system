@@ -1,15 +1,14 @@
 import { copyFile, glob, mkdir, stat } from 'node:fs/promises';
 import { basename, join } from 'node:path';
 
-const args = process.argv.slice(2);
+const args: string[] = process.argv.slice(2);
+const destination = args.pop();
 
-if (args.length < 2) {
+if (!destination || args.length === 0) {
   console.error('Usage: copy-files <source-pattern...> <destination>');
   process.exitCode = 1;
 } else {
-  const destination = args.at(-1);
-
-  for (const pattern of args.slice(0, -1)) {
+  for (const pattern of args) {
     for await (const source of glob(pattern)) {
       if (!(await stat(source)).isFile()) {
         continue;

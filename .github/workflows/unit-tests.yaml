@@ -11,6 +11,7 @@ on:
       - 'apps/**'
       - 'packages/**'
       - 'tooling/scripts/**'
+      - 'utilities/copy-files.mts'
 
 permissions:
   contents: read
