@@ -196,7 +196,7 @@ When a new package is added to the repo, a few things need to be taken care of.
 
   The `linkDirectory` is necessary for pnpm to correctly link the dist folder in the node_modules. Make sure you build the package before using it in GitHub Actions or local scripts.
 
-  > ⚠ The publish directory needs its own `package.json`. Copy it unchanged into `./dist` during the build (see the [styles package copy script](./packages/styles/scripts/copy.mjs) for an example).
+  > ⚠ The publish directory needs its own `package.json`. Copy it unchanged into `./dist` during the build (see the `build:copy` script in [`packages/styles/package.json`](./packages/styles/package.json) for an example).
 
 ## Authoring web-components
 
