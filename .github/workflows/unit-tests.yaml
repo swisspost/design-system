@@ -10,7 +10,8 @@ on:
     paths:
       - 'apps/**'
       - 'packages/**'
-      - 'tooling/scripts/**'
+      - 'tooling/copy-files/**'
+      - '.github/workflows/unit-tests.yaml'
 
 permissions:
   contents: read
@@ -28,7 +29,7 @@ jobs:
         uses: ./.github/actions/setup-pnpm
 
       - name: Run copy-files tests
-        run: node --test tooling/scripts/copy-files.test.mjs
+        run: node --test tooling/copy-files/copy-files.test.mjs
 
       - name: Install dependencies and build packages
         run: pnpm bootstrap
