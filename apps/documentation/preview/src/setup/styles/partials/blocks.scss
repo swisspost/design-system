@@ -196,6 +196,13 @@ tokens.$default-map: utilities.$post-spacing;
             background-color: post.$success;
             background-position: right center;
           }
+
+          @media (forced-colors: active) {
+            appearance: auto;
+            border: revert;
+            border-radius: revert;
+            background: revert;
+          }
         }
 
         input:not(:checked) ~ span:first-of-type,
