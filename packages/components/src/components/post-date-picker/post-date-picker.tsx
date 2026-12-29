@@ -5,6 +5,7 @@ import {
 } from '@/components/post-date-picker/native-input-value';
 import {
   BUDDHIST_CALENDAR_LOCALES,
+  BUDDHIST_CALENDAR_YEAR_OFFSET,
   DateValue,
   FALLBACK_LANGUAGE_CODE,
   getFocusableChildren,
@@ -784,6 +785,29 @@ export class PostDatePicker {
   private setUpMask() {
     const dateSegments = [...this.dateFormat.matchAll(/[dmy]+/g)];
     const toMaskSegment = (segment: string) => segment[0].repeat(segment[0] === 'y' ? 4 : 2);
+    const yearSegmentIndex = dateSegments.findIndex(([segment]) => segment[0] === 'y');
+    const isBuddhistCalendar = this.isBuddhistCalendar;
+    const rangeSeparator = this.dateFormatRangeSeparator;
+    const adjustBuddhistYear = (value: string, offset: number) => {
+      if (!isBuddhistCalendar) return value;
+
+      return value
+        .split(rangeSeparator)
+        .map(date => {
+          const parts = date.split('/');
+          const yearPart = parts[yearSegmentIndex];
+          const yearMatch = yearPart?.match(/\d{4}/);
+          if (!yearMatch) return date;
+
+          const year = Math.max(1000, Number(yearMatch[0]) + offset);
+          parts[yearSegmentIndex] = yearPart.replace(
+            yearMatch[0],
+            year.toString().padStart(4, '0'),
+          );
+          return parts.join('/');
+        })
+        .join(rangeSeparator);
+    };
     const mode = dateSegments
       .map(([segment]) => toMaskSegment(segment))
       .join('/') as MaskitoDateMode;
@@ -793,7 +817,7 @@ export class PostDatePicker {
     });
     const lastSegment = dateSegments.at(-1);
     const dateSuffix = this.dateFormat.slice(lastSegment.index + lastSegment[0].length);
-    const rangeSeparator = `${dateSuffix}${this.dateFormatRangeSeparator}`;
+    const maskRangeSeparator = `${dateSuffix}${this.dateFormatRangeSeparator}`;
     const minDate = this.min ? isoToDate(this.min) : new Date(1000, 0, 1);
     const maxDate = this.max ? isoToDate(this.max) : new Date(9999, 11, 31);
 
@@ -803,7 +827,7 @@ export class PostDatePicker {
       ? maskitoDateRange({
           mode,
           dateSeparator: '/',
-          rangeSeparator,
+          rangeSeparator: maskRangeSeparator,
           min: minDate,
           max: maxDate,
         })
@@ -895,6 +919,18 @@ export class PostDatePicker {
       };
     };
 
+    const convertBuddhistYearToGregorian: MaskitoPreprocessor = ({ elementState, data }) => ({
+      elementState: {
+        ...elementState,
+        value: adjustBuddhistYear(elementState.value, -BUDDHIST_CALENDAR_YEAR_OFFSET),
+      },
+      data,
+    });
+    const convertGregorianYearToBuddhist: MaskitoPostprocessor = ({ value, selection }) => ({
+      value: adjustBuddhistYear(value, BUDDHIST_CALENDAR_YEAR_OFFSET),
+      selection,
+    });
+
     const restoreDatePart = (value: string) => {
       const hasSuffix = Boolean(dateSuffix) && value.endsWith(dateSuffix);
       const content = hasSuffix ? value.slice(0, -dateSuffix.length) : value;
@@ -969,10 +1005,12 @@ export class PostDatePicker {
       preprocessors: [
         ...placeholderOptions.preprocessors,
         normalizeSeparators,
+        convertBuddhistYearToGregorian,
         ...maskOptions.preprocessors,
       ],
       postprocessors: [
         ...maskOptions.postprocessors,
+        convertGregorianYearToBuddhist,
         restoreSeparators,
         ...placeholderOptions.postprocessors,
       ],

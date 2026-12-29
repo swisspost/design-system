@@ -572,9 +572,13 @@ describe('date-picker', { includeShadowDom: true }, () => {
 
       it('should keep Thai leap-day bounds in the Gregorian calendar', () => {
         cy.get('@date-picker').invoke('attr', 'locale', 'th-TH').wait(500);
+        cy.get('@input').should(haveDisplayValue('dd/mm/yyyy'));
         cy.get('@date-picker').invoke('attr', 'min', '2024-02-29');
         cy.get('@date-picker').invoke('attr', 'max', '2024-02-29');
-        cy.get('@date-picker').invoke('attr', 'value', '2024-02-29');
+        cy.get('@input').then($input => {
+          ($input[0] as HTMLInputElement).value = '2024-02-29';
+        });
+        cy.get('@input').should('have.value', '2024-02-29');
         cy.get('@toggle').click();
 
         cy.get('@container')
@@ -583,6 +587,28 @@ describe('date-picker', { includeShadowDom: true }, () => {
         cy.get('@container')
           .find('[data-iso-date="2024-02-29"]')
           .should('not.have.class', '-disabled-');
+      });
+
+      it('should preserve ISO values when validating Buddhist display years', () => {
+        cy.get('@date-picker').invoke('attr', 'locale', 'th-TH').wait(500);
+        cy.get('@input').should(haveDisplayValue('dd/mm/yyyy'));
+        cy.get('@date-picker').invoke('attr', 'max', '2026-03-31');
+        cy.get('@input').then($input => {
+          ($input[0] as HTMLInputElement).value = '2026-03-10';
+        });
+        cy.get('@input').should($input => {
+          const nativeValue = Object.getOwnPropertyDescriptor(
+            HTMLInputElement.prototype,
+            'value',
+          )!.get!.call($input[0]);
+          const expected = new Date(2026, 2, 10).toLocaleDateString('th-TH', {
+            ...DATE_FORMAT_STRING_OPTIONS,
+            numberingSystem: 'latn',
+          });
+
+          expect(nativeValue).to.equal(expected);
+        });
+        cy.get('@input').should('have.value', '2026-03-10');
       });
     });
   });
