@@ -4,6 +4,8 @@
 
 Shared Stylelint configuration used across the Swiss Post Design System.
 
+Prettier handles declaration layout now that Stylelint 18 has removed `declaration-block-single-line-max-declarations`.
+
 ## Installation
 
 ```bash
