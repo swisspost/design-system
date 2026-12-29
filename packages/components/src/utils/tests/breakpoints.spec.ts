@@ -22,7 +22,7 @@ class ResizeObserverMock {
 globalThis.ResizeObserver = ResizeObserverMock;
 
 // Mock getComputedStyle to return the above breakpoint data
-globalThis.getComputedStyle = jest.fn().mockReturnValue({
+globalThis.getComputedStyle = vi.fn().mockReturnValue({
   getPropertyValue: (property: string) => {
     const key = property.replace('--post-grid-breakpoint-', '');
     return breakpointStyles[key].map(String).join(', ');
@@ -35,18 +35,18 @@ globalThis.getComputedStyle = jest.fn().mockReturnValue({
 let currentWidth = 0;
 
 function mockMatchMedia(): void {
-  globalThis.matchMedia = jest.fn().mockImplementation((query: string) => {
+  globalThis.matchMedia = vi.fn().mockImplementation((query: string) => {
     const [, minWidthStr] = query.match(/min-width:\s*(\d+)px/) ?? [];
     const minWidth = Number(minWidthStr ?? 0);
     return {
       matches: currentWidth >= minWidth,
       media: query,
       onchange: null,
-      addListener: jest.fn(),
-      removeListener: jest.fn(),
-      addEventListener: jest.fn(),
-      removeEventListener: jest.fn(),
-      dispatchEvent: jest.fn(),
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(),
     };
   });
 }

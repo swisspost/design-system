@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import { IsoDate } from '../iso-date';
 
 class DecoratedIsoDateComponent {
@@ -9,7 +10,7 @@ describe('IsoDate decorator', () => {
 
   beforeEach(() => {
     component = new DecoratedIsoDateComponent();
-    console.error = jest.fn();
+    console.error = vi.fn();
   });
 
   function setPropertyInitialValue(property: keyof DecoratedIsoDateComponent, value?: unknown) {
@@ -63,7 +64,7 @@ describe('IsoDate decorator', () => {
 
   it('should validate on property change after componentDidLoad', () => {
     setPropertyInitialValue('isoDate', '2024-01-15');
-    (console.error as jest.Mock).mockClear();
+    (console.error as Mock).mockClear();
 
     component.isoDate = 'bad-date';
     expect(console.error).toHaveBeenCalledWith(

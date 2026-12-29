@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import { OneOf } from '../one-of';
 
 const ALLOWED = ['a', 'b', 'c'] as const;
@@ -12,7 +13,7 @@ describe('OneOf decorator', () => {
 
   beforeEach(() => {
     component = new DecoratedOneOfComponent();
-    console.error = jest.fn();
+    console.error = vi.fn();
   });
 
   function setPropertyInitialValue(property: keyof DecoratedOneOfComponent, value: unknown) {
@@ -35,7 +36,7 @@ describe('OneOf decorator', () => {
 
   it('should validate on property change after componentDidLoad', () => {
     setPropertyInitialValue('oneOfStrings', 'a');
-    (console.error as jest.Mock).mockClear();
+    (console.error as Mock).mockClear();
 
     component.oneOfStrings = 'invalid';
     expect(console.error).toHaveBeenCalledWith(
@@ -51,7 +52,7 @@ describe('OneOf decorator', () => {
 
   it('should not log an error when changing to a valid value', () => {
     setPropertyInitialValue('oneOfStrings', 'a');
-    (console.error as jest.Mock).mockClear();
+    (console.error as Mock).mockClear();
 
     component.oneOfStrings = 'b';
     expect(console.error).not.toHaveBeenCalled();

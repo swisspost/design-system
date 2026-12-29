@@ -2,7 +2,7 @@ import { defineConfig, globalIgnores } from 'eslint/config';
 
 import post from '@swisspost/design-system-eslint-config/base';
 import postCypress from '@swisspost/design-system-eslint-config/cypress';
-import postJest from '@swisspost/design-system-eslint-config/jest';
+import postVitest from '@swisspost/design-system-eslint-config/vitest';
 import postStencil from '@swisspost/design-system-eslint-config/stencil';
 
 export default defineConfig(
@@ -10,7 +10,7 @@ export default defineConfig(
   post,
   postStencil,
   postCypress,
-  postJest,
+  postVitest,
   {
     files: ['**/*.{ts,tsx,mts,cts}'],
     rules: {

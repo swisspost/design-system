@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import { GreaterThan, LessThan } from '../bound';
 
 function setPropertyInitialValueHelper<T extends object>(
@@ -140,7 +141,7 @@ configs.forEach(config => {
 
     beforeEach(() => {
       component = createDecoratedComponent(config);
-      console.error = jest.fn();
+      console.error = vi.fn();
     });
 
     function setPropertyInitialValue(property: string, value: unknown) {
@@ -282,7 +283,7 @@ configs.forEach(config => {
     describe('property changes', () => {
       it('should validate on property change after componentDidLoad', () => {
         setPropertyInitialValue('value', config.values.valid);
-        (console.error as jest.Mock).mockClear();
+        (console.error as Mock).mockClear();
 
         component.value = config.values.invalid;
         const msg = config.defaultIncludesEquality
@@ -293,7 +294,7 @@ configs.forEach(config => {
 
       it('should not log an error when changing to a valid value', () => {
         setPropertyInitialValue('value', config.values.invalid);
-        (console.error as jest.Mock).mockClear();
+        (console.error as Mock).mockClear();
 
         component.value = config.values.valid;
         expect(console.error).not.toHaveBeenCalled();
@@ -301,7 +302,7 @@ configs.forEach(config => {
 
       it('should re-validate dependents when referenced bound changes', () => {
         setPropertyInitialValue('dynamicValue', config.values.valid);
-        (console.error as jest.Mock).mockClear();
+        (console.error as Mock).mockClear();
 
         // Change the bound so the current value becomes invalid
         const newBound = config.defaultIncludesEquality
@@ -321,7 +322,7 @@ configs.forEach(config => {
 
       it('should not log an error when dependent becomes valid after bound change', () => {
         setPropertyInitialValue('dynamicValue', config.values.invalid);
-        (console.error as jest.Mock).mockClear();
+        (console.error as Mock).mockClear();
 
         // Change the bound so the current value becomes valid
         const newBound = config.defaultIncludesEquality

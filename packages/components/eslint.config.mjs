@@ -2,7 +2,7 @@ import { defineConfig, globalIgnores } from 'eslint/config';
 
 import post from '@swisspost/design-system-eslint-config/base';
 import postCypress from '@swisspost/design-system-eslint-config/cypress';
-import postJest from '@swisspost/design-system-eslint-config/jest';
+import postVitest from '@swisspost/design-system-eslint-config/vitest';
 import postStencil from '@swisspost/design-system-eslint-config/stencil';
 import postUnicorn from '@swisspost/design-system-eslint-config/unicorn';
 
@@ -24,7 +24,7 @@ export default defineConfig(
   post,
   postStencil,
   postCypress,
-  postJest,
+  postVitest,
   postUnicorn,
   postDesignSystem.configs.stencilRecommended,
   {
@@ -86,9 +86,9 @@ export default defineConfig(
       'cypress/no-async-tests': 'off',
       'cypress/no-unnecessary-waiting': 'off',
       'cypress/unsafe-to-chain-command': 'off',
-      'jest/no-conditional-expect': 'off',
-      'jest/no-done-callback': 'off',
-      'jest/no-export': 'off',
+      'vitest/no-conditional-expect': 'off',
+      'vitest/no-done-callback': 'off',
+      'vitest/no-export': 'off',
     },
   },
 );

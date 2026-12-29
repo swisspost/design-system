@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import { Pattern } from '../pattern';
 
 const EMAIL_PATTERN = /^[^@\s]{1,64}@[A-Za-z0-9.-]{1,255}\.[A-Za-z]{2,63}$/;
@@ -11,7 +12,7 @@ describe('Pattern decorator', () => {
 
   beforeEach(() => {
     component = new DecoratedPatternComponent();
-    console.error = jest.fn();
+    console.error = vi.fn();
   });
 
   function setPropertyInitialValue(property: keyof DecoratedPatternComponent, value: unknown) {
@@ -42,7 +43,7 @@ describe('Pattern decorator', () => {
 
   it('should validate on property change after componentDidLoad', () => {
     setPropertyInitialValue('emailValue', 'user@example.com');
-    (console.error as jest.Mock).mockClear();
+    (console.error as Mock).mockClear();
 
     component.emailValue = 'bad';
     expect(console.error).toHaveBeenCalled();
@@ -55,7 +56,7 @@ describe('Pattern decorator', () => {
 
   it('should not log an error when updating to a valid value', () => {
     setPropertyInitialValue('emailValue', 'user@example.com');
-    (console.error as jest.Mock).mockClear();
+    (console.error as Mock).mockClear();
 
     component.emailValue = 'other@test.org';
     expect(console.error).not.toHaveBeenCalled();

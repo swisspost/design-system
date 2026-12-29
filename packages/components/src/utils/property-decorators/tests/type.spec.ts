@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import { Type } from '../type';
 
 class DecoratedTypesComponent {
@@ -12,7 +13,7 @@ describe('Type decorator', () => {
 
   beforeEach(() => {
     component = new DecoratedTypesComponent();
-    console.error = jest.fn();
+    console.error = vi.fn();
   });
 
   function setPropertyInitialValue(property: keyof DecoratedTypesComponent, value: unknown) {
@@ -66,7 +67,7 @@ describe('Type decorator', () => {
 
   it('should validate on property change after componentDidLoad', () => {
     setPropertyInitialValue('numberValue', 42);
-    (console.error as jest.Mock).mockClear();
+    (console.error as Mock).mockClear();
 
     component.numberValue = 'string';
     expect(console.error).toHaveBeenCalledWith(

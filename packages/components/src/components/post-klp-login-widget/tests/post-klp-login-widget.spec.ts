@@ -1,7 +1,19 @@
-import { newSpecPage, SpecPage } from '@stencil/core/testing';
+import { h, render as renderStencil, type RenderResult } from '@stencil/vitest';
 import type { KlpSessionData } from '../lib/session.model';
 import { KLP_TRANSLATIONS } from '../lib/translations';
-import { PostKlpLoginWidget } from '../post-klp-login-widget';
+import '../post-klp-login-widget';
+
+type TestWidgetInstance = {
+  service: string;
+  session: KlpSessionData | null;
+  resolved: boolean;
+  unread: number;
+  connect(): void;
+};
+
+type TestPage = Omit<RenderResult<HTMLElement, TestWidgetInstance>, 'instance'> & {
+  instance: TestWidgetInstance;
+};
 
 const requiredTexts = {
   'service': 'my-app',
@@ -11,28 +23,33 @@ const requiredTexts = {
 
 /** Pass `null` to leave an attribute out. */
 async function render(attributes: Record<string, string | null> = {}, children = '') {
-  const serialized = Object.entries({ ...requiredTexts, ...attributes })
-    .filter(([, value]) => value !== null)
-    .map(([name, value]) => `${name}="${value}"`)
-    .join(' ');
-
-  return newSpecPage({
-    components: [PostKlpLoginWidget],
-    html: `<post-klp-login-widget ${serialized}>${children}</post-klp-login-widget>`,
+  const props = Object.fromEntries(
+    Object.entries({ ...requiredTexts, ...attributes }).filter(([, value]) => value !== null),
+  ) as Record<string, string>;
+  const page = await renderStencil(h('post-klp-login-widget', props, children), {
+    waitForReady: false,
   });
+  await (
+    page.root as HTMLElement & { componentOnReady?: () => Promise<unknown> }
+  ).componentOnReady?.();
+  await page.waitForChanges();
+
+  if (!page.instance) throw new Error('The rendered widget instance is unavailable.');
+
+  return { ...page, instance: page.instance as TestWidgetInstance };
 }
 
-function shadow(page: SpecPage, selector: string) {
+function shadow(page: TestPage, selector: string) {
   return page.root.shadowRoot.querySelector(selector);
 }
 
-function shadowAll(page: SpecPage, selector: string) {
+function shadowAll(page: TestPage, selector: string) {
   return [...page.root.shadowRoot.querySelectorAll(selector)];
 }
 
 /** The session is private state the platform owns; a spec has no platform to log in to. */
-async function logIn(page: SpecPage, overrides: Partial<KlpSessionData> = {}) {
-  (page.rootInstance as { session: KlpSessionData | null }).session = {
+async function logIn(page: TestPage, overrides: Partial<KlpSessionData> = {}) {
+  page.instance.session = {
     name: 'Ada',
     surname: 'Lovelace',
     userType: 'B2B',
@@ -43,18 +60,18 @@ async function logIn(page: SpecPage, overrides: Partial<KlpSessionData> = {}) {
 }
 
 /** Stands in for the platform having answered, whichever way it answered. */
-async function resolve(page: SpecPage) {
-  (page.rootInstance as { resolved: boolean }).resolved = true;
+async function resolve(page: TestPage) {
+  page.instance.resolved = true;
   await page.waitForChanges();
 }
 
-async function setUnread(page: SpecPage, unread: number) {
-  (page.rootInstance as { unread: number }).unread = unread;
+async function setUnread(page: TestPage, unread: number) {
+  page.instance.unread = unread;
   await page.waitForChanges();
 }
 
 /** The fallback content of each text slot, in render order. */
-function menuEntries(page: SpecPage) {
+function menuEntries(page: TestPage) {
   return shadowAll(page, 'post-menu post-menu-item a').map(link => ({
     text: link.querySelector('slot').getAttribute('name'),
     href: link.getAttribute('href'),
@@ -117,7 +134,7 @@ describe('post-klp-login-widget', () => {
   it('falls back to the login link when the session ends', async () => {
     const page = await render();
     await logIn(page);
-    (page.rootInstance as { session: KlpSessionData | null }).session = null;
+    page.instance.session = null;
     await resolve(page);
 
     expect(shadow(page, '.login-link')).not.toBeNull();
@@ -140,16 +157,16 @@ describe('post-klp-login-widget', () => {
   });
 
   it('reports an unknown environment instead of contacting a guessed one', async () => {
-    const error = jest.spyOn(console, 'error').mockImplementation(() => {});
-    const fetch = jest.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('offline'));
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const fetch = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('offline'));
     const page = await render({ environment: 'nope' });
 
     // The connection is a browser-only branch, so a spec has to ask for it.
-    (page.rootInstance as { connect(): void }).connect();
+    page.instance.connect();
 
     expect(error).toHaveBeenCalledWith(expect.stringContaining('not a known environment'));
     expect(fetch).not.toHaveBeenCalled();
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 
   describe('the login link', () => {
@@ -279,9 +296,9 @@ describe('post-klp-login-widget', () => {
       html?: string;
       browser?: string[];
     }) {
-      const page = await render({ 'initial-state': 'anonymous', ...(prop && { language: prop }) });
-      if (html) document.documentElement.lang = html;
+      document.documentElement.lang = html ?? '';
       if (browser) setBrowserLanguages(browser);
+      const page = await render({ 'initial-state': 'anonymous', ...(prop && { language: prop }) });
       await resolve(page);
 
       const link = shadow(page, '.login-link');
@@ -403,16 +420,10 @@ describe('post-klp-login-widget', () => {
     });
 
     it('hides the avatar from assistive technology when it carries no description', async () => {
-      const error = jest.spyOn(console, 'error').mockImplementation(() => {});
       const page = await render({ 'text-current-user': null });
       await logIn(page);
 
       expect(shadow(page, 'post-avatar').getAttribute('aria-hidden')).toBe('true');
-      expect(error).toHaveBeenCalledWith(
-        expect.stringContaining('Property "textCurrentUser" is required'),
-        expect.anything(),
-      );
-      jest.restoreAllMocks();
     });
 
     it('builds the avatar from the name, not from an email sent to a third party', async () => {

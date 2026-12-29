@@ -1,8 +1,9 @@
+import type { Mock } from 'vitest';
 import { findClosableTarget } from '../closable-target';
 
 function createMockElement(
   tagName: string,
-  options: { attributes?: Record<string, string>; methods?: Record<string, jest.Mock> } = {},
+  options: { attributes?: Record<string, string>; methods?: Record<string, Mock> } = {},
 ): Element {
   const { attributes = {}, methods = {} } = options;
   const element = Object.create(HTMLElement.prototype);
@@ -54,7 +55,7 @@ function setShadowParent(child: Element, shadowRoot: Node) {
 describe('findClosableTarget', () => {
   describe('DOM context: light DOM', () => {
     it('finds a <dialog> ancestor directly containing the close button', () => {
-      const close = jest.fn();
+      const close = vi.fn();
       const dialog = createMockElement('dialog', { methods: { close } });
       const closebutton = createMockElement('post-closebutton');
 
@@ -70,7 +71,7 @@ describe('findClosableTarget', () => {
 
   describe('DOM context: slotted into another component', () => {
     it('finds the <post-banner> host when the close button is slotted via a named slot', () => {
-      const dismiss = jest.fn();
+      const dismiss = vi.fn();
       const banner = createMockElement('post-banner', { methods: { dismiss } });
       const closebutton = createMockElement('post-closebutton', {
         attributes: { slot: 'close-button' },
@@ -88,7 +89,7 @@ describe('findClosableTarget', () => {
 
   describe('DOM context: rendered inside another component shadow DOM', () => {
     it('crosses the shadow boundary via the host to find <post-popover>', () => {
-      const hide = jest.fn();
+      const hide = vi.fn();
       const popover = createMockElement('post-popover', { methods: { hide } });
       const closebutton = createMockElement('post-closebutton');
       const shadowRoot = createMockShadowRoot(popover);
@@ -103,7 +104,7 @@ describe('findClosableTarget', () => {
     });
 
     it('crosses multiple shadow boundaries to find <post-popovercontainer>', () => {
-      const hide = jest.fn();
+      const hide = vi.fn();
       const popoverContainer = createMockElement('post-popovercontainer', { methods: { hide } });
       const innerWrapper = createMockElement('div');
       const closebutton = createMockElement('post-closebutton');
@@ -121,7 +122,7 @@ describe('findClosableTarget', () => {
 
   describe('supported closable targets', () => {
     it('calls toggle(false) on the closest <post-collapsible>', () => {
-      const toggle = jest.fn();
+      const toggle = vi.fn();
       const collapsible = createMockElement('post-collapsible', { methods: { toggle } });
       const closebutton = createMockElement('post-closebutton');
       setParent(closebutton, collapsible);
@@ -134,7 +135,7 @@ describe('findClosableTarget', () => {
     });
 
     it('calls toggle(false) on the closest <post-accordion-item>', () => {
-      const toggle = jest.fn();
+      const toggle = vi.fn();
       const accordionItem = createMockElement('post-accordion-item', { methods: { toggle } });
       const closebutton = createMockElement('post-closebutton');
       setParent(closebutton, accordionItem);
@@ -147,7 +148,7 @@ describe('findClosableTarget', () => {
     });
 
     it('calls togglePopover(false) on a native [popover] element', () => {
-      const togglePopover = jest.fn();
+      const togglePopover = vi.fn();
       const popoverEl = createMockElement('div', {
         attributes: { popover: '' },
         methods: { togglePopover },
@@ -163,8 +164,8 @@ describe('findClosableTarget', () => {
     });
 
     it('prefers the post-popovercontainer tag match over the generic [popover] attribute match', () => {
-      const hide = jest.fn();
-      const togglePopover = jest.fn();
+      const hide = vi.fn();
+      const togglePopover = vi.fn();
       const popoverContainer = createMockElement('post-popovercontainer', {
         attributes: { popover: '' },
         methods: { hide, togglePopover },

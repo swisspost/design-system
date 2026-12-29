@@ -7,11 +7,11 @@ describe('prefersReducedMotion', () => {
   });
 
   afterEach(() => {
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 
   it('queries prefers-reduced-motion and returns its result', () => {
-    const matchSpy = jest.spyOn(globalThis, 'matchMedia');
+    const matchSpy = vi.spyOn(globalThis, 'matchMedia');
 
     for (const matches of [true, false]) {
       matchSpy.mockReturnValue({ matches } as MediaQueryList);

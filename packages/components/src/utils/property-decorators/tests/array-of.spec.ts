@@ -10,7 +10,7 @@ describe('ArrayOf decorator', () => {
 
   beforeEach(() => {
     component = new DecoratedArraysComponent();
-    console.error = jest.fn();
+    console.error = vi.fn();
   });
 
   function setPropertyInitialValue(property: keyof DecoratedArraysComponent, value: unknown) {

@@ -41,7 +41,7 @@ function createComponentWithoutDidLoad(decorators: ValidatorDecorator[]) {
 
 describe('createValidatorDecorator', () => {
   it('should register a validator and run it on componentDidLoad', () => {
-    const runFn = jest.fn().mockReturnValue(true);
+    const runFn = vi.fn().mockReturnValue(true);
     const instance = createComponentWithDidLoad(
       [createValidatorDecorator({ priority: 1, blocking: false, run: runFn })],
       'value',
@@ -53,7 +53,7 @@ describe('createValidatorDecorator', () => {
   });
 
   it('should run validators on property change after componentDidLoad', () => {
-    const runFn = jest.fn().mockReturnValue(true);
+    const runFn = vi.fn().mockReturnValue(true);
     const instance = createComponentWithDidLoad(
       [createValidatorDecorator({ priority: 1, blocking: false, run: runFn })],
       'initial',
@@ -164,7 +164,7 @@ describe('createValidatorDecorator', () => {
   it.each([undefined, null, '', Number.NaN])(
     'should skip non-required validators when value is empty (%s)',
     emptyValue => {
-      const runFn = jest.fn().mockReturnValue(true);
+      const runFn = vi.fn().mockReturnValue(true);
       const instance = createComponentWithDidLoad(
         [createValidatorDecorator({ priority: 1, blocking: false, run: runFn })],
         emptyValue,
@@ -179,7 +179,7 @@ describe('createValidatorDecorator', () => {
   it.each([undefined, null, '', Number.NaN])(
     'should run validator when validateEmptyValues is true (%s)',
     emptyValue => {
-      const runFn = jest.fn().mockReturnValue(true);
+      const runFn = vi.fn().mockReturnValue(true);
       const instance = createComponentWithDidLoad(
         [
           createValidatorDecorator({
@@ -199,7 +199,7 @@ describe('createValidatorDecorator', () => {
   );
 
   it('should handle multiple decorated properties independently', () => {
-    console.error = jest.fn();
+    console.error = vi.fn();
 
     class TestComponent {
       host = { localName: 'post-test' } as HTMLElement;
@@ -227,7 +227,7 @@ describe('createValidatorDecorator', () => {
   });
 
   it('should work when Required blocks OneOf on the same property', () => {
-    console.error = jest.fn();
+    console.error = vi.fn();
     const instance = createComponentWithDidLoad([Required(), OneOf(['a', 'b'])]);
 
     instance.componentDidLoad();
@@ -240,7 +240,7 @@ describe('createValidatorDecorator', () => {
   });
 
   it('should run both Required and OneOf when value is present but invalid', () => {
-    console.error = jest.fn();
+    console.error = vi.fn();
     const instance = createComponentWithDidLoad([Required(), OneOf(['a', 'b'])], 'invalid');
 
     instance.componentDidLoad();
@@ -253,7 +253,7 @@ describe('createValidatorDecorator', () => {
   });
 
   it('should call original componentDidLoad if present', () => {
-    const originalFn = jest.fn();
+    const originalFn = vi.fn();
     const instance = createComponentWithDidLoad(
       [createValidatorDecorator({ priority: 1, blocking: false, run: () => true })],
       'value',
@@ -291,7 +291,7 @@ describe('getValidationContext', () => {
     const host = { localName: 'post-accordion' } as HTMLElement;
     const component = { host, myProp: 'bad' };
 
-    const spy = jest.spyOn(console, 'error').mockImplementation();
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
     const ctx = getValidationContext(component, 'myProp');
     ctx.showError('must be valid');
     expect(spy).toHaveBeenCalledWith(

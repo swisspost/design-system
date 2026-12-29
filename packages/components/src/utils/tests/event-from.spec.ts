@@ -1,10 +1,11 @@
+import type { Mock } from 'vitest';
 import { EventFrom } from '../event-from';
 
 describe('EventFrom decorator', () => {
-  let callback: jest.Mock;
+  let callback: Mock;
 
   beforeEach(() => {
-    callback = jest.fn();
+    callback = vi.fn();
   });
 
   // Create a proper mock HTMLElement that passes instanceof checks

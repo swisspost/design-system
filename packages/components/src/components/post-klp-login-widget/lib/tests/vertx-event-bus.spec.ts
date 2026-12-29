@@ -4,8 +4,8 @@ const socket = {
   onopen: null as (() => void) | null,
   onclose: null as (() => void) | null,
   onmessage: null as ((event: { data: string }) => void) | null,
-  send: jest.fn(),
-  close: jest.fn(),
+  send: vi.fn(),
+  close: vi.fn(),
 };
 
 const createBus = () => createVertxEventBus('https://n.accountint1.post.ch/eventbus', () => socket);
@@ -16,14 +16,14 @@ function frames() {
 
 describe('vertx-event-bus', () => {
   beforeEach(() => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     socket.send.mockClear();
     socket.close.mockClear();
     socket.onopen = socket.onclose = socket.onmessage = null;
   });
 
   afterEach(() => {
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 
   it('pings as soon as it is open, so the bridge does not drop it', () => {
@@ -38,7 +38,7 @@ describe('vertx-event-bus', () => {
     createBus();
     socket.onopen();
 
-    jest.advanceTimersByTime(15_000);
+    vi.advanceTimersByTime(15_000);
 
     expect(frames()).toHaveLength(4);
   });
@@ -49,7 +49,7 @@ describe('vertx-event-bus', () => {
 
     socket.onclose();
     socket.send.mockClear();
-    jest.advanceTimersByTime(15_000);
+    vi.advanceTimersByTime(15_000);
 
     expect(socket.send).not.toHaveBeenCalled();
   });
@@ -59,7 +59,7 @@ describe('vertx-event-bus', () => {
     socket.onopen();
     socket.send.mockClear();
 
-    bus.registerHandler('address-1', jest.fn());
+    bus.registerHandler('address-1', vi.fn());
 
     expect(frames()).toEqual([{ type: 'register', address: 'address-1' }]);
   });
@@ -69,16 +69,16 @@ describe('vertx-event-bus', () => {
     socket.onopen();
     socket.send.mockClear();
 
-    bus.registerHandler('address-1', jest.fn());
-    bus.registerHandler('address-1', jest.fn());
+    bus.registerHandler('address-1', vi.fn());
+    bus.registerHandler('address-1', vi.fn());
 
     expect(frames()).toHaveLength(1);
   });
 
   it('hands the message body to every handler on the address', () => {
     const bus = createBus();
-    const first = jest.fn();
-    const second = jest.fn();
+    const first = vi.fn();
+    const second = vi.fn();
     socket.onopen();
     bus.registerHandler('address-1', first);
     bus.registerHandler('address-1', second);
@@ -93,7 +93,7 @@ describe('vertx-event-bus', () => {
 
   it('ignores a message for an address nobody registered for', () => {
     const bus = createBus();
-    const handler = jest.fn();
+    const handler = vi.fn();
     socket.onopen();
     bus.registerHandler('address-1', handler);
 
@@ -111,8 +111,8 @@ describe('vertx-event-bus', () => {
 
   it('tells the widget when the bus opens and when it closes', () => {
     const bus = createBus();
-    bus.onopen = jest.fn();
-    bus.onclose = jest.fn();
+    bus.onopen = vi.fn();
+    bus.onclose = vi.fn();
 
     socket.onopen();
     socket.onclose();

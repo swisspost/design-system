@@ -1,21 +1,22 @@
+import type { Mock } from 'vitest';
 import { createEventBusConnection } from '../event-bus-connection';
 import type { KlpEventBus } from '../vertx-event-bus';
 
-function fakeEventBus(): KlpEventBus & { registerHandler: jest.Mock; close: jest.Mock } {
+function fakeEventBus(): KlpEventBus & { registerHandler: Mock; close: Mock } {
   return {
     onopen: null,
     onclose: null,
-    registerHandler: jest.fn(),
-    close: jest.fn(),
+    registerHandler: vi.fn(),
+    close: vi.fn(),
   };
 }
 
 function setup(overrides: Partial<Parameters<typeof createEventBusConnection>[0]> = {}) {
   const bus = fakeEventBus();
-  const loadEventBus = jest.fn().mockResolvedValue(() => bus);
-  const onMessage = jest.fn();
-  const onReconnect = jest.fn();
-  const log = jest.fn();
+  const loadEventBus = vi.fn().mockResolvedValue(() => bus);
+  const onMessage = vi.fn();
+  const onReconnect = vi.fn();
+  const log = vi.fn();
   const connection = createEventBusConnection({
     url: 'https://n.accountint1.post.ch/eventbus',
     log,
@@ -32,7 +33,7 @@ function setup(overrides: Partial<Parameters<typeof createEventBusConnection>[0]
 
 describe('event-bus-connection', () => {
   afterEach(() => {
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 
   it('does not load the transport until a session asks for it', () => {
@@ -132,7 +133,7 @@ describe('event-bus-connection', () => {
   });
 
   it('stays anonymous rather than failing when the transport cannot be loaded', async () => {
-    const loadEventBus = jest.fn().mockRejectedValue(new Error('chunk 404'));
+    const loadEventBus = vi.fn().mockRejectedValue(new Error('chunk 404'));
     const { connection, log } = setup({ loadEventBus });
 
     await expect(connection.openCommunication()).resolves.toBeUndefined();
@@ -189,8 +190,8 @@ describe('event-bus-connection', () => {
   });
 
   it('closes the socket when the page goes away, and stops listening once it has', async () => {
-    const addEventListener = jest.spyOn(globalThis, 'addEventListener');
-    const removeEventListener = jest.spyOn(globalThis, 'removeEventListener');
+    const addEventListener = vi.spyOn(globalThis, 'addEventListener');
+    const removeEventListener = vi.spyOn(globalThis, 'removeEventListener');
     const { connection, bus } = setup();
     await connection.openCommunication();
 

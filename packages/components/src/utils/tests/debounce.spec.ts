@@ -1,48 +1,42 @@
+import type { MockedFunction } from 'vitest';
 import { debounce } from '../debounce';
 
 const timeout = 50;
 
 describe('debounce', () => {
-  let callback: jest.MockedFn<(...args: unknown[]) => void>;
+  let callback: MockedFunction<(...args: unknown[]) => void>;
   let debouncedCallback: (...args: unknown[]) => void;
 
   beforeEach(() => {
-    callback = jest.fn();
+    callback = vi.fn();
     debouncedCallback = debounce(callback, timeout);
   });
 
-  it('should wait until the provided timeout elapses before executing the callback function', done => {
+  it('should wait until the provided timeout elapses before executing the callback function', async () => {
     debouncedCallback();
 
-    setTimeout(() => {
-      expect(callback).not.toHaveBeenCalled();
-    }, timeout / 2);
+    await new Promise(resolve => setTimeout(resolve, timeout / 2));
+    expect(callback).not.toHaveBeenCalled();
 
-    setTimeout(() => {
-      expect(callback).toHaveBeenCalled();
-      done();
-    }, timeout * 2);
+    await new Promise(resolve => setTimeout(resolve, timeout * 1.5));
+    expect(callback).toHaveBeenCalled();
   });
 
-  it('should only execute the callback function once when the timeout elapses', done => {
+  it('should only execute the callback function once when the timeout elapses', async () => {
     debouncedCallback();
     debouncedCallback();
     debouncedCallback();
 
-    setTimeout(() => {
-      expect(callback).toHaveBeenCalledTimes(1);
-      done();
-    }, timeout * 2);
+    await new Promise(resolve => setTimeout(resolve, timeout * 2));
+    expect(callback).toHaveBeenCalledTimes(1);
   });
 
-  it('should pass all provided arguments to the callback function', done => {
+  it('should pass all provided arguments to the callback function', async () => {
     const args = [25, 'myArg', false];
 
     debouncedCallback(...args);
 
-    setTimeout(() => {
-      expect(callback).toHaveBeenCalledWith(...args);
-      done();
-    }, timeout * 2);
+    await new Promise(resolve => setTimeout(resolve, timeout * 2));
+    expect(callback).toHaveBeenCalledWith(...args);
   });
 });

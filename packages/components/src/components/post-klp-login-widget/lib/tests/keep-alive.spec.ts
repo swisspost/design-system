@@ -1,9 +1,9 @@
 import { createKeepAlive, KLP_KEEP_ALIVE_DEFAULTS, type KlpKeepAliveConf } from '../keep-alive';
 
 function setup(conf: Partial<KlpKeepAliveConf> = {}, authenticated = true) {
-  const ping = jest.fn();
-  const setControlCookie = jest.fn();
-  const log = jest.fn();
+  const ping = vi.fn();
+  const setControlCookie = vi.fn();
+  const log = vi.fn();
   const keepAlive = createKeepAlive({
     getConf: () => ({ ...KLP_KEEP_ALIVE_DEFAULTS, ...conf }),
     log,
@@ -19,12 +19,12 @@ const INTERVAL_MS = KLP_KEEP_ALIVE_DEFAULTS.keepAliveInterval * 60 * 1000;
 
 describe('keep-alive', () => {
   beforeEach(() => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
   });
 
   afterEach(() => {
-    jest.useRealTimers();
-    jest.restoreAllMocks();
+    vi.useRealTimers();
+    vi.restoreAllMocks();
   });
 
   describe('keepAliveSessions', () => {
@@ -52,7 +52,7 @@ describe('keep-alive', () => {
       const { keepAlive, ping } = setup();
       keepAlive.installKeepAliveTimerHandler();
 
-      jest.advanceTimersByTime(INTERVAL_MS);
+      vi.advanceTimersByTime(INTERVAL_MS);
 
       expect(ping).toHaveBeenCalledTimes(1);
     });
@@ -61,7 +61,7 @@ describe('keep-alive', () => {
       const { keepAlive, ping, log } = setup();
       keepAlive.installKeepAliveTimerHandler();
 
-      jest.advanceTimersByTime(INTERVAL_MS * 2);
+      vi.advanceTimersByTime(INTERVAL_MS * 2);
 
       expect(ping).toHaveBeenCalledTimes(1);
       expect(log).toHaveBeenCalledWith('Keepalive call canceled due to user inactivity');
@@ -70,10 +70,10 @@ describe('keep-alive', () => {
     it('refreshes again once the user does something', () => {
       const { keepAlive, ping } = setup();
       keepAlive.installKeepAliveTimerHandler();
-      jest.advanceTimersByTime(INTERVAL_MS * 2);
+      vi.advanceTimersByTime(INTERVAL_MS * 2);
 
       document.dispatchEvent(new Event('click'));
-      jest.advanceTimersByTime(INTERVAL_MS);
+      vi.advanceTimersByTime(INTERVAL_MS);
 
       expect(ping).toHaveBeenCalledTimes(2);
     });
@@ -82,7 +82,7 @@ describe('keep-alive', () => {
       const { keepAlive, ping } = setup({ keepAliveInterval: 1 });
       keepAlive.installKeepAliveTimerHandler();
 
-      jest.advanceTimersByTime(60 * 1000);
+      vi.advanceTimersByTime(60 * 1000);
 
       expect(ping).toHaveBeenCalledTimes(1);
     });
@@ -91,7 +91,7 @@ describe('keep-alive', () => {
       const { keepAlive, ping } = setup({ keepAlive: false });
       keepAlive.installKeepAliveTimerHandler();
 
-      jest.advanceTimersByTime(INTERVAL_MS * 3);
+      vi.advanceTimersByTime(INTERVAL_MS * 3);
 
       expect(ping).not.toHaveBeenCalled();
     });
@@ -101,7 +101,7 @@ describe('keep-alive', () => {
 
       keepAlive.installKeepAliveTimerHandler();
       keepAlive.installKeepAliveTimerHandler();
-      jest.advanceTimersByTime(INTERVAL_MS);
+      vi.advanceTimersByTime(INTERVAL_MS);
 
       expect(ping).toHaveBeenCalledTimes(1);
     });
@@ -111,13 +111,13 @@ describe('keep-alive', () => {
       keepAlive.installKeepAliveTimerHandler();
 
       keepAlive.uninstallKeepAliveTimerHandler();
-      jest.advanceTimersByTime(INTERVAL_MS * 3);
+      vi.advanceTimersByTime(INTERVAL_MS * 3);
 
       expect(ping).not.toHaveBeenCalled();
     });
 
     it('stops listening for activity once uninstalled', () => {
-      const removeEventListener = jest.spyOn(document, 'removeEventListener');
+      const removeEventListener = vi.spyOn(document, 'removeEventListener');
       const { keepAlive } = setup();
       keepAlive.installKeepAliveTimerHandler();
 
@@ -134,7 +134,7 @@ describe('keep-alive', () => {
       keepAlive.uninstallKeepAliveTimerHandler();
 
       keepAlive.installKeepAliveTimerHandler();
-      jest.advanceTimersByTime(INTERVAL_MS);
+      vi.advanceTimersByTime(INTERVAL_MS);
 
       expect(ping).toHaveBeenCalledTimes(1);
     });

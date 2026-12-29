@@ -2,8 +2,8 @@ import { componentOnReady } from '../component-on-ready';
 import { HTMLStencilElement } from '@stencil/core/internal';
 
 describe('componentOnReady', () => {
-  const mockRequestAnimationFrame = jest.fn();
-  const mockSetTimeout = jest.fn();
+  const mockRequestAnimationFrame = vi.fn();
+  const mockSetTimeout = vi.fn();
 
   beforeAll(() => {
     globalThis.requestAnimationFrame = mockRequestAnimationFrame;
@@ -17,7 +17,7 @@ describe('componentOnReady', () => {
 
   it('should return the result of componentOnReady if it exists', async () => {
     const el = {
-      componentOnReady: jest.fn().mockResolvedValue('resolvedValue'),
+      componentOnReady: vi.fn().mockResolvedValue('resolvedValue'),
     } as unknown as HTMLStencilElement;
 
     const result = await componentOnReady(el);
