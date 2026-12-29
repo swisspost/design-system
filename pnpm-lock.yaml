@@ -296,6 +296,8 @@ catalogs:
       version: 29.7.0
 
 overrides:
+  cypress-axe>cypress:peer: '16'
+  zone.js:peer: '>=0.14'
   browserslist: '>=4.27.0'
   form-data@>=4.0.0 <4.0.4: 4.0.7
   vite@>=8.3.0 <8.3.7: 8.3.7
@@ -1569,7 +1571,7 @@ packages:
     peerDependencies:
       '@angular/compiler': 21.2.26
       rxjs: ^6.5.3 || ^7.4.0
-      zone.js: ~0.15.0 || ~0.16.0
+      zone.js: '>=0.14'
     peerDependenciesMeta:
       '@angular/compiler':
         optional: true
@@ -1582,7 +1584,7 @@ packages:
     peerDependencies:
       '@angular/compiler': 22.3.4
       rxjs: ^6.5.3 || ^7.4.0
-      zone.js: ~0.15.0 || ~0.16.0
+      zone.js: '>=0.14'
     peerDependenciesMeta:
       '@angular/compiler':
         optional: true
@@ -6057,7 +6059,7 @@ packages:
     engines: {node: '>=10'}
     peerDependencies:
       axe-core: ^3 || ^4
-      cypress: ^10 || ^11 || ^12 || ^13 || ^14 || ^15
+      cypress: '16'
 
   cypress-real-events@1.15.1:
     resolution: {integrity: sha512-BiTyqYcNHiIFWfSLRn3H+TgTvpnTGOKfl4Brz51yeSGKMxBbD60wtRQw31nII00yQ67Xg3C18mU8lqUxDN3OUA==}
