@@ -70,7 +70,12 @@ export class PostBackToTop {
         document.querySelectorAll<HTMLElement>(
           ':where(main, [role="main"]):not([hidden], [inert])',
         ),
-      ).find(main => !main.closest('[hidden], [inert]')) ?? document.body;
+      ).find(
+        main =>
+          !main.closest('[hidden], [inert]') &&
+          main.getClientRects().length > 0 &&
+          getComputedStyle(main).visibility === 'visible',
+      ) ?? document.body;
 
     if (!target.hasAttribute('tabindex')) {
       target.setAttribute('tabindex', '-1');
