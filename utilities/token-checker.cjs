@@ -67,6 +67,7 @@ async function searchFileForTokens(filePath, patterns) {
     }
   } catch (err) {
     console.error(`Error reading file ${filePath}:`, err);
+    process.exitCode = 1;
   }
   return { found: false };
 }
@@ -88,6 +89,7 @@ async function searchDirectoryForToken(dir, patterns) {
     }
   } catch (err) {
     console.error(`Error searching directory ${dir}:`, err);
+    process.exitCode = 1;
   }
   return { found: false };
 }
@@ -101,6 +103,7 @@ async function searchDirectoriesForToken(dirs, patterns) {
       }
     } catch (err) {
       console.error(`Error searching directory ${dir}:`, err);
+      process.exitCode = 1;
     }
   }
   return { found: false };
@@ -124,6 +127,7 @@ async function checkTokenUsage(mapName, tokenKey) {
     }
   } catch (err) {
     console.error(`Error searching for token "${mapName}.${tokenKey}":`, err);
+    process.exitCode = 1;
     return false;
   }
 }

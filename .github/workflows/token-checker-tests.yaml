@@ -1,0 +1,19 @@
+name: Token checker tests
+on:
+  pull_request:
+    paths:
+      - 'utilities/token-checker.cjs'
+      - 'utilities/token-checker.test.cjs'
+
+permissions:
+  contents: read
+
+jobs:
+  token-checker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8
+
+      - name: Run token checker tests
+        run: node --test utilities/token-checker.test.cjs

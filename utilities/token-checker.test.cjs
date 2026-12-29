@@ -19,6 +19,29 @@ const runWithFailure = message => {
   });
 };
 
+const runWithScanFailure = location => {
+  const script = `
+    const fs = require('node:fs').promises;
+    fs.readFile = async file => {
+      if (String(file).includes('packages/tokens/dist/')) {
+        return '$post-test: (token: value);';
+      }
+      throw new Error('scan failure');
+    };
+    fs.readdir = async () => {
+      if (process.argv[2] === 'file') {
+        return [{ name: 'test.scss', isDirectory: () => false, isFile: () => true }];
+      }
+      throw new Error('scan failure');
+    };
+    require(process.argv[1]);
+  `;
+  return spawnSync(process.execPath, ['-e', script, checker, location], {
+    cwd: path.join(__dirname, '..'),
+    encoding: 'utf8',
+  });
+};
+
 test('reports unexpected rejection before the main loop and exits unsuccessfully', () => {
   const result = runWithFailure('No specific maps');
   assert.equal(result.status, 1);
@@ -29,4 +52,16 @@ test('exits unsuccessfully when the main loop catches an error', () => {
   const result = runWithFailure('Overall Summary');
   assert.equal(result.status, 1);
   assert.match(result.stderr, /An error occurred: Error: test failure/);
+});
+
+test('exits unsuccessfully when a stylesheet directory cannot be read', () => {
+  const result = runWithScanFailure('directory');
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /Error searching directory/);
+});
+
+test('exits unsuccessfully when a stylesheet file cannot be read', () => {
+  const result = runWithScanFailure('file');
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /Error reading file/);
 });
