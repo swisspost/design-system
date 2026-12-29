@@ -94,11 +94,24 @@
   }
 }
 
-@mixin button-variant-def($type, $color, $variant: '') {
-  border-color: tokens.get('button-#{$color}-#{$type}-stroke', components.$post-button);
-  color: tokens.get('button-#{$color}-#{$type}-fg', components.$post-button);
+// $variant => required
+// one of button.$btn-variants
+// primary | default | secondary | tertiary | link
+
+// $state => required
+// former $type
+// enabled | disabled | hover
+
+// $color => removed
+@mixin button-variant-def($variant, $state) {
+  // Get $color from the variant-to-color-map, based on the $variant.
+  // Internalize this into the mixin, ensures the mixin can be used anywhere, by only using the two specified parameters.
+  $color: map.get(button.$btn-variant-to-color-map, $variant);
+
+  border-color: tokens.get('button-#{$color}-#{$state}-stroke', components.$post-button);
+  color: tokens.get('button-#{$color}-#{$state}-fg', components.$post-button);
 
   @if ($variant != 'link') {
-    background-color: tokens.get('button-#{$color}-#{$type}-bg', components.$post-button);
+    background-color: tokens.get('button-#{$color}-#{$state}-bg', components.$post-button);
   }
 }

@@ -86,13 +86,13 @@
 .back-button {
   @include button.button-base;
   @include button.button-size(sm);
-  @include button.button-variant-def('enabled', 'tertiary');
+  @include button.button-variant-def('tertiary', 'enabled');
   order: -1;
   width: fit-content;
   padding-inline: 0;
 
   &:hover {
-    @include button.button-variant-def('hover', 'tertiary');
+    @include button.button-variant-def('tertiary', 'hover');
   }
 
   @include media.only(tablet) {
