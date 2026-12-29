@@ -26,6 +26,34 @@ for (const { width, height, modal } of [
         .boundingBox();
       expect(closeBounds!.y).toBeLessThan(bounds!.y);
       expect(closeBounds!.y + closeBounds!.height).toBeGreaterThan(bounds!.y);
+      if (height <= 300) {
+        expect(closeBounds!.y).toBeGreaterThanOrEqual(0);
+        expect(closeBounds!.y + closeBounds!.height).toBeLessThanOrEqual(height);
+        await picker.getByRole('button', { name: 'Close calendar' }).focus();
+        await page.keyboard.press('Tab');
+        await page.keyboard.press('Shift+Tab');
+        const focusRing = await picker
+          .getByRole('button', { name: 'Close calendar' })
+          .evaluate(button => {
+            const style = getComputedStyle(button);
+            return {
+              top:
+                button.getBoundingClientRect().top -
+                Number.parseFloat(style.outlineOffset) -
+                Number.parseFloat(style.outlineWidth),
+              bottom:
+                button.getBoundingClientRect().bottom +
+                Number.parseFloat(style.outlineOffset) +
+                Number.parseFloat(style.outlineWidth),
+              outlineStyle: style.outlineStyle,
+              outlineWidth: Number.parseFloat(style.outlineWidth),
+            };
+          });
+        expect(focusRing.outlineStyle).not.toBe('none');
+        expect(focusRing.outlineWidth).toBeGreaterThan(0);
+        expect(focusRing.top).toBeGreaterThanOrEqual(0);
+        expect(focusRing.bottom).toBeLessThanOrEqual(height);
+      }
       expect(closeBounds!.x).toBeLessThan(bounds!.x + bounds!.width);
       expect(closeBounds!.x + closeBounds!.width).toBeGreaterThan(bounds!.x + bounds!.width);
       expect(closeBounds!.x + closeBounds!.width).toBeLessThanOrEqual(width);
@@ -124,4 +152,26 @@ test('uses localized close labels and supports an override', async ({ page }) =>
   await expect(
     picker.getByRole('button', { name: 'Kalender schliessen', exact: true }),
   ).toBeVisible();
+});
+
+test('keeps the active overlay mode when show is called after resizing', async ({ page }) => {
+  await page.setViewportSize({ width: 1000, height: 800 });
+  await page.goto('/#datepicker-modal-exploration');
+  const picker = page.locator('#responsive-date-picker');
+  const toggle = picker.getByRole('button', { name: 'Open calendar' });
+  const dialog = picker.locator('dialog');
+  const popover = picker.locator('post-popovercontainer');
+
+  await toggle.click();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await picker.evaluate((element: HTMLPostDatePickerElement) => element.show());
+  await expect(popover).toBeVisible();
+  await expect(dialog).not.toBeVisible();
+
+  await picker.evaluate((element: HTMLPostDatePickerElement) => element.hide());
+  await toggle.click();
+  await page.setViewportSize({ width: 1000, height: 800 });
+  await picker.evaluate((element: HTMLPostDatePickerElement) => element.show());
+  await expect(dialog).toBeVisible();
+  await expect(popover).not.toBeVisible();
 });

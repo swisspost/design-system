@@ -223,6 +223,10 @@ export class PostDatePicker {
    */
   @Method()
   async show() {
+    if (this.dialogRef?.open || this.popoverRef?.matches(':where(:popover-open, .popover-open)')) {
+      return;
+    }
+
     if (this.popoverRef && this.dialogRef) {
       this.dpInstance?.setCurrentView('days');
       if (globalThis.matchMedia('(width < 780px), (height < 600px)').matches) {
