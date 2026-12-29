@@ -41,8 +41,8 @@
     "fetchSVGs": "ts-node src/fetch-internal.ts"
   },
   "dependencies": {
-    "dotenv": "17.4.2",
-    "node-html-parser": "7.1.0",
+    "dotenv": "18.0.10",
+    "node-html-parser": "9.0.23",
     "prettier": "catalog:",
     "svgo": "4.1.0",
     "undici": "8.14.1"

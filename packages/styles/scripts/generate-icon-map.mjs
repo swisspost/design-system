@@ -3,7 +3,6 @@ import { basename } from 'node:path';
 
 const iconVariables = globSync('node_modules/@swisspost/design-system-icons/src/icons/post/*.svg')
   .sort()
-  .reverse()
   .reduce((entries, iconPath) => {
     const iconName = basename(iconPath, '.svg');
     const iconSvg = readFileSync(iconPath, 'utf8')
