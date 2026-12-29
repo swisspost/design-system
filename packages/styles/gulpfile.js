@@ -40,7 +40,11 @@ gulp.task('autoprefixer', function () {
  */
 gulp.task('map-icons', done => {
   const iconPaths = globSync('node_modules/@swisspost/design-system-icons/src/icons/post/*.svg');
-  iconPaths.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+  iconPaths.sort((a, b) => {
+    if (a < b) return -1;
+    if (a > b) return 1;
+    return 0;
+  });
   const iconVariables = iconPaths.reduce((entries, iconPath) => {
     const iconName = path.basename(iconPath, '.svg');
 
