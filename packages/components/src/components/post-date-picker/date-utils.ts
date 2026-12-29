@@ -45,7 +45,10 @@ export function dateToIso(date: Date): string {
  * @returns A localized date string, depending on the given `localeCode`.
  */
 export function dateToString(date: Date, localeCode: string) {
-  const dateString = date.toLocaleDateString(localeCode, DATE_FORMAT_STRING_OPTIONS);
+  const dateString = date.toLocaleDateString(localeCode, {
+    ...DATE_FORMAT_STRING_OPTIONS,
+    numberingSystem: 'latn',
+  });
   const yearString = date.getFullYear().toString();
 
   if (yearString.length < 4) {

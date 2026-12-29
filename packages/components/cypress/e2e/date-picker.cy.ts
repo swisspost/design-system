@@ -382,16 +382,40 @@ describe('date-picker', { includeShadowDom: true }, () => {
       };
     }
 
-    it('should load locales that use non-Latin numerals', () => {
-      for (const locale of ['my-MM', 'ne-NP']) {
-        cy.visit(
-          `/iframe.html?id=${DATEPICKER_ID}--default&args=floatingLabel:false;locale:${locale}`,
-        );
-        cy.get('post-date-picker[data-hydrated]', { timeout: 30000 }).as('date-picker');
+    for (const locale of ['my-MM', 'ne-NP', 'en-US-u-nu-mymr', 'en-US-u-nu-deva']) {
+      it(`should expose the selected date as ISO for ${locale}`, function () {
+        cy.window().then(win => {
+          if (win.Intl.DateTimeFormat.supportedLocalesOf(locale).length === 0) this.skip();
+        });
+        cy.get('@date-picker').invoke('attr', 'locale', locale);
+        const mask = new Intl.DateTimeFormat(locale, {
+          ...DATE_FORMAT_STRING_OPTIONS,
+          numberingSystem: 'latn',
+        })
+          .formatToParts(new Date(2026, 1, 15))
+          .map(part => ({ day: 'dd', month: 'mm', year: 'yyyy' })[part.type] ?? part.value)
+          .join('');
+        cy.get('@input').should(haveDisplayValue(mask));
         cy.get('@date-picker').shadow().find('button[aria-haspopup="true"]').click();
-        cy.get('@date-picker').shadow().find('[data-date]').should('be.visible');
-      }
-    });
+        cy.get('@date-picker')
+          .shadow()
+          .find('[data-date="15"]')
+          .first()
+          .should('be.visible')
+          .then($day => {
+            const isoDate = $day.attr('data-iso-date')!;
+            const date = new Date(`${isoDate}T00:00`);
+            const displayValue = date.toLocaleDateString(locale, {
+              ...DATE_FORMAT_STRING_OPTIONS,
+              numberingSystem: 'latn',
+            });
+
+            cy.wrap($day).click();
+            cy.get('@date-picker').find('input').should(haveDisplayValue(displayValue));
+            cy.get('@date-picker').find('input').should('have.value', isoDate);
+          });
+      });
+    }
 
     LOCALES_MAP.forEach(i18n => {
       describe(`Locales: ${i18n.locales.join(', ')}`, () => {
