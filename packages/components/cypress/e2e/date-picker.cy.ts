@@ -321,6 +321,20 @@ describe('date-picker', { includeShadowDom: true }, () => {
       });
       cy.focused().should('have.id', 'step-heading');
     });
+
+    it('should apply updated bounds to programmatic values', () => {
+      cy.get('@date-picker').invoke('attr', 'max', '2026-03-31');
+      cy.get('@date-picker')
+        .find('input')
+        .then($input => {
+          ($input[0] as HTMLInputElement).value = '2030-01-01';
+        });
+
+      cy.get('@date-picker').find('input').should('have.value', '2026-03-31');
+      cy.get('@date-picker')
+        .find('.air-datepicker-cell.-selected-')
+        .should('have.attr', 'data-iso-date', '2026-03-31');
+    });
   });
 
   describe('i18n', () => {
@@ -486,6 +500,40 @@ describe('date-picker', { includeShadowDom: true }, () => {
 
           expect(nativeValue).to.equal('31.03.2026');
           expect(Reflect.get(input, 'value')).to.equal('2026-03-31');
+        });
+      });
+
+      it('should constrain programmatic dates and synchronize the calendar without events', () => {
+        cy.get('@date-picker').invoke('attr', 'locale', 'de');
+        cy.get('@input').should(haveDisplayValue('dd.mm.yyyy'));
+        cy.get('@date-picker').invoke('attr', 'min', '2026-02-01');
+        cy.get('@date-picker').invoke('attr', 'max', '2026-03-31').wait(500);
+        cy.get('@input').then($input => {
+          cy.spy($input[0], 'dispatchEvent').as('dispatchEvent');
+          ($input[0] as HTMLInputElement).value = '2030-01-01';
+        });
+        cy.get('@input').should('have.value', '2026-03-31');
+        cy.get('@input').should(haveDisplayValue('31.03.2026'));
+        cy.get('@container')
+          .find('.air-datepicker-cell.-selected-')
+          .should('have.attr', 'data-iso-date', '2026-03-31');
+
+        cy.get('@date-picker').invoke('attr', 'range', true);
+        cy.get('@input').then($input => {
+          ($input[0] as HTMLInputElement).value = '2020-01-01,2030-01-01';
+        });
+        cy.get('@input').should($input => {
+          expect(Reflect.get($input[0], 'value')).to.deep.equal(['2026-02-01', '2026-03-31']);
+        });
+        cy.get('@input').should(haveDisplayValue('01.02.2026 - 31.03.2026'));
+        cy.get('@container')
+          .find('.air-datepicker-cell.-selected-')
+          .should('have.length', 1)
+          .and('have.attr', 'data-iso-date', '2026-02-01');
+        cy.get<sinon.SinonSpy>('@dispatchEvent').then(spy => {
+          expect(
+            spy.getCalls().filter(call => ['input', 'change'].includes(call.args[0].type)),
+          ).to.have.length(0);
         });
       });
 

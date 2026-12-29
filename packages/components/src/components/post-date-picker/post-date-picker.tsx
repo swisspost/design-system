@@ -18,7 +18,13 @@ import {
 import { version } from '@root/package.json';
 import { Build, Component, Element, h, Host, Method, Prop, State, Watch } from '@stencil/core';
 import AirDatepicker, { AirDatepickerOptions, AirDatepickerViews } from 'air-datepicker';
-import { Maskito, type MaskitoPostprocessor, type MaskitoPreprocessor } from '@maskito/core';
+import {
+  Maskito,
+  maskitoTransform,
+  type MaskitoOptions,
+  type MaskitoPostprocessor,
+  type MaskitoPreprocessor,
+} from '@maskito/core';
 import {
   maskitoDate,
   maskitoDateRange,
@@ -261,6 +267,7 @@ export class PostDatePicker {
   private dpContainer: HTMLDivElement;
 
   private inputMask?: Maskito;
+  private maskOptions: MaskitoOptions;
   private allowInputEvents = false;
   private _isInternalUpdate = false;
   private _lastInputValue: string | null = null;
@@ -956,7 +963,7 @@ export class PostDatePicker {
       };
     };
 
-    this.inputMask = new Maskito(createNativeValueProxy(this.dpInput), {
+    this.maskOptions = {
       ...maskOptions,
       plugins: [...maskOptions.plugins, ...placeholderOptions.plugins],
       preprocessors: [
@@ -969,7 +976,8 @@ export class PostDatePicker {
         restoreSeparators,
         ...placeholderOptions.postprocessors,
       ],
-    });
+    };
+    this.inputMask = new Maskito(createNativeValueProxy(this.dpInput), this.maskOptions);
 
     if (!/\d/.test(getNativeValue(this.dpInput)) && !this.hasFloatingLabel()) {
       setNativeValue(this.dpInput, maskPlaceholder);
@@ -977,7 +985,7 @@ export class PostDatePicker {
   }
 
   private updateMask() {
-    if (!this.inline && this.dpInput) {
+    if (this.dpInput) {
       const wasFocused = document.activeElement === this.dpInput;
       this.inputMask?.destroy();
       this.setUpMask();
@@ -1072,13 +1080,19 @@ export class PostDatePicker {
         return;
       }
 
-      setNativeValue(this.dpInput, this.formatDatesForMask(dates));
+      setNativeValue(
+        this.dpInput,
+        maskitoTransform(this.formatDatesForMask(dates), this.maskOptions),
+      );
 
       if (this.dpInstance) {
+        const maskedDates = this.getIsoDates().map(iso => isoToDate(iso));
         this.updateGridWithoutFocus(() => {
           this.dpInstance.clear({ silent: true });
-          this.dpInstance.selectDate(this.range ? dates : dates[0], { silent: true });
-          this.dpInstance.setViewDate(dates[0]);
+          if (maskedDates.length > 0) {
+            this.dpInstance.selectDate(this.range ? maskedDates : maskedDates[0], { silent: true });
+            this.dpInstance.setViewDate(maskedDates[0]);
+          }
         });
         this.updateCellsSelectedState();
       }
