@@ -1,5 +1,7 @@
+import type { MatcherState, Mock } from 'vitest';
+
 expect.extend({
-  toHaveBeenLastCalledOn(this: jest.MatcherContext, received: jest.Mock, context: unknown) {
+  toHaveBeenLastCalledOn(this: MatcherState, received: Mock, context: unknown) {
     const wasCalled = received.mock.calls.length > 0;
     const lastContext = received.mock.contexts.at(-1);
 
@@ -16,12 +18,11 @@ expect.extend({
   },
 });
 
-declare global {
-  // eslint-disable-next-line @typescript-eslint/no-namespace
-  namespace jest {
-    interface Matchers<R> {
-      toHaveBeenLastCalledOn(context: unknown): R;
-    }
+declare module 'vitest' {
+  // Vitest requires matching generic names for module augmentation.
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  interface Assertion<R extends void | Promise<void> = void, T = unknown> {
+    toHaveBeenLastCalledOn(context: unknown): R;
   }
 }
 

@@ -18,7 +18,19 @@ pnpm components:build
 To run the unit tests for the components, run:
 
 ```bash
-pnpm components:test
+pnpm components:unit
+```
+
+To run the tests in watch mode, run:
+
+```bash
+pnpm components:unit:watch
+```
+
+The unit tests use Vitest with the jsdom environment. To update snapshots, run:
+
+```bash
+pnpm --filter design-system-components unit:updatesnapshot
 ```
 
 ## Writing Components
@@ -110,8 +122,8 @@ By setting a component's name as a `component` property in your stories' metadat
 
 ### Write tests
 
-All components should have automated tests.
-These tests are available in the `cypress/e2e` folder.
+All components should have automated tests. Unit tests use Vitest and live alongside their source
+files. End-to-end tests are available in the `cypress/e2e` folder.
 
 ## Maintaining the `sideEffects` array
 

@@ -1,48 +1,48 @@
+import type { MockedFunction } from 'vitest';
 import { debounce } from '../debounce';
 
 const timeout = 50;
 
 describe('debounce', () => {
-  let callback: jest.MockedFn<(...args: unknown[]) => void>;
+  let callback: MockedFunction<(...args: unknown[]) => void>;
   let debouncedCallback: (...args: unknown[]) => void;
 
   beforeEach(() => {
-    callback = jest.fn();
+    vi.useFakeTimers();
+    callback = vi.fn();
     debouncedCallback = debounce(callback, timeout);
   });
 
-  it('should wait until the provided timeout elapses before executing the callback function', done => {
+  afterEach(() => vi.useRealTimers());
+
+  it('should wait until the provided timeout elapses before executing the callback function', () => {
     debouncedCallback();
 
-    setTimeout(() => {
-      expect(callback).not.toHaveBeenCalled();
-    }, timeout / 2);
+    vi.advanceTimersByTime(timeout - 1);
+    expect(callback).not.toHaveBeenCalled();
 
-    setTimeout(() => {
-      expect(callback).toHaveBeenCalled();
-      done();
-    }, timeout * 2);
+    vi.advanceTimersByTime(1);
+    expect(callback).toHaveBeenCalled();
   });
 
-  it('should only execute the callback function once when the timeout elapses', done => {
+  it('should only execute the callback function once after the last call', () => {
     debouncedCallback();
-    debouncedCallback();
+    vi.advanceTimersByTime(timeout - 1);
     debouncedCallback();
 
-    setTimeout(() => {
-      expect(callback).toHaveBeenCalledTimes(1);
-      done();
-    }, timeout * 2);
+    vi.advanceTimersByTime(timeout - 1);
+    expect(callback).not.toHaveBeenCalled();
+
+    vi.advanceTimersByTime(1);
+    expect(callback).toHaveBeenCalledTimes(1);
   });
 
-  it('should pass all provided arguments to the callback function', done => {
+  it('should pass all provided arguments to the callback function', () => {
     const args = [25, 'myArg', false];
 
     debouncedCallback(...args);
 
-    setTimeout(() => {
-      expect(callback).toHaveBeenCalledWith(...args);
-      done();
-    }, timeout * 2);
+    vi.advanceTimersByTime(timeout);
+    expect(callback).toHaveBeenCalledWith(...args);
   });
 });

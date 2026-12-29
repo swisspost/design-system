@@ -1,3 +1,4 @@
+import type { Mock, MockInstance } from 'vitest';
 import './matchers/toHaveBeenLastCalledOn';
 
 import { EffectManager } from '@/utils/effect-manager';
@@ -34,19 +35,20 @@ function throwError(): never {
 describe('EffectManager', () => {
   let context: Context;
   let manager: EffectManager<Context>;
-  let callback: jest.Mock;
+  let callback: Mock;
 
   beforeEach(() => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
 
     context = new Context();
     manager = new EffectManager(context);
-    callback = jest.fn();
+    callback = vi.fn();
   });
 
   afterEach(() => {
-    jest.useRealTimers();
-    jest.restoreAllMocks();
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+    useBrowser();
   });
 
   describe('browser environment', () => {
@@ -96,8 +98,8 @@ describe('EffectManager', () => {
           expected: { capture: true, passive: true },
         },
       ])('should forward the native options when given $given', ({ options, expected }) => {
-        const addSpy = jest.spyOn(target, 'addEventListener');
-        const removeSpy = jest.spyOn(target, 'removeEventListener');
+        const addSpy = vi.spyOn(target, 'addEventListener');
+        const removeSpy = vi.spyOn(target, 'removeEventListener');
 
         manager.addEventListener(target, 'click', callback, options).dispose();
 
@@ -114,7 +116,7 @@ describe('EffectManager', () => {
       });
 
       it('should do nothing when disposed after completion', () => {
-        const removeSpy = jest.spyOn(target, 'removeEventListener');
+        const removeSpy = vi.spyOn(target, 'removeEventListener');
         const effect = manager.addEventListener(target, 'click', callback, { once: true });
 
         target.dispatchEvent(new Event('click'));
@@ -126,12 +128,17 @@ describe('EffectManager', () => {
 
       it('should remove a `once` listener even when the callback throws', () => {
         callback.mockImplementation(throwError);
+        // Like browsers, jsdom reports listener exceptions instead of throwing them from dispatch.
+        const onError = vi.fn((event: ErrorEvent) => event.preventDefault());
+        globalThis.addEventListener('error', onError);
 
         manager.addEventListener(target, 'click', callback, { once: true });
         target.dispatchEvent(new Event('click'));
         target.dispatchEvent(new Event('click'));
+        globalThis.removeEventListener('error', onError);
 
         expect(callback).toHaveBeenCalledTimes(1);
+        expect(onError).toHaveBeenCalledTimes(1);
         expect(manager.effectCount).toBe(0);
       });
     });
@@ -139,12 +146,12 @@ describe('EffectManager', () => {
     describe('setTimeout', () => {
       it('should call the callback once after the delay', () => {
         manager.setTimeout(callback, 2);
-        jest.advanceTimersByTime(1);
+        vi.advanceTimersByTime(1);
 
         expect(callback).not.toHaveBeenCalled();
         expect(manager.effectCount).toBe(1);
 
-        jest.advanceTimersByTime(3);
+        vi.advanceTimersByTime(3);
 
         expect(callback).toHaveBeenCalledTimes(1);
         expect(callback).toHaveBeenLastCalledWith();
@@ -154,17 +161,17 @@ describe('EffectManager', () => {
 
       it('should clear the timeout when disposed', () => {
         manager.setTimeout(callback, 2).dispose();
-        jest.advanceTimersByTime(2);
+        vi.advanceTimersByTime(2);
 
         expect(callback).not.toHaveBeenCalled();
         expect(manager.effectCount).toBe(0);
       });
 
       it('should do nothing when disposed after completion', () => {
-        const clearSpy = jest.spyOn(globalThis, 'clearTimeout');
+        const clearSpy = vi.spyOn(globalThis, 'clearTimeout');
         const effect = manager.setTimeout(callback, 2);
 
-        jest.advanceTimersByTime(2);
+        vi.advanceTimersByTime(2);
         effect.dispose();
 
         expect(clearSpy).not.toHaveBeenCalled();
@@ -176,7 +183,7 @@ describe('EffectManager', () => {
 
         manager.setTimeout(callback, 2);
 
-        expect(() => jest.advanceTimersByTime(2)).toThrow('Callback failed.');
+        expect(() => vi.advanceTimersByTime(2)).toThrow('Callback failed.');
         expect(manager.effectCount).toBe(0);
       });
     });
@@ -186,11 +193,11 @@ describe('EffectManager', () => {
         manager.setInterval(callback, 2);
 
         for (let i = 1; i <= 3; i++) {
-          jest.advanceTimersByTime(1);
+          vi.advanceTimersByTime(1);
 
           expect(callback).toHaveBeenCalledTimes(i - 1);
 
-          jest.advanceTimersByTime(1);
+          vi.advanceTimersByTime(1);
 
           expect(callback).toHaveBeenCalledTimes(i);
           expect(callback).toHaveBeenLastCalledWith();
@@ -202,9 +209,9 @@ describe('EffectManager', () => {
       it('should clear the interval when disposed', () => {
         const effect = manager.setInterval(callback, 2);
 
-        jest.advanceTimersByTime(2);
+        vi.advanceTimersByTime(2);
         effect.dispose();
-        jest.advanceTimersByTime(4);
+        vi.advanceTimersByTime(4);
 
         expect(callback).toHaveBeenCalledTimes(1);
         expect(manager.effectCount).toBe(0);
@@ -222,7 +229,7 @@ describe('EffectManager', () => {
         expect(callback).not.toHaveBeenCalled();
         expect(manager.effectCount).toBe(1);
 
-        jest.runAllTimers();
+        vi.runAllTimers();
 
         expect(callback).toHaveBeenCalledTimes(1);
         expect(callback).toHaveBeenLastCalledWith(expect.any(Number));
@@ -232,7 +239,7 @@ describe('EffectManager', () => {
 
       it('should cancel the frame request when disposed', () => {
         manager.requestAnimationFrame(callback).dispose();
-        jest.runAllTimers();
+        vi.runAllTimers();
 
         expect(callback).not.toHaveBeenCalled();
         expect(manager.effectCount).toBe(0);
@@ -241,7 +248,7 @@ describe('EffectManager', () => {
       it('should do nothing when disposed after completion', () => {
         const effect = manager.requestAnimationFrame(callback);
 
-        jest.runAllTimers();
+        vi.runAllTimers();
         effect.dispose();
 
         expect(globalThis.cancelAnimationFrame).not.toHaveBeenCalled();
@@ -253,7 +260,7 @@ describe('EffectManager', () => {
 
         manager.requestAnimationFrame(callback);
 
-        expect(() => jest.runAllTimers()).toThrow('Callback failed.');
+        expect(() => vi.runAllTimers()).toThrow('Callback failed.');
         expect(manager.effectCount).toBe(0);
       });
     });
@@ -264,13 +271,13 @@ describe('EffectManager', () => {
 
         for (let i = 1; i <= 3; i++) {
           debounced(i);
-          jest.advanceTimersByTime(1);
+          vi.advanceTimersByTime(1);
 
           expect(callback).not.toHaveBeenCalled();
           expect(manager.effectCount).toBe(1);
         }
 
-        jest.advanceTimersByTime(3);
+        vi.advanceTimersByTime(3);
 
         expect(callback).toHaveBeenCalledTimes(1);
         expect(callback).toHaveBeenLastCalledWith(3);
@@ -282,12 +289,12 @@ describe('EffectManager', () => {
         const debounced = manager.debounce(callback, 2);
 
         debounced(1);
-        jest.advanceTimersByTime(2);
+        vi.advanceTimersByTime(2);
         debounced(2);
 
         expect(manager.effectCount).toBe(1);
 
-        jest.advanceTimersByTime(2);
+        vi.advanceTimersByTime(2);
 
         expect(callback).toHaveBeenCalledTimes(2);
         expect(callback).toHaveBeenLastCalledWith(2);
@@ -301,13 +308,13 @@ describe('EffectManager', () => {
         }, 2);
 
         debounced(1);
-        jest.advanceTimersByTime(2);
+        vi.advanceTimersByTime(2);
 
         expect(callback).toHaveBeenCalledTimes(1);
         expect(manager.effectCount).toBe(1);
 
         debounced.cancel();
-        jest.advanceTimersByTime(2);
+        vi.advanceTimersByTime(2);
 
         expect(callback).toHaveBeenCalledTimes(1);
         expect(manager.effectCount).toBe(0);
@@ -318,18 +325,18 @@ describe('EffectManager', () => {
 
         debounced(1);
         debounced.cancel();
-        jest.advanceTimersByTime(2);
+        vi.advanceTimersByTime(2);
 
         expect(callback).not.toHaveBeenCalled();
         expect(manager.effectCount).toBe(0);
       });
 
       it('should do nothing when cancelled after completion', () => {
-        const clearSpy = jest.spyOn(globalThis, 'clearTimeout');
+        const clearSpy = vi.spyOn(globalThis, 'clearTimeout');
         const debounced = manager.debounce(callback, 2);
 
         debounced(1);
-        jest.advanceTimersByTime(2);
+        vi.advanceTimersByTime(2);
         debounced.cancel();
 
         expect(clearSpy).not.toHaveBeenCalled();
@@ -341,7 +348,7 @@ describe('EffectManager', () => {
 
         manager.debounce(callback, 2)(1);
 
-        expect(() => jest.advanceTimersByTime(2)).toThrow('Callback failed.');
+        expect(() => vi.advanceTimersByTime(2)).toThrow('Callback failed.');
         expect(manager.effectCount).toBe(0);
       });
     });
@@ -358,12 +365,12 @@ describe('EffectManager', () => {
         expect(manager.effectCount).toBe(1);
 
         throttled(2);
-        jest.advanceTimersByTime(1);
+        vi.advanceTimersByTime(1);
         throttled(3);
 
         expect(callback).toHaveBeenCalledTimes(1);
 
-        jest.advanceTimersByTime(1);
+        vi.advanceTimersByTime(1);
 
         expect(callback).toHaveBeenCalledTimes(2);
         expect(callback).toHaveBeenLastCalledWith(3);
@@ -372,7 +379,7 @@ describe('EffectManager', () => {
         // The trailing call starts a new interval, which ends without a call if not called again.
         expect(manager.effectCount).toBe(1);
 
-        jest.advanceTimersByTime(2);
+        vi.advanceTimersByTime(2);
 
         expect(callback).toHaveBeenCalledTimes(2);
         expect(manager.effectCount).toBe(0);
@@ -382,7 +389,7 @@ describe('EffectManager', () => {
         const throttled = manager.throttle(callback, 2);
 
         throttled(1);
-        jest.advanceTimersByTime(2);
+        vi.advanceTimersByTime(2);
 
         expect(manager.effectCount).toBe(0);
 
@@ -397,19 +404,19 @@ describe('EffectManager', () => {
         const throttled = manager.throttle(callback, 2, { leading: false });
 
         throttled(1);
-        jest.advanceTimersByTime(1);
+        vi.advanceTimersByTime(1);
         throttled(2);
 
         expect(callback).not.toHaveBeenCalled();
         expect(manager.effectCount).toBe(1);
 
-        jest.advanceTimersByTime(1);
+        vi.advanceTimersByTime(1);
 
         expect(callback).toHaveBeenCalledTimes(1);
         expect(callback).toHaveBeenLastCalledWith(2);
         expect(manager.effectCount).toBe(1);
 
-        jest.advanceTimersByTime(2);
+        vi.advanceTimersByTime(2);
 
         expect(callback).toHaveBeenCalledTimes(1);
         expect(manager.effectCount).toBe(0);
@@ -419,9 +426,9 @@ describe('EffectManager', () => {
         const throttled = manager.throttle(callback, 2, { trailing: false });
 
         throttled(1);
-        jest.advanceTimersByTime(1);
+        vi.advanceTimersByTime(1);
         throttled(2);
-        jest.advanceTimersByTime(1);
+        vi.advanceTimersByTime(1);
 
         expect(callback).toHaveBeenCalledTimes(1);
         expect(callback).toHaveBeenLastCalledWith(1);
@@ -434,7 +441,7 @@ describe('EffectManager', () => {
         throttled(1);
         throttled(2);
         throttled.cancel();
-        jest.advanceTimersByTime(2);
+        vi.advanceTimersByTime(2);
 
         expect(callback).toHaveBeenCalledTimes(1);
         expect(manager.effectCount).toBe(0);
@@ -462,11 +469,11 @@ describe('EffectManager', () => {
       });
 
       it('should do nothing when cancelled after completion', () => {
-        const clearSpy = jest.spyOn(globalThis, 'clearTimeout');
+        const clearSpy = vi.spyOn(globalThis, 'clearTimeout');
         const throttled = manager.throttle(callback, 2);
 
         throttled(1);
-        jest.advanceTimersByTime(2);
+        vi.advanceTimersByTime(2);
         throttled.cancel();
 
         expect(clearSpy).not.toHaveBeenCalled();
@@ -475,16 +482,16 @@ describe('EffectManager', () => {
     });
 
     describe.each(OBSERVERS)('$method', ({ method, Mock, mock }) => {
-      let observeSpy: jest.SpiedFunction<MockObserver['observe']>;
-      let disconnectSpy: jest.SpiedFunction<MockObserver['disconnect']>;
+      let observeSpy: MockInstance<MockObserver['observe']>;
+      let disconnectSpy: MockInstance<MockObserver['disconnect']>;
       let observer: MockObserver;
 
       beforeEach(() => {
         mock();
 
         // Spy on the prototype, as the manager replaces the methods of the instance.
-        observeSpy = jest.spyOn(Mock.prototype, 'observe');
-        disconnectSpy = jest.spyOn(Mock.prototype, 'disconnect');
+        observeSpy = vi.spyOn(Mock.prototype, 'observe');
+        disconnectSpy = vi.spyOn(Mock.prototype, 'disconnect');
         observer = manager[method](callback) as MockObserver;
       });
 
@@ -546,8 +553,8 @@ describe('EffectManager', () => {
         mockMutationObserver();
 
         const target = document.createElement('div');
-        const resizeDisconnectSpy = jest.spyOn(MockResizeObserver.prototype, 'disconnect');
-        const mutationDisconnectSpy = jest.spyOn(MockMutationObserver.prototype, 'disconnect');
+        const resizeDisconnectSpy = vi.spyOn(MockResizeObserver.prototype, 'disconnect');
+        const mutationDisconnectSpy = vi.spyOn(MockMutationObserver.prototype, 'disconnect');
 
         manager.addEventListener(target, 'click', callback);
         manager.setTimeout(callback, 2);
@@ -562,7 +569,7 @@ describe('EffectManager', () => {
 
         manager.disconnect();
         target.dispatchEvent(new Event('click'));
-        jest.runAllTimers();
+        vi.runAllTimers();
 
         expect(callback).not.toHaveBeenCalled();
         expect(resizeDisconnectSpy).toHaveBeenCalledTimes(1);
@@ -577,10 +584,10 @@ describe('EffectManager', () => {
         for (const error of errors) {
           const failingTarget = document.createElement('div');
 
-          jest.spyOn(failingTarget, 'removeEventListener').mockImplementation(() => {
+          vi.spyOn(failingTarget, 'removeEventListener').mockImplementation(() => {
             throw error;
           });
-          manager.addEventListener(failingTarget, 'click', jest.fn());
+          manager.addEventListener(failingTarget, 'click', vi.fn());
         }
 
         manager.addEventListener(target, 'click', callback);
@@ -598,29 +605,29 @@ describe('EffectManager', () => {
       it('should not tear down effects tracked during teardown', () => {
         const target = document.createElement('div');
 
-        jest.spyOn(target, 'removeEventListener').mockImplementation(() => {
+        vi.spyOn(target, 'removeEventListener').mockImplementation(() => {
           manager.setTimeout(callback, 2);
         });
 
-        manager.addEventListener(target, 'click', jest.fn());
+        manager.addEventListener(target, 'click', vi.fn());
         manager.disconnect();
 
         expect(manager.effectCount).toBe(1);
 
-        jest.advanceTimersByTime(2);
+        vi.advanceTimersByTime(2);
 
         expect(callback).toHaveBeenCalledTimes(1);
         expect(manager.effectCount).toBe(0);
       });
 
       it('should keep the manager usable after being disconnected', () => {
-        manager.setTimeout(jest.fn(), 2);
+        manager.setTimeout(vi.fn(), 2);
         manager.disconnect();
         manager.setTimeout(callback, 2);
 
         expect(manager.effectCount).toBe(1);
 
-        jest.advanceTimersByTime(2);
+        vi.advanceTimersByTime(2);
 
         expect(callback).toHaveBeenCalledTimes(1);
         expect(manager.effectCount).toBe(0);
@@ -629,7 +636,7 @@ describe('EffectManager', () => {
 
     describe('unavailable APIs', () => {
       it('should return an inert handle from requestAnimationFrame', () => {
-        // `jest.replaceProperty` cannot replace functions
+        // Assign directly because the function may be undefined in this test environment.
         const nativeRequestAnimationFrame = globalThis.requestAnimationFrame;
 
         globalThis.requestAnimationFrame = undefined as never;
@@ -639,7 +646,7 @@ describe('EffectManager', () => {
 
           expect(manager.effectCount).toBe(0);
 
-          jest.runAllTimers();
+          vi.runAllTimers();
           effect.dispose();
 
           expect(callback).not.toHaveBeenCalled();
@@ -649,7 +656,7 @@ describe('EffectManager', () => {
       });
 
       it.each(OBSERVERS)('should return an inert observer from $method', ({ api, method }) => {
-        jest.replaceProperty(globalThis, api, undefined as never);
+        vi.stubGlobal(api, void 0);
 
         const observer = manager[method](callback);
 
@@ -669,7 +676,7 @@ describe('EffectManager', () => {
 
     it('should not add a native event listener with addEventListener', () => {
       const target = document.createElement('div');
-      const addSpy = jest.spyOn(target, 'addEventListener');
+      const addSpy = vi.spyOn(target, 'addEventListener');
 
       manager.addEventListener(target, 'click', callback).dispose();
 
@@ -680,7 +687,7 @@ describe('EffectManager', () => {
     it.each(['setTimeout', 'setInterval'] as const)(
       'should not schedule a native timer with %s',
       method => {
-        const nativeSpy = jest.spyOn(globalThis, method);
+        const nativeSpy = vi.spyOn(globalThis, method);
 
         manager[method](callback, 2).dispose();
 
@@ -701,7 +708,7 @@ describe('EffectManager', () => {
     it.each(['debounce', 'throttle'] as const)(
       'should not schedule a native timer with %s',
       method => {
-        const nativeSpy = jest.spyOn(globalThis, 'setTimeout');
+        const nativeSpy = vi.spyOn(globalThis, 'setTimeout');
         const rateLimited = manager[method](callback, 2);
 
         rateLimited();
@@ -727,7 +734,7 @@ describe('EffectManager', () => {
     it.each(OBSERVERS)('should not create a native $api with $method', ({ api, method, mock }) => {
       mock();
 
-      const nativeSpy = jest.spyOn(globalThis, api);
+      const nativeSpy = vi.spyOn(globalThis, api);
       const observer = manager[method](callback);
 
       observer.observe(document.body);

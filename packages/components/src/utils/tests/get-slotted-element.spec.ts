@@ -1,10 +1,11 @@
+import type { MockInstance } from 'vitest';
 import { getSlottedElement } from '../get-slotted-element';
 
 describe('getSlottedElement', () => {
-  let consoleErrorSpy: jest.SpyInstance;
+  let consoleErrorSpy: MockInstance;
 
   beforeEach(() => {
-    consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+    consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
   });
 
   afterEach(() => {

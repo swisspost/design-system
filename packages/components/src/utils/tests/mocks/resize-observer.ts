@@ -1,7 +1,3 @@
-import { createPlaceholderProperty } from '@/utils/tests/helpers/global-this';
-
-createPlaceholderProperty('ResizeObserver');
-
 export class MockResizeObserver implements ResizeObserver {
   private readonly targets = new Set<Element>();
 
@@ -25,5 +21,5 @@ export class MockResizeObserver implements ResizeObserver {
 }
 
 export function mockResizeObserver() {
-  jest.replaceProperty(globalThis, 'ResizeObserver', MockResizeObserver);
+  vi.stubGlobal('ResizeObserver', MockResizeObserver);
 }

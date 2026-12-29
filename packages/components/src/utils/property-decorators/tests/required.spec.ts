@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import { Required } from '../required';
 
 class DecoratedRequiredComponent {
@@ -9,7 +10,7 @@ describe('Required decorator', () => {
 
   beforeEach(() => {
     component = new DecoratedRequiredComponent();
-    console.error = jest.fn();
+    console.error = vi.fn();
   });
 
   function setPropertyInitialValue(property: keyof DecoratedRequiredComponent, value?: unknown) {
@@ -32,7 +33,7 @@ describe('Required decorator', () => {
 
   it('should validate on property change after componentDidLoad', () => {
     setPropertyInitialValue('requiredValue', 'valid');
-    (console.error as jest.Mock).mockClear();
+    (console.error as Mock).mockClear();
 
     component.requiredValue = undefined;
     expect(console.error).toHaveBeenCalledWith(
@@ -53,7 +54,7 @@ describe('Required decorator', () => {
   });
 
   it('should call the original componentDidLoad', () => {
-    const originalFn = jest.fn();
+    const originalFn = vi.fn();
 
     class TestComponent {
       host = { localName: 'post-test' } as HTMLElement;
@@ -97,7 +98,7 @@ describe('Required decorator', () => {
 
 describe('Required decorator with conditional `when` option', () => {
   beforeEach(() => {
-    console.error = jest.fn();
+    console.error = vi.fn();
   });
 
   describe('when: prop, truthy: true (default)', () => {
@@ -222,7 +223,7 @@ describe('Required decorator with conditional `when` option', () => {
       (instance as unknown as { componentDidLoad: () => void }).componentDidLoad();
 
       expect(console.error).toHaveBeenCalledTimes(1);
-      (console.error as jest.Mock).mockClear();
+      (console.error as Mock).mockClear();
 
       // Setting active to false should re-validate and pass (condition no longer met)
       instance.active = false;

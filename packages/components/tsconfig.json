@@ -8,7 +8,7 @@
     "include": ["prebuild.ts", "prebuild.spec.ts"]
   },
   "compilerOptions": {
-    "types": ["node", "jest"],
+    "types": ["node", "vitest/globals"],
     "paths": {
       "@/*": ["./src/*"],
       "@root/*": ["./*"]
@@ -19,6 +19,14 @@
     "strict": false,
     "noImplicitReturns": false
   },
-  "include": [".config/*", "src", "types", "prebuild.spec.ts", "vrt/**/*", "playwright.config.ts"],
+  "include": [
+    ".config/*",
+    "src",
+    "types",
+    "prebuild.spec.ts",
+    "vrt/**/*",
+    "playwright.config.ts",
+    "vitest.config.ts"
+  ],
   "exclude": ["node_modules"]
 }

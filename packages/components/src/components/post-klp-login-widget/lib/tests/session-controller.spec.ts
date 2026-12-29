@@ -9,7 +9,7 @@ const sessionData: KlpSessionData = {
 };
 
 function mockSubscribe(message: KlpMessage) {
-  const fetchMock = jest.fn().mockResolvedValue({ json: async () => message });
+  const fetchMock = vi.fn().mockResolvedValue({ json: async () => message });
   globalThis.fetch = fetchMock as unknown as typeof fetch;
   return fetchMock;
 }
@@ -26,17 +26,17 @@ function fakeEventBus() {
   return {
     onopen: null as (() => void) | null,
     onclose: null as (() => void) | null,
-    registerHandler: jest.fn(),
-    close: jest.fn(),
+    registerHandler: vi.fn(),
+    close: vi.fn(),
   };
 }
 
 function controllerFor(message: KlpMessage) {
   const fetchMock = mockSubscribe(message);
-  const onSessionChange = jest.fn();
-  const onUnreadChange = jest.fn();
+  const onSessionChange = vi.fn();
+  const onUnreadChange = vi.fn();
   const bus = fakeEventBus();
-  const loadEventBus = jest.fn().mockResolvedValue(() => bus);
+  const loadEventBus = vi.fn().mockResolvedValue(() => bus);
   const controller = track(
     createSessionController({
       endPoint: 'https://n.accountint1.post.ch',
@@ -52,7 +52,7 @@ function controllerFor(message: KlpMessage) {
 describe('session-controller', () => {
   afterEach(() => {
     while (running.length > 0) running.pop().stop();
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 
   it('reports the session carried by a sub message', async () => {
@@ -120,8 +120,8 @@ describe('session-controller', () => {
   });
 
   it('survives a failing subscribe without rejecting', async () => {
-    globalThis.fetch = jest.fn().mockRejectedValue(new Error('offline')) as unknown as typeof fetch;
-    const onSessionChange = jest.fn();
+    globalThis.fetch = vi.fn().mockRejectedValue(new Error('offline')) as unknown as typeof fetch;
+    const onSessionChange = vi.fn();
     const controller = track(
       createSessionController({
         endPoint: 'https://n.accountint1.post.ch',
@@ -135,11 +135,11 @@ describe('session-controller', () => {
 
   describe('keep-alive', () => {
     afterEach(() => {
-      jest.useRealTimers();
+      vi.useRealTimers();
     });
 
     it('refreshes the portal and the platform once logged in', async () => {
-      jest.useFakeTimers();
+      vi.useFakeTimers();
       const fetchMock = mockSubscribe({
         typ: 'sub',
         adr: 'address-1',
@@ -151,13 +151,13 @@ describe('session-controller', () => {
           endPoint: 'https://n.accountint1.post.ch',
           keepAliveUrl: 'https://int.post.ch/keepalive',
           conf: { keepAliveInterval: 1 },
-          onSessionChange: jest.fn(),
+          onSessionChange: vi.fn(),
         }),
       );
 
       await controller.start();
       fetchMock.mockClear();
-      jest.advanceTimersByTime(60 * 1000);
+      vi.advanceTimersByTime(60 * 1000);
 
       const pinged = fetchMock.mock.calls.map(([url]) => url as string);
       expect(pinged).toHaveLength(2);
@@ -166,25 +166,25 @@ describe('session-controller', () => {
     });
 
     it('does not refresh anything while anonymous', async () => {
-      jest.useFakeTimers();
+      vi.useFakeTimers();
       const fetchMock = mockSubscribe({ typ: 'ukn' });
       const controller = track(
         createSessionController({
           endPoint: 'https://n.accountint1.post.ch',
           conf: { keepAliveInterval: 1 },
-          onSessionChange: jest.fn(),
+          onSessionChange: vi.fn(),
         }),
       );
 
       await controller.start();
       fetchMock.mockClear();
-      jest.advanceTimersByTime(60 * 1000 * 3);
+      vi.advanceTimersByTime(60 * 1000 * 3);
 
       expect(fetchMock).not.toHaveBeenCalled();
     });
 
     it('stops refreshing once the controller is stopped', async () => {
-      jest.useFakeTimers();
+      vi.useFakeTimers();
       const fetchMock = mockSubscribe({
         typ: 'sub',
         adr: 'address-1',
@@ -195,14 +195,14 @@ describe('session-controller', () => {
         createSessionController({
           endPoint: 'https://n.accountint1.post.ch',
           conf: { keepAliveInterval: 1 },
-          onSessionChange: jest.fn(),
+          onSessionChange: vi.fn(),
         }),
       );
       await controller.start();
 
       controller.stop();
       fetchMock.mockClear();
-      jest.advanceTimersByTime(60 * 1000 * 3);
+      vi.advanceTimersByTime(60 * 1000 * 3);
 
       expect(fetchMock).not.toHaveBeenCalled();
     });
@@ -343,7 +343,7 @@ describe('session-controller', () => {
 
       async function openOn(...answers: KlpMessage[]) {
         const setup = controllerFor(answers[0]);
-        const fetchMock = jest.fn();
+        const fetchMock = vi.fn();
         for (const answer of answers) fetchMock.mockResolvedValueOnce({ json: async () => answer });
         globalThis.fetch = fetchMock as unknown as typeof fetch;
 

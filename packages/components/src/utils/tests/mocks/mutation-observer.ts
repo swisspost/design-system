@@ -1,7 +1,3 @@
-import { createPlaceholderProperty } from '@/utils/tests/helpers/global-this';
-
-createPlaceholderProperty('MutationObserver');
-
 export class MockMutationObserver implements MutationObserver {
   private readonly targets = new Set<Node>();
 
@@ -25,5 +21,5 @@ export class MockMutationObserver implements MutationObserver {
 }
 
 export function mockMutationObserver() {
-  jest.replaceProperty(globalThis, 'MutationObserver', MockMutationObserver);
+  vi.stubGlobal('MutationObserver', MockMutationObserver);
 }

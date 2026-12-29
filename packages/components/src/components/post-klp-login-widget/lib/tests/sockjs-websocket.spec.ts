@@ -58,16 +58,16 @@ describe('sockjs-websocket', () => {
   });
 
   describe('the session ids', () => {
-    afterEach(() => jest.restoreAllMocks());
+    afterEach(() => vi.restoreAllMocks());
 
     // Feeds getRandomValues a fixed sequence of 32-bit draws.
     function drawing(...values: number[]) {
-      jest
-        .spyOn(crypto, 'getRandomValues')
-        .mockImplementation(<T extends ArrayBufferView | null>(array: T) => {
+      vi.spyOn(crypto, 'getRandomValues').mockImplementation(
+        <T extends ArrayBufferView | null>(array: T) => {
           (array as unknown as Uint32Array)[0] = values.length > 1 ? values.shift() : values[0];
           return array;
-        });
+        },
+      );
       return setup().ws.url.split('/').slice(-3, -1);
     }
 
@@ -90,7 +90,7 @@ describe('sockjs-websocket', () => {
 
   it('reports open only once the server sends the open frame', () => {
     const { socket, ws } = setup();
-    const onopen = jest.fn();
+    const onopen = vi.fn();
     socket.onopen = onopen;
 
     expect(onopen).not.toHaveBeenCalled();
@@ -131,7 +131,7 @@ describe('sockjs-websocket', () => {
 
   it('closes on the server close frame, reporting the reason', () => {
     const { socket, ws } = setup();
-    const onclose = jest.fn();
+    const onclose = vi.fn();
     socket.onclose = onclose;
 
     ws.receive(`c${JSON.stringify([1001, 'Session closed'])}`);
@@ -142,7 +142,7 @@ describe('sockjs-websocket', () => {
 
   it('reports a broken connection as a close, so the widget can retry', () => {
     const { socket, ws } = setup();
-    const onclose = jest.fn();
+    const onclose = vi.fn();
     socket.onclose = onclose;
 
     ws.onerror?.({});
@@ -152,7 +152,7 @@ describe('sockjs-websocket', () => {
 
   it('reports a close exactly once', () => {
     const { socket, ws } = setup();
-    const onclose = jest.fn();
+    const onclose = vi.fn();
     socket.onclose = onclose;
 
     ws.onerror?.({});

@@ -2,10 +2,10 @@ import { createNotifications, UNREAD_NOTIFICATIONS } from '../notifications';
 
 function setup() {
   const storage = {
-    saveDocumentOnCache: jest.fn(),
-    removeDocumentFromCache: jest.fn(),
+    saveDocumentOnCache: vi.fn(),
+    removeDocumentFromCache: vi.fn(),
   };
-  const log = jest.fn();
+  const log = vi.fn();
 
   return { notifications: createNotifications({ log, storage }), storage, log };
 }

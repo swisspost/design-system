@@ -129,7 +129,7 @@ describe('alternate-link.service', () => {
 
   describe('observeAlternateLinks', () => {
     it('fires callback when an alternate link is added', async () => {
-      const callback = jest.fn();
+      const callback = vi.fn();
       const observer = observeAlternateLinks(callback);
 
       addLink('de', 'https://example.com/de/page');
@@ -147,7 +147,7 @@ describe('alternate-link.service', () => {
     it('fires callback when an alternate link is removed', async () => {
       const link = addLink('de', 'https://example.com/de/page');
 
-      const callback = jest.fn();
+      const callback = vi.fn();
       const observer = observeAlternateLinks(callback);
 
       link.remove();
@@ -163,7 +163,7 @@ describe('alternate-link.service', () => {
     it('fires callback when href attribute changes', async () => {
       const link = addLink('de', 'https://example.com/de/old');
 
-      const callback = jest.fn();
+      const callback = vi.fn();
       const observer = observeAlternateLinks(callback);
 
       link.href = 'https://example.com/de/new';
@@ -177,7 +177,7 @@ describe('alternate-link.service', () => {
     });
 
     it('does not fire callback for unrelated head changes', async () => {
-      const callback = jest.fn();
+      const callback = vi.fn();
       const observer = observeAlternateLinks(callback);
 
       const meta = document.createElement('meta');
@@ -194,7 +194,7 @@ describe('alternate-link.service', () => {
     });
 
     it('stops firing after disconnect', async () => {
-      const callback = jest.fn();
+      const callback = vi.fn();
       const observer = observeAlternateLinks(callback);
       observer.disconnect();
 

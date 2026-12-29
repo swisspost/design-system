@@ -7,11 +7,12 @@ describe('prefersReducedMotion', () => {
   });
 
   afterEach(() => {
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 
   it('queries prefers-reduced-motion and returns its result', () => {
-    const matchSpy = jest.spyOn(globalThis, 'matchMedia');
+    const matchSpy = vi.fn<typeof matchMedia>();
+    vi.stubGlobal('matchMedia', matchSpy);
 
     for (const matches of [true, false]) {
       matchSpy.mockReturnValue({ matches } as MediaQueryList);
@@ -22,7 +23,7 @@ describe('prefersReducedMotion', () => {
   });
 
   it('defaults to true when `matchMedia` is unavailable', () => {
-    globalThis.matchMedia = undefined;
+    vi.stubGlobal('matchMedia', void 0);
 
     expect(prefersReducedMotion()).toBe(true);
   });

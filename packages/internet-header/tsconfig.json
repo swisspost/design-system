@@ -2,7 +2,7 @@
   "extends": "@swisspost/design-system-tsconfig/stencil.tsconfig.json",
   "compilerOptions": {
     "declaration": true,
-    "types": ["node", "jest"],
+    "types": ["node", "vitest/globals"],
     "paths": {
       "@/*": ["./src/*"],
       "@root/*": ["./*"]

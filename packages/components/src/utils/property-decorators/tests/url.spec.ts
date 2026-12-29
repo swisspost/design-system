@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import { Url } from '../url';
 
 class DecoratedUrlComponent {
@@ -9,7 +10,7 @@ describe('Url decorator', () => {
 
   beforeEach(() => {
     component = new DecoratedUrlComponent();
-    console.error = jest.fn();
+    console.error = vi.fn();
   });
 
   function setPropertyInitialValue(property: keyof DecoratedUrlComponent, value: unknown) {
@@ -50,7 +51,7 @@ describe('Url decorator', () => {
 
   it('should validate on property change after componentDidLoad', () => {
     setPropertyInitialValue('urlValue', 'https://valid.com');
-    (console.error as jest.Mock).mockClear();
+    (console.error as Mock).mockClear();
 
     component.urlValue = 123;
     expect(console.error).toHaveBeenCalledWith(

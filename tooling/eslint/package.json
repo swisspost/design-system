@@ -19,6 +19,7 @@
     "./angular": "./angular.mjs",
     "./cypress": "./cypress.mjs",
     "./jest": "./jest.mjs",
+    "./vitest": "./vitest.mjs",
     "./mdx": "./mdx.mjs",
     "./next": "./next.mjs",
     "./react": "./react.mjs",
@@ -55,6 +56,7 @@
   },
   "devDependencies": {
     "@swisspost/design-system-prettier-config": "workspace:*",
+    "@vitest/eslint-plugin": "1.6.29",
     "eslint": "catalog:",
     "prettier": "catalog:",
     "typescript": "catalog:"

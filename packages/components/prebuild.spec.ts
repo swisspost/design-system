@@ -2,10 +2,13 @@ import path from 'node:path';
 import { vol, fs as memfs } from 'memfs';
 
 // Mock the built-in 'fs' module so all fs calls inside prebuild use memfs
-jest.mock('fs', () => memfs);
+vi.mock('fs', () => ({
+  ...memfs,
+  default: memfs,
+}));
 
-// Mock prettier to avoid triggering dynamic import inside Jest VM (Prettier v3 ESM)
-jest.mock('prettier', () => ({
+// Mock prettier to avoid triggering dynamic import inside the test runner (Prettier v3 ESM)
+vi.mock('prettier', () => ({
   format: (code: string) => code,
 }));
 
