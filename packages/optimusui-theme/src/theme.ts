@@ -4,10 +4,10 @@ import Aura from '@openng/optimus-ui-themes/aura';
 export const swissPostPreset = definePreset(Aura, {
   semantic: {
     focusRing: {
-      width: 'var(--post-focus-outline-width)',
-      style: 'var(--post-focus-border-style)',
-      color: 'var(--post-focus-outline-color)',
-      offset: 'var(--post-focus-outline-offset)',
+      width: 'var(--post-device-border-width-focus)',
+      style: 'var(--post-core-border-style-solid)',
+      color: 'var(--post-scheme-color-interactive-focus-stroke)',
+      offset: 'var(--post-device-spacing-padding-2)',
     },
   },
   components: {
@@ -131,11 +131,12 @@ export const swissPostPreset = definePreset(Aura, {
         selectedColor: 'var(--post-scheme-color-interactive-primary-enabled-fg1)',
         focusRing: {
           color: 'var(--post-scheme-color-interactive-primary-enabled-fg1)',
-          width: 'var(--post-focus-outline-width)',
+          width: 'var(--post-device-border-width-focus)',
         },
       },
       row: {
         background: 'var(--post-scheme-color-palette-bg-1)',
+        stripedBackground: 'var(--post-scheme-color-palette-bg-2)',
         hoverBackground: 'var(--post-scheme-color-palette-bg-2)',
         selectedBackground: 'var(--post-scheme-color-interactive-primary-enabled-fg1)',
         color: 'var(--post-scheme-color-interactive-primary-enabled-fg1)',
@@ -143,7 +144,7 @@ export const swissPostPreset = definePreset(Aura, {
         selectedColor: 'var(--post-scheme-color-palette-bg-1)',
         focusRing: {
           color: 'var(--post-scheme-color-interactive-primary-enabled-fg1)',
-          width: 'var(--post-focus-outline-width)',
+          width: 'var(--post-device-border-width-focus)',
         },
       },
       bodyCell: {
@@ -178,7 +179,7 @@ export const swissPostPreset = definePreset(Aura, {
         selectedHoverColor: 'var(--post-scheme-color-interactive-primary-enabled-fg1)',
         focusRing: {
           color: 'var(--post-scheme-color-interactive-primary-enabled-fg1)',
-          width: 'var(--post-focus-outline-width)',
+          width: 'var(--post-device-border-width-focus)',
         },
       },
       filter: {},
@@ -211,14 +212,6 @@ export const swissPostPreset = definePreset(Aura, {
     .p-datatable .p-datatable-thead > tr > th,
     .p-paginator-current {
       font-size: var(--post-device-font-size-9);
-    }
-
-    .p-datatable.p-datatable-striped tbody.p-datatable-tbody > tr:nth-child(even) {
-      background-color: var(--post-scheme-color-palette-bg-2);
-    }
-
-    .p-datatable.p-datatable-striped tbody.p-datatable-tbody > tr:nth-child(odd) {
-      background-color: var(--post-scheme-color-palette-bg-1);
     }
 
     .p-datatable {

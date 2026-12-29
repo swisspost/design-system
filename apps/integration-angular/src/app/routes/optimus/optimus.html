@@ -37,6 +37,8 @@
   [value]="productsFilterable"
   dataKey="id"
   [stripedRows]="true"
+  selectionMode="multiple"
+  [metaKeySelection]="true"
   [rows]="5"
   [showCurrentPageReport]="true"
   [rowsPerPageOptions]="[5, 10]"
@@ -79,7 +81,7 @@
     </tr>
   </ng-template>
   <ng-template pTemplate="body" let-product>
-    <tr>
+    <tr [pSelectableRow]="product">
       <td>{{ product.code }}</td>
       <td>{{ product.name }}</td>
       <td>{{ product.category }}</td>
