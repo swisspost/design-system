@@ -25,9 +25,10 @@ async function render(attributes: Record<string, string | null> = {}, children =
   const props = Object.fromEntries(
     Object.entries({ ...requiredTexts, ...attributes }).filter(([, value]) => value !== null),
   ) as Record<string, string>;
-  const page = await renderStencil(h('post-klp-login-widget', props, children), {
+  const page = await renderStencil(h('post-klp-login-widget', props), {
     waitForReady: false,
   });
+  page.root.innerHTML = children;
   await (
     page.root as HTMLElement & { componentOnReady?: () => Promise<unknown> }
   ).componentOnReady?.();
