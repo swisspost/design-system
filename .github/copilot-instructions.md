@@ -51,6 +51,7 @@ Hey Copilot! Here’s how to play nice with our setup:
 - Ensure every command added to or changed in `package.json` works on Windows and macOS when run through pnpm with Node.js. Avoid Bash- or `cmd.exe`-specific shell syntax; use Node.js scripts or existing cross-platform tooling for custom command logic.
 - For changes affecting end users, create a changeset in the `/.changeset` directory following the changeset format and best practices as described in https://github.com/changesets/changesets.
 - Use GitHubFlow for branching and pull requests.
+- Always use Conventional Commits format for pull request titles, with an appropriate type and optional scope (for example, `feat(button): add loading state`).
 - Before opening or updating a pull request, run `pnpm -r format:check`, `pnpm -r lint`, and `pnpm -r typecheck`, and resolve every failure.
 
 ## Avoid
