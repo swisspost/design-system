@@ -15,7 +15,6 @@ const config = {
     'color-hex-length': 'short',
     'color-named': 'never',
     'color-no-invalid-hex': true,
-    'declaration-block-single-line-max-declarations': 1,
     'declaration-property-value-disallowed-list': {
       'border': ['none'],
       'border-top': ['none'],
