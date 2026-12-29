@@ -779,9 +779,6 @@ importers:
       stylelint:
         specifier: 'catalog:'
         version: 18.3.0
-      throttle-debounce:
-        specifier: 5.0.2
-        version: 5.0.2
       ts-node:
         specifier: catalog:node
         version: 10.9.2(@types/node@26.6.12)(typescript@6.0.3)
@@ -10268,10 +10265,6 @@ packages:
     engines: {node: '>=10.18'}
     peerDependencies:
       tslib: ^2
-
-  throttle-debounce@5.0.2:
-    resolution: {integrity: sha512-B71/4oyj61iNH0KeCamLuE2rmKuTO5byTOSVwECM5FA7TiAiAW+UqTKZ9ERueC4qvgSttUhdmq1mXC3kJqGX7A==}
-    engines: {node: '>=12.22'}
 
   throttleit@1.0.1:
     resolution: {integrity: sha512-vDZpf9Chs9mAdfY046mcPt8fg5QSZr37hEH4TXYBnDF+izxgrbRGUAAaBvIk/fJm9aOFCGFd1EsNg5AZCbnQCQ==}
@@ -22176,8 +22169,6 @@ snapshots:
   thingies@2.6.1(tslib@2.9.1):
     dependencies:
       tslib: 2.9.1
-
-  throttle-debounce@5.0.2: {}
 
   throttleit@1.0.1: {}
 
