@@ -17,10 +17,7 @@ test('copies globbed files flat, overwrites outputs, and silently ignores no mat
   await writeFile(join(cwd, 'src', 'nested', 'nested.css'), 'nested');
 
   const run = (...args) =>
-    spawnSync(process.execPath, ['--experimental-strip-types', scriptPath, ...args], {
-      cwd,
-      encoding: 'utf8',
-    });
+    spawnSync(process.execPath, [scriptPath, ...args], { cwd, encoding: 'utf8' });
 
   let result = run('src/**/*.css', 'dist');
   assert.equal(result.status, 0, result.stderr);
