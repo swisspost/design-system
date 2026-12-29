@@ -41,8 +41,16 @@ for (const { width, height, modal } of [
                 button.getBoundingClientRect().top -
                 Number.parseFloat(style.outlineOffset) -
                 Number.parseFloat(style.outlineWidth),
+              left:
+                button.getBoundingClientRect().left -
+                Number.parseFloat(style.outlineOffset) -
+                Number.parseFloat(style.outlineWidth),
               bottom:
                 button.getBoundingClientRect().bottom +
+                Number.parseFloat(style.outlineOffset) +
+                Number.parseFloat(style.outlineWidth),
+              right:
+                button.getBoundingClientRect().right +
                 Number.parseFloat(style.outlineOffset) +
                 Number.parseFloat(style.outlineWidth),
               outlineStyle: style.outlineStyle,
@@ -52,7 +60,9 @@ for (const { width, height, modal } of [
         expect(focusRing.outlineStyle).not.toBe('none');
         expect(focusRing.outlineWidth).toBeGreaterThan(0);
         expect(focusRing.top).toBeGreaterThanOrEqual(0);
+        expect(focusRing.left).toBeGreaterThanOrEqual(0);
         expect(focusRing.bottom).toBeLessThanOrEqual(height);
+        expect(focusRing.right).toBeLessThanOrEqual(width);
       }
       expect(closeBounds!.x).toBeLessThan(bounds!.x + bounds!.width);
       expect(closeBounds!.x + closeBounds!.width).toBeGreaterThan(bounds!.x + bounds!.width);
@@ -125,33 +135,22 @@ test('preserves the calendar when switching overlays and completing a range', as
   await expect(picker.locator('.datepicker-container')).toHaveCount(1);
 });
 
-test('uses localized close labels and supports an override', async ({ page }) => {
+test('uses the consumer-supplied close label regardless of locale', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/#datepicker-modal-exploration');
   const picker = page.locator('#responsive-date-picker');
   await picker.getByRole('button', { name: 'Open calendar' }).click();
 
-  for (const [locale, label] of [
-    ['de-CH', 'Kalender schliessen'],
-    ['fr-CH', 'Fermer le calendrier'],
-    ['it-CH', 'Chiudi calendario'],
-    ['en-GB', 'Close calendar'],
-    ['es', 'Close calendar'],
-    ['DE-ch', 'Kalender schliessen'],
-  ]) {
+  for (const locale of ['de-CH', 'fr-CH', 'it-CH', 'en-GB', 'es', 'DE-ch']) {
     await picker.evaluate(
       (element: HTMLPostDatePickerElement, value) => (element.locale = value),
       locale,
     );
-    await expect(picker.getByRole('button', { name: label, exact: true })).toBeVisible();
+    await expect(picker.getByRole('button', { name: 'Close calendar', exact: true })).toBeVisible();
   }
 
   await picker.evaluate((element: HTMLPostDatePickerElement) => (element.textClose = 'Dismiss'));
   await expect(picker.getByRole('button', { name: 'Dismiss', exact: true })).toBeVisible();
-  await picker.evaluate((element: HTMLPostDatePickerElement) => (element.textClose = '  '));
-  await expect(
-    picker.getByRole('button', { name: 'Kalender schliessen', exact: true }),
-  ).toBeVisible();
 });
 
 test('keeps the active overlay mode when show is called after resizing', async ({ page }) => {

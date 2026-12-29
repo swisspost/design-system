@@ -2,7 +2,6 @@
 
 <!-- Auto Generated Below -->
 
-
 ## Properties
 
 | Property                          | Attribute              | Description                                                                                                                                                                                                                                                                                             | Type                                                                                                      | Default             |
@@ -13,7 +12,7 @@
 | `max`                             | `max`                  | Maximum possible date to select. Must be a valid date in ISO 8601 format (YYYY-MM-DD).                                                                                                                                                                                                                  | `string`                                                                                                  | `undefined`         |
 | `min`                             | `min`                  | Minimum possible date to select. Must be a valid date in ISO 8601 format (YYYY-MM-DD).                                                                                                                                                                                                                  | `string`                                                                                                  | `undefined`         |
 | `range`                           | `range`                | Whether the date picker expects a range selection or a single date selection.                                                                                                                                                                                                                           | `boolean`                                                                                                 | `false`             |
-| `textClose`                       | `text-close`           | Accessible label for the close button in the small-viewport calendar dialog. Defaults to a translated label for German, French, Italian and English, or English for other locales.                                                                                                                      | `string`                                                                                                  | `undefined`         |
+| `textClose` _(required)_          | `text-close`           | Accessible label for the close button in the small-viewport calendar dialog. Required when the calendar is not inline.                                                                                                                                                                                  | `string`                                                                                                  | `undefined`         |
 | `textNextDecade` _(required)_     | `text-next-decade`     | Label for "Next decade" button.                                                                                                                                                                                                                                                                         | `string`                                                                                                  | `undefined`         |
 | `textNextMonth` _(required)_      | `text-next-month`      | Label for "Next month" button.                                                                                                                                                                                                                                                                          | `string`                                                                                                  | `undefined`         |
 | `textNextYear` _(required)_       | `text-next-year`       | Label for "Next year" button.                                                                                                                                                                                                                                                                           | `string`                                                                                                  | `undefined`         |
@@ -22,7 +21,6 @@
 | `textPreviousYear` _(required)_   | `text-previous-year`   | Label for "Previous year" button.                                                                                                                                                                                                                                                                       | `string`                                                                                                  | `undefined`         |
 | `textSwitchYear` _(required)_     | `text-switch-year`     | Label for the "Switch to year view" title button.                                                                                                                                                                                                                                                       | `string`                                                                                                  | `undefined`         |
 | `textToggleCalendar`              | `text-toggle-calendar` | Label for the toggle button that opens the calendar. It is only needed when the calendar is not inline.                                                                                                                                                                                                 | `string`                                                                                                  | `undefined`         |
-
 
 ## Methods
 
@@ -34,8 +32,6 @@ Hides the calendar, whether displayed as a modal or a popover.
 
 Type: `Promise<void>`
 
-
-
 ### `show() => Promise<void>`
 
 Displays the calendar in a modal on small viewports, or in a popover otherwise.
@@ -44,15 +40,11 @@ Displays the calendar in a modal on small viewports, or in a popover otherwise.
 
 Type: `Promise<void>`
 
-
-
-
 ## Slots
 
 | Slot | Description                                         |
 | ---- | --------------------------------------------------- |
 |      | Slot for placing the native date `<input>` element. |
-
 
 ## Dependencies
 
@@ -63,6 +55,7 @@ Type: `Promise<void>`
 - [post-closebutton](../post-closebutton)
 
 ### Graph
+
 ```mermaid
 graph TD;
   post-date-picker --> post-icon
@@ -72,6 +65,6 @@ graph TD;
   style post-date-picker fill:#f9f,stroke:#333,stroke-width:4px
 ```
 
-----------------------------------------------
+---
 
-*Built with [StencilJS](https://stenciljs.com/)*
+_Built with [StencilJS](https://stenciljs.com/)_
