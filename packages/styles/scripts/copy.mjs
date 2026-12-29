@@ -5,6 +5,7 @@ import postcss from 'postcss';
 import scssSyntax from 'postcss-scss';
 
 cpSync('README.md', 'dist/README.md');
+cpSync('LICENSE', 'dist/LICENSE');
 
 /**
  * Publishes the Sass sources alongside the compiled CSS.

@@ -21,7 +21,7 @@
   },
   "scripts": {
     "play": "vite --open",
-    "start": "node scripts/generate-icon-map.mjs && pnpm clean && node scripts/watch.mjs",
+    "start": "node scripts/generate-icon-map.mjs && node scripts/watch.mjs",
     "build": "pnpm turbo run build:force",
     "build:force": "pnpm clean && node scripts/generate-icon-map.mjs && node scripts/copy.mjs && sass --style=compressed --no-source-map --load-path=node_modules --quiet-deps src:dist && node scripts/postbuild.mjs",
     "clean": "rimraf dist",
