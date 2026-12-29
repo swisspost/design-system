@@ -52,7 +52,7 @@
     "sass-embedded": "2.3.0",
     "stylelint": "catalog:",
     "typescript": "catalog:",
-    "vite": "8.4.6"
+    "vite": "catalog:"
   },
   "prettier": "@swisspost/design-system-prettier-config",
   "sass": {

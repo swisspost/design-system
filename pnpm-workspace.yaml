@@ -9,6 +9,7 @@ catalog:
   'prettier': 3.10.3
   'stylelint': 18.3.0
   'typescript': 6.0.3
+  'vite': 8.4.6
 
 catalogs:
   cypress:
@@ -66,7 +67,7 @@ peerDependencyRules:
 overrides:
   browserslist: '>=4.27.0'
   form-data@>=4.0.0 <4.0.4: 4.0.7
-  'vite@>=8.3.0 <8.3.7': 8.3.7
+  'vite@>=8.3.0 <8.3.7': 8.4.6
   replace>minimatch: 11.0.27
   get-uri@6>basic-ftp: 6.2.8
   source-map-resolve>decode-uri-component: 0.5.1
