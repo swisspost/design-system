@@ -19,6 +19,7 @@ import {
 } from '@swisspost/design-system-components-react/server';
 import Image from 'next/image';
 import Link from 'next/link';
+import { pruneComponents } from '../exclude-components';
 import type { KlpInitialState } from '../klp-mock';
 
 // Shared by the server rendered `/ssr` layout and the client only `/csr` page, which each work out
@@ -26,11 +27,13 @@ import type { KlpInitialState } from '../klp-mock';
 export function PageLayout({
   children,
   klpInitialState,
+  excludedComponents = [],
 }: {
   readonly children: React.ReactNode;
   readonly klpInitialState: KlpInitialState;
+  readonly excludedComponents?: readonly string[];
 }) {
-  return (
+  return pruneComponents(
     <>
       {/* Throws Hydration Errors */}
       <PostHeader textMenu="Menu">
@@ -608,6 +611,7 @@ export function PageLayout({
 
         <PostBackToTop text-back-to-top="Back to top" />
       </div>
-    </>
+    </>,
+    excludedComponents,
   );
 }

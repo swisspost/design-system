@@ -5,14 +5,15 @@ packages:
 
 catalog:
   '@playwright/test': 1.66.1
-  'eslint': 9.39.5
+  'eslint': 10.17.0
   'prettier': 3.10.3
-  'stylelint': 17.16.0
+  'stylelint': 18.3.0
   'typescript': 6.0.3
+  'vite': 8.4.6
 
 catalogs:
   cypress:
-    'cypress': 16.6.0
+    'cypress': 16.7.0
     'cypress-axe': 1.7.0
     'cypress-real-events': 1.15.1
     'cypress-storybook': 1.0.0
@@ -38,7 +39,7 @@ catalogs:
     '@angular/forms': 22.3.4
     '@angular/platform-browser': 22.3.4
     '@angular/router': 22.3.4
-    'angular-eslint': 22.8.0
+    'angular-eslint': 22.9.0
     'ng-packagr': 22.3.0
     'rxjs': 7.8.2
     'tslib': 2.9.1
@@ -66,8 +67,9 @@ peerDependencyRules:
 overrides:
   browserslist: '>=4.27.0'
   form-data@>=4.0.0 <4.0.4: 4.0.7
-  replace>minimatch: 11.0.10
-  get-uri@6>basic-ftp: 6.2.6
+  'vite@>=8.3.0 <8.3.7': 8.4.6
+  replace>minimatch: 11.0.27
+  get-uri@6>basic-ftp: 6.2.8
   source-map-resolve>decode-uri-component: 0.5.1
   '@gulp-sourcemaps/identity-map>postcss': 8.5.35
 

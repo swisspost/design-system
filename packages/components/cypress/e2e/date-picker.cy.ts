@@ -72,12 +72,13 @@ describe('date-picker', { includeShadowDom: true }, () => {
     describe('popover behavior', () => {
       it('should open calendar popover on button click', () => {
         cy.get(POPOVER_OPEN_SELECTOR).should('not.exist');
-        cy.get('@toggle').click().wait(500);
+        cy.get('@toggle').click();
         cy.get(POPOVER_OPEN_SELECTOR).should('exist');
       });
 
       it('should have correct order in navigation', () => {
-        cy.get('@toggle').click().wait(500);
+        cy.get('@toggle').click();
+        cy.get(POPOVER_OPEN_SELECTOR).should('exist');
 
         cy.get('@navigation')
           .find('div:first-child')
@@ -87,7 +88,8 @@ describe('date-picker', { includeShadowDom: true }, () => {
       });
 
       it('should open year view when clicking on title', () => {
-        cy.get('@toggle').click().wait(500);
+        cy.get('@toggle').click();
+        cy.get(POPOVER_OPEN_SELECTOR).should('exist');
 
         cy.get('@navigation').find('.air-datepicker-nav--title button').click();
 
@@ -100,7 +102,8 @@ describe('date-picker', { includeShadowDom: true }, () => {
       });
 
       it('should display the year view in complete rows of four', () => {
-        cy.get('@toggle').click().wait(500);
+        cy.get('@toggle').click();
+        cy.get(POPOVER_OPEN_SELECTOR).should('exist');
 
         cy.get('@navigation').find('.air-datepicker-nav--title button').click();
 
@@ -135,7 +138,8 @@ describe('date-picker', { includeShadowDom: true }, () => {
           ($input[0] as HTMLInputElement).value = '2030-06-15';
         });
 
-        cy.get('@toggle').click().wait(500);
+        cy.get('@toggle').click();
+        cy.get(POPOVER_OPEN_SELECTOR).should('exist');
         cy.get('@navigation').find('.air-datepicker-nav--title button').click();
 
         // In the 2020s, the selected year 2030 is rendered as a hidden adjacent-decade cell
@@ -154,14 +158,14 @@ describe('date-picker', { includeShadowDom: true }, () => {
           .find('.air-datepicker-cell.-day-:not(.-other-month-)')
           .first()
           .focus()
-          .trigger('keydown', { key: 'Escape' })
-          .wait(500);
+          .trigger('keydown', { key: 'Escape' });
 
         cy.focused().should('have.prop', 'tagName', 'INPUT');
       });
 
       it('should move focus to a nav button tabbing forward from the active grid cell, and back on shift+tab', () => {
-        cy.get('@toggle').click().wait(500);
+        cy.get('@toggle').click();
+        cy.get(POPOVER_OPEN_SELECTOR).should('exist');
 
         cy.focused().should('have.attr', 'role', 'gridcell');
         cy.focused().trigger('keydown', { key: 'Tab' });
@@ -172,7 +176,8 @@ describe('date-picker', { includeShadowDom: true }, () => {
       });
 
       it('should keep focus trapped in the popover container after clicking a navigation button with the mouse', () => {
-        cy.get('@toggle').click().wait(500);
+        cy.get('@toggle').click();
+        cy.get(POPOVER_OPEN_SELECTOR).should('exist');
 
         cy.get('@container').find('[data-action="next"] button').click();
         cy.focused().trigger('keydown', { key: 'Tab' });
@@ -264,7 +269,8 @@ describe('date-picker', { includeShadowDom: true }, () => {
     });
 
     it('should move focus to the calendar toggle after the user selects a date', () => {
-      cy.get('@toggle').click().wait(500);
+      cy.get('@toggle').click();
+      cy.get(POPOVER_OPEN_SELECTOR).should('exist');
       cy.get('@date-picker').find('.air-datepicker-cell[data-iso-date="2026-03-20"]').click();
 
       cy.get('@input').should('have.value', '2026-03-20');
@@ -344,10 +350,11 @@ describe('date-picker', { includeShadowDom: true }, () => {
     });
 
     it('should apply correct mask & date format based on the "locale" property', () => {
-      cy.get('@date-picker').invoke('attr', 'locale', 'ar').wait(500);
-      cy.get('@date-picker').invoke('attr', 'locale', 'de').wait(500);
+      cy.get('@date-picker').invoke('attr', 'locale', 'ar');
+      cy.get('@date-picker').shadow().find('[dir]').should('have.attr', 'dir', 'rtl');
+      cy.get('@date-picker').invoke('attr', 'locale', 'de');
       cy.get('@date-picker').shadow().find('[dir]').should('have.attr', 'dir', 'ltr');
-      cy.get('@date-picker').invoke('attr', 'locale', 'ar').wait(500);
+      cy.get('@date-picker').invoke('attr', 'locale', 'ar');
       cy.get('@date-picker').shadow().find('[dir]').should('have.attr', 'dir', 'rtl');
     });
 
@@ -371,12 +378,14 @@ describe('date-picker', { includeShadowDom: true }, () => {
           cy.get('@date-picker').invoke('attr', 'locale', i18n.locale);
           cy.get('@input').should(haveDisplayValue(i18n.mask));
 
-          cy.get('@toggle').click().wait(200);
+          cy.get('@toggle').click();
+          cy.get(POPOVER_OPEN_SELECTOR).should('exist');
           cy.get('@container').find(`[data-date="${START_DAY}"]`).first().click();
           cy.get('@input').should(haveDisplayValue(expectedStartDate));
 
           cy.get('@date-picker').invoke('attr', 'range', true);
-          cy.get('@toggle').click().wait(200);
+          cy.get('@toggle').click();
+          cy.get(POPOVER_OPEN_SELECTOR).should('exist');
           cy.get('@container').find(`[data-date="${END_DAY}"]`).first().click();
 
           cy.get('@input').should(

@@ -141,7 +141,7 @@ export const generateConfigUrl = (
     // Use URL to validate the generated URL
     return new URL(`${host}/api/header?${query}`).toString();
   } catch (error) {
-    throw new Error(`Internet Header: Config URL is invalid.`);
+    throw new Error(`Internet Header: Config URL is invalid.`, { cause: error });
   }
 };
 

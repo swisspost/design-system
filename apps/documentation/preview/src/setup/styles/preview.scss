@@ -398,6 +398,10 @@ html body:has(> #storybook-docs:not([hidden])) {
       margin-block-end: 3rem;
     }
 
+    .sb-story > div > iframe[id^='iframe--'] {
+      display: block;
+    }
+
     > div:last-child {
       background: none !important;
 

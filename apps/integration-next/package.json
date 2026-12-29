@@ -51,10 +51,10 @@
     "eslint": "catalog:",
     "prettier": "catalog:",
     "resolve.exports": "2.0.4",
-    "rimraf": "6.1.5",
+    "rimraf": "6.1.6",
     "tailwindcss": "4.3.5",
     "typescript": "catalog:",
-    "vitest": "4.1.12"
+    "vitest": "5.1.2"
   },
   "prettier": "@swisspost/design-system-prettier-config",
   "keywords": [
