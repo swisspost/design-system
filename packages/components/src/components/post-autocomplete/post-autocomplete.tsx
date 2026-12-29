@@ -167,6 +167,12 @@ export class PostAutocomplete {
   }
 
   private async hideListBox() {
+    if (!this.expanded) {
+      this.clearAnnouncement();
+      this.inputElement?.removeAttribute('aria-activedescendant');
+      return;
+    }
+
     await this.listBoxElement.hide();
   }
 

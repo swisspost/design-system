@@ -39,8 +39,21 @@ export class PostListbox {
     this.registerOptions();
   }
 
+  componentDidLoad() {
+    this.popoverContainer?.addEventListener('postShow', this.handlePopoverShow);
+  }
+
+  disconnectedCallback() {
+    this.popoverContainer?.removeEventListener('postShow', this.handlePopoverShow);
+  }
+
   private readonly registerOptions = () => {
     this.visibleOptions = this.options;
+  };
+
+  private readonly handlePopoverShow = () => {
+    const activeOption = this.visibleOptions[this.highlightedIndex];
+    activeOption?.scrollIntoView({ behavior: 'smooth', block: 'end' });
   };
 
   private readonly updateSelection = (value?: string) => {

@@ -48,6 +48,10 @@ describe('autocomplete', { baseUrl: null, includeShadowDom: true }, () => {
       cy.get('@listbox').find('post-popovercontainer').as('popovercontainer');
     });
 
+    afterEach(() => {
+      cy.viewport(1000, 660);
+    });
+
     it('should initialize the input with combobox semantics', () => {
       cy.get('@input')
         .should('have.attr', 'role', 'combobox')
@@ -119,6 +123,38 @@ describe('autocomplete', { baseUrl: null, includeShadowDom: true }, () => {
         .find('post-listbox-option[value="Belgium"]')
         .should('have.attr', 'highlighted');
       cy.get('@input').type('{enter}').should('have.value', 'Belgium');
+    });
+
+    it('should clear the active descendant when hiding an already closed listbox', () => {
+      cy.get('@input').focus().type('{home}');
+      cy.get('@input').should('have.attr', 'aria-activedescendant');
+      cy.get('@input').type('{esc}');
+      cy.get('@input').should('not.have.attr', 'aria-activedescendant');
+
+      cy.get('@input').type('{end}');
+      cy.get('@input').should('have.attr', 'aria-activedescendant');
+      cy.get('@input').blur();
+      cy.get('@input').should('not.have.attr', 'aria-activedescendant');
+    });
+
+    it('should scroll the active option into view after opening in a short viewport', () => {
+      cy.viewport(640, 300);
+      cy.get('@input').focus().type('{uparrow}');
+
+      cy.get('@listbox')
+        .find('post-listbox-option[value="Sweden"]')
+        .should($option => expect($option).to.have.attr('highlighted'))
+        .then($option => {
+          cy.get('@popovercontainer')
+            .shadow()
+            .find('[part="post-popovercontainer-content"]')
+            .should($content => {
+              const optionRect = $option[0].getBoundingClientRect();
+              const contentRect = $content[0].getBoundingClientRect();
+              expect(optionRect.top).to.be.at.least(contentRect.top);
+              expect(optionRect.bottom).to.be.at.most(contentRect.bottom);
+            });
+        });
     });
 
     it('should select the last option when pressing enter after opening with the up arrow', () => {
