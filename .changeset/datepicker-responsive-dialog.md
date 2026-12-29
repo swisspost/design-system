@@ -1,5 +1,5 @@
 ---
-'@swisspost/design-system-components': minor
+'@swisspost/design-system-components': major
 ---
 
 Open the datepicker in a centered modal dialog on viewports narrower than 780px or shorter than 600px.
