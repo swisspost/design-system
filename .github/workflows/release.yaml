@@ -84,7 +84,7 @@ jobs:
             | tar --create --gzip --hard-dereference --file "$RUNNER_TEMP/build-output.tar.gz" --exclude=node_modules --null --files-from=-
 
       - name: Upload build output
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: build-output
           path: ${{ runner.temp }}/build-output.tar.gz
@@ -133,7 +133,7 @@ jobs:
         run: pnpm --filter @swisspost/design-system-changelog-github build
 
       - name: Download build output
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: build-output
           path: ${{ runner.temp }}/build-output
@@ -714,7 +714,7 @@ jobs:
         run: pnpm --filter "design-system-documentation..." build
 
       - name: Upload documentation
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: release-docs
           path: apps/documentation/dist
@@ -778,7 +778,7 @@ jobs:
           use_cache: false
 
       - name: Download documentation
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: release-docs
           path: apps/documentation/dist

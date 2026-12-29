@@ -1,7 +1,7 @@
 import { getSlottedElement, repeatOnLongPress } from '@/utils';
+import { EffectManager } from '@/utils/effect-manager';
 import { version } from '@root/package.json';
 import { Component, Element, h, Host, State } from '@stencil/core';
-import { debounce } from 'throttle-debounce';
 
 function parseNumber(input: HTMLInputElement, key: 'value' | 'min' | 'max'): number | undefined {
   const value = Number.parseFloat(input[key]);
@@ -33,7 +33,10 @@ export class PostNumberInput {
   @State() small = false;
   @State() input: HTMLInputElement | null;
 
-  private mutationObserver: MutationObserver;
+  private readonly effects = new EffectManager(this);
+  private readonly debouncedSetupInput = this.effects.debounce(this.setupInput, 50);
+  private readonly inputObserver = this.effects.createMutationObserver(this.updateStepButtonState);
+  private wasDisconnected = false;
 
   get value(): number | undefined {
     return parseNumber(this.input, 'value');
@@ -63,7 +66,17 @@ export class PostNumberInput {
     return compare(this.value, this.max, (v, m) => v > m);
   }
 
-  private setupInput = debounce(50, () => {
+  connectedCallback() {
+    // The slotchange event does not fire again when the component is moved in the DOM
+    if (this.wasDisconnected) this.debouncedSetupInput();
+  }
+
+  disconnectedCallback() {
+    this.effects.disconnect();
+    this.wasDisconnected = true;
+  }
+
+  private setupInput() {
     this.input = this.input ?? getSlottedElement(this.host, 'input[type="number"]');
 
     if (!this.input) return;
@@ -75,20 +88,13 @@ export class PostNumberInput {
     this.updateStepButtonState();
 
     // step buttons may become disabled after the value is changed via keyboard / typing
-    this.input.addEventListener('input', () => this.updateStepButtonState());
+    this.effects.addEventListener(this.input, 'input', this.updateStepButtonState);
 
     // step buttons may become disabled after the input attributes change
-    this.mutationObserver = new MutationObserver(() => this.updateStepButtonState());
-    this.mutationObserver.observe(this.input, {
+    this.inputObserver.observe(this.input, {
       attributes: true,
       attributeFilter: ['min', 'max', 'disabled'],
     });
-  });
-
-  disconnectedCallback() {
-    if (this.mutationObserver) {
-      this.mutationObserver.disconnect();
-    }
   }
 
   private step(direction: 'up' | 'down') {
@@ -145,7 +151,7 @@ export class PostNumberInput {
           </div>
         )}
         <div class="input-container">
-          <slot onSlotchange={() => this.setupInput()}></slot>
+          <slot onSlotchange={() => this.debouncedSetupInput()}></slot>
         </div>
         {areButtonsShown && (
           <div

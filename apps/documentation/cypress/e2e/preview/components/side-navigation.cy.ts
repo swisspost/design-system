@@ -8,7 +8,8 @@ describe('Side Navigation docs', () => {
   const changeControls = () => {
     getControlRow('size').find('input[type="radio"][value="small"]').check({ force: true });
     getControlRow('Show icons').find('input[type="checkbox"]').check({ force: true });
-    getControlRow('text-close').find('textarea').clear().type('Schliessen');
+    getControlRow('text-close').find('textarea').clear();
+    getControlRow('text-close').find('textarea').type('Schliessen');
   };
 
   beforeEach(() => {

@@ -116,8 +116,8 @@
   "dependencies": {
     "@floating-ui/dom": "1.8.1",
     "@floating-ui/utils": "0.2.13",
-    "@oddbird/popover-polyfill": "0.6.0",
-    "@stencil/core": "4.45.7",
+    "@oddbird/popover-polyfill": "0.7.3",
+    "@stencil/core": "4.45.8",
     "@swisspost/design-system-icons": "workspace:*",
     "@swisspost/design-system-styles": "workspace:*",
     "air-datepicker": "3.6.0",
@@ -150,10 +150,9 @@
     "jest-cli": "catalog:stencil/jest",
     "memfs": "4.80.1",
     "prettier": "catalog:",
-    "rimraf": "6.1.5",
-    "sass": "1.109.0",
+    "rimraf": "6.1.6",
+    "sass": "2.3.0",
     "stylelint": "catalog:",
-    "throttle-debounce": "5.0.2",
     "ts-node": "catalog:node",
     "typescript": "catalog:"
   },

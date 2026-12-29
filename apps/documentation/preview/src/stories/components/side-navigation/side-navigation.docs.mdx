@@ -3,6 +3,7 @@ import meta, * as SideNavigationStories from './side-navigation.stories';
 import StoryTags from '@preview/authoring/blocks/story-tags';
 import TabAccessibility from './content-tabs/accessibility.mdx';
 import TabOverview from './content-tabs/overview.mdx';
+import TabUsage from './content-tabs/usage.mdx';
 import './side-navigation.scss';
 
 <Meta of={SideNavigationStories} />
@@ -20,10 +21,12 @@ import './side-navigation.scss';
   levels that can be expanded or collapsed.
 </div>
 
-<post-tabs size="large">
+<post-tabs size="large" className="post-docs-tabs-lg">
   <post-tab-item name="overview">Overview</post-tab-item>
+  <post-tab-item name="usage">Usage</post-tab-item>
   <post-tab-item name="accessibility">Accessibility</post-tab-item>
 
   <TabOverview />
+  <TabUsage />
   <TabAccessibility />
 </post-tabs>
