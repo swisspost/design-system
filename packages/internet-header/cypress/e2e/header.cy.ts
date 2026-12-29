@@ -134,7 +134,12 @@ describe('header', () => {
 
       it('should set aria-current="location" on matching global secondary link', () => {
         cy.changeArg('activeRoute', '/jobs');
-        cy.get('[aria-current="location"]').its('length').should('be.gte', 1);
+        cy.get('swisspost-internet-header').should('have.prop', 'activeRoute', '/jobs');
+        cy.get('[slot="global-nav-secondary"] a[href="/jobs"]').should(
+          'have.attr',
+          'aria-current',
+          'location',
+        );
       });
 
       it('should not set aria-current="page" when activeRoute is "none"', () => {

@@ -151,7 +151,7 @@
     "memfs": "4.80.1",
     "prettier": "catalog:",
     "rimraf": "6.1.6",
-    "sass": "1.109.0",
+    "sass": "2.3.0",
     "stylelint": "catalog:",
     "throttle-debounce": "5.0.2",
     "ts-node": "catalog:node",

@@ -27,12 +27,14 @@ describe('Back-to-top', () => {
     });
 
     it('should scroll to top when clicked', () => {
+      cy.scrollTo(0, 3000);
+      cy.window().its('scrollY').should('be.greaterThan', 0);
       cy.window().then(win => {
-        win.scrollTo(0, 3000); // Scroll down to simulate a user interaction
-        cy.get('post-back-to-top').shadow().find('.back-to-top').click();
-        cy.wait(500);
-        cy.window().its('scrollY').should('equal', 0);
+        const scrollEnd = cy.stub().as('scrollEnd');
+        win.document.addEventListener('scrollend', () => scrollEnd(win.scrollY));
       });
+      cy.get('post-back-to-top').shadow().find('.back-to-top').click({ scrollBehavior: false });
+      cy.get('@scrollEnd').should('have.been.calledWith', 0);
     });
 
     it('should toggle visibility based on scroll position', () => {
