@@ -13,6 +13,6 @@
     "strictPropertyInitialization": false,
     "useUnknownInCatchVariables": false
   },
-  "include": ["src", "vitest.config.ts"],
+  "include": ["src"],
   "exclude": ["node_modules"]
 }

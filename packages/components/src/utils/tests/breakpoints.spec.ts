@@ -70,10 +70,15 @@ function setClientWidth(width: number): void {
   });
 }
 
-// Import breakpoint utility after mocks so it uses the mocked data
-import { breakpoint } from '@/utils';
-
 describe('breakpoints', () => {
+  let breakpoint: typeof import('@/utils').breakpoint;
+
+  beforeEach(async () => {
+    observeCalls = 0;
+    vi.resetModules();
+    ({ breakpoint } = await import('@/utils'));
+  });
+
   describe('observer', () => {
     it('does not observe the viewport on import', () => {
       expect(observeCalls).toBe(0);

@@ -1,14 +1,13 @@
+// Register before the renderer wraps custom elements in subclasses, which hide validator metadata.
+import '../post-klp-login-widget';
 import { h, render as renderStencil, type RenderResult } from '@stencil/vitest';
 import type { KlpSessionData } from '../lib/session.model';
 import { KLP_TRANSLATIONS } from '../lib/translations';
-import '../post-klp-login-widget';
 
 type TestWidgetInstance = {
-  service: string;
   session: KlpSessionData | null;
   resolved: boolean;
   unread: number;
-  connect(): void;
 };
 
 type TestPage = Omit<RenderResult<HTMLElement, TestWidgetInstance>, 'instance'> & {
@@ -95,6 +94,9 @@ describe('post-klp-login-widget', () => {
   });
 
   afterEach(() => {
+    document.body.replaceChildren();
+    document.documentElement.removeAttribute('lang');
+    vi.restoreAllMocks();
     delete (navigator as { languages?: readonly string[] }).languages;
     delete (navigator as { language?: string }).language;
   });
@@ -166,17 +168,23 @@ describe('post-klp-login-widget', () => {
   it('reports an unknown environment instead of contacting a guessed one', async () => {
     const error = vi.spyOn(console, 'error').mockImplementation(() => {});
     const fetch = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('offline'));
-    const page = await render({ environment: 'nope' });
-
-    // The connection is a browser-only branch, so a spec has to ask for it.
-    page.instance.connect();
+    await render({ environment: 'nope' });
 
     expect(error).toHaveBeenCalledWith(expect.stringContaining('not a known environment'));
     expect(fetch).not.toHaveBeenCalled();
-    vi.restoreAllMocks();
   });
 
   describe('the login link', () => {
+    it.each(['first', 'second', 'third'])(
+      'uses the required service %s in the rendered URL',
+      async service => {
+        const page = await render({ 'initial-state': 'anonymous', service });
+        const loginUrl = new URL(shadow(page, '.login-link').getAttribute('href'));
+
+        expect(loginUrl.searchParams.get('service')).toBe(service);
+      },
+    );
+
     it('points at the KLP login of the environment', async () => {
       const page = await render({ 'environment': 'int02', 'initial-state': 'anonymous' });
 
@@ -427,10 +435,15 @@ describe('post-klp-login-widget', () => {
     });
 
     it('hides the avatar from assistive technology when it carries no description', async () => {
+      const error = vi.spyOn(console, 'error').mockImplementation(() => {});
       const page = await render({ 'text-current-user': null });
       await logIn(page);
 
       expect(shadow(page, 'post-avatar').getAttribute('aria-hidden')).toBe('true');
+      expect(error).toHaveBeenCalledWith(
+        expect.stringContaining('Property "textCurrentUser" is required'),
+        expect.anything(),
+      );
     });
 
     it('builds the avatar from the name, not from an email sent to a third party', async () => {
