@@ -7,17 +7,14 @@ describe('constants output paths', () => {
     process.argv = originalArgv;
   });
 
-  function loadConstants(args: string[]) {
+  async function loadConstants(args: string[]) {
     process.argv = ['node', 'script', ...args];
-    let constants!: typeof import('../constants');
-    jest.isolateModules(() => {
-      constants = jest.requireActual<typeof import('../constants')>('../constants');
-    });
-    return constants;
+    vi.resetModules();
+    return vi.importActual<typeof import('../constants')>('../constants');
   }
 
-  it('uses the package paths by default', () => {
-    const constants = loadConstants([]);
+  it('uses the package paths by default', async () => {
+    const constants = await loadConstants([]);
 
     expect(constants.SOURCE_PATH).toBe('src/icons');
     expect(constants.OUTPUT_PATH).toBe('public');
@@ -25,9 +22,9 @@ describe('constants output paths', () => {
     expect(constants.OUTPUT_PATH_CSS).toBe('dist/custom-properties');
   });
 
-  it('derives all paths from the --out argument', () => {
+  it('derives all paths from the --out argument', async () => {
     const out = path.resolve('custom-out');
-    const constants = loadConstants(['fetch', '--out', 'custom-out']);
+    const constants = await loadConstants(['fetch', '--out', 'custom-out']);
 
     expect(constants.SOURCE_PATH).toBe(path.join(out, 'source'));
     expect(constants.OUTPUT_PATH).toBe(out);

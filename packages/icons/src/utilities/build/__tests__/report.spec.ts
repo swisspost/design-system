@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import { writeReport } from './../report';
 import fs from 'fs';
 import path from 'path';
@@ -21,8 +22,8 @@ import {
   expectIconsSortedByBasename,
 } from '../../../../tests/helpers/test-utils';
 
-jest.mock('fs');
-jest.mock('../../../../package.json', () => ({ version: '1.0.0' }));
+vi.mock('fs');
+vi.mock('../../../../package.json', () => ({ version: '1.0.0' }));
 
 describe('build/report', () => {
   const mockReportOutputDirectory = '/test/reports';
@@ -52,16 +53,16 @@ describe('build/report', () => {
   const mockIconSetGroups = createMockIconSetGroupsReportTest();
 
   beforeEach(() => {
-    jest.clearAllMocks();
-    jest.spyOn(fs, 'readFileSync').mockReturnValue(JSON.stringify(mockSourceReport));
-    jest.spyOn(fs, 'writeFileSync').mockImplementation();
+    vi.clearAllMocks();
+    vi.spyOn(fs, 'readFileSync').mockReturnValue(JSON.stringify(mockSourceReport));
+    vi.spyOn(fs, 'writeFileSync').mockImplementation(() => {});
   });
 
   describe('report.json structure', () => {
     it('should create report.json with required top-level properties', () => {
       writeReport(mockReportOutputDirectory, mockIconSetGroups);
 
-      const reportData = getReportJsonData(fs.writeFileSync as jest.Mock);
+      const reportData = getReportJsonData(fs.writeFileSync as Mock);
 
       expectReportJsonStructure(reportData);
     });
@@ -69,7 +70,7 @@ describe('build/report', () => {
     it('should include correct version in report.json', () => {
       writeReport(mockReportOutputDirectory, mockIconSetGroups);
 
-      const reportData = getReportJsonData(fs.writeFileSync as jest.Mock);
+      const reportData = getReportJsonData(fs.writeFileSync as Mock);
 
       expect(reportData.version).toBe('1.0.0');
     });
@@ -77,7 +78,7 @@ describe('build/report', () => {
     it('should include created timestamp in report.json', () => {
       writeReport(mockReportOutputDirectory, mockIconSetGroups);
 
-      const reportData = getReportJsonData(fs.writeFileSync as jest.Mock);
+      const reportData = getReportJsonData(fs.writeFileSync as Mock);
 
       expect(reportData.created).toBeDefined();
       expect(new Date(reportData.created)).toBeInstanceOf(Date);
@@ -86,7 +87,7 @@ describe('build/report', () => {
     it('should include stats object with all required fields', () => {
       writeReport(mockReportOutputDirectory, mockIconSetGroups);
 
-      const reportData = getReportJsonData(fs.writeFileSync as jest.Mock);
+      const reportData = getReportJsonData(fs.writeFileSync as Mock);
 
       expectBuildStatsStructure(reportData.stats);
     });
@@ -94,7 +95,7 @@ describe('build/report', () => {
     it('should include set statistics for each iconset', () => {
       writeReport(mockReportOutputDirectory, mockIconSetGroups);
 
-      const reportData = getReportJsonData(fs.writeFileSync as jest.Mock);
+      const reportData = getReportJsonData(fs.writeFileSync as Mock);
 
       expect(reportData.stats.set).toHaveProperty('post');
       expect(reportData.stats.set).toHaveProperty('ui');
@@ -105,7 +106,7 @@ describe('build/report', () => {
     it('should include icon array with proper structure', () => {
       writeReport(mockReportOutputDirectory, mockIconSetGroups);
 
-      const reportData = getReportJsonData(fs.writeFileSync as jest.Mock);
+      const reportData = getReportJsonData(fs.writeFileSync as Mock);
 
       expect(Array.isArray(reportData.icons)).toBe(true);
       expect(reportData.icons.length).toBeGreaterThan(0);
@@ -118,7 +119,7 @@ describe('build/report', () => {
     it('should include meta information for each icon', () => {
       writeReport(mockReportOutputDirectory, mockIconSetGroups);
 
-      const reportData = getReportJsonData(fs.writeFileSync as jest.Mock);
+      const reportData = getReportJsonData(fs.writeFileSync as Mock);
       const icon = reportData.icons[0];
 
       expectMetaStructure(icon.meta);
@@ -127,7 +128,7 @@ describe('build/report', () => {
     it('should include file information for each icon', () => {
       writeReport(mockReportOutputDirectory, mockIconSetGroups);
 
-      const reportData = getReportJsonData(fs.writeFileSync as jest.Mock);
+      const reportData = getReportJsonData(fs.writeFileSync as Mock);
       const icon = reportData.icons[0];
 
       expectFileStructure(icon.file);
@@ -137,7 +138,7 @@ describe('build/report', () => {
     it('should include stats for each icon', () => {
       writeReport(mockReportOutputDirectory, mockIconSetGroups);
 
-      const reportData = getReportJsonData(fs.writeFileSync as jest.Mock);
+      const reportData = getReportJsonData(fs.writeFileSync as Mock);
       const icon = reportData.icons[0];
 
       expectIconStatsStructure(icon.stats);
@@ -148,7 +149,7 @@ describe('build/report', () => {
     it('should create report.min.json with simplified structure', () => {
       writeReport(mockReportOutputDirectory, mockIconSetGroups);
 
-      const minReportData = getMinReportJsonData(fs.writeFileSync as jest.Mock);
+      const minReportData = getMinReportJsonData(fs.writeFileSync as Mock);
 
       expect(minReportData).toBeDefined();
       expectReportJsonStructure(minReportData);
@@ -157,7 +158,7 @@ describe('build/report', () => {
     it('should include simplified icon structure in report.min.json', () => {
       writeReport(mockReportOutputDirectory, mockIconSetGroups);
 
-      const minReportData = getMinReportJsonData(fs.writeFileSync as jest.Mock);
+      const minReportData = getMinReportJsonData(fs.writeFileSync as Mock);
       const icon = minReportData.icons[0];
 
       expect(icon).toHaveProperty('id');
@@ -170,7 +171,7 @@ describe('build/report', () => {
     it('should include simplified source references in report.min.json', () => {
       writeReport(mockReportOutputDirectory, mockIconSetGroups);
 
-      const minReportData = getMinReportJsonData(fs.writeFileSync as jest.Mock);
+      const minReportData = getMinReportJsonData(fs.writeFileSync as Mock);
       const icon = minReportData.icons[0];
 
       expect(Array.isArray(icon.stats.sources)).toBe(true);
@@ -222,7 +223,7 @@ describe('build/report', () => {
 
       writeReport(mockReportOutputDirectory, multiSourceGroups);
 
-      const reportData = getReportJsonData(fs.writeFileSync as jest.Mock);
+      const reportData = getReportJsonData(fs.writeFileSync as Mock);
       const icon = reportData.icons[0];
 
       expect(icon.meta.keywords).toContain('keyword1');
@@ -233,7 +234,7 @@ describe('build/report', () => {
     it('should sort icons by basename', () => {
       writeReport(mockReportOutputDirectory, mockIconSetGroups);
 
-      const reportData = getReportJsonData(fs.writeFileSync as jest.Mock);
+      const reportData = getReportJsonData(fs.writeFileSync as Mock);
 
       expectIconsSortedByBasename(reportData.icons);
     });
@@ -241,7 +242,7 @@ describe('build/report', () => {
     it('should calculate correct source counts per iconset', () => {
       writeReport(mockReportOutputDirectory, mockIconSetGroups);
 
-      const reportData = getReportJsonData(fs.writeFileSync as jest.Mock);
+      const reportData = getReportJsonData(fs.writeFileSync as Mock);
 
       expect(reportData.stats.set.post.sources).toBe(1);
       expect(reportData.stats.set.ui.sources).toBe(1);
@@ -250,7 +251,7 @@ describe('build/report', () => {
     it('should calculate correct output counts per iconset', () => {
       writeReport(mockReportOutputDirectory, mockIconSetGroups);
 
-      const reportData = getReportJsonData(fs.writeFileSync as jest.Mock);
+      const reportData = getReportJsonData(fs.writeFileSync as Mock);
 
       expect(reportData.stats.set.post.outputs).toBe(1);
       expect(reportData.stats.set.ui.outputs).toBe(1);
@@ -278,7 +279,7 @@ describe('build/report', () => {
 
       writeReport(mockReportOutputDirectory, incompleteGroups);
 
-      const reportData = getReportJsonData(fs.writeFileSync as jest.Mock);
+      const reportData = getReportJsonData(fs.writeFileSync as Mock);
       const icon = reportData.icons[0];
 
       expect(icon.stats.hasAllSources).toBe(false);

@@ -9,15 +9,17 @@ import {
   createMockSourceReport,
 } from '../../../../tests/helpers/test-mocks';
 
-jest.mock('fs');
-jest.mock('../../../iconsets.config', () => [
-  {
-    name: 'test-iconset',
-    apiUrl: 'https://test.com',
-    downloadDirectory: '/test/icons',
-    expectedSourcesPerIcon: 2,
-  },
-]);
+vi.mock('fs');
+vi.mock('../../../iconsets.config', () => ({
+  default: [
+    {
+      name: 'test-iconset',
+      apiUrl: 'https://test.com',
+      downloadDirectory: '/test/icons',
+      expectedSourcesPerIcon: 2,
+    },
+  ],
+}));
 
 describe('getIconSetGroups', () => {
   const mockSourceReport = createMockSourceReport([
@@ -27,8 +29,8 @@ describe('getIconSetGroups', () => {
   ]);
 
   beforeEach(() => {
-    jest.clearAllMocks();
-    jest.spyOn(fs, 'readFileSync').mockReturnValue(JSON.stringify(mockSourceReport));
+    vi.clearAllMocks();
+    vi.spyOn(fs, 'readFileSync').mockReturnValue(JSON.stringify(mockSourceReport));
   });
 
   it('should read the source report from the iconset download directory', () => {
@@ -100,7 +102,7 @@ describe('getIconSetGroups', () => {
       ],
     };
 
-    jest.spyOn(fs, 'readFileSync').mockReturnValue(JSON.stringify(mockReportWithShapeIcon));
+    vi.spyOn(fs, 'readFileSync').mockReturnValue(JSON.stringify(mockReportWithShapeIcon));
 
     const result = getIconSetGroups();
 

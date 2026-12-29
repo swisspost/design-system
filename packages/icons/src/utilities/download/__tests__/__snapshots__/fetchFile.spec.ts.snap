@@ -1,6 +1,6 @@
-// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`fetchFile should download an svg icon 1`] = `
+exports[`fetchFile > should download an svg icon 1`] = `
 "<svg>
   <path d="M16 8.4 3.467 20.8z"/>
 </svg>

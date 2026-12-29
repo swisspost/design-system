@@ -14,7 +14,6 @@ compatibility utilities until the plugin supports ESLint 10.
 | `base`        | Options shared by all packages, **always include first** |
 | `angular`     | Angular libraries and applications                       |
 | `cypress`     | Cypress end-to-end tests                                 |
-| `jest`        | Jest unit tests                                          |
 | `mdx`         | MDX documentation files                                  |
 | `next`        | Next.js applications                                     |
 | `react`       | React libraries and applications                         |
