@@ -114,6 +114,7 @@ class StorybookAdapter {
   };
 
   private readonly handlePageRendered = (id: string) => {
+    document.querySelector('[data-footnotes]')?.classList.add('small');
     if (shell.origin) pointPageLinksToShell(shell.origin);
     shell.rendered(id);
   };

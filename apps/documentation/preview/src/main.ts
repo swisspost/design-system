@@ -41,7 +41,6 @@ const config: StorybookConfig = {
               footnoteLabelProperties: { className: ['visually-hidden'] },
             },
             rehypePlugins: [
-              footnoteStyles,
               rehypeSlug,
               [
                 rehypeAutolinkHeadings,
@@ -103,27 +102,6 @@ const config: StorybookConfig = {
 };
 
 export default config;
-
-/** Applies the existing small-text utility to generated footnotes. */
-function footnoteStyles() {
-  return (tree: {
-    children: Array<{
-      type: string;
-      tagName?: string;
-      properties?: { dataFootnotes?: unknown; className?: string[] };
-    }>;
-  }) => {
-    const footnotes = tree.children.find(
-      node =>
-        node.type === 'element' &&
-        node.tagName === 'section' &&
-        node.properties?.dataFootnotes !== undefined,
-    );
-    if (footnotes?.properties) {
-      (footnotes.properties.className ??= []).push('small');
-    }
-  };
-}
 
 function getAbsolutePath(value: string): string {
   return dirname(require.resolve(join(value, 'package.json')));
