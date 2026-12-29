@@ -19,7 +19,7 @@ export default defineVitestConfig({
       {
         test: {
           name: 'unit',
-          include: ['prebuild.spec.ts'],
+          include: ['prebuild.spec.ts', '.config/rollup-plugin.air-datepicker-locale.spec.ts'],
           environment: 'node',
           globals: true,
           unstubGlobals: true,
