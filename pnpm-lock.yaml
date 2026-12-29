@@ -1212,7 +1212,7 @@ importers:
   packages/theme-ag-grid:
     dependencies:
       ag-grid-community:
-        specifier: ^33.3.2
+        specifier: '>=33.3.2 <38'
         version: 33.3.2
     devDependencies:
       '@swisspost/design-system-prettier-config':
