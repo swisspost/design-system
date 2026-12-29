@@ -24,6 +24,7 @@
     "start": "gulp watch",
     "build": "pnpm turbo run build:force",
     "build:force": "pnpm clean && gulp build",
+    "unit": "node --test gulpfile.test.cjs",
     "clean": "rimraf dist",
     "lint": "stylelint src/**/*.scss",
     "lint:fix": "stylelint src/**/*.scss --fix",

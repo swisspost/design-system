@@ -39,9 +39,8 @@ gulp.task('autoprefixer', function () {
  * Create a SCSS icon map from @swisspost/design-system-icons SVGs (for development only)
  */
 gulp.task('map-icons', done => {
-  const iconVariables = globSync(
-    'node_modules/@swisspost/design-system-icons/src/icons/post/*.svg',
-  ).reduce((entries, iconPath) => {
+  const iconPaths = globSync('node_modules/@swisspost/design-system-icons/src/icons/post/*.svg');
+  const iconVariables = iconPaths.sort().reduce((entries, iconPath) => {
     const iconName = path.basename(iconPath, '.svg');
 
     let iconSvg;
