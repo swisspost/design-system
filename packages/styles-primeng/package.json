@@ -44,7 +44,7 @@
     "@swisspost/design-system-prettier-config": "workspace:*",
     "@swisspost/design-system-tsconfig": "workspace:*",
     "prettier": "catalog:",
-    "typescript": "7.0.2"
+    "typescript": "catalog:"
   },
   "prettier": "@swisspost/design-system-prettier-config",
   "keywords": [
