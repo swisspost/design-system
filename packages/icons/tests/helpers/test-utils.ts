@@ -1,7 +1,7 @@
 /**
  * Common test utilities for icon tests
  */
-import type { Mock, MockInstance } from 'vitest';
+import { vi, type Mock, type MockInstance } from 'vitest';
 
 import fs from 'node:fs';
 

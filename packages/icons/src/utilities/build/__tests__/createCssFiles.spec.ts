@@ -2,12 +2,12 @@ import type { Mock } from 'vitest';
 import { createCssFiles } from './../createCssFiles';
 import fs from 'fs';
 import path from 'node:path';
-import prettier from 'prettier';
+import { format } from 'prettier';
 
 vi.mock('fs');
 vi.mock('prettier', () => {
   const format = vi.fn(content => Promise.resolve(content));
-  return { default: { format }, format };
+  return { format };
 });
 
 describe('createCssFiles', () => {
@@ -187,7 +187,7 @@ describe('createCssFiles', () => {
 
     await createCssFiles(mockIconOutputDirectory, mockCssOutputDirectory);
 
-    expect(prettier.format).toHaveBeenCalledWith(expect.stringContaining('--post-icon-test-icon'), {
+    expect(format).toHaveBeenCalledWith(expect.stringContaining('--post-icon-test-icon'), {
       parser: 'css',
     });
   });

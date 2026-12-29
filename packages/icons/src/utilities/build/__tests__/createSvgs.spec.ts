@@ -54,7 +54,8 @@ describe('createSvgs', () => {
     const postIconCall = (fs.writeFileSync as Mock).mock.calls.find(call =>
       call[0].includes('1000.svg'),
     );
-    expect(postIconCall?.[1]).toContain('id="i-1000"');
+    expect(postIconCall).toBeDefined();
+    expect(postIconCall![1]).toContain('id="i-1000"');
   });
 
   it('should handle multiple icon set groups', () => {
@@ -69,10 +70,11 @@ describe('createSvgs', () => {
     const postIconCall = (fs.writeFileSync as Mock).mock.calls.find(call =>
       call[0].includes('1000.svg'),
     );
+    expect(postIconCall).toBeDefined();
 
-    expect(postIconCall?.[1]).toContain('<svg');
-    expect(postIconCall?.[1]).toContain('</svg>');
-    expect(postIconCall?.[1]).toContain('<defs>');
+    expect(postIconCall![1]).toContain('<svg');
+    expect(postIconCall![1]).toContain('</svg>');
+    expect(postIconCall![1]).toContain('<defs>');
   });
 
   it('should handle icons with missing SVG files gracefully', () => {

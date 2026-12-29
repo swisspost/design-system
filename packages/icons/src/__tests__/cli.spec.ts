@@ -34,7 +34,9 @@ describe('design-system-icons CLI', () => {
   it.each([['fetch'], ['fetch', '--out'], ['fetch', '--out', ''], ['fetch', '--out', '   ']])(
     'rejects a missing or empty output directory: %j',
     async (...args) => {
-      await expect(runCli(args)).rejects.toThrow();
+      await expect(runCli(args)).rejects.toThrow(
+        'The --out option requires a non-empty output directory',
+      );
       expect(fetchSVGs).not.toHaveBeenCalled();
     },
   );
