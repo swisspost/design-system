@@ -8,10 +8,14 @@ catalog:
   'eslint': 10.17.0
   'prettier': 3.10.3
   'stylelint': 18.3.0
-  'typescript': 6.0.3
+  'typescript': 7.0.2
   'vite': 8.4.6
 
 catalogs:
+  native:
+    '@typescript/native': npm:typescript@7.0.2
+  typescript6:
+    'typescript': npm:@typescript/typescript6@6.0.2
   cypress:
     'cypress': 16.7.0
     'cypress-axe': 1.7.0

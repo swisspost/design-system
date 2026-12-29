@@ -54,10 +54,11 @@
     "typescript": ">=5.0.0"
   },
   "devDependencies": {
+    "@typescript/native": "catalog:native",
     "@swisspost/design-system-prettier-config": "workspace:*",
     "eslint": "catalog:",
     "prettier": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:typescript6"
   },
   "prettier": "@swisspost/design-system-prettier-config",
   "files": [

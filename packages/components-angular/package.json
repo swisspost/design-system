@@ -61,7 +61,7 @@
     "prettier": "catalog:",
     "rimraf": "6.1.6",
     "rxjs": "catalog:angular",
-    "typescript": "catalog:",
+    "typescript": "catalog:typescript6",
     "zone.js": "catalog:angular"
   },
   "prettier": "@swisspost/design-system-prettier-config",
