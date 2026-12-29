@@ -186,7 +186,7 @@ const meta: MetaComponent = {
           <a href="#page-end">Skip to the end of the content</a>
         </div>
         ${fakeContent(17)}
-        <div class="container" id="page-end">
+        <div class="container" id="page-end" tabindex="-1">
           <p>Use the back-to-top button to return to the start of the content.</p>
         </div>
       </main>
