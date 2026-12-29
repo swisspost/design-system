@@ -361,6 +361,17 @@ describe('date-picker', { includeShadowDom: true }, () => {
       };
     }
 
+    it('should load locales that use non-Latin numerals', () => {
+      for (const locale of ['my-MM', 'ne-NP']) {
+        cy.visit(
+          `/iframe.html?id=${DATEPICKER_ID}--default&args=floatingLabel:false;locale:${locale}`,
+        );
+        cy.get('post-date-picker[data-hydrated]', { timeout: 30000 }).as('date-picker');
+        cy.get('@date-picker').shadow().find('button[aria-haspopup="true"]').click();
+        cy.get('@date-picker').shadow().find('[data-date]').should('be.visible');
+      }
+    });
+
     LOCALES_MAP.forEach(i18n => {
       describe(`Locales: ${i18n.locales.join(', ')}`, () => {
         it('should apply correct mask & date format based on the "locale" property', () => {

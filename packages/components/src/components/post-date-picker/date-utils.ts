@@ -107,7 +107,10 @@ export function stringToDate(
 export function getDateFormat(localeCode: string, isBuddhistCalendar: boolean): string {
   const date = new Date(Object.values(DATE_FORMAT_MAP).join('-'));
   // get the locale date format e.g. `22.11.3333` for `de-CH` or `11/22/3333` for `en-US`
-  let localeDateString = date.toLocaleDateString(localeCode, DATE_FORMAT_STRING_OPTIONS);
+  let localeDateString = date.toLocaleDateString(localeCode, {
+    ...DATE_FORMAT_STRING_OPTIONS,
+    numberingSystem: 'latn',
+  });
 
   // replace the date parts (3333, 11, 22) with the corresponding format keys (y, m, d)
   for (const [key, value] of Object.entries(DATE_FORMAT_MAP)) {
