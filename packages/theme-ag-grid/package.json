@@ -39,7 +39,7 @@
     "frontend"
   ],
   "peerDependencies": {
-    "ag-grid-community": "^33.3.2"
+    "ag-grid-community": ">=33.3.2 <38"
   },
   "devDependencies": {
     "@swisspost/design-system-prettier-config": "workspace:*",
