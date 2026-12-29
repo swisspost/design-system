@@ -10,8 +10,7 @@ on:
     paths:
       - 'apps/**'
       - 'packages/**'
-      - 'tooling/scripts/**'
-      - 'utilities/copy-files.mts'
+      - 'utilities/**'
 
 permissions:
   contents: read
@@ -29,7 +28,7 @@ jobs:
         uses: ./.github/actions/setup-pnpm
 
       - name: Run copy-files tests
-        run: node --test tooling/scripts/copy-files.test.mjs
+        run: node --test utilities/copy-files.test.mts
 
       - name: Install dependencies and build packages
         run: pnpm bootstrap

@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 
-const scriptPath = fileURLToPath(new URL('../../utilities/copy-files.mts', import.meta.url));
+const scriptPath = fileURLToPath(new URL('./copy-files.mts', import.meta.url));
 
 test('copies globbed files flat, overwrites outputs, and silently ignores no matches', async t => {
   const cwd = await mkdtemp(join(tmpdir(), 'copy-files-'));
@@ -16,7 +16,7 @@ test('copies globbed files flat, overwrites outputs, and silently ignores no mat
   await writeFile(join(cwd, 'src', 'theme.css'), 'root');
   await writeFile(join(cwd, 'src', 'nested', 'nested.css'), 'nested');
 
-  const run = (...args) =>
+  const run = (...args: string[]) =>
     spawnSync(process.execPath, [scriptPath, ...args], { cwd, encoding: 'utf8' });
 
   let result = run('src/**/*.css', 'dist');
