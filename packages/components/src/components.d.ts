@@ -251,7 +251,7 @@ export namespace Components {
          */
         "show": () => Promise<void>;
         /**
-          * Accessible label for the close button in the small-viewport calendar dialog. Required when the calendar is not inline.
+          * Accessible label for the close button in the small-viewport calendar dialog. Defaults to a translated label for German, French, Italian and English, or English for other locales.
          */
         "textClose"?: string;
         /**

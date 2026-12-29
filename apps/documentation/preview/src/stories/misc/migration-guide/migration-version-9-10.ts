@@ -652,7 +652,6 @@ export class MigrationV910Component extends LitElement {
     min="2026-01-01"
     max="2026-12-31"
     textToggleCalendar="Open calendar"
-    textClose="Close calendar"
     ...
   >
     <label for="appointment-date">Appointment date</label>

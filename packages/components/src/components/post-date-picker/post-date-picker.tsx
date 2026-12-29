@@ -201,10 +201,10 @@ export class PostDatePicker {
   textToggleCalendar?: string;
 
   /**
-   * Accessible label for the close button in the small-viewport calendar dialog. Required when the calendar is not inline.
+   * Accessible label for the close button in the small-viewport calendar dialog.
+   * Defaults to a translated label for German, French, Italian and English, or English for other locales.
    */
   @Prop()
-  @Required({ when: 'inline', truthy: false })
   @Type('string')
   textClose?: string;
 
@@ -335,7 +335,13 @@ export class PostDatePicker {
   }
 
   private get closeLabel() {
-    return this.textClose?.trim() ?? '';
+    const labels: Record<string, string> = {
+      de: 'Kalender schliessen',
+      fr: 'Fermer le calendrier',
+      it: 'Chiudi calendario',
+      en: 'Close calendar',
+    };
+    return this.textClose?.trim() || labels[this.languageCode.toLowerCase()] || labels.en;
   }
 
   /**

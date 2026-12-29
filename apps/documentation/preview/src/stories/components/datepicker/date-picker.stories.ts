@@ -32,7 +32,6 @@ const meta: MetaComponent = {
     max: '',
     locale: '',
     textToggleCalendar: 'Open calendar',
-    textClose: 'Close calendar',
     textNextDecade: 'Next decade',
     textNextMonth: 'Next month',
     textNextYear: 'Next year',

@@ -135,22 +135,40 @@ test('preserves the calendar when switching overlays and completing a range', as
   await expect(picker.locator('.datepicker-container')).toHaveCount(1);
 });
 
-test('uses the consumer-supplied close label regardless of locale', async ({ page }) => {
+test('uses localized close labels and supports an override', async ({ page }) => {
+  const validationErrors: string[] = [];
+  page.on('console', message => {
+    if (message.type() === 'error' && message.text().includes('Property "textClose"')) {
+      validationErrors.push(message.text());
+    }
+  });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/#datepicker-modal-exploration');
   const picker = page.locator('#responsive-date-picker');
   await picker.getByRole('button', { name: 'Open calendar' }).click();
+  expect(validationErrors).toEqual([]);
 
-  for (const locale of ['de-CH', 'fr-CH', 'it-CH', 'en-GB', 'es', 'DE-ch']) {
+  for (const [locale, label] of [
+    ['de-CH', 'Kalender schliessen'],
+    ['fr-CH', 'Fermer le calendrier'],
+    ['it-CH', 'Chiudi calendario'],
+    ['en-GB', 'Close calendar'],
+    ['es', 'Close calendar'],
+    ['DE-ch', 'Kalender schliessen'],
+  ]) {
     await picker.evaluate(
       (element: HTMLPostDatePickerElement, value) => (element.locale = value),
       locale,
     );
-    await expect(picker.getByRole('button', { name: 'Close calendar', exact: true })).toBeVisible();
+    await expect(picker.getByRole('button', { name: label, exact: true })).toBeVisible();
   }
 
   await picker.evaluate((element: HTMLPostDatePickerElement) => (element.textClose = 'Dismiss'));
   await expect(picker.getByRole('button', { name: 'Dismiss', exact: true })).toBeVisible();
+  await picker.evaluate((element: HTMLPostDatePickerElement) => (element.textClose = '  '));
+  await expect(
+    picker.getByRole('button', { name: 'Kalender schliessen', exact: true }),
+  ).toBeVisible();
 });
 
 test('keeps the active overlay mode when show is called after resizing', async ({ page }) => {
