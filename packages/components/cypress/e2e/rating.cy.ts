@@ -32,14 +32,12 @@ describe('Rating', () => {
         });
 
       cy.wrap([3, 4, 5, 6, 7, 8, 9, 10]).each((amount: number) => {
+        cy.get('@rating').invoke('attr', 'stars', amount);
         cy.get('@rating')
-          .invoke('attr', 'stars', amount)
-          .wait(500)
           .find('.star')
-          .should('not.have.class', 'active')
-          .its('length')
-          .then(length => {
-            expect(length).to.equal(amount);
+          .should($stars => {
+            expect($stars).to.have.length(amount);
+            expect($stars.filter('.active')).to.have.length(0);
           });
       });
     });
