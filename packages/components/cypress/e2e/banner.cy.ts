@@ -50,10 +50,22 @@ describe('banner', () => {
       });
     });
 
+    it('should keep the status role for unsupported types', () => {
+      cy.get('@banner').invoke('attr', 'type', 'unsupported');
+      cy.get('@banner').should('have.attr', 'role', 'status');
+    });
+
     it('should keep a role set by the user when the type changes', () => {
       cy.get('@banner').invoke('attr', 'role', 'alert');
-      cy.get('@banner').invoke('attr', 'type', 'warning');
+      cy.get('@banner').invoke('attr', 'type', 'error');
       cy.get('@banner').should('have.attr', 'role', 'alert');
+    });
+
+    it('should update the default role when the type changes', () => {
+      cy.get('@banner').invoke('attr', 'type', 'error');
+      cy.get('@banner').should('have.attr', 'role', 'alert');
+      cy.get('@banner').invoke('attr', 'type', 'warning');
+      cy.get('@banner').should('have.attr', 'role', 'status');
     });
   });
 

@@ -78,12 +78,12 @@ export class PostBanner {
   @Event() postDismissed: EventEmitter<void>;
 
   connectedCallback() {
-    this.setDefaultRole();
     this.mutationObserver.observe(this.host, { childList: true });
   }
 
   componentDidLoad() {
     this.checkContent();
+    this.setDefaultRole();
   }
 
   disconnectedCallback() {
