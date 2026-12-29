@@ -1,0 +1,126 @@
+name: 'Autofill time spent'
+
+on:
+  issues:
+    types: [closed]
+  workflow_dispatch:
+    inputs:
+      issue-number:
+        description: 'Number of the issue to process'
+        required: true
+        type: number
+
+permissions:
+  issues: read
+
+# Serialize same-issue runs; queued runs then find the field filled and do nothing
+# Don't cancel in-progress runs as that could interrupt a write halfway
+concurrency:
+  group: autofill-time-spent-${{ github.event.issue.number || inputs.issue-number }}
+  cancel-in-progress: false
+
+jobs:
+  autofill-time-spent:
+    # "closed" fires for every close reason, so skip "not planned" and duplicates here (trigger filters can't)
+    # Manual dispatches are unfiltered since the person triggering it already made the call
+    if: github.event_name == 'workflow_dispatch' || github.event.issue.state_reason == 'completed'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Copy "Hours" into "Time Spent (h)" if empty
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue-number }}
+          PROJECT_NUMBER: ${{ vars.PROJECT_NUMBER || '3' }}
+        with:
+          github-token: ${{ secrets.SWISSPOSTDEVS_ACCESS_TOKEN }}
+          script: |
+            const ESTIMATE_FIELD = 'Hours';
+            const SPENT_FIELD = 'Time Spent (h)';
+            const issueNumber = Number(process.env.ISSUE_NUMBER);
+            const projectNumber = Number(process.env.PROJECT_NUMBER);
+
+            const { repository } = await github.graphql(
+              `query ($owner: String!, $repo: String!, $number: Int!, $estimate: String!, $spent: String!) {
+                repository(owner: $owner, name: $repo) {
+                  issue(number: $number) {
+                    projectItems(first: 20) {
+                      nodes {
+                        id
+                        project {
+                          id
+                          number
+                          owner {
+                            ... on Organization { login }
+                          }
+                          spentField: field(name: $spent) {
+                            ... on ProjectV2Field { id }
+                          }
+                        }
+                        estimate: fieldValueByName(name: $estimate) {
+                          ... on ProjectV2ItemFieldNumberValue { number }
+                        }
+                        spent: fieldValueByName(name: $spent) {
+                          ... on ProjectV2ItemFieldNumberValue { number }
+                        }
+                      }
+                    }
+                  }
+                }
+              }`,
+              {
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                number: issueNumber,
+                estimate: ESTIMATE_FIELD,
+                spent: SPENT_FIELD,
+              },
+            );
+
+            // An issue can be on several projects, so pick the item that belongs to the configured one.
+            const item = repository.issue?.projectItems.nodes.find(
+              ({ project }) =>
+                project.number === projectNumber && project.owner?.login === context.repo.owner,
+            );
+
+            if (!item) {
+              core.info(`#${issueNumber} is not on project ${context.repo.owner}/${projectNumber}. Skipping.`);
+              return;
+            }
+
+            if (item.spent?.number != null) {
+              core.info(`"${SPENT_FIELD}" is already set to ${item.spent.number}. Nothing to do.`);
+              return;
+            }
+
+            if (item.estimate?.number == null) {
+              core.info(`"${ESTIMATE_FIELD}" is empty. Skipping.`);
+              return;
+            }
+
+            // The field is null if missing, and has no id if it isn't a plain field (e.g. single select).
+            const spentFieldId = item.project.spentField?.id;
+
+            if (!spentFieldId) {
+              core.setFailed(
+                `Project ${context.repo.owner}/${projectNumber} has no usable "${SPENT_FIELD}" field (missing, or a single select/iteration field). Add a Number field with that name in the project settings.`,
+              );
+              return;
+            }
+
+            await github.graphql(
+              `mutation ($project: ID!, $item: ID!, $field: ID!, $value: Float!) {
+                updateProjectV2ItemFieldValue(
+                  input: { projectId: $project, itemId: $item, fieldId: $field, value: { number: $value } }
+                ) {
+                  projectV2Item { id }
+                }
+              }`,
+              {
+                project: item.project.id,
+                item: item.id,
+                field: spentFieldId,
+                value: item.estimate.number,
+              },
+            );
+
+            core.info(`Set "${SPENT_FIELD}" to ${item.estimate.number} for #${issueNumber}.`);
