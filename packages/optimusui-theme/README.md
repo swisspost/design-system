@@ -11,12 +11,18 @@ Swiss Post theme for the Optimus UI Datatable component.
 Install the theme and Optimus UI v2
 
 ```bash
-npm install @swisspost/design-system-optimusui-theme @openng/optimus-ui@^2
+npm install @swisspost/design-system-optimusui-theme @swisspost/design-system-styles @openng/optimus-ui@^2
 ```
 
 ## Usage
 
-Import the theme and use it in your Angular application's configuration.
+Import the Swiss Post global styles in your Angular application's global stylesheet (typically `src/styles.scss`). The `@swisspost/design-system-styles` package provides the `--post-*` tokens used by the theme preset.
+
+```scss
+@use '@swisspost/design-system-styles/post-default.scss';
+```
+
+Then import the theme and use it in your Angular application's configuration.
 
 ```typescript
 import { ApplicationConfig } from '@angular/core';

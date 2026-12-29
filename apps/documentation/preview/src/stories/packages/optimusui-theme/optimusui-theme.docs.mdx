@@ -14,12 +14,16 @@ import { PackageShields } from '@preview/authoring/blocks/package-shields';
 ## Installation
 
 <Source
-  code={`npm install @swisspost/design-system-optimusui-theme @openng/optimus-ui@^2`}
+  code={`npm install @swisspost/design-system-optimusui-theme @swisspost/design-system-styles @openng/optimus-ui@^2`}
   language="bash"
 />
 
 ## Usage
 
-Import the theme and use it in your Angular application's configuration.
+Import the Swiss Post global styles in your Angular application's global stylesheet (typically `src/styles.scss`). The `@swisspost/design-system-styles` package provides the `--post-*` tokens used by the theme preset.
+
+<Source code={`@use '@swisspost/design-system-styles/post-default.scss';`} language="scss" />
+
+Then import the theme and use it in your Angular application's configuration.
 
 <Source code={Usage} language="typescript" />
