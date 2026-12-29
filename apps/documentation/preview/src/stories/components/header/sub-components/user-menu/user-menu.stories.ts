@@ -10,6 +10,7 @@ const meta: MetaComponent = {
   title: 'Components/Header/Sub Components/User Menu (Deprecated)',
   tags: ['package:components'],
   parameters: {
+    layout: 'fullscreen',
     docs: {
       story: {
         inline: false,
