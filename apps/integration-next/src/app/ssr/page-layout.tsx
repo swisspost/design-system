@@ -233,7 +233,7 @@ export function PageLayout({
         </PostMainnavigation>
 
         <PostSideNavigationTrigger slot="side-nav" for="header-side-nav">
-          <button>
+          <button aria-controls="header-side-nav" aria-expanded="false">
             <PostIcon aria-hidden="true" name="burger"></PostIcon>
             Menu
           </button>
