@@ -81,16 +81,13 @@ describe('post-tooltip', { baseUrl: null, includeShadowDom: true }, () => {
       it('should show tooltip on trigger hover', () => {
         cy.get('@tooltip').should('not.be.visible');
         cy.get('@trigger').first().trigger('pointerenter');
-        cy.wait(100);
         cy.get(POPOVER_OPEN_SELECTOR).should('exist');
       });
 
       it('should hide tooltip on trigger pointerout', () => {
         cy.get('@trigger').first().trigger('pointerenter');
-        cy.wait(100);
         cy.get(POPOVER_OPEN_SELECTOR).should('exist');
         cy.get('@trigger').first().trigger('pointerleave');
-        cy.wait(100);
         cy.get('@tooltip').should('not.be.visible');
       });
 
@@ -120,7 +117,6 @@ describe('post-tooltip', { baseUrl: null, includeShadowDom: true }, () => {
     it('should show tooltip on hovered child element', () => {
       cy.get('@tooltip').should('not.be.visible');
       cy.get('@target-child').trigger('pointerenter');
-      cy.wait(100);
       cy.get(POPOVER_OPEN_SELECTOR).should('exist');
     });
   });
@@ -156,11 +152,13 @@ describe('post-tooltip', { baseUrl: null, includeShadowDom: true }, () => {
     it('positions the tooltip above the trigger by default (placement=top)', () => {
       cy.get('@trigger').focus();
       shouldBeOpen();
-      cy.wait(50);
       cy.get('@trigger').then($trigger => {
-        const triggerTop = $trigger[0].getBoundingClientRect().top;
-        cy.get('@tooltip').then($tooltip => {
-          expect($tooltip[0].getBoundingClientRect().bottom).to.be.lessThan(triggerTop + 5);
+        cy.get('@tooltip').should($tooltip => {
+          expect($tooltip[0].style.top).not.to.equal('');
+          expect($tooltip[0].style.left).not.to.equal('');
+          expect($tooltip[0].getBoundingClientRect().bottom).to.be.lessThan(
+            $trigger[0].getBoundingClientRect().top + 5,
+          );
         });
       });
       cy.get('@trigger').blur();
@@ -170,11 +168,13 @@ describe('post-tooltip', { baseUrl: null, includeShadowDom: true }, () => {
       cy.get('#tooltip-one').invoke('attr', 'placement', 'bottom');
       cy.get('@trigger').focus();
       shouldBeOpen();
-      cy.wait(50);
       cy.get('@trigger').then($trigger => {
-        const triggerBottom = $trigger[0].getBoundingClientRect().bottom;
-        cy.get('@tooltip').then($tooltip => {
-          expect($tooltip[0].getBoundingClientRect().top).to.be.greaterThan(triggerBottom - 5);
+        cy.get('@tooltip').should($tooltip => {
+          expect($tooltip[0].style.top).not.to.equal('');
+          expect($tooltip[0].style.left).not.to.equal('');
+          expect($tooltip[0].getBoundingClientRect().top).to.be.greaterThan(
+            $trigger[0].getBoundingClientRect().bottom - 5,
+          );
         });
       });
       cy.get('@trigger').blur();
@@ -184,11 +184,13 @@ describe('post-tooltip', { baseUrl: null, includeShadowDom: true }, () => {
       cy.get('#tooltip-one').invoke('attr', 'placement', 'right');
       cy.get('@trigger').focus();
       shouldBeOpen();
-      cy.wait(50);
       cy.get('@trigger').then($trigger => {
-        const triggerRight = $trigger[0].getBoundingClientRect().right;
-        cy.get('@tooltip').then($tooltip => {
-          expect($tooltip[0].getBoundingClientRect().left).to.be.greaterThan(triggerRight - 5);
+        cy.get('@tooltip').should($tooltip => {
+          expect($tooltip[0].style.top).not.to.equal('');
+          expect($tooltip[0].style.left).not.to.equal('');
+          expect($tooltip[0].getBoundingClientRect().left).to.be.greaterThan(
+            $trigger[0].getBoundingClientRect().right - 5,
+          );
         });
       });
       cy.get('@trigger').blur();
@@ -198,11 +200,13 @@ describe('post-tooltip', { baseUrl: null, includeShadowDom: true }, () => {
       cy.get('#tooltip-one').invoke('attr', 'placement', 'left');
       cy.get('@trigger').focus();
       shouldBeOpen();
-      cy.wait(50);
       cy.get('@trigger').then($trigger => {
-        const triggerLeft = $trigger[0].getBoundingClientRect().left;
-        cy.get('@tooltip').then($tooltip => {
-          expect($tooltip[0].getBoundingClientRect().right).to.be.lessThan(triggerLeft + 5);
+        cy.get('@tooltip').should($tooltip => {
+          expect($tooltip[0].style.top).not.to.equal('');
+          expect($tooltip[0].style.left).not.to.equal('');
+          expect($tooltip[0].getBoundingClientRect().right).to.be.lessThan(
+            $trigger[0].getBoundingClientRect().left + 5,
+          );
         });
       });
       cy.get('@trigger').blur();

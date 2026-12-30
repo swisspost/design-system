@@ -31,22 +31,13 @@ Steps to reproduce the behavior:
 
 <!-- Please specify the Design System version where the bug occurs. This information can be found in your project's package.json file -->
 
-### 💻 Desktop
+### 💻 Environment
 
 <!-- Please complete the following information -->
 
-- OS: [e.g. iOS]
-- Browser [e.g. chrome, safari]
-- Version [e.g. 22]
-
-### 📱 Smartphone
-
-<!-- Please complete the following information -->
-
-- Device: [e.g. iPhone6]
-- OS: [e.g. iOS8.1]
-- Browser [e.g. stock browser, safari]
-- Version [e.g. 22]
+- Device: [e.g. desktop, iPhone 16]
+- OS and version: [e.g. macOS 15, iOS 18]
+- Browser and version: [e.g. Chrome 131, Safari 18]
 
 ### 🔗 Additional context
 

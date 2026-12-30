@@ -23,7 +23,7 @@ export function padIsoDate(isoDateString: string): string {
  * @param isoDateString An ISO formatted, localtime date string.
  * @returns A localtime date object, or an `Invalid Date` if the date does not exist.
  */
-export function isoToDate(isoDateString: string): Date | null {
+export function isoToDate(isoDateString: string): Date {
   // `new Date()` can roll impossible dates over to the next month (e.g. 2026-02-31 to 2026-03-03)
   if (!isIsoDate(isoDateString)) return new Date(Number.NaN);
 
@@ -133,4 +133,18 @@ export function getDateFormat(localeCode: string, isBuddhistCalendar: boolean): 
  */
 export function isValidDate(date: Date): boolean {
   return date instanceof Date && !Number.isNaN(date.getTime()) && date.getFullYear() >= 1000;
+}
+
+/**
+ * Get the number of week rows a month needs in the calendar grid.
+ * @param date Any date of the month.
+ * @param firstDay The first day of the week (0 = Sunday, 1 = Monday, etc.).
+ * @returns The number of rows (4 to 6).
+ */
+export function getMonthRowCount(date: Date, firstDay: number): number {
+  const year = date.getFullYear();
+  const month = date.getMonth();
+  const offset = (new Date(year, month, 1).getDay() - firstDay + 7) % 7;
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  return Math.ceil((offset + daysInMonth) / 7);
 }

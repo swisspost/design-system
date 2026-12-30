@@ -119,17 +119,17 @@
     "styles-primeng:build": "pnpm --filter design-system-styles-primeng build"
   },
   "devDependencies": {
-    "@changesets/cli": "2.31.1",
+    "@changesets/cli": "3.2.0",
     "@swisspost/design-system-prettier-config": "workspace:*",
     "prettier": "catalog:",
-    "start-server-and-test": "2.1.5",
-    "turbo": "2.10.10"
+    "start-server-and-test": "3.0.13",
+    "turbo": "2.11.17"
   },
   "optionalDependencies": {
     "@web-types/lit": "2.0.0-3"
   },
   "prettier": "@swisspost/design-system-prettier-config",
-  "packageManager": "pnpm@12.22.0",
+  "packageManager": "pnpm@12.31.0",
   "devEngines": {
     "runtime": {
       "name": "node",

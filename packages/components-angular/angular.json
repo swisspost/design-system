@@ -9,9 +9,10 @@
       "prefix": "lib",
       "architect": {
         "build": {
-          "builder": "@angular/build:ng-packagr",
+          "builder": "@angular/build:library",
           "options": {
-            "project": "ng-package.json"
+            "outputPath": "dist",
+            "allowedNonPeerDependencies": ["@swisspost/design-system-components"]
           },
           "configurations": {
             "production": {

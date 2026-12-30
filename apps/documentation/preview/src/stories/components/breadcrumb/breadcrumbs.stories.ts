@@ -53,14 +53,16 @@ function render(args: Args) {
       text-more-items=${args.textMoreItems}
       ?home-text-only=${args.homeTextOnly}
     >
-      ${args.clientSideRouting
-        ? html`
-            <a slot="home" href="/">
-              <span class="visually-hidden">${args.textHome}</span>
-              <post-icon aria-hidden="true" name="home"></post-icon>
-            </a>
-          `
-        : nothing}
+      ${
+        args.clientSideRouting
+          ? html`
+              <a slot="home" href="/">
+                <span class="visually-hidden">${args.textHome}</span>
+                <post-icon aria-hidden="true" name="home"></post-icon>
+              </a>
+            `
+          : nothing
+      }
       ${Array.from({ length: args.itemCount }).map(
         (_, i) =>
           html`<post-breadcrumb-item url="/section${i + 1}"

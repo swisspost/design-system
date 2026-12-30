@@ -129,29 +129,35 @@ function renderErrorPages(type: ErrorType) {
           <p>${descriptionWithLineBreaks}</p>
 
           <div class="error-buttons">
-            ${secondaryButtonLabel
-              ? html`
-                  <a
-                    class="btn btn-secondary"
-                    href="${secondaryButtonHref}"
-                    @click="${(e: Event) => e.preventDefault()}"
-                  >
-                    ${secondaryButtonLabel}
-                  </a>
-                `
-              : html`
-                  <a class="btn btn-primary" href="/" @click="${(e: Event) => e.preventDefault()}">
-                    <post-icon name="arrowleft" aria-hidden="true"></post-icon>
-                    Go to homepage
-                  </a>
-                  <a
-                    class="btn btn-secondary"
-                    href="https://www.post.ch/en/pages/suche#t=AllTab"
-                    @click="${(e: Event) => e.preventDefault()}"
-                  >
-                    Go to search
-                  </a>
-                `}
+            ${
+              secondaryButtonLabel
+                ? html`
+                    <a
+                      class="btn btn-secondary"
+                      href="${secondaryButtonHref}"
+                      @click="${(e: Event) => e.preventDefault()}"
+                    >
+                      ${secondaryButtonLabel}
+                    </a>
+                  `
+                : html`
+                    <a
+                      class="btn btn-primary"
+                      href="/"
+                      @click="${(e: Event) => e.preventDefault()}"
+                    >
+                      <post-icon name="arrowleft" aria-hidden="true"></post-icon>
+                      Go to homepage
+                    </a>
+                    <a
+                      class="btn btn-secondary"
+                      href="https://www.post.ch/en/pages/suche#t=AllTab"
+                      @click="${(e: Event) => e.preventDefault()}"
+                    >
+                      Go to search
+                    </a>
+                  `
+            }
           </div>
         </div>
       </div>

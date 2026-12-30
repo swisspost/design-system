@@ -37,7 +37,6 @@
         "@angular/*",
         "@angular-devkit/*",
         "angular-eslint",
-        "ng-packagr",
         "rxjs",
         "tslib",
         "zone.js"
@@ -58,6 +57,12 @@
       "extends": ["monorepo:eslint"],
       "groupName": "eslint monorepo",
       "matchUpdateTypes": ["digest", "patch", "minor", "major"]
+    },
+    {
+      "matchPackageNames": ["eslint-plugin-react"],
+      "prBodyNotes": [
+        "Check whether eslint-plugin-react supports ESLint 10. If it does, remove the React compatibility wrappers and @eslint/compat when no longer needed. See https://github.com/jsx-eslint/eslint-plugin-react/pull/4022."
+      ]
     },
     {
       "extends": ["monorepo:nextjs"],
@@ -97,6 +102,11 @@
     {
       "groupName": "Stylelint",
       "matchPackageNames": ["/^stylelint/"],
+      "matchUpdateTypes": ["digest", "patch", "minor", "major"]
+    },
+    {
+      "groupName": "Vite",
+      "matchPackageNames": ["vite", "vitest", "@vitest/*"],
       "matchUpdateTypes": ["digest", "patch", "minor", "major"]
     },
     {

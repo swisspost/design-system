@@ -1,4 +1,4 @@
-import { prepare, waitForHeader } from '../support/prepare-story';
+import { installInterceptors, waitForHeader } from '../support/prepare-story';
 import { HEADER } from './shared/variables';
 import testConfiguration from '../fixtures/internet-header/test-configuration.json';
 
@@ -27,8 +27,10 @@ describe('Language switch alternate link overrides', () => {
   };
 
   beforeEach(() => {
-    prepare(HEADER, 'Default');
-    cy.changeArg('language', language);
+    installInterceptors();
+    // Set the initial args before mounting so Storybook never replaces a live header.
+    cy.visit(`/iframe.html?id=${HEADER}--default&args=localData:false;language:${language}`);
+    cy.wait('@getTestConfig');
     waitForHeader();
     cy.get('post-language-menu-item').should('have.length.greaterThan', 0);
   });

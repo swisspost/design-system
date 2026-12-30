@@ -29,7 +29,7 @@
         }
       },
       "createdAt": "2026-12-14T14:24:35.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "16100880-f7ca-11f1-990e-0050568d2654",
@@ -60,7 +60,7 @@
         }
       },
       "createdAt": "2026-12-14T14:24:35.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "160f1e20-f7ca-11f1-990e-0050568d2654",
@@ -91,7 +91,7 @@
         }
       },
       "createdAt": "2026-12-14T14:24:35.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "14885710-f7ca-11f1-990e-0050568d2654",
@@ -122,7 +122,7 @@
         }
       },
       "createdAt": "2026-12-14T14:24:32.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "1486a960-f7ca-11f1-990e-0050568d2654",
@@ -153,7 +153,7 @@
         }
       },
       "createdAt": "2026-12-14T14:24:32.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "1486a961-f7ca-11f1-990e-0050568d2654",
@@ -184,7 +184,7 @@
         }
       },
       "createdAt": "2026-12-14T14:24:32.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "1346fd70-f7ca-11f1-990e-0050568d2654",
@@ -215,7 +215,7 @@
         }
       },
       "createdAt": "2026-12-14T14:24:30.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "134835f0-f7ca-11f1-990e-0050568d2654",
@@ -246,7 +246,7 @@
         }
       },
       "createdAt": "2026-12-14T14:24:30.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "13274070-f7ca-11f1-990e-0050568d2654",
@@ -277,7 +277,7 @@
         }
       },
       "createdAt": "2026-12-14T14:24:30.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "125daee0-f7ca-11f1-990e-0050568d2654",
@@ -308,7 +308,7 @@
         }
       },
       "createdAt": "2026-12-14T14:24:28.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "125e4b20-f7ca-11f1-990e-0050568d2654",
@@ -339,7 +339,7 @@
         }
       },
       "createdAt": "2026-12-14T14:24:28.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "125ceb90-f7ca-11f1-990e-0050568d2654",
@@ -370,7 +370,7 @@
         }
       },
       "createdAt": "2026-12-14T14:24:28.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "1ecf9d70-55cf-11f1-97f7-0050568d2654",
@@ -74884,6 +74884,366 @@
       "modifiedAt": "2025-03-26T13:27:06.000Z"
     },
     {
+      "uuid": "f2770590-fae4-11f1-b1f7-0050568d2654",
+      "id": 12449670,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449670/storage/MDEyNDQ5NjcwLzAvbWFzdGVyLy8vMTM1NDAyNjM2",
+        "keywords": [
+          "Puzzle",
+          "Jigsaw Puzzle",
+          "Puzzle pieces",
+          "Puzzleteile",
+          "Pièces du puzzle",
+          "Tessere del puzzle"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Compatibility_Shape_16.svg",
+        "basename": "Compatibility_Shape_16",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:14:25.000Z",
+      "modifiedAt": "2026-12-18T13:16:44.000Z"
+    },
+    {
+      "uuid": "f2456e40-fae4-11f1-b1f7-0050568d2654",
+      "id": 12449667,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449667/storage/MDEyNDQ5NjY3LzAvbWFzdGVyLy8vMTM1NDAyNjIx",
+        "keywords": [
+          "Puzzle",
+          "Jigsaw Puzzle",
+          "Puzzle pieces",
+          "Puzzleteile",
+          "Pièces du puzzle",
+          "Tessere del puzzle"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Compatibility_Shape_24.svg",
+        "basename": "Compatibility_Shape_24",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:14:24.000Z",
+      "modifiedAt": "2026-12-18T13:16:43.000Z"
+    },
+    {
+      "uuid": "f26a8270-fae4-11f1-b1f7-0050568d2654",
+      "id": 12449668,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449668/storage/MDEyNDQ5NjY4LzAvbWFzdGVyLy8vMTM1NDAyNjI1",
+        "keywords": [
+          "Puzzle",
+          "Jigsaw Puzzle",
+          "Puzzle pieces",
+          "Puzzleteile",
+          "Pièces du puzzle",
+          "Tessere del puzzle"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Compatibility_Shape_32.svg",
+        "basename": "Compatibility_Shape_32",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:14:25.000Z",
+      "modifiedAt": "2026-12-18T13:16:43.000Z"
+    },
+    {
+      "uuid": "f1580100-fae4-11f1-b1f7-0050568d2654",
+      "id": 12449664,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449664/storage/MDEyNDQ5NjY0LzAvbWFzdGVyLy8vMTM1NDAyNjEz",
+        "keywords": [
+          "Puzzle",
+          "Jigsaw Puzzle",
+          "Puzzle pieces",
+          "Puzzleteile",
+          "Pièces du puzzle",
+          "Tessere del puzzle"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Compatibility_Shape_40.svg",
+        "basename": "Compatibility_Shape_40",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:14:23.000Z",
+      "modifiedAt": "2026-12-18T13:16:43.000Z"
+    },
+    {
+      "uuid": "f15fa220-fae4-11f1-b1f7-0050568d2654",
+      "id": 12449666,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449666/storage/MDEyNDQ5NjY2LzAvbWFzdGVyLy8vMTM1NDAyNjE3",
+        "keywords": [
+          "Puzzle",
+          "Jigsaw Puzzle",
+          "Puzzle pieces",
+          "Puzzleteile",
+          "Pièces du puzzle",
+          "Tessere del puzzle"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Compatibility_Shape_48.svg",
+        "basename": "Compatibility_Shape_48",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:14:23.000Z",
+      "modifiedAt": "2026-12-18T13:16:43.000Z"
+    },
+    {
+      "uuid": "f15a4af0-fae4-11f1-b1f7-0050568d2654",
+      "id": 12449665,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449665/storage/MDEyNDQ5NjY1LzAvbWFzdGVyLy8vMTM1NDAyNTQ4",
+        "keywords": [
+          "Puzzle",
+          "Jigsaw Puzzle",
+          "Puzzle pieces",
+          "Puzzleteile",
+          "Pièces du puzzle",
+          "Tessere del puzzle"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Compatibility_Shape_64.svg",
+        "basename": "Compatibility_Shape_64",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:14:23.000Z",
+      "modifiedAt": "2026-12-18T13:16:15.000Z"
+    },
+    {
+      "uuid": "efff27c0-fae4-11f1-b1f7-0050568d2654",
+      "id": 12449662,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449662/storage/MDEyNDQ5NjYyLzAvbWFzdGVyLy8vMTM1NDAyNjUy",
+        "keywords": [
+          "Puzzle",
+          "Jigsaw Puzzle",
+          "Puzzle pieces",
+          "Puzzleteile",
+          "Pièces du puzzle",
+          "Tessere del puzzle"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Compatibility_Solid_Shape_16.svg",
+        "basename": "Compatibility_Solid_Shape_16",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:14:21.000Z",
+      "modifiedAt": "2026-12-18T13:16:43.000Z"
+    },
+    {
+      "uuid": "f0059060-fae4-11f1-b1f7-0050568d2654",
+      "id": 12449663,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449663/storage/MDEyNDQ5NjYzLzAvbWFzdGVyLy8vMTM1NDAyNjAz",
+        "keywords": [
+          "Puzzle",
+          "Jigsaw Puzzle",
+          "Puzzle pieces",
+          "Puzzleteile",
+          "Pièces du puzzle",
+          "Tessere del puzzle"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Compatibility_Solid_Shape_24.svg",
+        "basename": "Compatibility_Solid_Shape_24",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:14:21.000Z",
+      "modifiedAt": "2026-12-18T13:16:43.000Z"
+    },
+    {
+      "uuid": "effd7a10-fae4-11f1-b1f7-0050568d2654",
+      "id": 12449661,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449661/storage/MDEyNDQ5NjYxLzAvbWFzdGVyLy8vMTM1NDAyNjQ4",
+        "keywords": [
+          "Puzzle",
+          "Jigsaw Puzzle",
+          "Puzzle pieces",
+          "Puzzleteile",
+          "Pièces du puzzle",
+          "Tessere del puzzle"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Compatibility_Solid_Shape_32.svg",
+        "basename": "Compatibility_Solid_Shape_32",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:14:21.000Z",
+      "modifiedAt": "2026-12-18T13:16:44.000Z"
+    },
+    {
+      "uuid": "ef00ca90-fae4-11f1-b1f7-0050568d2654",
+      "id": 12449659,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449659/storage/MDEyNDQ5NjU5LzAvbWFzdGVyLy8vMTM1NDAyNjQw",
+        "keywords": [
+          "Puzzle",
+          "Jigsaw Puzzle",
+          "Puzzle pieces",
+          "Puzzleteile",
+          "Pièces du puzzle",
+          "Tessere del puzzle"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Compatibility_Solid_Shape_40.svg",
+        "basename": "Compatibility_Solid_Shape_40",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:14:19.000Z",
+      "modifiedAt": "2026-12-18T13:16:44.000Z"
+    },
+    {
+      "uuid": "ef00f1a0-fae4-11f1-b1f7-0050568d2654",
+      "id": 12449660,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449660/storage/MDEyNDQ5NjYwLzAvbWFzdGVyLy8vMTM1NDAyNjQ0",
+        "keywords": [
+          "Puzzle",
+          "Jigsaw Puzzle",
+          "Puzzle pieces",
+          "Puzzleteile",
+          "Pièces du puzzle",
+          "Tessere del puzzle"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Compatibility_Solid_Shape_48.svg",
+        "basename": "Compatibility_Solid_Shape_48",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:14:19.000Z",
+      "modifiedAt": "2026-12-18T13:16:43.000Z"
+    },
+    {
+      "uuid": "ef00a380-fae4-11f1-b1f7-0050568d2654",
+      "id": 12449669,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449669/storage/MDEyNDQ5NjY5LzAvbWFzdGVyLy8vMTM1NDAyNjI5",
+        "keywords": [
+          "Puzzle",
+          "Jigsaw Puzzle",
+          "Puzzle pieces",
+          "Puzzleteile",
+          "Pièces du puzzle",
+          "Tessere del puzzle"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Compatibility_Solid_Shape_64.svg",
+        "basename": "Compatibility_Solid_Shape_64",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:14:19.000Z",
+      "modifiedAt": "2026-12-18T13:16:43.000Z"
+    },
+    {
       "uuid": "985333c0-e562-11ef-a15d-005056873709",
       "id": 1831458,
       "type": "picture.pictogram.",
@@ -89919,7 +90279,7 @@
         }
       },
       "createdAt": "2026-12-14T14:09:47.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "04e3e4c0-f7c8-11f1-990e-0050568d2654",
@@ -89944,7 +90304,7 @@
         }
       },
       "createdAt": "2026-12-14T14:09:47.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "04f21590-f7c8-11f1-990e-0050568d2654",
@@ -89969,7 +90329,7 @@
         }
       },
       "createdAt": "2026-12-14T14:09:47.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "03ae4af0-f7c8-11f1-990e-0050568d2654",
@@ -89994,7 +90354,7 @@
         }
       },
       "createdAt": "2026-12-14T14:09:45.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "03c3cec0-f7c8-11f1-990e-0050568d2654",
@@ -90019,7 +90379,7 @@
         }
       },
       "createdAt": "2026-12-14T14:09:45.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "03c22110-f7c8-11f1-990e-0050568d2654",
@@ -90044,7 +90404,7 @@
         }
       },
       "createdAt": "2026-12-14T14:09:45.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "02ac9260-f7c8-11f1-990e-0050568d2654",
@@ -90069,7 +90429,7 @@
         }
       },
       "createdAt": "2026-12-14T14:09:43.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "0279e9a0-f7c8-11f1-990e-0050568d2654",
@@ -90094,7 +90454,7 @@
         }
       },
       "createdAt": "2026-12-14T14:09:43.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "02a05d60-f7c8-11f1-990e-0050568d2654",
@@ -90119,7 +90479,7 @@
         }
       },
       "createdAt": "2026-12-14T14:09:43.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "01855070-f7c8-11f1-990e-0050568d2654",
@@ -90144,7 +90504,7 @@
         }
       },
       "createdAt": "2026-12-14T14:09:41.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "01855071-f7c8-11f1-990e-0050568d2654",
@@ -90169,7 +90529,7 @@
         }
       },
       "createdAt": "2026-12-14T14:09:41.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "018613c0-f7c8-11f1-990e-0050568d2654",
@@ -90194,7 +90554,7 @@
         }
       },
       "createdAt": "2026-12-14T14:09:41.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "bd2fe4b0-d36b-11f1-93b0-0050568d2654",
@@ -120921,7 +121281,7 @@
         }
       },
       "createdAt": "2026-12-14T14:14:05.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "9f07e290-f7c8-11f1-990e-0050568d2654",
@@ -120952,7 +121312,7 @@
         }
       },
       "createdAt": "2026-12-14T14:14:05.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "9eb44450-f7c8-11f1-990e-0050568d2654",
@@ -120983,7 +121343,7 @@
         }
       },
       "createdAt": "2026-12-14T14:14:05.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "9bd196c0-f7c8-11f1-990e-0050568d2654",
@@ -121014,7 +121374,7 @@
         }
       },
       "createdAt": "2026-12-14T14:14:00.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "9bd196c1-f7c8-11f1-990e-0050568d2654",
@@ -121045,7 +121405,7 @@
         }
       },
       "createdAt": "2026-12-14T14:14:00.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "9bd1bdd0-f7c8-11f1-990e-0050568d2654",
@@ -121076,7 +121436,7 @@
         }
       },
       "createdAt": "2026-12-14T14:14:00.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "9a6890e0-f7c8-11f1-990e-0050568d2654",
@@ -121107,7 +121467,7 @@
         }
       },
       "createdAt": "2026-12-14T14:13:58.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "9a5bbfa0-f7c8-11f1-990e-0050568d2654",
@@ -121138,7 +121498,7 @@
         }
       },
       "createdAt": "2026-12-14T14:13:58.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "9a669510-f7c8-11f1-990e-0050568d2654",
@@ -121169,7 +121529,7 @@
         }
       },
       "createdAt": "2026-12-14T14:13:58.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "9956abb0-f7c8-11f1-990e-0050568d2654",
@@ -121200,7 +121560,7 @@
         }
       },
       "createdAt": "2026-12-14T14:13:56.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "99560f70-f7c8-11f1-990e-0050568d2654",
@@ -121231,7 +121591,7 @@
         }
       },
       "createdAt": "2026-12-14T14:13:56.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "994ee380-f7c8-11f1-990e-0050568d2654",
@@ -121262,7 +121622,7 @@
         }
       },
       "createdAt": "2026-12-14T14:13:56.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "eaa1b4e0-e3e8-11f1-839c-0050568d2654",
@@ -133380,7 +133740,7 @@
         }
       },
       "createdAt": "2026-12-14T14:06:43.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "972eb810-f7c7-11f1-990e-0050568d2654",
@@ -133406,7 +133766,7 @@
         }
       },
       "createdAt": "2026-12-14T14:06:43.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "972d0a60-f7c7-11f1-990e-0050568d2654",
@@ -133432,7 +133792,7 @@
         }
       },
       "createdAt": "2026-12-14T14:06:43.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "95f59bd0-f7c7-11f1-990e-0050568d2654",
@@ -133458,7 +133818,7 @@
         }
       },
       "createdAt": "2026-12-14T14:06:41.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "95f092c0-f7c7-11f1-990e-0050568d2654",
@@ -133484,7 +133844,7 @@
         }
       },
       "createdAt": "2026-12-14T14:06:41.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "95ece946-f7c7-11f1-990e-0050568d2654",
@@ -133510,7 +133870,7 @@
         }
       },
       "createdAt": "2026-12-14T14:06:41.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "94baf8f0-f7c7-11f1-990e-0050568d2654",
@@ -133536,7 +133896,7 @@
         }
       },
       "createdAt": "2026-12-14T14:06:39.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "94bfdaf0-f7c7-11f1-990e-0050568d2654",
@@ -133562,7 +133922,7 @@
         }
       },
       "createdAt": "2026-12-14T14:06:39.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "94bd42e0-f7c7-11f1-990e-0050568d2654",
@@ -133588,7 +133948,7 @@
         }
       },
       "createdAt": "2026-12-14T14:06:39.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "93962800-f7c7-11f1-990e-0050568d2654",
@@ -133614,7 +133974,7 @@
         }
       },
       "createdAt": "2026-12-14T14:06:37.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "93978790-f7c7-11f1-990e-0050568d2654",
@@ -133640,7 +134000,7 @@
         }
       },
       "createdAt": "2026-12-14T14:06:37.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "9398c010-f7c7-11f1-990e-0050568d2654",
@@ -133666,7 +134026,7 @@
         }
       },
       "createdAt": "2026-12-14T14:06:37.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "3ebe5473-3fd9-11f1-b98f-0050568d2654",
@@ -155553,6 +155913,390 @@
       "modifiedAt": "2026-07-13T08:21:05.000Z"
     },
     {
+      "uuid": "b875e7d0-fab7-11f1-aeb3-0050568d2654",
+      "id": 12449497,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449497/storage/MDEyNDQ5NDk3LzAvbWFzdGVyLy8vMTM1MzQzMzEx",
+        "keywords": [
+          "ID",
+          "ID card",
+          "ID-Karte",
+          "Carte ID",
+          "Carta ID",
+          "Identitätskarte",
+          "carta d’identità",
+          "Carte d’identité"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "IdentityCard_Shape_16.svg",
+        "basename": "IdentityCard_Shape_16",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T07:50:40.000Z",
+      "modifiedAt": "2026-12-18T07:54:00.000Z"
+    },
+    {
+      "uuid": "b84cb4f0-fab7-11f1-aeb3-0050568d2654",
+      "id": 12449496,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449496/storage/MDEyNDQ5NDk2LzAvbWFzdGVyLy8vMTM1MzQzMzA4",
+        "keywords": [
+          "ID",
+          "ID card",
+          "ID-Karte",
+          "Carte ID",
+          "Carta ID",
+          "Identitätskarte",
+          "carta d’identità",
+          "Carte d’identité"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "IdentityCard_Shape_24.svg",
+        "basename": "IdentityCard_Shape_24",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T07:50:40.000Z",
+      "modifiedAt": "2026-12-18T07:54:00.000Z"
+    },
+    {
+      "uuid": "b84a43f0-fab7-11f1-aeb3-0050568d2654",
+      "id": 12449495,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449495/storage/MDEyNDQ5NDk1LzAvbWFzdGVyLy8vMTM1MzQzMzA1",
+        "keywords": [
+          "ID",
+          "ID card",
+          "ID-Karte",
+          "Carte ID",
+          "Carta ID",
+          "Identitätskarte",
+          "carta d’identità",
+          "Carte d’identité"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "IdentityCard_Shape_32.svg",
+        "basename": "IdentityCard_Shape_32",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T07:50:40.000Z",
+      "modifiedAt": "2026-12-18T07:54:00.000Z"
+    },
+    {
+      "uuid": "b7433430-fab7-11f1-aeb3-0050568d2654",
+      "id": 12449493,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449493/storage/MDEyNDQ5NDkzLzAvbWFzdGVyLy8vMTM1MzQzMzAy",
+        "keywords": [
+          "ID",
+          "ID card",
+          "ID-Karte",
+          "Carte ID",
+          "Carta ID",
+          "Identitätskarte",
+          "carta d’identità",
+          "Carte d’identité"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "IdentityCard_Shape_40.svg",
+        "basename": "IdentityCard_Shape_40",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T07:50:38.000Z",
+      "modifiedAt": "2026-12-18T07:54:00.000Z"
+    },
+    {
+      "uuid": "b73ea050-fab7-11f1-aeb3-0050568d2654",
+      "id": 12449492,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449492/storage/MDEyNDQ5NDkyLzAvbWFzdGVyLy8vMTM1MzQzMjk5",
+        "keywords": [
+          "ID",
+          "ID card",
+          "ID-Karte",
+          "Carte ID",
+          "Carta ID",
+          "Identitätskarte",
+          "carta d’identità",
+          "Carte d’identité"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "IdentityCard_Shape_48.svg",
+        "basename": "IdentityCard_Shape_48",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T07:50:38.000Z",
+      "modifiedAt": "2026-12-18T07:54:00.000Z"
+    },
+    {
+      "uuid": "b7435b40-fab7-11f1-aeb3-0050568d2654",
+      "id": 12449494,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449494/storage/MDEyNDQ5NDk0LzAvbWFzdGVyLy8vMTM1MzQyODA3",
+        "keywords": [
+          "ID",
+          "ID card",
+          "ID-Karte",
+          "Carte ID",
+          "Carta ID",
+          "Identitätskarte",
+          "carta d’identità",
+          "Carte d’identité"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "IdentityCard_Shape_64.svg",
+        "basename": "IdentityCard_Shape_64",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T07:50:38.000Z",
+      "modifiedAt": "2026-12-18T07:53:21.000Z"
+    },
+    {
+      "uuid": "b641a2b0-fab7-11f1-aeb3-0050568d2654",
+      "id": 12449489,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449489/storage/MDEyNDQ5NDg5LzAvbWFzdGVyLy8vMTM1MzQzMjc5",
+        "keywords": [
+          "ID",
+          "ID card",
+          "ID-Karte",
+          "Carte ID",
+          "Carta ID",
+          "Identitätskarte",
+          "carta d’identità",
+          "Carte d’identité"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "IdentityCard_Solid_Shape_16.svg",
+        "basename": "IdentityCard_Solid_Shape_16",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T07:50:36.000Z",
+      "modifiedAt": "2026-12-18T07:54:00.000Z"
+    },
+    {
+      "uuid": "b64ced50-fab7-11f1-aeb3-0050568d2654",
+      "id": 12449491,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449491/storage/MDEyNDQ5NDkxLzAvbWFzdGVyLy8vMTM1MzQzMjk1",
+        "keywords": [
+          "ID",
+          "ID card",
+          "ID-Karte",
+          "Carte ID",
+          "Carta ID",
+          "Identitätskarte",
+          "carta d’identità",
+          "Carte d’identité"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "IdentityCard_Solid_Shape_24.svg",
+        "basename": "IdentityCard_Solid_Shape_24",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T07:50:36.000Z",
+      "modifiedAt": "2026-12-18T07:54:00.000Z"
+    },
+    {
+      "uuid": "b64720f0-fab7-11f1-aeb3-0050568d2654",
+      "id": 12449490,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449490/storage/MDEyNDQ5NDkwLzAvbWFzdGVyLy8vMTM1MzQzMjg3",
+        "keywords": [
+          "ID",
+          "ID card",
+          "ID-Karte",
+          "Carte ID",
+          "Carta ID",
+          "Identitätskarte",
+          "carta d’identità",
+          "Carte d’identité"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "IdentityCard_Solid_Shape_32.svg",
+        "basename": "IdentityCard_Solid_Shape_32",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T07:50:36.000Z",
+      "modifiedAt": "2026-12-18T07:54:00.000Z"
+    },
+    {
+      "uuid": "b59276f1-fab7-11f1-aeb3-0050568d2654",
+      "id": 12449487,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449487/storage/MDEyNDQ5NDg3LzAvbWFzdGVyLy8vMTM1MzQzMjY4",
+        "keywords": [
+          "ID",
+          "ID card",
+          "ID-Karte",
+          "Carte ID",
+          "Carta ID",
+          "Identitätskarte",
+          "carta d’identità",
+          "Carte d’identité"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "IdentityCard_Solid_Shape_40.svg",
+        "basename": "IdentityCard_Solid_Shape_40",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T07:50:35.000Z",
+      "modifiedAt": "2026-12-18T07:54:00.000Z"
+    },
+    {
+      "uuid": "b592c510-fab7-11f1-aeb3-0050568d2654",
+      "id": 12449488,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449488/storage/MDEyNDQ5NDg4LzAvbWFzdGVyLy8vMTM1MzQzMjcx",
+        "keywords": [
+          "ID",
+          "ID card",
+          "ID-Karte",
+          "Carte ID",
+          "Carta ID",
+          "Identitätskarte",
+          "carta d’identità",
+          "Carte d’identité"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "IdentityCard_Solid_Shape_48.svg",
+        "basename": "IdentityCard_Solid_Shape_48",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T07:50:35.000Z",
+      "modifiedAt": "2026-12-18T07:54:00.000Z"
+    },
+    {
+      "uuid": "b59276f0-fab7-11f1-aeb3-0050568d2654",
+      "id": 12449486,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449486/storage/MDEyNDQ5NDg2LzAvbWFzdGVyLy8vMTM1MzQzMjYz",
+        "keywords": [
+          "ID",
+          "ID card",
+          "ID-Karte",
+          "Carte ID",
+          "Carta ID",
+          "Identitätskarte",
+          "carta d’identità",
+          "Carte d’identité"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "IdentityCard_Solid_Shape_64.svg",
+        "basename": "IdentityCard_Solid_Shape_64",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T07:50:35.000Z",
+      "modifiedAt": "2026-12-18T07:54:00.000Z"
+    },
+    {
       "uuid": "cfe5bec0-e51c-11ef-a15d-005056873709",
       "id": 1820699,
       "type": "picture.pictogram.",
@@ -158428,6 +159172,330 @@
       },
       "createdAt": "2025-02-07T06:29:07.000Z",
       "modifiedAt": "2026-07-15T05:07:16.000Z"
+    },
+    {
+      "uuid": "6015e090-fae4-11f1-b1f7-0050568d2654",
+      "id": 12449655,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449655/storage/MDEyNDQ5NjU1LzAvbWFzdGVyLy8vMTM1NDAyMzg4",
+        "keywords": [
+          "Verstehen",
+          "Comprendre",
+          "Capire"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Intelligibility_Shape_16.svg",
+        "basename": "Intelligibility_Shape_16",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:10:19.000Z",
+      "modifiedAt": "2026-12-18T13:13:02.000Z"
+    },
+    {
+      "uuid": "60154450-fae4-11f1-b1f7-0050568d2654",
+      "id": 12449654,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449654/storage/MDEyNDQ5NjU0LzAvbWFzdGVyLy8vMTM1NDAyMzg0",
+        "keywords": [
+          "Verstehen",
+          "Comprendre",
+          "Capire"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Intelligibility_Shape_24.svg",
+        "basename": "Intelligibility_Shape_24",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:10:19.000Z",
+      "modifiedAt": "2026-12-18T13:13:02.000Z"
+    },
+    {
+      "uuid": "601459f0-fae4-11f1-b1f7-0050568d2654",
+      "id": 12449653,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449653/storage/MDEyNDQ5NjUzLzAvbWFzdGVyLy8vMTM1NDAyMzgw",
+        "keywords": [
+          "Verstehen",
+          "Comprendre",
+          "Capire"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Intelligibility_Shape_32.svg",
+        "basename": "Intelligibility_Shape_32",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:10:19.000Z",
+      "modifiedAt": "2026-12-18T13:13:03.000Z"
+    },
+    {
+      "uuid": "5eb84c60-fae4-11f1-b1f7-0050568d2654",
+      "id": 12449650,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449650/storage/MDEyNDQ5NjUwLzAvbWFzdGVyLy8vMTM1NDAyMzcy",
+        "keywords": [
+          "Verstehen",
+          "Comprendre",
+          "Capire"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Intelligibility_Shape_40.svg",
+        "basename": "Intelligibility_Shape_40",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:10:17.000Z",
+      "modifiedAt": "2026-12-18T13:13:03.000Z"
+    },
+    {
+      "uuid": "5ebe18c0-fae4-11f1-b1f7-0050568d2654",
+      "id": 12449651,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449651/storage/MDEyNDQ5NjUxLzAvbWFzdGVyLy8vMTM1NDAyMzc2",
+        "keywords": [
+          "Verstehen",
+          "Comprendre",
+          "Capire"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Intelligibility_Shape_48.svg",
+        "basename": "Intelligibility_Shape_48",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:10:17.000Z",
+      "modifiedAt": "2026-12-18T13:13:03.000Z"
+    },
+    {
+      "uuid": "5ec40c30-fae4-11f1-b1f7-0050568d2654",
+      "id": 12449652,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449652/storage/MDEyNDQ5NjUyLzAvbWFzdGVyLy8vMTM1NDAyMjg4",
+        "keywords": [
+          "Verstehen",
+          "Comprendre",
+          "Capire"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Intelligibility_Shape_64.svg",
+        "basename": "Intelligibility_Shape_64",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:10:17.000Z",
+      "modifiedAt": "2026-12-18T13:12:30.000Z"
+    },
+    {
+      "uuid": "5d54ebd0-fae4-11f1-b1f7-0050568d2654",
+      "id": 12449648,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449648/storage/MDEyNDQ5NjQ4LzAvbWFzdGVyLy8vMTM1NDAyMzY0",
+        "keywords": [
+          "Verstehen",
+          "Comprendre",
+          "Capire"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Intelligibility_Solid_Shape_16.svg",
+        "basename": "Intelligibility_Solid_Shape_16",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:10:15.000Z",
+      "modifiedAt": "2026-12-18T13:13:03.000Z"
+    },
+    {
+      "uuid": "5d5e1390-fae4-11f1-b1f7-0050568d2654",
+      "id": 12449649,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449649/storage/MDEyNDQ5NjQ5LzAvbWFzdGVyLy8vMTM1NDAyMzY4",
+        "keywords": [
+          "Verstehen",
+          "Comprendre",
+          "Capire"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Intelligibility_Solid_Shape_24.svg",
+        "basename": "Intelligibility_Solid_Shape_24",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:10:15.000Z",
+      "modifiedAt": "2026-12-18T13:13:02.000Z"
+    },
+    {
+      "uuid": "5d458280-fae4-11f1-b1f7-0050568d2654",
+      "id": 12449647,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449647/storage/MDEyNDQ5NjQ3LzAvbWFzdGVyLy8vMTM1NDAyMzYw",
+        "keywords": [
+          "Verstehen",
+          "Comprendre",
+          "Capire"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Intelligibility_Solid_Shape_32.svg",
+        "basename": "Intelligibility_Solid_Shape_32",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:10:14.000Z",
+      "modifiedAt": "2026-12-18T13:13:03.000Z"
+    },
+    {
+      "uuid": "5c54b9e0-fae4-11f1-b1f7-0050568d2654",
+      "id": 12449646,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449646/storage/MDEyNDQ5NjQ2LzAvbWFzdGVyLy8vMTM1NDAyMzU2",
+        "keywords": [
+          "Verstehen",
+          "Comprendre",
+          "Capire"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Intelligibility_Solid_Shape_40.svg",
+        "basename": "Intelligibility_Solid_Shape_40",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:10:13.000Z",
+      "modifiedAt": "2026-12-18T13:13:03.000Z"
+    },
+    {
+      "uuid": "5c5444b0-fae4-11f1-b1f7-0050568d2654",
+      "id": 12449644,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449644/storage/MDEyNDQ5NjQ0LzAvbWFzdGVyLy8vMTM1NDAyMzky",
+        "keywords": [
+          "Verstehen",
+          "Comprendre",
+          "Capire"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Intelligibility_Solid_Shape_48.svg",
+        "basename": "Intelligibility_Solid_Shape_48",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:10:13.000Z",
+      "modifiedAt": "2026-12-18T13:13:02.000Z"
+    },
+    {
+      "uuid": "5c546bc0-fae4-11f1-b1f7-0050568d2654",
+      "id": 12449645,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449645/storage/MDEyNDQ5NjQ1LzAvbWFzdGVyLy8vMTM1NDAyMzUy",
+        "keywords": [
+          "Verstehen",
+          "Comprendre",
+          "Capire"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Intelligibility_Solid_Shape_64.svg",
+        "basename": "Intelligibility_Solid_Shape_64",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:10:13.000Z",
+      "modifiedAt": "2026-12-18T13:13:02.000Z"
     },
     {
       "uuid": "b3114062-d833-11f1-adf0-0050568d2654",
@@ -207599,7 +208667,7 @@
         }
       },
       "createdAt": "2026-12-14T14:35:51.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "a91678c0-f7cb-11f1-990e-0050568d2654",
@@ -207624,7 +208692,7 @@
         }
       },
       "createdAt": "2026-12-14T14:35:51.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "a933ebd0-f7cb-11f1-990e-0050568d2654",
@@ -207649,7 +208717,7 @@
         }
       },
       "createdAt": "2026-12-14T14:35:51.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "a8127640-f7cb-11f1-990e-0050568d2654",
@@ -207674,7 +208742,7 @@
         }
       },
       "createdAt": "2026-12-14T14:35:49.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "a8147210-f7cb-11f1-990e-0050568d2654",
@@ -207699,7 +208767,7 @@
         }
       },
       "createdAt": "2026-12-14T14:35:49.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "a810a180-f7cb-11f1-990e-0050568d2654",
@@ -207724,7 +208792,7 @@
         }
       },
       "createdAt": "2026-12-14T14:35:49.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "a69265f0-f7cb-11f1-990e-0050568d2654",
@@ -207749,7 +208817,7 @@
         }
       },
       "createdAt": "2026-12-14T14:35:47.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "a6928d01-f7cb-11f1-990e-0050568d2654",
@@ -207774,7 +208842,7 @@
         }
       },
       "createdAt": "2026-12-14T14:35:47.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "a6928d00-f7cb-11f1-990e-0050568d2654",
@@ -207799,7 +208867,7 @@
         }
       },
       "createdAt": "2026-12-14T14:35:47.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "a55be1c0-f7cb-11f1-990e-0050568d2654",
@@ -207824,7 +208892,7 @@
         }
       },
       "createdAt": "2026-12-14T14:35:44.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "a56382e0-f7cb-11f1-990e-0050568d2654",
@@ -207849,7 +208917,7 @@
         }
       },
       "createdAt": "2026-12-14T14:35:45.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "a55a0d00-f7cb-11f1-990e-0050568d2654",
@@ -207874,7 +208942,7 @@
         }
       },
       "createdAt": "2026-12-14T14:35:44.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "7b4c3960-e51d-11ef-a15d-005056873709",
@@ -208511,6 +209579,306 @@
       },
       "createdAt": "2025-12-05T06:21:59.000Z",
       "modifiedAt": "2025-12-05T06:25:05.000Z"
+    },
+    {
+      "uuid": "ea123ce0-fae3-11f1-b1f7-0050568d2654",
+      "id": 12449640,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449640/storage/MDEyNDQ5NjQwLzAvbWFzdGVyLy8vMTM1NDAyMDg3",
+        "keywords": [
+          "Bedienung"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Operability_Shape_16.svg",
+        "basename": "Operability_Shape_16",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:07:01.000Z",
+      "modifiedAt": "2026-12-18T13:09:29.000Z"
+    },
+    {
+      "uuid": "ea067d10-fae3-11f1-b1f7-0050568d2654",
+      "id": 12449638,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449638/storage/MDEyNDQ5NjM4LzAvbWFzdGVyLy8vMTM1NDAyMTIz",
+        "keywords": [
+          "Bedienung"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Operability_Shape_24.svg",
+        "basename": "Operability_Shape_24",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:07:01.000Z",
+      "modifiedAt": "2026-12-18T13:09:29.000Z"
+    },
+    {
+      "uuid": "ea074060-fae3-11f1-b1f7-0050568d2654",
+      "id": 12449639,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449639/storage/MDEyNDQ5NjM5LzAvbWFzdGVyLy8vMTM1NDAyMDgz",
+        "keywords": [
+          "Bedienung"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Operability_Shape_32.svg",
+        "basename": "Operability_Shape_32",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:07:01.000Z",
+      "modifiedAt": "2026-12-18T13:09:29.000Z"
+    },
+    {
+      "uuid": "e90560c0-fae3-11f1-b1f7-0050568d2654",
+      "id": 12449636,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449636/storage/MDEyNDQ5NjM2LzAvbWFzdGVyLy8vMTM1NDAyMTE1",
+        "keywords": [
+          "Bedienung"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Operability_Shape_40.svg",
+        "basename": "Operability_Shape_40",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:06:59.000Z",
+      "modifiedAt": "2026-12-18T13:09:29.000Z"
+    },
+    {
+      "uuid": "e90bf070-fae3-11f1-b1f7-0050568d2654",
+      "id": 12449637,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449637/storage/MDEyNDQ5NjM3LzAvbWFzdGVyLy8vMTM1NDAyMTE5",
+        "keywords": [
+          "Bedienung"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Operability_Shape_48.svg",
+        "basename": "Operability_Shape_48",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:06:59.000Z",
+      "modifiedAt": "2026-12-18T13:09:29.000Z"
+    },
+    {
+      "uuid": "e9000990-fae3-11f1-b1f7-0050568d2654",
+      "id": 12449635,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449635/storage/MDEyNDQ5NjM1LzAvbWFzdGVyLy8vMTM1NDAyMDI4",
+        "keywords": [
+          "Bedienung"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Operability_Shape_64.svg",
+        "basename": "Operability_Shape_64",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:06:59.000Z",
+      "modifiedAt": "2026-12-18T13:08:57.000Z"
+    },
+    {
+      "uuid": "e7b14270-fae3-11f1-b1f7-0050568d2654",
+      "id": 12449633,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449633/storage/MDEyNDQ5NjMzLzAvbWFzdGVyLy8vMTM1NDAyMTA3",
+        "keywords": [
+          "Bedienung"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Operability_Solid_Shape_16.svg",
+        "basename": "Operability_Solid_Shape_16",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:06:57.000Z",
+      "modifiedAt": "2026-12-18T13:09:29.000Z"
+    },
+    {
+      "uuid": "e7b205c0-fae3-11f1-b1f7-0050568d2654",
+      "id": 12449634,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449634/storage/MDEyNDQ5NjM0LzAvbWFzdGVyLy8vMTM1NDAyMTEx",
+        "keywords": [
+          "Bedienung"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Operability_Solid_Shape_24.svg",
+        "basename": "Operability_Solid_Shape_24",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:06:57.000Z",
+      "modifiedAt": "2026-12-18T13:09:29.000Z"
+    },
+    {
+      "uuid": "e7a97a40-fae3-11f1-b1f7-0050568d2654",
+      "id": 12449632,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449632/storage/MDEyNDQ5NjMyLzAvbWFzdGVyLy8vMTM1NDAyMTAz",
+        "keywords": [
+          "Bedienung"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Operability_Solid_Shape_32.svg",
+        "basename": "Operability_Solid_Shape_32",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:06:57.000Z",
+      "modifiedAt": "2026-12-18T13:09:29.000Z"
+    },
+    {
+      "uuid": "e6823850-fae3-11f1-b1f7-0050568d2654",
+      "id": 12449631,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449631/storage/MDEyNDQ5NjMxLzAvbWFzdGVyLy8vMTM1NDAyMDk5",
+        "keywords": [
+          "Bedienung"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Operability_Solid_Shape_40.svg",
+        "basename": "Operability_Solid_Shape_40",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:06:55.000Z",
+      "modifiedAt": "2026-12-18T13:09:29.000Z"
+    },
+    {
+      "uuid": "e681c320-fae3-11f1-b1f7-0050568d2654",
+      "id": 12449630,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449630/storage/MDEyNDQ5NjMwLzAvbWFzdGVyLy8vMTM1NDAyMDk1",
+        "keywords": [
+          "Bedienung"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Operability_Solid_Shape_48.svg",
+        "basename": "Operability_Solid_Shape_48",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:06:55.000Z",
+      "modifiedAt": "2026-12-18T13:09:29.000Z"
+    },
+    {
+      "uuid": "e67d0830-fae3-11f1-b1f7-0050568d2654",
+      "id": 12449629,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449629/storage/MDEyNDQ5NjI5LzAvbWFzdGVyLy8vMTM1NDAyMDkx",
+        "keywords": [
+          "Bedienung"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Operability_Solid_Shape_64.svg",
+        "basename": "Operability_Solid_Shape_64",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:06:55.000Z",
+      "modifiedAt": "2026-12-18T13:09:29.000Z"
     },
     {
       "uuid": "0d565160-e3e6-11f1-839c-0050568d2654",
@@ -214113,6 +215481,402 @@
       "modifiedAt": "2025-07-14T12:19:28.000Z"
     },
     {
+      "uuid": "66fce506-f947-11f1-898c-0050568d2654",
+      "id": 12435664,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12435664/storage/MDEyNDM1NjY0LzAvbWFzdGVyLy8vMTM0ODkwNDYz",
+        "keywords": [
+          "PostPac0 Size adjustment",
+          "PostPac0 Grössenanpassung",
+          "PostPac0 Adaptation de la taille",
+          "PostPac0 Adeguamento delle dimensioni",
+          "Parcel size",
+          "Grösse Paket",
+          "Taille du colis",
+          "Dimensioni del pacco",
+          "PostPac 0"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "ParcelResize_Shape_16.svg",
+        "basename": "ParcelResize_Shape_16",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-16T11:54:09.000Z",
+      "modifiedAt": "2026-12-17T11:05:04.308Z"
+    },
+    {
+      "uuid": "6727c590-f947-11f1-898c-0050568d2654",
+      "id": 12435666,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12435666/storage/MDEyNDM1NjY2LzAvbWFzdGVyLy8vMTM0ODkwNDcx",
+        "keywords": [
+          "PostPac0 Size adjustment",
+          "PostPac0 Grössenanpassung",
+          "PostPac0 Adaptation de la taille",
+          "PostPac0 Adeguamento delle dimensioni",
+          "Parcel size",
+          "Grösse Paket",
+          "Taille du colis",
+          "Dimensioni del pacco",
+          "PostPac 0"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "ParcelResize_Shape_24.svg",
+        "basename": "ParcelResize_Shape_24",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-16T11:54:09.000Z",
+      "modifiedAt": "2026-12-17T11:05:04.308Z"
+    },
+    {
+      "uuid": "6711cc90-f947-11f1-898c-0050568d2654",
+      "id": 12435665,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12435665/storage/MDEyNDM1NjY1LzAvbWFzdGVyLy8vMTM0ODkwNDY3",
+        "keywords": [
+          "PostPac0 Size adjustment",
+          "PostPac0 Grössenanpassung",
+          "PostPac0 Adaptation de la taille",
+          "PostPac0 Adeguamento delle dimensioni",
+          "Parcel size",
+          "Grösse Paket",
+          "Taille du colis",
+          "Dimensioni del pacco",
+          "PostPac 0"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "ParcelResize_Shape_32.svg",
+        "basename": "ParcelResize_Shape_32",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-16T11:54:09.000Z",
+      "modifiedAt": "2026-12-17T11:05:04.308Z"
+    },
+    {
+      "uuid": "65c3c8c0-f947-11f1-898c-0050568d2654",
+      "id": 12435661,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12435661/storage/MDEyNDM1NjYxLzAvbWFzdGVyLy8vMTM0ODkwNDU1",
+        "keywords": [
+          "PostPac0 Size adjustment",
+          "PostPac0 Grössenanpassung",
+          "PostPac0 Adaptation de la taille",
+          "PostPac0 Adeguamento delle dimensioni",
+          "Parcel size",
+          "Grösse Paket",
+          "Taille du colis",
+          "Dimensioni del pacco",
+          "PostPac 0"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "ParcelResize_Shape_40.svg",
+        "basename": "ParcelResize_Shape_40",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-16T11:54:07.000Z",
+      "modifiedAt": "2026-12-17T11:05:04.308Z"
+    },
+    {
+      "uuid": "65c8aac0-f947-11f1-898c-0050568d2654",
+      "id": 12435662,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12435662/storage/MDEyNDM1NjYyLzAvbWFzdGVyLy8vMTM0ODkwNDU5",
+        "keywords": [
+          "PostPac0 Size adjustment",
+          "PostPac0 Grössenanpassung",
+          "PostPac0 Adaptation de la taille",
+          "PostPac0 Adeguamento delle dimensioni",
+          "Parcel size",
+          "Grösse Paket",
+          "Taille du colis",
+          "Dimensioni del pacco",
+          "PostPac 0"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "ParcelResize_Shape_48.svg",
+        "basename": "ParcelResize_Shape_48",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-16T11:54:07.000Z",
+      "modifiedAt": "2026-12-17T11:05:04.308Z"
+    },
+    {
+      "uuid": "65caa690-f947-11f1-898c-0050568d2654",
+      "id": 12435663,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12435663/storage/MDEyNDM1NjYzLzAvbWFzdGVyLy8vMTM0ODkwMjQx",
+        "keywords": [
+          "PostPac0 Size adjustment",
+          "PostPac0 Grössenanpassung",
+          "PostPac0 Adaptation de la taille",
+          "PostPac0 Adeguamento delle dimensioni",
+          "Parcel size",
+          "Grösse Paket",
+          "Taille du colis",
+          "Dimensioni del pacco",
+          "PostPac 0"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "ParcelResize_Shape_64.svg",
+        "basename": "ParcelResize_Shape_64",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-16T11:54:07.000Z",
+      "modifiedAt": "2026-12-17T11:05:04.308Z"
+    },
+    {
+      "uuid": "759e2a10-f947-11f1-898c-0050568d2654",
+      "id": 12435672,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12435672/storage/MDEyNDM1NjcyLzAvbWFzdGVyLy8vMTM0ODkwNDk3",
+        "keywords": [
+          "PostPac0 Size adjustment",
+          "PostPac0 Grössenanpassung",
+          "PostPac0 Adaptation de la taille",
+          "PostPac0 Adeguamento delle dimensioni",
+          "Parcel size",
+          "Grösse Paket",
+          "Taille du colis",
+          "Dimensioni del pacco",
+          "PostPac 0"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "ParcelResize_Solid_Shape_16.svg",
+        "basename": "ParcelResize_Solid_Shape_16",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-16T11:54:33.000Z",
+      "modifiedAt": "2026-12-17T11:05:04.308Z"
+    },
+    {
+      "uuid": "759d18a0-f947-11f1-898c-0050568d2654",
+      "id": 12435671,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12435671/storage/MDEyNDM1NjcxLzAvbWFzdGVyLy8vMTM0ODkwNDkz",
+        "keywords": [
+          "PostPac0 Size adjustment",
+          "PostPac0 Grössenanpassung",
+          "PostPac0 Adaptation de la taille",
+          "PostPac0 Adeguamento delle dimensioni",
+          "Parcel size",
+          "Grösse Paket",
+          "Taille du colis",
+          "Dimensioni del pacco",
+          "PostPac 0"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "ParcelResize_Solid_Shape_24.svg",
+        "basename": "ParcelResize_Solid_Shape_24",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-16T11:54:33.000Z",
+      "modifiedAt": "2026-12-17T11:05:04.308Z"
+    },
+    {
+      "uuid": "75930680-f947-11f1-898c-0050568d2654",
+      "id": 12435670,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12435670/storage/MDEyNDM1NjcwLzAvbWFzdGVyLy8vMTM0ODkwNDg5",
+        "keywords": [
+          "PostPac0 Size adjustment",
+          "PostPac0 Grössenanpassung",
+          "PostPac0 Adaptation de la taille",
+          "PostPac0 Adeguamento delle dimensioni",
+          "Parcel size",
+          "Grösse Paket",
+          "Taille du colis",
+          "Dimensioni del pacco",
+          "PostPac 0"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "ParcelResize_Solid_Shape_32.svg",
+        "basename": "ParcelResize_Solid_Shape_32",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-16T11:54:33.000Z",
+      "modifiedAt": "2026-12-17T11:05:04.308Z"
+    },
+    {
+      "uuid": "755f2540-f947-11f1-898c-0050568d2654",
+      "id": 12435669,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12435669/storage/MDEyNDM1NjY5LzAvbWFzdGVyLy8vMTM0ODkwNDg1",
+        "keywords": [
+          "PostPac0 Size adjustment",
+          "PostPac0 Grössenanpassung",
+          "PostPac0 Adaptation de la taille",
+          "PostPac0 Adeguamento delle dimensioni",
+          "Parcel size",
+          "Grösse Paket",
+          "Taille du colis",
+          "Dimensioni del pacco",
+          "PostPac 0"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "ParcelResize_Solid_Shape_40.svg",
+        "basename": "ParcelResize_Solid_Shape_40",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-16T11:54:33.000Z",
+      "modifiedAt": "2026-12-17T11:05:04.308Z"
+    },
+    {
+      "uuid": "755e61f0-f947-11f1-898c-0050568d2654",
+      "id": 12435668,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12435668/storage/MDEyNDM1NjY4LzAvbWFzdGVyLy8vMTM0ODkwNDc1",
+        "keywords": [
+          "PostPac0 Size adjustment",
+          "PostPac0 Grössenanpassung",
+          "PostPac0 Adaptation de la taille",
+          "PostPac0 Adeguamento delle dimensioni",
+          "Parcel size",
+          "Grösse Paket",
+          "Taille du colis",
+          "Dimensioni del pacco",
+          "PostPac 0"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "ParcelResize_Solid_Shape_48.svg",
+        "basename": "ParcelResize_Solid_Shape_48",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-16T11:54:33.000Z",
+      "modifiedAt": "2026-12-17T11:05:04.308Z"
+    },
+    {
+      "uuid": "755f2541-f947-11f1-898c-0050568d2654",
+      "id": 12435679,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12435679/storage/MDEyNDM1Njc5LzAvbWFzdGVyLy8vMTM0ODkwNTAx",
+        "keywords": [
+          "PostPac0 Size adjustment",
+          "PostPac0 Grössenanpassung",
+          "PostPac0 Adaptation de la taille",
+          "PostPac0 Adeguamento delle dimensioni",
+          "Parcel size",
+          "Grösse Paket",
+          "Taille du colis",
+          "Dimensioni del pacco",
+          "PostPac 0"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "ParcelResize_Solid_Shape_64.svg",
+        "basename": "ParcelResize_Solid_Shape_64",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-16T11:54:33.000Z",
+      "modifiedAt": "2026-12-17T11:05:04.308Z"
+    },
+    {
       "uuid": "f49bb850-3c8c-11f1-9888-0050568d2654",
       "id": 10122832,
       "type": "picture.pictogram.",
@@ -215868,6 +217632,306 @@
       "modifiedAt": "2025-03-26T13:27:16.000Z"
     },
     {
+      "uuid": "2a962c40-fab7-11f1-aeb3-0050568d2654",
+      "id": 12449466,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449466/storage/MDEyNDQ5NDY2LzAvbWFzdGVyLy8vMTM1MzQxMzQ2",
+        "keywords": [
+          "Pass"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Passport_Shape_16.svg",
+        "basename": "Passport_Shape_16",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T07:46:42.000Z",
+      "modifiedAt": "2026-12-18T07:49:42.000Z"
+    },
+    {
+      "uuid": "2aa5bca0-fab7-11f1-aeb3-0050568d2654",
+      "id": 12449468,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449468/storage/MDEyNDQ5NDY4LzAvbWFzdGVyLy8vMTM1MzQxMzQ4",
+        "keywords": [
+          "Pass"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Passport_Shape_24.svg",
+        "basename": "Passport_Shape_24",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T07:46:42.000Z",
+      "modifiedAt": "2026-12-18T07:49:42.000Z"
+    },
+    {
+      "uuid": "2a978bd0-fab7-11f1-aeb3-0050568d2654",
+      "id": 12449467,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449467/storage/MDEyNDQ5NDY3LzAvbWFzdGVyLy8vMTM1MzQxMzQ3",
+        "keywords": [
+          "Pass"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Passport_Shape_32.svg",
+        "basename": "Passport_Shape_32",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T07:46:42.000Z",
+      "modifiedAt": "2026-12-18T07:49:42.000Z"
+    },
+    {
+      "uuid": "29774ec0-fab7-11f1-aeb3-0050568d2654",
+      "id": 12449465,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449465/storage/MDEyNDQ5NDY1LzAvbWFzdGVyLy8vMTM1MzQxMzQ1",
+        "keywords": [
+          "Pass"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Passport_Shape_40.svg",
+        "basename": "Passport_Shape_40",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T07:46:40.000Z",
+      "modifiedAt": "2026-12-18T07:49:42.000Z"
+    },
+    {
+      "uuid": "296d63b0-fab7-11f1-aeb3-0050568d2654",
+      "id": 12449464,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449464/storage/MDEyNDQ5NDY0LzAvbWFzdGVyLy8vMTM1MzQxMzQ0",
+        "keywords": [
+          "Pass"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Passport_Shape_48.svg",
+        "basename": "Passport_Shape_48",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T07:46:40.000Z",
+      "modifiedAt": "2026-12-18T07:49:42.000Z"
+    },
+    {
+      "uuid": "296155c0-fab7-11f1-aeb3-0050568d2654",
+      "id": 12449463,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449463/storage/MDEyNDQ5NDYzLzAvbWFzdGVyLy8vMTM1MzQxMDk4",
+        "keywords": [
+          "Pass"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Passport_Shape_64.svg",
+        "basename": "Passport_Shape_64",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T07:46:40.000Z",
+      "modifiedAt": "2026-12-18T07:49:06.000Z"
+    },
+    {
+      "uuid": "28399ea0-fab7-11f1-aeb3-0050568d2654",
+      "id": 12449461,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449461/storage/MDEyNDQ5NDYxLzAvbWFzdGVyLy8vMTM1MzQxMzQy",
+        "keywords": [
+          "Pass"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Passport_Solid_Shape_16.svg",
+        "basename": "Passport_Solid_Shape_16",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T07:46:38.000Z",
+      "modifiedAt": "2026-12-18T07:49:42.000Z"
+    },
+    {
+      "uuid": "2832c0d0-fab7-11f1-aeb3-0050568d2654",
+      "id": 12449460,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449460/storage/MDEyNDQ5NDYwLzAvbWFzdGVyLy8vMTM1MzQxMzQx",
+        "keywords": [
+          "Pass"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Passport_Solid_Shape_24.svg",
+        "basename": "Passport_Solid_Shape_24",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T07:46:38.000Z",
+      "modifiedAt": "2026-12-18T07:49:42.000Z"
+    },
+    {
+      "uuid": "283fe030-fab7-11f1-aeb3-0050568d2654",
+      "id": 12449462,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449462/storage/MDEyNDQ5NDYyLzAvbWFzdGVyLy8vMTM1MzQxMzQz",
+        "keywords": [
+          "Pass"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Passport_Solid_Shape_32.svg",
+        "basename": "Passport_Solid_Shape_32",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T07:46:38.000Z",
+      "modifiedAt": "2026-12-18T07:49:42.000Z"
+    },
+    {
+      "uuid": "26c5c350-fab7-11f1-aeb3-0050568d2654",
+      "id": 12449458,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449458/storage/MDEyNDQ5NDU4LzAvbWFzdGVyLy8vMTM1MzQxMzM5",
+        "keywords": [
+          "Pass"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Passport_Solid_Shape_40.svg",
+        "basename": "Passport_Solid_Shape_40",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T07:46:36.000Z",
+      "modifiedAt": "2026-12-18T07:49:42.000Z"
+    },
+    {
+      "uuid": "26c85b60-fab7-11f1-aeb3-0050568d2654",
+      "id": 12449459,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449459/storage/MDEyNDQ5NDU5LzAvbWFzdGVyLy8vMTM1MzQxMzQw",
+        "keywords": [
+          "Pass"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Passport_Solid_Shape_48.svg",
+        "basename": "Passport_Solid_Shape_48",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T07:46:36.000Z",
+      "modifiedAt": "2026-12-18T07:49:42.000Z"
+    },
+    {
+      "uuid": "26c10860-fab7-11f1-aeb3-0050568d2654",
+      "id": 12449457,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449457/storage/MDEyNDQ5NDU3LzAvbWFzdGVyLy8vMTM1MzQxMzM4",
+        "keywords": [
+          "Pass"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Passport_Solid_Shape_64.svg",
+        "basename": "Passport_Solid_Shape_64",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T07:46:36.000Z",
+      "modifiedAt": "2026-12-18T07:49:42.000Z"
+    },
+    {
       "uuid": "7ec18a00-e51d-11ef-a15d-005056873709",
       "id": 1821431,
       "type": "picture.pictogram.",
@@ -216928,6 +218992,342 @@
       },
       "createdAt": "2025-10-24T12:14:55.000Z",
       "modifiedAt": "2025-10-24T12:18:21.000Z"
+    },
+    {
+      "uuid": "4eef45a0-fae3-11f1-b1f7-0050568d2654",
+      "id": 12449622,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449622/storage/MDEyNDQ5NjIyLzAvbWFzdGVyLy8vMTM1NDAxODA3",
+        "keywords": [
+          "Kopf",
+          "Head",
+          "Testa",
+          "Tête"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Perceptibility_Shape_16.svg",
+        "basename": "Perceptibility_Shape_16",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:02:41.000Z",
+      "modifiedAt": "2026-12-18T13:05:47.000Z"
+    },
+    {
+      "uuid": "4efd2850-fae3-11f1-b1f7-0050568d2654",
+      "id": 12449624,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449624/storage/MDEyNDQ5NjI0LzAvbWFzdGVyLy8vMTM1NDAxNzk5",
+        "keywords": [
+          "Kopf",
+          "Head",
+          "Testa",
+          "Tête"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Perceptibility_Shape_24.svg",
+        "basename": "Perceptibility_Shape_24",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:02:41.000Z",
+      "modifiedAt": "2026-12-18T13:05:47.000Z"
+    },
+    {
+      "uuid": "4efbc8c0-fae3-11f1-b1f7-0050568d2654",
+      "id": 12449623,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449623/storage/MDEyNDQ5NjIzLzAvbWFzdGVyLy8vMTM1NDAxODAz",
+        "keywords": [
+          "Kopf",
+          "Head",
+          "Testa",
+          "Tête"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Perceptibility_Shape_32.svg",
+        "basename": "Perceptibility_Shape_32",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:02:41.000Z",
+      "modifiedAt": "2026-12-18T13:05:47.000Z"
+    },
+    {
+      "uuid": "4dc0b0b0-fae3-11f1-b1f7-0050568d2654",
+      "id": 12449621,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449621/storage/MDEyNDQ5NjIxLzAvbWFzdGVyLy8vMTM1NDAxODEx",
+        "keywords": [
+          "Kopf",
+          "Head",
+          "Testa",
+          "Tête"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Perceptibility_Shape_40.svg",
+        "basename": "Perceptibility_Shape_40",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:02:39.000Z",
+      "modifiedAt": "2026-12-18T13:05:47.000Z"
+    },
+    {
+      "uuid": "4da4eb50-fae3-11f1-b1f7-0050568d2654",
+      "id": 12449619,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449619/storage/MDEyNDQ5NjE5LzAvbWFzdGVyLy8vMTM1NDAxODE1",
+        "keywords": [
+          "Kopf",
+          "Head",
+          "Testa",
+          "Tête"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Perceptibility_Shape_48.svg",
+        "basename": "Perceptibility_Shape_48",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:02:39.000Z",
+      "modifiedAt": "2026-12-18T13:05:47.000Z"
+    },
+    {
+      "uuid": "4db89a60-fae3-11f1-b1f7-0050568d2654",
+      "id": 12449620,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449620/storage/MDEyNDQ5NjIwLzAvbWFzdGVyLy8vMTM1NDAxNzQ0",
+        "keywords": [
+          "Kopf",
+          "Head",
+          "Testa",
+          "Tête"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Perceptibility_Shape_64.svg",
+        "basename": "Perceptibility_Shape_64",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:02:39.000Z",
+      "modifiedAt": "2026-12-18T13:05:16.000Z"
+    },
+    {
+      "uuid": "4cdbcef0-fae3-11f1-b1f7-0050568d2654",
+      "id": 12449616,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449616/storage/MDEyNDQ5NjE2LzAvbWFzdGVyLy8vMTM1NDAxODI3",
+        "keywords": [
+          "Kopf",
+          "Head",
+          "Testa",
+          "Tête"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Perceptibility_Solid_Shape_16.svg",
+        "basename": "Perceptibility_Solid_Shape_16",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:02:37.000Z",
+      "modifiedAt": "2026-12-18T13:05:47.000Z"
+    },
+    {
+      "uuid": "4cdd2e80-fae3-11f1-b1f7-0050568d2654",
+      "id": 12449617,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449617/storage/MDEyNDQ5NjE3LzAvbWFzdGVyLy8vMTM1NDAxODIz",
+        "keywords": [
+          "Kopf",
+          "Head",
+          "Testa",
+          "Tête"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Perceptibility_Solid_Shape_24.svg",
+        "basename": "Perceptibility_Solid_Shape_24",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:02:37.000Z",
+      "modifiedAt": "2026-12-18T13:05:47.000Z"
+    },
+    {
+      "uuid": "4cde3ff0-fae3-11f1-b1f7-0050568d2654",
+      "id": 12449618,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449618/storage/MDEyNDQ5NjE4LzAvbWFzdGVyLy8vMTM1NDAxODE5",
+        "keywords": [
+          "Kopf",
+          "Head",
+          "Testa",
+          "Tête"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Perceptibility_Solid_Shape_32.svg",
+        "basename": "Perceptibility_Solid_Shape_32",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:02:37.000Z",
+      "modifiedAt": "2026-12-18T13:05:47.000Z"
+    },
+    {
+      "uuid": "4c09b1e0-fae3-11f1-b1f7-0050568d2654",
+      "id": 12449613,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449613/storage/MDEyNDQ5NjEzLzAvbWFzdGVyLy8vMTM1NDAxODM5",
+        "keywords": [
+          "Kopf",
+          "Head",
+          "Testa",
+          "Tête"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Perceptibility_Solid_Shape_40.svg",
+        "basename": "Perceptibility_Solid_Shape_40",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:02:36.000Z",
+      "modifiedAt": "2026-12-18T13:05:47.000Z"
+    },
+    {
+      "uuid": "4c0d3450-fae3-11f1-b1f7-0050568d2654",
+      "id": 12449615,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449615/storage/MDEyNDQ5NjE1LzAvbWFzdGVyLy8vMTM1NDAxODMx",
+        "keywords": [
+          "Kopf",
+          "Head",
+          "Testa",
+          "Tête"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Perceptibility_Solid_Shape_48.svg",
+        "basename": "Perceptibility_Solid_Shape_48",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:02:36.000Z",
+      "modifiedAt": "2026-12-18T13:05:47.000Z"
+    },
+    {
+      "uuid": "4c0a7530-fae3-11f1-b1f7-0050568d2654",
+      "id": 12449614,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449614/storage/MDEyNDQ5NjE0LzAvbWFzdGVyLy8vMTM1NDAxODM1",
+        "keywords": [
+          "Kopf",
+          "Head",
+          "Testa",
+          "Tête"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "Perceptibility_Solid_Shape_64.svg",
+        "basename": "Perceptibility_Solid_Shape_64",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T13:02:36.000Z",
+      "modifiedAt": "2026-12-18T13:05:47.000Z"
     },
     {
       "uuid": "57942630-bf93-11f0-b1fa-0050568d2654",
@@ -246201,7 +248601,7 @@
         }
       },
       "createdAt": "2026-12-15T12:17:42.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "872f9c30-f881-11f1-924f-0050568d2654",
@@ -246233,7 +248633,7 @@
         }
       },
       "createdAt": "2026-12-15T12:17:42.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "872e63b0-f881-11f1-924f-0050568d2654",
@@ -246265,7 +248665,7 @@
         }
       },
       "createdAt": "2026-12-15T12:17:42.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "85a1f750-f881-11f1-924f-0050568d2654",
@@ -246297,7 +248697,7 @@
         }
       },
       "createdAt": "2026-12-15T12:17:40.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "85a0e5e0-f881-11f1-924f-0050568d2654",
@@ -246329,7 +248729,7 @@
         }
       },
       "createdAt": "2026-12-15T12:17:40.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "859f5f40-f881-11f1-924f-0050568d2654",
@@ -246361,7 +248761,7 @@
         }
       },
       "createdAt": "2026-12-15T12:17:40.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "845dde90-f881-11f1-924f-0050568d2654",
@@ -246393,7 +248793,7 @@
         }
       },
       "createdAt": "2026-12-15T12:17:38.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "845971c0-f881-11f1-924f-0050568d2654",
@@ -246425,7 +248825,7 @@
         }
       },
       "createdAt": "2026-12-15T12:17:38.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "84657fb2-f881-11f1-924f-0050568d2654",
@@ -246457,7 +248857,7 @@
         }
       },
       "createdAt": "2026-12-15T12:17:38.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "8365c2f0-f881-11f1-924f-0050568d2654",
@@ -246489,7 +248889,7 @@
         }
       },
       "createdAt": "2026-12-15T12:17:36.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "836351f0-f881-11f1-924f-0050568d2654",
@@ -246521,7 +248921,7 @@
         }
       },
       "createdAt": "2026-12-15T12:17:36.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "8366ad50-f881-11f1-924f-0050568d2654",
@@ -246553,7 +248953,7 @@
         }
       },
       "createdAt": "2026-12-15T12:17:36.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "0e481d00-f882-11f1-924f-0050568d2654",
@@ -246581,7 +248981,7 @@
         }
       },
       "createdAt": "2026-12-15T12:21:29.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "0e407be0-f882-11f1-924f-0050568d2654",
@@ -246609,7 +249009,7 @@
         }
       },
       "createdAt": "2026-12-15T12:21:29.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "0e49a3a0-f882-11f1-924f-0050568d2654",
@@ -246637,7 +249037,7 @@
         }
       },
       "createdAt": "2026-12-15T12:21:29.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "0d1ff0b0-f882-11f1-924f-0050568d2654",
@@ -246665,7 +249065,7 @@
         }
       },
       "createdAt": "2026-12-15T12:21:27.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "0d1ff0b1-f882-11f1-924f-0050568d2654",
@@ -246693,7 +249093,7 @@
         }
       },
       "createdAt": "2026-12-15T12:21:27.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "0d1605a0-f882-11f1-924f-0050568d2654",
@@ -246721,7 +249121,7 @@
         }
       },
       "createdAt": "2026-12-15T12:21:27.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "0bfbe310-f882-11f1-924f-0050568d2654",
@@ -246749,7 +249149,7 @@
         }
       },
       "createdAt": "2026-12-15T12:21:25.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "0c0cd300-f882-11f1-924f-0050568d2654",
@@ -246777,7 +249177,7 @@
         }
       },
       "createdAt": "2026-12-15T12:21:25.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "0c0bc190-f882-11f1-924f-0050568d2654",
@@ -246805,7 +249205,7 @@
         }
       },
       "createdAt": "2026-12-15T12:21:25.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "0aa8d632-f882-11f1-924f-0050568d2654",
@@ -246833,7 +249233,7 @@
         }
       },
       "createdAt": "2026-12-15T12:21:23.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "0aa8d631-f882-11f1-924f-0050568d2654",
@@ -246861,7 +249261,7 @@
         }
       },
       "createdAt": "2026-12-15T12:21:23.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "0aa8d630-f882-11f1-924f-0050568d2654",
@@ -246889,7 +249289,7 @@
         }
       },
       "createdAt": "2026-12-15T12:21:23.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "5f4e93ca-f885-11f1-924f-0050568d2654",
@@ -246917,7 +249317,7 @@
         }
       },
       "createdAt": "2026-12-15T12:45:13.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "5f459315-f885-11f1-924f-0050568d2654",
@@ -246945,7 +249345,7 @@
         }
       },
       "createdAt": "2026-12-15T12:45:13.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "5f4963a0-f885-11f1-924f-0050568d2654",
@@ -246973,7 +249373,7 @@
         }
       },
       "createdAt": "2026-12-15T12:45:13.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "5dc0eee0-f885-11f1-924f-0050568d2654",
@@ -247001,7 +249401,7 @@
         }
       },
       "createdAt": "2026-12-15T12:45:11.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "5dea96f0-f885-11f1-924f-0050568d2654",
@@ -247029,7 +249429,7 @@
         }
       },
       "createdAt": "2026-12-15T12:45:11.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "5dce3550-f885-11f1-924f-0050568d2654",
@@ -247057,7 +249457,7 @@
         }
       },
       "createdAt": "2026-12-15T12:45:11.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "5c8c3f70-f885-11f1-924f-0050568d2654",
@@ -247085,7 +249485,7 @@
         }
       },
       "createdAt": "2026-12-15T12:45:09.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "5c8f73c0-f885-11f1-924f-0050568d2654",
@@ -247113,7 +249513,7 @@
         }
       },
       "createdAt": "2026-12-15T12:45:09.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "5c6ad4c0-f885-11f1-924f-0050568d2654",
@@ -247141,7 +249541,7 @@
         }
       },
       "createdAt": "2026-12-15T12:45:09.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "5b0be100-f885-11f1-924f-0050568d2654",
@@ -247169,7 +249569,7 @@
         }
       },
       "createdAt": "2026-12-15T12:45:06.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "5b099710-f885-11f1-924f-0050568d2654",
@@ -247197,7 +249597,7 @@
         }
       },
       "createdAt": "2026-12-15T12:45:06.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "5b0e2af0-f885-11f1-924f-0050568d2654",
@@ -247225,7 +249625,7 @@
         }
       },
       "createdAt": "2026-12-15T12:45:06.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "210d7860-c310-11f1-9625-0050568d2654",
@@ -257441,7 +259841,7 @@
         }
       },
       "createdAt": "2026-12-15T13:10:31.000Z",
-      "modifiedAt": "2026-12-15T13:13:14.000Z"
+      "modifiedAt": "2026-12-16T13:05:05.637Z"
     },
     {
       "uuid": "e7a818b0-f888-11f1-924f-0050568d2654",
@@ -257468,7 +259868,7 @@
         }
       },
       "createdAt": "2026-12-15T13:10:31.000Z",
-      "modifiedAt": "2026-12-15T13:13:13.000Z"
+      "modifiedAt": "2026-12-16T13:05:05.637Z"
     },
     {
       "uuid": "e7274ff0-f888-11f1-924f-0050568d2654",
@@ -257495,7 +259895,7 @@
         }
       },
       "createdAt": "2026-12-15T13:10:30.000Z",
-      "modifiedAt": "2026-12-15T13:13:14.000Z"
+      "modifiedAt": "2026-12-16T13:05:05.637Z"
     },
     {
       "uuid": "e60edb10-f888-11f1-924f-0050568d2654",
@@ -257522,7 +259922,7 @@
         }
       },
       "createdAt": "2026-12-15T13:10:28.000Z",
-      "modifiedAt": "2026-12-15T13:13:14.000Z"
+      "modifiedAt": "2026-12-16T13:05:05.637Z"
     },
     {
       "uuid": "e60e8cf0-f888-11f1-924f-0050568d2654",
@@ -257549,7 +259949,7 @@
         }
       },
       "createdAt": "2026-12-15T13:10:28.000Z",
-      "modifiedAt": "2026-12-15T13:13:14.000Z"
+      "modifiedAt": "2026-12-16T13:05:05.637Z"
     },
     {
       "uuid": "e58a8fe2-f888-11f1-924f-0050568d2654",
@@ -257576,7 +259976,7 @@
         }
       },
       "createdAt": "2026-12-15T13:10:27.000Z",
-      "modifiedAt": "2026-12-15T13:12:34.000Z"
+      "modifiedAt": "2026-12-16T13:05:05.637Z"
     },
     {
       "uuid": "e47a3150-f888-11f1-924f-0050568d2654",
@@ -257603,7 +260003,7 @@
         }
       },
       "createdAt": "2026-12-15T13:10:25.000Z",
-      "modifiedAt": "2026-12-15T13:13:14.000Z"
+      "modifiedAt": "2026-12-16T13:05:05.637Z"
     },
     {
       "uuid": "e47ffdb0-f888-11f1-924f-0050568d2654",
@@ -257630,7 +260030,7 @@
         }
       },
       "createdAt": "2026-12-15T13:10:25.000Z",
-      "modifiedAt": "2026-12-15T13:13:13.000Z"
+      "modifiedAt": "2026-12-16T13:05:05.637Z"
     },
     {
       "uuid": "e46c9cc0-f888-11f1-924f-0050568d2654",
@@ -257657,7 +260057,7 @@
         }
       },
       "createdAt": "2026-12-15T13:10:25.000Z",
-      "modifiedAt": "2026-12-15T13:13:13.000Z"
+      "modifiedAt": "2026-12-16T13:05:05.637Z"
     },
     {
       "uuid": "e2d2e9f0-f888-11f1-924f-0050568d2654",
@@ -257684,7 +260084,7 @@
         }
       },
       "createdAt": "2026-12-15T13:10:22.000Z",
-      "modifiedAt": "2026-12-15T13:13:13.000Z"
+      "modifiedAt": "2026-12-16T13:05:05.637Z"
     },
     {
       "uuid": "e2cb48d0-f888-11f1-924f-0050568d2654",
@@ -257711,7 +260111,7 @@
         }
       },
       "createdAt": "2026-12-15T13:10:22.000Z",
-      "modifiedAt": "2026-12-15T13:13:13.000Z"
+      "modifiedAt": "2026-12-16T13:05:05.637Z"
     },
     {
       "uuid": "e2cc8150-f888-11f1-924f-0050568d2654",
@@ -257738,7 +260138,7 @@
         }
       },
       "createdAt": "2026-12-15T13:10:22.000Z",
-      "modifiedAt": "2026-12-15T13:13:13.000Z"
+      "modifiedAt": "2026-12-16T13:05:05.637Z"
     },
     {
       "uuid": "8ed6ff76-6217-11f0-ad2d-005056873709",
@@ -288089,7 +290489,7 @@
         }
       },
       "createdAt": "2026-12-15T12:11:15.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "a0395410-f880-11f1-924f-0050568d2654",
@@ -288118,7 +290518,7 @@
         }
       },
       "createdAt": "2026-12-15T12:11:15.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "a03b28d0-f880-11f1-924f-0050568d2654",
@@ -288147,7 +290547,7 @@
         }
       },
       "createdAt": "2026-12-15T12:11:15.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "9f15e2b0-f880-11f1-924f-0050568d2654",
@@ -288176,7 +290576,7 @@
         }
       },
       "createdAt": "2026-12-15T12:11:13.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "9f1b8800-f880-11f1-924f-0050568d2654",
@@ -288205,7 +290605,7 @@
         }
       },
       "createdAt": "2026-12-15T12:11:13.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "9f1c2440-f880-11f1-924f-0050568d2654",
@@ -288234,7 +290634,7 @@
         }
       },
       "createdAt": "2026-12-15T12:11:13.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "9de726b0-f880-11f1-924f-0050568d2654",
@@ -288263,7 +290663,7 @@
         }
       },
       "createdAt": "2026-12-15T12:11:11.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "9ded1a20-f880-11f1-924f-0050568d2654",
@@ -288292,7 +290692,7 @@
         }
       },
       "createdAt": "2026-12-15T12:11:11.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "9df07580-f880-11f1-924f-0050568d2654",
@@ -288321,7 +290721,7 @@
         }
       },
       "createdAt": "2026-12-15T12:11:11.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "9c79b400-f880-11f1-924f-0050568d2654",
@@ -288350,7 +290750,7 @@
         }
       },
       "createdAt": "2026-12-15T12:11:08.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "9c5e15b0-f880-11f1-924f-0050568d2654",
@@ -288379,7 +290779,7 @@
         }
       },
       "createdAt": "2026-12-15T12:11:08.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "9c7bfdf0-f880-11f1-924f-0050568d2654",
@@ -288408,7 +290808,7 @@
         }
       },
       "createdAt": "2026-12-15T12:11:09.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-16T12:05:05.199Z"
     },
     {
       "uuid": "44d9ceb0-f7cc-11f1-990e-0050568d2654",
@@ -288442,7 +290842,7 @@
         }
       },
       "createdAt": "2026-12-14T14:40:12.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "44eb0cc0-f7cc-11f1-990e-0050568d2654",
@@ -288476,7 +290876,7 @@
         }
       },
       "createdAt": "2026-12-14T14:40:12.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "44d561e0-f7cc-11f1-990e-0050568d2654",
@@ -288510,7 +290910,7 @@
         }
       },
       "createdAt": "2026-12-14T14:40:12.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "43468480-f7cc-11f1-990e-0050568d2654",
@@ -288544,7 +290944,7 @@
         }
       },
       "createdAt": "2026-12-14T14:40:09.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "4330d9a0-f7cc-11f1-990e-0050568d2654",
@@ -288578,7 +290978,7 @@
         }
       },
       "createdAt": "2026-12-14T14:40:09.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "4345e840-f7cc-11f1-990e-0050568d2654",
@@ -288612,7 +291012,7 @@
         }
       },
       "createdAt": "2026-12-14T14:40:09.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "416f2c70-f7cc-11f1-990e-0050568d2654",
@@ -288646,7 +291046,7 @@
         }
       },
       "createdAt": "2026-12-14T14:40:06.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "41743580-f7cc-11f1-990e-0050568d2654",
@@ -288680,7 +291080,7 @@
         }
       },
       "createdAt": "2026-12-14T14:40:06.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "41763150-f7cc-11f1-990e-0050568d2654",
@@ -288714,7 +291114,7 @@
         }
       },
       "createdAt": "2026-12-14T14:40:06.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "3fddde10-f7cc-11f1-990e-0050568d2654",
@@ -288748,7 +291148,7 @@
         }
       },
       "createdAt": "2026-12-14T14:40:04.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "3fdb1ef0-f7cc-11f1-990e-0050568d2654",
@@ -288782,7 +291182,7 @@
         }
       },
       "createdAt": "2026-12-14T14:40:04.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "3fd8adf0-f7cc-11f1-990e-0050568d2654",
@@ -288816,7 +291216,7 @@
         }
       },
       "createdAt": "2026-12-14T14:40:04.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "a704f350-f7ca-11f1-990e-0050568d2654",
@@ -288844,7 +291244,7 @@
         }
       },
       "createdAt": "2026-12-14T14:28:38.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "a70652e0-f7ca-11f1-990e-0050568d2654",
@@ -288872,7 +291272,7 @@
         }
       },
       "createdAt": "2026-12-14T14:28:38.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "a70652e1-f7ca-11f1-990e-0050568d2654",
@@ -288900,7 +291300,7 @@
         }
       },
       "createdAt": "2026-12-14T14:28:38.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "a58b72b0-f7ca-11f1-990e-0050568d2654",
@@ -288928,7 +291328,7 @@
         }
       },
       "createdAt": "2026-12-14T14:28:35.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "a5696bc0-f7ca-11f1-990e-0050568d2654",
@@ -288956,7 +291356,7 @@
         }
       },
       "createdAt": "2026-12-14T14:28:35.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "a58b4ba2-f7ca-11f1-990e-0050568d2654",
@@ -288984,7 +291384,7 @@
         }
       },
       "createdAt": "2026-12-14T14:28:35.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "a43cab90-f7ca-11f1-990e-0050568d2654",
@@ -289012,7 +291412,7 @@
         }
       },
       "createdAt": "2026-12-14T14:28:33.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "a42db770-f7ca-11f1-990e-0050568d2654",
@@ -289040,7 +291440,7 @@
         }
       },
       "createdAt": "2026-12-14T14:28:33.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "a4126740-f7ca-11f1-990e-0050568d2654",
@@ -289068,7 +291468,7 @@
         }
       },
       "createdAt": "2026-12-14T14:28:33.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "a30c9000-f7ca-11f1-990e-0050568d2654",
@@ -289096,7 +291496,7 @@
         }
       },
       "createdAt": "2026-12-14T14:28:31.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "a30e3db0-f7ca-11f1-990e-0050568d2654",
@@ -289124,7 +291524,7 @@
         }
       },
       "createdAt": "2026-12-14T14:28:31.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "a30c68f0-f7ca-11f1-990e-0050568d2654",
@@ -289152,7 +291552,7 @@
         }
       },
       "createdAt": "2026-12-14T14:28:31.000Z",
-      "modifiedAt": "2026-12-15T13:05:06.541Z"
+      "modifiedAt": "2026-12-15T14:05:03.330Z"
     },
     {
       "uuid": "15accb00-e51e-11ef-a15d-005056873709",
@@ -318439,6 +320839,318 @@
       },
       "createdAt": "2026-06-02T12:23:15.000Z",
       "modifiedAt": "2026-06-16T08:49:59.000Z"
+    },
+    {
+      "uuid": "de2e5f90-fae2-11f1-b1f7-0050568d2654",
+      "id": 12449608,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449608/storage/MDEyNDQ5NjA4LzAvbWFzdGVyLy8vMTM1NDAxNTcw",
+        "keywords": [
+          "URL",
+          "Uniform Resource Locator"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "URL_Shape_16.svg",
+        "basename": "URL_Shape_16",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T12:59:32.000Z",
+      "modifiedAt": "2026-12-19T12:05:06.888Z"
+    },
+    {
+      "uuid": "de29f2c0-fae2-11f1-b1f7-0050568d2654",
+      "id": 12449607,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449607/storage/MDEyNDQ5NjA3LzAvbWFzdGVyLy8vMTM1NDAxNTk0",
+        "keywords": [
+          "URL",
+          "Uniform Resource Locator"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "URL_Shape_24.svg",
+        "basename": "URL_Shape_24",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T12:59:32.000Z",
+      "modifiedAt": "2026-12-19T12:05:06.888Z"
+    },
+    {
+      "uuid": "de2ed4c0-fae2-11f1-b1f7-0050568d2654",
+      "id": 12449609,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449609/storage/MDEyNDQ5NjA5LzAvbWFzdGVyLy8vMTM1NDAxNTg2",
+        "keywords": [
+          "URL",
+          "Uniform Resource Locator"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "URL_Shape_32.svg",
+        "basename": "URL_Shape_32",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T12:59:32.000Z",
+      "modifiedAt": "2026-12-19T12:05:06.888Z"
+    },
+    {
+      "uuid": "dd174a40-fae2-11f1-b1f7-0050568d2654",
+      "id": 12449605,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449605/storage/MDEyNDQ5NjA1LzAvbWFzdGVyLy8vMTM1NDAxNjAy",
+        "keywords": [
+          "URL",
+          "Uniform Resource Locator"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "URL_Shape_40.svg",
+        "basename": "URL_Shape_40",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T12:59:30.000Z",
+      "modifiedAt": "2026-12-19T12:05:06.888Z"
+    },
+    {
+      "uuid": "dd150050-fae2-11f1-b1f7-0050568d2654",
+      "id": 12449604,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449604/storage/MDEyNDQ5NjA0LzAvbWFzdGVyLy8vMTM1NDAxNjA2",
+        "keywords": [
+          "URL",
+          "Uniform Resource Locator"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "URL_Shape_48.svg",
+        "basename": "URL_Shape_48",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T12:59:30.000Z",
+      "modifiedAt": "2026-12-19T12:05:06.888Z"
+    },
+    {
+      "uuid": "dd19bb40-fae2-11f1-b1f7-0050568d2654",
+      "id": 12449606,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449606/storage/MDEyNDQ5NjA2LzAvbWFzdGVyLy8vMTM1NDAxNDkz",
+        "keywords": [
+          "URL",
+          "Uniform Resource Locator"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "URL_Shape_64.svg",
+        "basename": "URL_Shape_64",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T12:59:30.000Z",
+      "modifiedAt": "2026-12-19T12:05:06.888Z"
+    },
+    {
+      "uuid": "dbd6db00-fae2-11f1-b1f7-0050568d2654",
+      "id": 12449603,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449603/storage/MDEyNDQ5NjAzLzAvbWFzdGVyLy8vMTM1NDAxNTgy",
+        "keywords": [
+          "URL",
+          "Uniform Resource Locator"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "URL_Solid_Shape_16.svg",
+        "basename": "URL_Solid_Shape_16",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T12:59:28.000Z",
+      "modifiedAt": "2026-12-19T12:05:06.888Z"
+    },
+    {
+      "uuid": "dbb79330-fae2-11f1-b1f7-0050568d2654",
+      "id": 12449601,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449601/storage/MDEyNDQ5NjAxLzAvbWFzdGVyLy8vMTM1NDAxNTkw",
+        "keywords": [
+          "URL",
+          "Uniform Resource Locator"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "URL_Solid_Shape_24.svg",
+        "basename": "URL_Solid_Shape_24",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T12:59:28.000Z",
+      "modifiedAt": "2026-12-19T12:05:06.888Z"
+    },
+    {
+      "uuid": "dbc8f850-fae2-11f1-b1f7-0050568d2654",
+      "id": 12449602,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449602/storage/MDEyNDQ5NjAyLzAvbWFzdGVyLy8vMTM1NDAxNTc0",
+        "keywords": [
+          "URL",
+          "Uniform Resource Locator"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "URL_Solid_Shape_32.svg",
+        "basename": "URL_Solid_Shape_32",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T12:59:28.000Z",
+      "modifiedAt": "2026-12-19T12:05:06.888Z"
+    },
+    {
+      "uuid": "dab2cd60-fae2-11f1-b1f7-0050568d2654",
+      "id": 12449599,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449599/storage/MDEyNDQ5NTk5LzAvbWFzdGVyLy8vMTM1NDAxNTc4",
+        "keywords": [
+          "URL",
+          "Uniform Resource Locator"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "URL_Solid_Shape_40.svg",
+        "basename": "URL_Solid_Shape_40",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T12:59:26.000Z",
+      "modifiedAt": "2026-12-19T12:05:06.888Z"
+    },
+    {
+      "uuid": "daadeb60-fae2-11f1-b1f7-0050568d2654",
+      "id": 12449598,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449598/storage/MDEyNDQ5NTk4LzAvbWFzdGVyLy8vMTM1NDAxNTY2",
+        "keywords": [
+          "URL",
+          "Uniform Resource Locator"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "URL_Solid_Shape_48.svg",
+        "basename": "URL_Solid_Shape_48",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T12:59:26.000Z",
+      "modifiedAt": "2026-12-19T12:05:06.888Z"
+    },
+    {
+      "uuid": "dab3b7c0-fae2-11f1-b1f7-0050568d2654",
+      "id": 12449600,
+      "type": "picture.pictogram.",
+      "typeFilter": "pictograms",
+      "meta": {
+        "downloadLink": "https://cdn.post.ch/hcms/v2.0/entity/asset/12449600/storage/MDEyNDQ5NjAwLzAvbWFzdGVyLy8vMTM1NDAxNTk4",
+        "keywords": [
+          "URL",
+          "Uniform Resource Locator"
+        ]
+      },
+      "file": {
+        "mime": "image/svg+xml",
+        "name": "URL_Solid_Shape_64.svg",
+        "basename": "URL_Solid_Shape_64",
+        "ext": ".svg",
+        "size": {
+          "width": 0,
+          "dpi": 72,
+          "height": 0
+        }
+      },
+      "createdAt": "2026-12-18T12:59:26.000Z",
+      "modifiedAt": "2026-12-19T12:05:06.888Z"
     },
     {
       "uuid": "62c17122-d1d1-11f0-b1fa-0050568d2654",
@@ -420752,13 +423464,13 @@
   ],
   "duplicates": [],
   "stats": {
-    "success": 11268,
+    "success": 11364,
     "errors": 0,
     "noSVG": 0,
     "wrongViewBox": 0,
     "noKeywords": 2948,
     "duplicates": 0
   },
-  "created": "2026-12-15T13:15:08.348Z",
-  "version": "10.10.0"
+  "created": "2026-12-20T00:34:01.875Z",
+  "version": "10.11.0"
 }

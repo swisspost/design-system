@@ -45,9 +45,9 @@ Shows the popover.
 
 #### Parameters
 
-| Name     | Type          | Description                                           |
-| -------- | ------------- | ----------------------------------------------------- |
-| `anchor` | `HTMLElement` | the element that the popover is visually anchored to. |
+| Name     | Type          | Description                                             |
+| -------- | ------------- | ------------------------------------------------------- |
+| `anchor` | `HTMLElement` | - The element that the popover is visually anchored to. |
 
 #### Returns
 
@@ -59,21 +59,21 @@ Type: `Promise<void>`
 
 Toggles the popover's state from hidden to showing and vice versa.
 
-If `state` is specified, the popover is forced to be shown if the is set to `true`, or hidden
-if it is set to `false`.
+If `force` is specified, the popover is forced to be shown if it is set to `true`, or hidden if
+it is set to `false`.
 
 #### Parameters
 
-| Name     | Type          | Description                                           |
-| -------- | ------------- | ----------------------------------------------------- |
-| `anchor` | `HTMLElement` | the element that the popover is visually anchored to. |
-| `force`  | `boolean`     | the next state of the popover.                        |
+| Name     | Type          | Description                                             |
+| -------- | ------------- | ------------------------------------------------------- |
+| `anchor` | `HTMLElement` | - The element that the popover is visually anchored to. |
+| `force`  | `boolean`     | - The next state of the popover.                        |
 
 #### Returns
 
 Type: `Promise<boolean>`
 
-the new state of the popover: `true` if it is shown, `false` if it is hidden.
+The new state of the popover: `true` if it is shown, `false` if it is hidden.
 
 
 ## Slots

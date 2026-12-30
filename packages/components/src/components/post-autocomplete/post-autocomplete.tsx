@@ -1,6 +1,17 @@
-import { debounce, Required, Type } from '@/utils';
+import { Required, Type } from '@/utils';
+import { EffectManager } from '@/utils/effect-manager';
 import { version } from '@root/package.json';
-import { Component, Element, Event, EventEmitter, h, Host, Prop, State } from '@stencil/core';
+import {
+  Build,
+  Component,
+  Element,
+  Event,
+  EventEmitter,
+  h,
+  Host,
+  Prop,
+  State,
+} from '@stencil/core';
 
 /**
  * @slot - Slot for placing post-autocomplete-item components.
@@ -12,7 +23,8 @@ import { Component, Element, Event, EventEmitter, h, Host, Prop, State } from '@
   shadow: true,
 })
 export class PostAutocomplete {
-  private readonly debouncedHandleInput = debounce((event: Event) => {
+  private readonly effects = new EffectManager(this);
+  private readonly debouncedHandleInput = this.effects.debounce((event: Event) => {
     void this.handleInput(event);
   }, 250);
   private outputElement?: HTMLOutputElement;
@@ -62,6 +74,20 @@ export class PostAutocomplete {
     }
   }
 
+  /**
+   * Derives the id from the input id when possible, so it is the same on the server and the client.
+   * Without an input id, it is only generated in the browser, to keep the server output deterministic.
+   */
+  private ensureId(el: HTMLElement, suffix: string) {
+    if (el.id) return;
+    if (this.inputElement.id) {
+      el.id = `${this.inputElement.id}-${suffix}`;
+    } else if (!Build.isServer) {
+      // eslint-disable-next-line no-restricted-syntax -- browser only
+      el.id = crypto.randomUUID();
+    }
+  }
+
   componentWillLoad() {
     if (!this.inputElement) return;
     this.inputElement.role = 'combobox';
@@ -69,14 +95,15 @@ export class PostAutocomplete {
 
     if (!this.listBoxElement) return;
 
-    if (!this.listBoxElement.id) this.listBoxElement.id = crypto.randomUUID();
-    this.inputElement.setAttribute('aria-controls', this.listBoxElement.id);
+    this.ensureId(this.listBoxElement, 'listbox');
+    if (this.listBoxElement.id)
+      this.inputElement.setAttribute('aria-controls', this.listBoxElement.id);
     this.inputElement.setAttribute('aria-expanded', 'false');
 
     const inputLabel = this.inputElement.labels?.[0];
     if (inputLabel) {
-      if (!inputLabel.id) inputLabel.id = crypto.randomUUID();
-      this.listBoxElement.setAttribute('aria-labelledby', inputLabel.id);
+      this.ensureId(inputLabel, 'label');
+      if (inputLabel.id) this.listBoxElement.setAttribute('aria-labelledby', inputLabel.id);
     }
 
     // Because we're handling that and the browser would show a duplicate native autocomplete dropdown
@@ -86,6 +113,7 @@ export class PostAutocomplete {
   }
 
   disconnectedCallback() {
+    this.effects.disconnect();
     this.detachInputListeners();
     this.detachListboxListeners();
   }

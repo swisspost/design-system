@@ -4,6 +4,9 @@
 
 Shared ESLint configurations used across the Swiss Post Design System.
 
+The React plugin does not yet declare ESLint 10 support. Its rules use ESLint's
+compatibility utilities until the plugin supports ESLint 10.
+
 ## Available Configurations
 
 | Configuration | Use for                                                  |
