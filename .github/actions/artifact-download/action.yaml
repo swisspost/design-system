@@ -77,19 +77,19 @@ runs:
       shell: bash
       run: |
         if [[ ! -f "$FOLDER/GHA-EVENT-ID" ]]; then
-          echo "Error: Event ID file missing"
+          echo "Error: Event ID file missing" >&2
           exit 1
         fi
 
         if [[ ! -f "$FOLDER/GHA-EVENT-ACTION" ]]; then
-          echo "Error: Event Action file missing"
+          echo "Error: Event Action file missing" >&2
           exit 1
         fi
 
         # Validate ID is numeric
         EVENT_ID=$(cat $FOLDER/GHA-EVENT-ID)
         if ! [[ "$EVENT_ID" =~ ^[0-9]*$ ]]; then
-          echo "Error: Invalid Event ID format"
+          echo "Error: Invalid Event ID format" >&2
           exit 1
         fi
 
@@ -111,12 +111,12 @@ runs:
         REAL_IDS=$(gh api "repos/${REPO}/commits/${HEAD_SHA}/pulls" --jq '.[].number' | tr -cd '0-9\n')
 
         if [[ -z "$REAL_IDS" ]]; then
-          echo "Error: Could not resolve a pull request for commit ${HEAD_SHA}"
+          echo "Error: Could not resolve a pull request for commit ${HEAD_SHA}" >&2
           exit 1
         fi
 
         if ! grep -qx "$CLAIMED_ID" <<< "$REAL_IDS"; then
-          echo "Error: Artifact PR number ($CLAIMED_ID) does not match the triggering pull request(s): $(echo "$REAL_IDS" | tr '\n' ' ')"
+          echo "Error: Artifact PR number ($CLAIMED_ID) does not match the triggering pull request(s): $(echo "$REAL_IDS" | tr '\n' ' ')" >&2
           exit 1
         fi
 
