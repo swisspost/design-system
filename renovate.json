@@ -37,7 +37,6 @@
         "@angular/*",
         "@angular-devkit/*",
         "angular-eslint",
-        "ng-packagr",
         "rxjs",
         "tslib",
         "zone.js"
