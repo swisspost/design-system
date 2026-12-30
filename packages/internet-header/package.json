@@ -51,6 +51,7 @@
     "@swisspost/design-system-styles": "workspace:*"
   },
   "devDependencies": {
+    "@typescript/native": "catalog:native",
     "@percy/cypress": "3.1.9",
     "@stencil/core": "4.45.8",
     "@stencil/sass": "3.3.4",
@@ -73,7 +74,7 @@
     "rimraf": "6.1.6",
     "sass": "2.3.0",
     "ts-jest": "catalog:jest",
-    "typescript": "catalog:"
+    "typescript": "catalog:typescript6"
   },
   "prettier": "@swisspost/design-system-prettier-config",
   "keywords": [

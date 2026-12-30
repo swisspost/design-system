@@ -125,6 +125,7 @@
     "imask": "7.6.1"
   },
   "devDependencies": {
+    "@typescript/native": "catalog:native",
     "@percy/cypress": "3.1.9",
     "@playwright/test": "catalog:",
     "@stencil/angular-output-target": "1.6.0",
@@ -154,7 +155,7 @@
     "sass": "2.3.0",
     "stylelint": "catalog:",
     "ts-node": "catalog:node",
-    "typescript": "catalog:"
+    "typescript": "catalog:typescript6"
   },
   "prettier": "@swisspost/design-system-prettier-config",
   "keywords": [

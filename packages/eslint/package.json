@@ -48,6 +48,7 @@
     "parse5-htmlparser2-tree-adapter": "7.1.0"
   },
   "devDependencies": {
+    "@typescript/native": "catalog:native",
     "@swisspost/design-system-eslint-config": "workspace:*",
     "@swisspost/design-system-prettier-config": "workspace:*",
     "@swisspost/design-system-tsconfig": "workspace:*",
@@ -61,7 +62,7 @@
     "prettier": "catalog:",
     "rimraf": "6.1.6",
     "ts-jest": "catalog:jest",
-    "typescript": "catalog:",
+    "typescript": "catalog:typescript6",
     "typescript-eslint": "8.77.0"
   },
   "prettier": "@swisspost/design-system-prettier-config",
