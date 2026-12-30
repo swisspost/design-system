@@ -497,13 +497,23 @@ export default function Home({ searchParams }: { readonly searchParams?: Promise
       <h2>Tooltip</h2>
       <PostTooltipTrigger for="tooltip-one">
         {/* The aria-describedby attribute need to be defined on the button already, otherwise we'll get a hydration error */}
-        <button className="btn btn-secondary btn-large" aria-describedby="undefined tooltip-one">
+        <button className="btn btn-secondary btn-large" aria-describedby="tooltip-one">
           Button
         </button>
       </PostTooltipTrigger>
       <PostTooltip id="tooltip-one" className="palette palette-accent" placement="top">
         Hi there 👋
       </PostTooltip>
+
+      <PostTooltipTrigger>
+        {/* Same here, but the attribute stays empty because the tooltip is linked as an element */}
+        <button className="btn btn-secondary btn-large" aria-describedby="">
+          Button with a wrapped tooltip
+        </button>
+        <PostTooltip className="palette palette-accent" placement="top">
+          Hi there 👋
+        </PostTooltip>
+      </PostTooltipTrigger>
     </>,
     excludedComponents,
   );

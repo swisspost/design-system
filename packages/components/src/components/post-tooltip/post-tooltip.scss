@@ -5,6 +5,9 @@ tokens.$default-map: components.$post-tooltip;
 
 :host {
   display: none;
+
+  // a tooltip wrapped in a post-tooltip-trigger must not inherit its pointer cursor
+  cursor: auto;
 }
 
 :host([open]) {
