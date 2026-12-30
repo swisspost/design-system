@@ -321,8 +321,7 @@ jobs:
                 peerDependencies
               },
               branchName: `release/v${oldMajor}`,
-              tagName: `@swisspost/design-system-styles@${release.oldVersion}`,
-              tagPattern: `@swisspost/design-system-styles@${oldMajor}.*`
+              tagName: `@swisspost/design-system-styles@${release.oldVersion}`
             }
 
       - name: Check if changset-release/main Branch exists
@@ -343,18 +342,11 @@ jobs:
         with:
           branch: changeset-release/${{ fromJSON(steps.release-data-pre.outputs.result).branchName }}
 
-      - name: Get previous Major Version Tag Name
-        id: previous-major-version
-        run: |
-          tagNameList=$(git tag --list ${{ fromJSON(steps.release-data-pre.outputs.result).tagPattern }} --sort="-refname")
-          set -- $tagNameList
-          echo "tagName=$1" >> $GITHUB_OUTPUT
-
       - name: Checkout previous Major Version
         if: fromJSON(steps.release-data-pre.outputs.result).isMajor == true
         uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8
         with:
-          ref: ${{ steps.release-branch-exists.outputs.exists == 'true' && fromJSON(steps.release-data-pre.outputs.result).branchName || steps.previous-major-version.outputs.tagName }}
+          ref: ${{ steps.release-branch-exists.outputs.exists == 'true' && fromJSON(steps.release-data-pre.outputs.result).branchName || fromJSON(steps.release-data-pre.outputs.result).tagName }}
 
       - name: Create Status Files
         if: fromJSON(steps.release-data-pre.outputs.result).isMajor == true
