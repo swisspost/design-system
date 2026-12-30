@@ -58,6 +58,15 @@ minimumReleaseAge: 4320 # 3d * 24h * 60m = 4320m (following upstream)
 strictPeerDependencies: false
 saveExact: true
 
+packageExtensions:
+  # Next.js declarations import React types without declaring them.
+  next:
+    peerDependencies:
+      '@types/react': '*'
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+
 overrides:
   'cypress-axe>cypress:peer': '16'
   'zone.js:peer': '>=0.14'
