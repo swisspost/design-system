@@ -1,6 +1,6 @@
 {
   "name": "@swisspost/design-system-tsconfig",
-  "version": "10.12.0",
+  "version": "10.13.0",
   "description": "Shared TypeScript configurations for the Swiss Post Design System.",
   "author": "Swiss Post <design-system@post.ch>",
   "license": "Apache-2.0",

@@ -1,5 +1,11 @@
 # @swisspost/design-system-eslint
 
+## 10.13.0
+
+### Patch Changes
+
+- Fix the HTML parser's global scope for ESLint 10. Preserve the underlying error when the internet header configuration URL is invalid. (by [@gfellerph](https://github.com/gfellerph) with [#9271](https://github.com/swisspost/design-system/pull/9271))
+
 ## 10.12.0
 
 ## 10.11.0
