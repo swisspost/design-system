@@ -392,8 +392,15 @@ export default function Home({ searchParams }: { readonly searchParams?: Promise
 
       <h2>Popover</h2>
       <PostPopoverTrigger for="popover-one">
-        {/* The aria-expanded attribute need to be defined on the trigger already, otherwise nextjs will report a hydration error */}
-        <button className="btn btn-secondary btn-large">Click here to see a popover</button>
+        {/* The aria attributes need to be defined on the button already, otherwise nextjs will report a hydration error */}
+        <button
+          className="btn btn-secondary btn-large"
+          aria-expanded="false"
+          aria-haspopup="true"
+          aria-controls="popover-one"
+        >
+          Click here to see a popover
+        </button>
       </PostPopoverTrigger>
       <PostPopover
         className="palette palette-alternate"

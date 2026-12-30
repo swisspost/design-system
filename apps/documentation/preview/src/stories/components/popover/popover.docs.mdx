@@ -29,6 +29,10 @@ The `<post-popover>` can be nested within the `<post-popover-trigger>` to establ
 
 <Canvas sourceState="shown" of={PopoverStories.Wrapped} />
 
+## Server-side rendering
+
+The `<post-popover-trigger>` adds the `aria-expanded`, `aria-haspopup` and `aria-controls` attributes to its trigger element. In server-side rendered applications (e.g. Next.js), this can happen before the framework hydrates the page and cause a hydration warning. To avoid it, add the attributes to the trigger element yourself: `aria-expanded="false"`, `aria-haspopup="true"` and `aria-controls` with the `id` of the popover. The trigger keeps them up to date.
+
 <ComponentsPackageInstall component="<post-popover>" />
 
 <StyleImports stylesheets={['palette']} webComponents />
