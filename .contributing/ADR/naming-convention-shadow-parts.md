@@ -4,7 +4,7 @@
 
 Discussion: <https://github.com/swisspost/design-system/discussions/6703>
 
-Consumers style the internals of web components through CSS Shadow Parts (`::part()`). Generic part names like `button`, `menu` or `content` are short and can target several components at once. However, global styles for another part with the same name, for example from a third-party library, can unintentionally override Design System components.
+Consumers are able to style the internals of web components through CSS Shadow Parts (`::part()`) where we specified the parts. Generic part names like `button`, `menu` or `content` are short and can target several components at once. However, global styles for another part with the same name, for example from a third-party library, can unintentionally override Design System components.
 
 The team voted on the options in a [poll](https://github.com/swisspost/design-system/discussions/6705).
 
