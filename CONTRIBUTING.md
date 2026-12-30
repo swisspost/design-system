@@ -5,6 +5,14 @@ These contribution guidelines apply to this repository in general and describe h
 - [Angular Demo](./packages/demo/README.md)
 - [Design System Styles](./packages/styles/CONTRIBUTING.md)
 
+## Submitting issues and requests
+
+We are happy to receive your input. You can submit your issues to our [GitHub repository](https://github.com/swisspost/design-system/issues). If you're rather looking for help, don't hesitate to open a discussion on [GitHub discussions](https://github.com/swisspost/design-system/discussions).
+
+When you're planning to work on bigger changes, please reach out to someone from the core team to plan your change.
+
+If you would like to contribute a new component, have a look at the [acceptance criteria for new components](#acceptance-criteria-for-new-components) first, so you know what to expect.
+
 ## Setup
 
 To set up the repo for local development, please follow the [Design System Local Setup Guide](https://github.com/swisspost/design-system/wiki/How-to-set-up-the-Design-System-Repo)
@@ -149,12 +157,6 @@ Measure performance, gather feedback, analyse usage and identify the biggest pot
 
 Optimize where you have the biggest impact. Are your tests still green? Great job.
 
-## Submitting issues and requests
-
-We are happy to receive your input. You can submit your issues to our [GitHub repository](https://github.com/swisspost/design-system/issues). If you're rather looking for help, don't hesitate to open a discussion on [GitHub discussions](https://github.com/swisspost/design-system/discussions).
-
-When you're planning to work on bigger changes, please reach out to someone from the core team to plan your change.
-
 ## Adding a new package to the monorepo
 
 When a new package is added to the repo, a few things need to be taken care of.
@@ -200,6 +202,41 @@ When a new package is added to the repo, a few things need to be taken care of.
 
 ## Authoring web-components
 
+### Acceptance criteria for new components
+
+A new component must meet the following criteria before it can be released.
+
+#### Design
+
+- It is designed in Figma
+- It uses design tokens
+- It works on light and dark backgrounds
+- It works on screen sizes from 320px to at least 1920px
+- It handles overflowing content, like long text or many items
+
+#### Compatibility
+
+- It works in all browsers used by customers of the Post (at least 0.1% usage share in the last 3 months, see [browser analytics](https://datastudio.google.com/u/0/reporting/f148378f-8d33-4ea5-a86b-f6360001b4ce/page/WJifC))
+- It is framework agnostic and tested with Angular, React and basic JavaScript
+- It can be rendered on the server in Next.js
+- It can be used standalone. Dependencies on other components are either documented or included automatically
+- It works in different contexts, like inside a container or nested in other components. If valid, other components can be nested inside it
+
+#### Accessibility
+
+- It meets at least WCAG 2.1 AA
+- It can be used with a mouse, touch, keyboard, screen reader and screen magnifier
+- It works in Windows High Contrast Mode
+- It scales with the font size settings of the browser
+
+#### Tests and documentation
+
+- It has unit tests, if applicable
+- It has integration tests in Angular, React (Next.js) and vanilla fixtures with Playwright
+- It is documented in Storybook with all variants, accessibility guidance and installation instructions
+#### Expected investment
+
+Changes to the Design System affect a lot of teams, therefore we're carefully reviewing each change. Expect at least one round of fixes, potentially more for more complex contributions.
 ### CSS Custom Properties
 
 As per resolution of the [discussion about sass variables vs. CSS custom properties](https://github.com/swisspost/design-system/discussions/1380), CSS custom properties should be used if they provide meaningful ways to interact with the component. Per default, not every possible value should be a custom property.
