@@ -248,6 +248,7 @@ function renderDatePickerContent(
         max=${isoStringPattern.test(args.max) ? args.max : nothing}
         locale=${args.locale || nothing}
         text-toggle-calendar=${args.textToggleCalendar}
+        text-close=${args.textClose || nothing}
         text-next-decade=${args.textNextDecade}
         text-next-month=${args.textNextMonth}
         text-next-year=${args.textNextYear}
