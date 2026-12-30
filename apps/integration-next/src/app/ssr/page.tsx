@@ -171,10 +171,17 @@ export default function Home({ searchParams }: { readonly searchParams?: Promise
             id="autocomplete-country"
             className="form-control"
             placeholder="Search for a country"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-controls="autocomplete-country-listbox"
+            aria-expanded="false"
+            autoComplete="off"
           />
-          <label htmlFor="autocomplete-country">Country</label>
+          <label id="autocomplete-country-label" htmlFor="autocomplete-country">
+            Country
+          </label>
         </div>
-        <PostListbox>
+        <PostListbox id="autocomplete-country-listbox">
           <PostListboxOption value="Switzerland"></PostListboxOption>
           <PostListboxOption value="Germany"></PostListboxOption>
           <PostListboxOption value="France"></PostListboxOption>

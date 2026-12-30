@@ -43,6 +43,10 @@ results asynchronously or apply your own filtering logic, you can listen to the 
 
 <Controls of={ListboxOptionStories.Default} />
 
+## Server-side rendering
+
+The `<post-autocomplete>` adds the `role`, `aria-autocomplete`, `aria-controls`, `aria-expanded` and `autocomplete` attributes to the slotted `<input>`, and an `id` to its `<label>`. In server-side rendered applications (e.g. Next.js), this can happen before the framework hydrates the page and cause a hydration warning. To avoid it, add an `id` to the `<post-listbox>` and to the label, and add these attributes to the input yourself: `role="combobox"`, `aria-autocomplete="list"`, `aria-controls` with the `id` of the listbox, `aria-expanded="false"` and `autocomplete="off"`. The component keeps the attributes up to date.
+
 <ComponentsPackageInstall component="<post-autocomplete>" />
 
 <StyleImports stylesheets={['form-input']} features={['validation']} webComponents />

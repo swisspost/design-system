@@ -4,7 +4,6 @@
  * here that no longer causes an error, so this list can only shrink.
  */
 export const KNOWN_HYDRATION_ERRORS: Record<string, string> = {
-  'post-autocomplete': '#9134',
   'post-collapsible-trigger': '#9132',
   'post-date-picker': '#9133',
   'post-language-menu-item': '#9135',
