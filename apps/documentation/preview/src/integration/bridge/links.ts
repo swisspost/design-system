@@ -25,6 +25,20 @@ export function interceptPageLinks(shellOrigin: string, navigate: (href: string)
 
     if (anchor.getAttribute('href')?.startsWith('#') || isLinkToCurrentPage(url, shellOrigin)) {
       event.preventDefault();
+      const target = document.getElementById(decodeUrlComponent(url.hash.slice(1)));
+      if (target) {
+        if (target.tabIndex < 0 && !target.hasAttribute('tabindex')) {
+          target.setAttribute('tabindex', '-1');
+          target.addEventListener(
+            'blur',
+            () => {
+              if (target.getAttribute('tabindex') === '-1') target.removeAttribute('tabindex');
+            },
+            { once: true },
+          );
+        }
+        target.focus({ preventScroll: true });
+      }
       navigate(url.hash);
       return;
     }
