@@ -1,5 +1,9 @@
 # @swisspost/design-system-icons
 
+## 10.13.0
+
+No changes in this release.
+
 ## 10.12.0
 
 ### Minor Changes

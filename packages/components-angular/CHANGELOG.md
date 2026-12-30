@@ -1,5 +1,13 @@
 # @swisspost/design-system-components-angular
 
+## 10.13.0
+
+### Patch Changes
+
+- Replace the deprecated ng-packagr builder with Angular's library builder without changing the package entry points. (by [@gfellerph](https://github.com/gfellerph) with [#9287](https://github.com/swisspost/design-system/pull/9287))
+- Updated dependencies:
+  - @swisspost/design-system-components@10.13.0
+
 ## 10.12.0
 
 ### Patch Changes

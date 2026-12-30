@@ -1,5 +1,11 @@
 # @swisspost/design-system-theme-ag-grid
 
+## 10.13.0
+
+### Minor Changes
+
+- Support AG Grid versions 33.3.2 through 37. (by [@renovate](https://github.com/apps/renovate) and [@gfellerph](https://github.com/gfellerph) with [#9262](https://github.com/swisspost/design-system/pull/9262))
+
 ## 10.12.0
 
 ## 10.11.0
