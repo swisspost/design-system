@@ -3,6 +3,7 @@ import { AnimationOptions } from '@/animations/types';
 import { SwitchVariant } from '@/components';
 import { Required, Type } from '@/utils';
 import { breakpoint, Device } from '@/utils/breakpoints';
+import { EffectManager } from '@/utils/effect-manager';
 import { EventFrom } from '@/utils/event-from';
 import { getDeepFocusableChildren } from '@/utils/get-focusable-children';
 import { version } from '@root/package.json';
@@ -18,7 +19,6 @@ import {
   State,
   Watch,
 } from '@stencil/core';
-import { throttle } from 'throttle-debounce';
 
 /**
  * @slot post-logo - Should be used together with the `<post-logo>` component.
@@ -56,7 +56,9 @@ export class PostHeader {
   private scrollMax = Infinity;
   private lastScrollTop: number;
   private scrollPosition = 0;
-  private readonly throttledResize = throttle(50, () => this.updateLocalHeaderHeight());
+
+  private readonly effects = new EffectManager(this);
+  private readonly throttledResize = this.effects.throttle(this.updateLocalHeaderHeight, 50);
 
   private get hasBurgerMenu(): boolean {
     return (
@@ -215,6 +217,8 @@ export class PostHeader {
 
   // Clean up possible side effects when post-header is disconnected
   disconnectedCallback() {
+    this.effects.disconnect();
+
     globalThis.removeEventListener('postBreakpoint:device', this.breakpointChange);
     globalThis.removeEventListener('resize', this.throttledResize);
     this.scrollEventTarget?.removeEventListener('scroll', this.onScroll);

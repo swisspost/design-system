@@ -43,6 +43,9 @@ jspm_packages
 /playwright/.cache/
 /playwright/results/
 
+# Vitest
+/.vitest/
+
 # Written by `next dev`, see `agentRules` in next.config.mjs
 AGENTS.md
 CLAUDE.md

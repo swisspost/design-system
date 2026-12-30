@@ -105,6 +105,11 @@
       "matchUpdateTypes": ["digest", "patch", "minor", "major"]
     },
     {
+      "groupName": "Vite",
+      "matchPackageNames": ["vite", "vitest", "@vitest/*"],
+      "matchUpdateTypes": ["digest", "patch", "minor", "major"]
+    },
+    {
       "groupName": "parse5",
       "matchPackageNames": ["parse5", "/^parse5-/"],
       "matchUpdateTypes": ["digest", "patch", "minor", "major"]

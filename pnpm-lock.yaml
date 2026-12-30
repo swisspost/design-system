@@ -254,6 +254,9 @@ catalogs:
     vite:
       specifier: 8.4.6
       version: 8.4.6
+    vitest:
+      specifier: 5.1.2
+      version: 5.1.2
   jest:
     '@types/jest':
       specifier: 30.0.0
@@ -296,6 +299,8 @@ catalogs:
       version: 29.7.0
 
 overrides:
+  cypress-axe>cypress:peer: '16'
+  zone.js:peer: '>=0.14'
   browserslist: '>=4.27.0'
   form-data@>=4.0.0 <4.0.4: 4.0.7
   vite@>=8.3.0 <8.3.7: 8.4.6
@@ -627,8 +632,11 @@ importers:
       typescript:
         specifier: 'catalog:'
         version: 6.0.3
+      vite:
+        specifier: 'catalog:'
+        version: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(yaml@2.9.1)
       vitest:
-        specifier: 5.1.2
+        specifier: 'catalog:'
         version: 5.1.2(@types/node@26.6.12)(jsdom@27.4.0(supports-color@11.0.0))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(yaml@2.9.1))
 
   packages/changelog-github:
@@ -671,8 +679,8 @@ importers:
         specifier: 0.2.13
         version: 0.2.13
       '@oddbird/popover-polyfill':
-        specifier: 0.6.0
-        version: 0.6.0
+        specifier: 0.7.3
+        version: 0.7.3
       '@stencil/core':
         specifier: 4.45.8
         version: 4.45.8
@@ -776,9 +784,6 @@ importers:
       stylelint:
         specifier: 'catalog:'
         version: 18.3.0
-      throttle-debounce:
-        specifier: 5.0.2
-        version: 5.0.2
       ts-node:
         specifier: catalog:node
         version: 10.9.2(@types/node@26.6.12)(typescript@6.0.3)
@@ -958,8 +963,8 @@ importers:
         specifier: catalog:jest
         version: 30.5.2(@types/node@26.6.12)(esbuild-register@3.6.0(esbuild@0.28.2)(supports-color@11.0.0))(supports-color@11.0.0)(ts-node@10.9.2(@types/node@26.6.12)(typescript@6.0.3))
       parse5:
-        specifier: 7.3.0
-        version: 7.3.0
+        specifier: 8.1.1
+        version: 8.1.1
       prettier:
         specifier: 'catalog:'
         version: 3.10.3
@@ -1566,7 +1571,7 @@ packages:
     peerDependencies:
       '@angular/compiler': 21.2.28
       rxjs: ^6.5.3 || ^7.4.0
-      zone.js: ~0.15.0 || ~0.16.0
+      zone.js: '>=0.14'
     peerDependenciesMeta:
       '@angular/compiler':
         optional: true
@@ -1579,7 +1584,7 @@ packages:
     peerDependencies:
       '@angular/compiler': 22.3.4
       rxjs: ^6.5.3 || ^7.4.0
-      zone.js: ~0.15.0 || ~0.16.0
+      zone.js: '>=0.14'
     peerDependenciesMeta:
       '@angular/compiler':
         optional: true
@@ -3622,8 +3627,8 @@ packages:
     resolution: {integrity: sha512-fDvd0c/hc1EG7bKmKlCYSjnLnZCONg5m425oR/suBOs/jVCpoKj3K2sCdCCw6VNJkWM6bnlPFZ9xfNB+5yLn2Q==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
 
-  '@oddbird/popover-polyfill@0.6.0':
-    resolution: {integrity: sha512-pbuLPpoGnAp2W0RIt5Wbinq0CHTAMm6qpYj4n/QfamFtmkgNS3R1hr58CikfBGuqSzeUkKxVtKuPnPD/4s7QXQ==}
+  '@oddbird/popover-polyfill@0.7.3':
+    resolution: {integrity: sha512-uOY7RLqS1M12u+EzZHQ8vPSh3NjwDlb4qwJ1WDzQ0inZ14+47Vv0NNs+1Lh4PtX1nLiiCbfJyIxPRHsgBTvhvg==}
 
   '@open-wc/lit-helpers@0.7.0':
     resolution: {integrity: sha512-4NBlx5ve0EvZplCRJbESm0MdMbRCw16alP2y76KAAAwzmFFXXrUj5hFwhw55+sSg5qaRRx6sY+s7usKgnNo3TQ==}
@@ -5989,7 +5994,7 @@ packages:
     engines: {node: '>=10'}
     peerDependencies:
       axe-core: ^3 || ^4
-      cypress: ^10 || ^11 || ^12 || ^13 || ^14 || ^15
+      cypress: '16'
 
   cypress-real-events@1.15.1:
     resolution: {integrity: sha512-BiTyqYcNHiIFWfSLRn3H+TgTvpnTGOKfl4Brz51yeSGKMxBbD60wtRQw31nII00yQ67Xg3C18mU8lqUxDN3OUA==}
@@ -10138,10 +10143,6 @@ packages:
     peerDependencies:
       tslib: ^2
 
-  throttle-debounce@5.0.2:
-    resolution: {integrity: sha512-B71/4oyj61iNH0KeCamLuE2rmKuTO5byTOSVwECM5FA7TiAiAW+UqTKZ9ERueC4qvgSttUhdmq1mXC3kJqGX7A==}
-    engines: {node: '>=12.22'}
-
   throttleit@1.0.1:
     resolution: {integrity: sha512-vDZpf9Chs9mAdfY046mcPt8fg5QSZr37hEH4TXYBnDF+izxgrbRGUAAaBvIk/fJm9aOFCGFd1EsNg5AZCbnQCQ==}
 
@@ -13710,7 +13711,7 @@ snapshots:
     dependencies:
       which: 7.0.0
 
-  '@oddbird/popover-polyfill@0.6.0': {}
+  '@oddbird/popover-polyfill@0.7.3': {}
 
   '@open-wc/lit-helpers@0.7.0(lit@3.3.3)':
     dependencies:
@@ -21872,8 +21873,6 @@ snapshots:
   thingies@2.6.1(tslib@2.9.1):
     dependencies:
       tslib: 2.9.1
-
-  throttle-debounce@5.0.2: {}
 
   throttleit@1.0.1: {}
 
