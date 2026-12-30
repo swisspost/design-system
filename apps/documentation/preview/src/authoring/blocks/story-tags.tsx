@@ -38,11 +38,13 @@ export default function StoryTags({ meta }: { meta: MetaComponent }) {
       <a
         key={id}
         href={data.links.docs.href}
-        className="tag tag-sm mt-0 mb-24 text-decoration-none"
+        className="palette palette-alternate d-inline-flex rounded-4 mt-0 mb-24 text-decoration-none"
         aria-label={data.links.docs.ariaLabel}
       >
-        <PostIcon name="parcel"></PostIcon>
-        {data.npmName}
+        <span className="tag tag-sm">
+          <PostIcon name="parcel"></PostIcon>
+          {data.npmName}
+        </span>
       </a>,
     );
   }

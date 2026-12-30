@@ -39,8 +39,21 @@ export class PostListbox {
     this.registerOptions();
   }
 
+  componentDidLoad() {
+    this.popoverContainer?.addEventListener('postShow', this.handlePopoverShow);
+  }
+
+  disconnectedCallback() {
+    this.popoverContainer?.removeEventListener('postShow', this.handlePopoverShow);
+  }
+
   private readonly registerOptions = () => {
     this.visibleOptions = this.options;
+  };
+
+  private readonly handlePopoverShow = () => {
+    const activeOption = this.visibleOptions[this.highlightedIndex];
+    activeOption?.scrollIntoView({ behavior: 'smooth', block: 'end' });
   };
 
   private readonly updateSelection = (value?: string) => {
@@ -126,7 +139,7 @@ export class PostListbox {
         break;
       case 'up':
         this.highlightedIndex =
-          (this.highlightedIndex - 1 + this.visibleOptions.length) % this.visibleOptions.length;
+          this.highlightedIndex > 0 ? this.highlightedIndex - 1 : this.visibleOptions.length - 1;
         break;
       case 'down':
         this.highlightedIndex = (this.highlightedIndex + 1) % this.visibleOptions.length;
@@ -164,7 +177,13 @@ export class PostListbox {
   render() {
     return (
       <Host data-version={version} role="listbox">
-        <post-popovercontainer placement="bottom-start" ref={el => (this.popoverContainer = el)}>
+        <post-popovercontainer
+          placement="bottom-start"
+          edgeGap={0}
+          offset={8}
+          autoResize
+          ref={el => (this.popoverContainer = el)}
+        >
           <slot name="blank-slate" />
           <slot />
         </post-popovercontainer>

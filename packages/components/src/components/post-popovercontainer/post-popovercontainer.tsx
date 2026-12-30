@@ -37,6 +37,7 @@ import { apply, isSupported } from '@oddbird/popover-polyfill/fn';
 
 const AVAILABLE_WIDTH_PROPERTY = '--post-popovercontainer-available-width';
 const AVAILABLE_HEIGHT_PROPERTY = '--post-popovercontainer-available-height';
+const ANCHOR_WIDTH_PROPERTY = '--post-popovercontainer-anchor-width';
 const SAFE_SPACE_PROPERTY = '--post-popovercontainer-safe-space';
 
 /**
@@ -294,6 +295,7 @@ export class PostPopovercontainer {
 
     this.host.style.removeProperty(AVAILABLE_WIDTH_PROPERTY);
     this.host.style.removeProperty(AVAILABLE_HEIGHT_PROPERTY);
+    this.host.style.removeProperty(ANCHOR_WIDTH_PROPERTY);
     this.host.style.removeProperty(SAFE_SPACE_PROPERTY);
 
     this.postToggle.emit({ isOpen: false });
@@ -316,6 +318,11 @@ export class PostPopovercontainer {
    * @param withSize - Whether to resize the popover based on the available space.
    */
   private async updatePosition(withSize: boolean = false) {
+    if (!this.anchorRef) return;
+    this.host.style.setProperty(
+      ANCHOR_WIDTH_PROPERTY,
+      `${this.anchorRef.getBoundingClientRect().width}px`,
+    );
     const { x, y, middlewareData, placement } = await this.computePosition(withSize);
 
     // Hide the popover if the anchor is outside the scrollport.
