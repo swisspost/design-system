@@ -718,9 +718,6 @@ importers:
       '@swisspost/design-system-cypress-config':
         specifier: workspace:*
         version: link:../../tooling/cypress
-      '@swisspost/design-system-eslint':
-        specifier: workspace:*
-        version: link:../eslint
       '@swisspost/design-system-eslint-config':
         specifier: workspace:*
         version: link:../../tooling/eslint
@@ -1318,6 +1315,9 @@ importers:
       '@stencil/eslint-plugin':
         specifier: 1.4.2
         version: 1.4.2(@stencil/core@4.45.8)(@typescript-eslint/eslint-plugin@8.77.0(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0))(supports-color@11.0.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0))(supports-color@11.0.0)(typescript@6.0.3))(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0))(supports-color@11.0.0)(typescript@6.0.3))(eslint-plugin-react@7.37.5(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0)))(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0))(supports-color@11.0.0)(typescript@6.0.3)
+      '@typescript-eslint/utils':
+        specifier: 8.77.0
+        version: 8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0))(supports-color@11.0.0)(typescript@6.0.3)
       angular-eslint:
         specifier: catalog:angular
         version: 22.9.0(chokidar@6.0.1)(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0))(supports-color@11.0.0)(typescript-eslint@8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0))(supports-color@11.0.0)(typescript@6.0.3))(typescript@6.0.3)

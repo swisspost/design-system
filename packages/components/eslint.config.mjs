@@ -4,9 +4,8 @@ import post from '@swisspost/design-system-eslint-config/base';
 import postCypress from '@swisspost/design-system-eslint-config/cypress';
 import postJest from '@swisspost/design-system-eslint-config/jest';
 import postStencil from '@swisspost/design-system-eslint-config/stencil';
+import postStencilComponents from '@swisspost/design-system-eslint-config/stencil-components';
 import postUnicorn from '@swisspost/design-system-eslint-config/unicorn';
-
-import postDesignSystem from '@swisspost/design-system-eslint';
 
 export default defineConfig(
   globalIgnores([
@@ -26,7 +25,7 @@ export default defineConfig(
   postCypress,
   postJest,
   postUnicorn,
-  postDesignSystem.configs.stencilRecommended,
+  postStencilComponents,
   {
     // `environment.ts` intentionally uses `typeof global`/`window` to tell Node and browser apart.
     files: ['**/utils/environment.ts'],

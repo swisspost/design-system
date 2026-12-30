@@ -7,6 +7,7 @@ export const messageId = 'stencilComponentPartNaming';
 export default createRule({
   name,
   meta: {
+    deprecated: true,
     docs: {
       dir: 'ts',
       description:

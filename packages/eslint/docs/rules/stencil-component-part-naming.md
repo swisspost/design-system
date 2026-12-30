@@ -1,5 +1,9 @@
 # `stencil-component-part-naming`
 
+**Deprecated:** This maintainer rule will be removed from the published package in a future major
+release. Its internal replacement is documented in
+[`tooling/eslint/docs/rules/stencil-component-part-naming.md`](../../../../tooling/eslint/docs/rules/stencil-component-part-naming.md).
+
 Enforces that all CSS Shadow Parts in Stencil components use the `post-` prefix to avoid naming confusions with other components.
 
 - Type: problem

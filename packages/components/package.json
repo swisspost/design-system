@@ -131,7 +131,6 @@
     "@stencil/react-output-target": "1.5.3",
     "@stencil/sass": "3.3.4",
     "@swisspost/design-system-tokens": "workspace:*",
-    "@swisspost/design-system-eslint": "workspace:*",
     "@swisspost/design-system-eslint-config": "workspace:*",
     "@swisspost/design-system-prettier-config": "workspace:*",
     "@swisspost/design-system-stylelint-config": "workspace:*",

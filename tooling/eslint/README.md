@@ -9,17 +9,18 @@ compatibility utilities until the plugin supports ESLint 10.
 
 ## Available Configurations
 
-| Configuration | Use for                                                  |
-| ------------- | -------------------------------------------------------- |
-| `base`        | Options shared by all packages, **always include first** |
-| `angular`     | Angular libraries and applications                       |
-| `cypress`     | Cypress end-to-end tests                                 |
-| `jest`        | Jest unit tests                                          |
-| `mdx`         | MDX documentation files                                  |
-| `next`        | Next.js applications                                     |
-| `react`       | React libraries and applications                         |
-| `stencil`     | Stencil packages                                         |
-| `storybook`   | Storybook stories and configuration                      |
+| Configuration        | Use for                                                  |
+| -------------------- | -------------------------------------------------------- |
+| `base`               | Options shared by all packages, **always include first** |
+| `angular`            | Angular libraries and applications                       |
+| `cypress`            | Cypress end-to-end tests                                 |
+| `jest`               | Jest unit tests                                          |
+| `mdx`                | MDX documentation files                                  |
+| `next`               | Next.js applications                                     |
+| `react`              | React libraries and applications                         |
+| `stencil`            | Stencil packages                                         |
+| `stencil-components` | Internal rules for the design system components          |
+| `storybook`          | Storybook stories and configuration                      |
 
 ## Installation
 
