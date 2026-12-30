@@ -1,6 +1,7 @@
 import {
   getNativeValue,
   NativeInputMaskElement,
+  OverwritableMaskedDate,
 } from '@/components/post-date-picker/native-mask-element';
 import {
   BUDDHIST_CALENDAR_LOCALES,
@@ -19,6 +20,7 @@ import { Build, Component, Element, h, Host, Method, Prop, State, Watch } from '
 import AirDatepicker, { AirDatepickerOptions, AirDatepickerViews } from 'air-datepicker';
 import type { InputMask, Masked } from 'imask';
 import IMask from 'imask';
+import type { AppendFlags } from 'imask/esm/masked/base';
 import { mergeRenderCellResults, renderCellAccessibility } from './accessibility-utils';
 import { airDatepickerLocales } from './air-locales';
 import {
@@ -272,7 +274,7 @@ export class PostDatePicker {
   private singleMaskOptions!: {
     lazy: boolean;
     overwrite: boolean;
-    mask: typeof Date;
+    mask: typeof OverwritableMaskedDate;
     [key: string]: unknown;
   };
   private rangeMaskOptions!: {
@@ -380,21 +382,50 @@ export class PostDatePicker {
     return isValidDate(date) ? date : null;
   }
 
+  private isInLimits(date: Date): boolean {
+    return (!this.minDate || date >= this.minDate) && (!this.maxDate || date <= this.maxDate);
+  }
+
+  /**
+   * The ISO dates the form received last.
+   */
+  private get formDates(): string[] {
+    return JSON.parse(this._lastInputValue ?? '[]');
+  }
+
   /**
    * Check whether the mask accepts a date. Incomplete dates are accepted, so the user can keep typing.
    * `min` and `max` are read on every check, so the mask also follows them when they change later.
+   * @param index The position of the date in the field (0 for a single date or the start of a range, 1 for its end).
    */
-  private isDateAllowed(value: string, masked: Masked): boolean {
+  private isDateAllowed(
+    index: number,
+    value: string,
+    masked: Masked,
+    flags?: AppendFlags,
+  ): boolean {
     // Values set from code are not limited by `min` and `max`, like in a native date input
     if (this._isInternalUpdate || !masked.isComplete) return true;
 
-    const date = this.stringToDate(value);
-    const isInLimits =
-      (!this.minDate || date >= this.minDate) && (!this.maxDate || date <= this.maxDate);
+    // The user is still typing over an existing date, see `OverwritableMaskedDate`
+    if (flags?.tail) return true;
 
-    // A date the mask accepted before `min` or `max` changed stays in the field, like in a native
+    // A date the form already has stays in the field when `min` or `max` change, like in a native
     // date input. Otherwise, the mask would cut it off while the form still holds it.
-    return isInLimits || !!this.inputMask?.value.includes(value);
+    const date = this.stringToDate(value);
+    return this.isInLimits(date) || this.formDates[index] === dateToIso(date);
+  }
+
+  /**
+   * Run an update of the field that comes from code, so the mask does not limit it with `min` and `max`.
+   */
+  private runInternalUpdate(update: () => void) {
+    this._isInternalUpdate = true;
+    try {
+      update();
+    } finally {
+      this._isInternalUpdate = false;
+    }
   }
 
   private setupInputObserver() {
@@ -539,37 +570,28 @@ export class PostDatePicker {
   private pendingFocusDate: Date | null = null;
 
   private handleInputBlur = () => {
+    const [start, end] = this.getFieldDates();
+
     if (this.range) {
-      const parts = this.inputMask.value.split(this.dateFormatRangeSeparator);
-      const start = this.stringToDate(parts[0]);
-      const end = this.stringToDate(parts[1]);
-
-      const startValid = isValidDate(start);
-      const endValid = isValidDate(end);
-
-      if (startValid && endValid) {
+      if (start && end) {
         // Check if user entered dates in wrong order
         const reversed = start > end;
         this.skipOnSelectCount = reversed ? 0 : 2; // don't skip if reversed
         this.dpInstance.selectDate([start, end]);
         this.dpInstance.setViewDate(start);
-      } else if (startValid && !endValid) {
+      } else if (start) {
         this.dpInstance.clear();
         this.dpInstance.selectDate(start);
         this.dpInstance.setViewDate(start);
       } else {
         this.resetSelection();
       }
+    } else if (start) {
+      this.skipOnSelectCount = 1;
+      this.dpInstance.selectDate(start);
+      this.dpInstance.setViewDate(start);
     } else {
-      const date = this.stringToDate(this.inputMask.value);
-
-      if (isValidDate(date)) {
-        this.skipOnSelectCount = 1;
-        this.dpInstance.selectDate(date);
-        this.dpInstance.setViewDate(date);
-      } else {
-        this.resetSelection();
-      }
+      this.resetSelection();
     }
 
     this.emitInputEvents();
@@ -822,7 +844,7 @@ export class PostDatePicker {
     const maskPattern = this.dateFormat?.replace(DATE_FORMAT_SEPARATOR_REGEX, m => `${m}\``);
 
     const baseMaskOptions = {
-      mask: Date,
+      mask: OverwritableMaskedDate,
       pattern: maskPattern,
       format: this.dateToString.bind(this),
       parse: this.stringToDate.bind(this),
@@ -847,7 +869,7 @@ export class PostDatePicker {
           placeholderChar: Object.keys(DATE_FORMAT_MAP)[2],
         },
       },
-      validate: this.isDateAllowed.bind(this),
+      validate: this.isDateAllowed.bind(this, 0),
       autofix: true,
       eager: true,
     };
@@ -862,7 +884,7 @@ export class PostDatePicker {
       mask: `from\`${this.dateFormatRangeSeparator}to`,
       blocks: {
         from: { ...baseMaskOptions },
-        to: { ...baseMaskOptions },
+        to: { ...baseMaskOptions, validate: this.isDateAllowed.bind(this, 1) },
       },
       lazy: this.hasFloatingLabel(),
       overwrite: true,
@@ -891,12 +913,9 @@ export class PostDatePicker {
 
       if (this.dpInstance.selectedDates.length > 0) {
         // The value is restored from code, so the new mask must not cut it off with `min` or `max`
-        this._isInternalUpdate = true;
-        try {
+        this.runInternalUpdate(() => {
           this.inputMask.value = this.formatDatesForMask(this.dpInstance.selectedDates);
-        } finally {
-          this._isInternalUpdate = false;
-        }
+        });
       }
 
       // If the input was focused when the mask was recreated, keep the mask visible
@@ -919,29 +938,32 @@ export class PostDatePicker {
     });
   }
 
-  private getIsoDates(): string[] {
-    const nativeVal = getNativeValue(this.dpInput);
+  /**
+   * Get the date in the field, or the start and end date in range mode.
+   * A date is `null` if it is incomplete, does not exist or is outside of `min` and `max`.
+   */
+  private getFieldDates(): (Date | null)[] {
+    const nativeVal = getNativeValue(this.dpInput) ?? '';
+    const parts = this.range ? nativeVal.split(this.dateFormatRangeSeparator) : [nativeVal];
+    return parts.map(part => this.parseFieldDate(part));
+  }
+
+  private parseFieldDate(value: string): Date | null {
     const DIGITS_PER_DATE = 8; // dd(2) + mm(2) + yyyy(4)
+    if (value.replaceAll(/\D/g, '').length < DIGITS_PER_DATE) return null;
 
-    if (!this.range) {
-      const digits = nativeVal?.replaceAll(/\D/g, '') ?? '';
-      if (digits.length < DIGITS_PER_DATE) return [];
+    const date = this.stringToDate(value);
+    if (!isValidDate(date)) return null;
 
-      const date = this.stringToDate(nativeVal);
-      return date && isValidDate(date) ? [dateToIso(date)] : [];
-    }
+    const isAllowed =
+      this._isInternalUpdate || this.isInLimits(date) || this.formDates.includes(dateToIso(date));
+    return isAllowed ? date : null;
+  }
 
-    const parts = nativeVal?.split(this.dateFormatRangeSeparator) ?? [];
-    const startDigits = parts[0]?.replaceAll(/\D/g, '') ?? '';
-    const endDigits = parts[1]?.replaceAll(/\D/g, '') ?? '';
-
-    const start = startDigits.length >= DIGITS_PER_DATE ? this.stringToDate(parts[0]) : null;
-    const end = endDigits.length >= DIGITS_PER_DATE ? this.stringToDate(parts[1]) : null;
-
-    const result: string[] = [];
-    if (start && isValidDate(start)) result.push(dateToIso(start));
-    if (end && isValidDate(end)) result.push(dateToIso(end));
-    return result;
+  private getIsoDates(): string[] {
+    return this.getFieldDates()
+      .filter(date => !!date)
+      .map(date => dateToIso(date));
   }
 
   private getInputIsoValue(): string | string[] {
@@ -1091,7 +1113,9 @@ export class PostDatePicker {
           const isPartialRange = this.range && dates.length === 1;
 
           // Update the input mask value and emit events
-          this.inputMask.value = this.formatDatesForMask(dates);
+          this.runInternalUpdate(() => {
+            this.inputMask.value = this.formatDatesForMask(dates);
+          });
           this.emitInputEvents();
 
           // If range & only one date has been selected, user should stay in the DP
@@ -1126,7 +1150,7 @@ export class PostDatePicker {
   }
 
   private emitInputEvents() {
-    this.inputMask.updateValue();
+    this.runInternalUpdate(() => this.inputMask.updateValue());
 
     const currentValue = this.serializeIsoValue();
     if (currentValue === this._lastInputValue) {

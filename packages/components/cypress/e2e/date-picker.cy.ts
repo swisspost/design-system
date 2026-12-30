@@ -389,10 +389,63 @@ describe('date-picker', { includeShadowDom: true }, () => {
       cy.get('@input').should('have.value', '2027-05-05');
     });
 
+    it('should accept a new date when a date on the way is outside of "min" and "max"', () => {
+      addDatePicker({ min: '2026-01-01', max: '2026-12-20' });
+      typeDate('12122026');
+      cy.get('@input').blur();
+      // The first digit gives 22.12.2026
+      typeDate('25102026');
+      expectValue('2026-10-25');
+    });
+
+    it('should accept a new date when a date on the way does not exist', () => {
+      addDatePicker();
+      typeDate('30042026');
+      cy.get('@input').blur();
+      // The second digit gives 31.04.2026
+      typeDate('31052026');
+      expectValue('2026-05-31');
+    });
+
+    it('should let the user correct a date after "max"', () => {
+      addDatePicker({ max: '2026-12-31' });
+      cy.get('@input').then($input => {
+        ($input[0] as HTMLInputElement).value = '2027-05-05';
+      });
+      typeDate('10112026');
+      expectValue('2026-11-10');
+    });
+
+    it('should clear a date outside of "min" and "max" when the field loses focus', () => {
+      addDatePicker({ min: '2026-01-01', max: '2026-12-20' });
+      typeDate('12122026');
+      cy.get('@input').blur();
+      typeDate('2');
+      cy.get('@input').blur();
+      expectValue('');
+    });
+
     it('should not accept an end date after "max" in a range', () => {
       addDatePicker({ max: '2026-12-31', range: '' });
       typeDate('1012202612122027');
       expectValue(['2026-12-10']);
+    });
+
+    it('should not accept an end date after "max" that is equal to the start date', () => {
+      addDatePicker({ range: '' });
+      typeDate('12122027');
+      setProperty('max', '2026-12-31');
+      cy.realType('12122027');
+      expectValue(['2027-12-12']);
+    });
+
+    it('should keep a start date after "max" when the dates are in the wrong order', () => {
+      addDatePicker({ range: '' });
+      typeDate('12122027');
+      setProperty('max', '2026-12-31');
+      cy.realType('10122026');
+      cy.get('@input').blur();
+      expectValue(['2026-12-10', '2027-12-12']);
     });
   });
 
