@@ -10,6 +10,9 @@ cpSync(
 
 const nextConfig = {
   agentRules: false,
+  experimental: {
+    turbopackDetectGlobalVirtualStore: true,
+  },
   async redirects() {
     return [
       {

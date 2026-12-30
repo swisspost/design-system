@@ -309,6 +309,8 @@ overrides:
   source-map-resolve>decode-uri-component: 0.5.1
   '@gulp-sourcemaps/identity-map>postcss': 8.5.35
 
+packageExtensionsChecksum: sha256-DkuE6ZZuEH3ACWnpW8rY13yOJybAvK6ts2AzMrPzDcY=
+
 importers:
 
   .:
@@ -579,7 +581,7 @@ importers:
         version: link:../../packages/internet-header
       next:
         specifier: 16.5.3
-        version: 16.5.3(@babel/core@8.1.0)(@playwright/test@1.66.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.109.0)
+        version: 16.5.3(@babel/core@8.1.0)(@playwright/test@1.66.1)(@types/node@26.6.12)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.109.0)
       react:
         specifier: catalog:react
         version: 19.3.1
@@ -8462,6 +8464,7 @@ packages:
     peerDependencies:
       '@opentelemetry/api': ^1.1.0
       '@playwright/test': ^1.51.1
+      '@types/react': '*'
       babel-plugin-react-compiler: '*'
       react: ^18.2.0 || 19.0.0-rc-de68d2f4-20241204 || ^19.0.0
       react-dom: ^18.2.0 || 19.0.0-rc-de68d2f4-20241204 || ^19.0.0
@@ -8470,6 +8473,8 @@ packages:
       '@opentelemetry/api':
         optional: true
       '@playwright/test':
+        optional: true
+      '@types/react':
         optional: true
       babel-plugin-react-compiler:
         optional: true
@@ -19875,7 +19880,7 @@ snapshots:
 
   next-tick@1.1.0: {}
 
-  next@16.5.3(@babel/core@8.1.0)(@playwright/test@1.66.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.109.0):
+  next@16.5.3(@babel/core@8.1.0)(@playwright/test@1.66.1)(@types/node@26.6.12)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.109.0):
     dependencies:
       '@next/env': 16.5.3
       '@next/safe-image-optimization': 0.0.5
@@ -19896,6 +19901,7 @@ snapshots:
       '@next/swc-win32-arm64-msvc': 16.5.3
       '@next/swc-win32-x64-msvc': 16.5.3
       '@playwright/test': 1.66.1
+      '@types/react': 19.3.4
       sass: 1.109.0
       sharp: 0.35.6(@types/node@26.6.12)
     transitivePeerDependencies:
