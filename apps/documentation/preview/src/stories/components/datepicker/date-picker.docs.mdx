@@ -61,3 +61,10 @@ The following example shows a calendar where all Sundays are disabled:
 <Canvas sourceState="hidden" of={DatePickerStories.DisabledDates} />
 
 <Source code={DatePickerDisableSample} language="typescript" />
+
+## Server-side rendering
+
+The date picker adds `inputmode="numeric"` and `placeholder=" "` to its input when they are missing (not for the inline calendar).
+When you render the page on the server with a framework that hydrates it, such as Next.js, set these attributes on the input yourself.
+Otherwise, the framework may report a hydration error, because it finds attributes it did not render.
+You can use your own placeholder instead of `placeholder=" "`.
