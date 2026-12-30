@@ -6,6 +6,7 @@ export const name = 'stencil-strict-props-initialization';
 export default createRule({
   name,
   meta: {
+    deprecated: true,
     docs: {
       dir: 'ts',
       description:

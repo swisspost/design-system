@@ -8,6 +8,11 @@ ESLint rules for linting and migrating projects that use the Swiss Post Design S
 
 All rules offered by this package are documented individually in the [rules documentation](https://github.com/swisspost/design-system/blob/main/packages/eslint/docs/rules).
 
+The `stencil-strict-props-initialization`, `stencil-no-unreflected-required-props`, and
+`stencil-component-part-naming` rules are deprecated. They enforce internal maintainer conventions
+and will be removed in a future major release. They remain enabled in `stencilRecommended` for
+compatibility. Consumers can disable them in their ESLint configuration.
+
 ## Installation
 
 To install the package, run:

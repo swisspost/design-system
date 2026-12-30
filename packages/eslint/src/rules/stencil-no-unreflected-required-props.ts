@@ -8,6 +8,7 @@ export const messageId = 'stencilNoUnreflectedRequiredProps';
 export default createRule({
   name,
   meta: {
+    deprecated: true,
     docs: {
       dir: 'ts',
       description:
