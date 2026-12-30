@@ -657,6 +657,9 @@ importers:
       '@swisspost/design-system-tsconfig':
         specifier: workspace:*
         version: link:../../tooling/typescript
+      '@types/node':
+        specifier: catalog:node
+        version: 26.6.12
       eslint:
         specifier: 'catalog:'
         version: 10.17.0(jiti@2.7.0)(supports-color@11.0.0)
