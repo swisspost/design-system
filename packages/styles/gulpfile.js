@@ -130,7 +130,7 @@ gulp.task('sass', () => {
       gulpSass({
         style: 'compressed',
         loadPaths: options.loadPaths,
-        quietDeps: true,
+        quietDeps: false,
       }),
     )
     .pipe(gulpPostCss([autoprefixer()]))
@@ -147,7 +147,7 @@ gulp.task('sass:dev', () => {
     .pipe(
       gulpSass({
         loadPaths: options.loadPaths,
-        quietDeps: true,
+        quietDeps: false,
       }),
     )
     .pipe(gulpPostCss([autoprefixer()]))

@@ -1,4 +1,5 @@
-import { debounce, Required, Type } from '@/utils';
+import { Required, Type } from '@/utils';
+import { EffectManager } from '@/utils/effect-manager';
 import { version } from '@root/package.json';
 import {
   Build,
@@ -22,7 +23,8 @@ import {
   shadow: true,
 })
 export class PostAutocomplete {
-  private readonly debouncedHandleInput = debounce((event: Event) => {
+  private readonly effects = new EffectManager(this);
+  private readonly debouncedHandleInput = this.effects.debounce((event: Event) => {
     void this.handleInput(event);
   }, 250);
   private outputElement?: HTMLOutputElement;
@@ -111,6 +113,7 @@ export class PostAutocomplete {
   }
 
   disconnectedCallback() {
+    this.effects.disconnect();
     this.detachInputListeners();
     this.detachListboxListeners();
   }

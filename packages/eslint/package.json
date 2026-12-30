@@ -58,7 +58,7 @@
     "domhandler": "6.0.1",
     "eslint": "catalog:",
     "jest": "catalog:jest",
-    "parse5": "7.3.0",
+    "parse5": "8.1.1",
     "prettier": "catalog:",
     "rimraf": "6.1.6",
     "ts-jest": "catalog:jest",

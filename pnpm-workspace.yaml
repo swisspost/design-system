@@ -10,6 +10,7 @@ catalog:
   'stylelint': 18.3.0
   'typescript': 7.0.2
   'vite': 8.4.6
+  'vitest': 5.1.2
 
 catalogs:
   native:
@@ -44,7 +45,6 @@ catalogs:
     '@angular/platform-browser': 22.3.4
     '@angular/router': 22.3.4
     'angular-eslint': 22.9.0
-    'ng-packagr': 22.3.0
     'rxjs': 7.8.2
     'tslib': 2.9.1
     'zone.js': 0.16.4
@@ -62,13 +62,9 @@ minimumReleaseAge: 4320 # 3d * 24h * 60m = 4320m (following upstream)
 strictPeerDependencies: false
 saveExact: true
 
-peerDependencyRules:
-  ignoreMissing: []
-  allowedVersions:
-    cypress-axe>cypress: '16'
-    zone.js: '>=0.14'
-
 overrides:
+  'cypress-axe>cypress:peer': '16'
+  'zone.js:peer': '>=0.14'
   browserslist: '>=4.27.0'
   form-data@>=4.0.0 <4.0.4: 4.0.7
   'vite@>=8.3.0 <8.3.7': 8.4.6

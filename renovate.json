@@ -37,7 +37,6 @@
         "@angular/*",
         "@angular-devkit/*",
         "angular-eslint",
-        "ng-packagr",
         "rxjs",
         "tslib",
         "zone.js"
@@ -103,6 +102,11 @@
     {
       "groupName": "Stylelint",
       "matchPackageNames": ["/^stylelint/"],
+      "matchUpdateTypes": ["digest", "patch", "minor", "major"]
+    },
+    {
+      "groupName": "Vite",
+      "matchPackageNames": ["vite", "vitest", "@vitest/*"],
       "matchUpdateTypes": ["digest", "patch", "minor", "major"]
     },
     {

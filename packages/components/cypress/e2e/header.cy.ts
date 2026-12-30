@@ -297,6 +297,75 @@ describe('header', () => {
     });
   });
 
+  // The local header of this story only has a height on desktop
+  describe(
+    'local header height on window resize',
+    { viewportWidth: 1280, viewportHeight: 720 },
+    () => {
+      const HEIGHT_PROPERTY = '--post-local-header-expanded-height';
+      const OUTDATED_HEIGHT = '1px';
+
+      beforeEach(() => {
+        cy.getComponent('header', HEADER_ID);
+        cy.get('@header').shadow().find('.local-header').should('be.visible');
+      });
+
+      // The size of the local header does not change in these tests,
+      // so an outdated height can only be corrected by the resize handler
+      const setOutdatedHeight = (win: Window) => {
+        win.document.documentElement.style.setProperty(HEIGHT_PROPERTY, OUTDATED_HEIGHT);
+      };
+
+      const getHeight = () =>
+        cy.document().its('documentElement.style').invoke('getPropertyValue', HEIGHT_PROPERTY);
+
+      const checkHeightUpdate = () => {
+        cy.window().then(win => {
+          setOutdatedHeight(win);
+          win.dispatchEvent(new Event('resize'));
+        });
+
+        cy.get('@header')
+          .shadow()
+          .find('.local-header')
+          .then($localHeader => {
+            getHeight().should('eq', `${$localHeader[0].clientHeight}px`);
+          });
+      };
+
+      it('should update the height', () => {
+        checkHeightUpdate();
+      });
+
+      it('should update the height after reattaching header', () => {
+        cy.get('@header').then($header => {
+          const header = $header[0];
+          const { body } = header.ownerDocument;
+          header.remove();
+          body.prepend(header);
+        });
+
+        checkHeightUpdate();
+      });
+
+      it('should not update the height once the header is removed', () => {
+        cy.get('@header').then($header => {
+          const header = $header[0];
+          const win = header.ownerDocument.defaultView;
+
+          // The second event is throttled, so it is still pending when the header is removed
+          win.dispatchEvent(new Event('resize'));
+          win.dispatchEvent(new Event('resize'));
+          header.remove();
+          setOutdatedHeight(win);
+        });
+
+        cy.wait(200);
+        getHeight().should('eq', OUTDATED_HEIGHT);
+      });
+    },
+  );
+
   describe('responsive behavior', () => {
     describe('local navigation', () => {
       const localNavNextToTitle = 'slot[name="title"] + slot[name="local-nav"]';
