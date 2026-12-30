@@ -16,6 +16,7 @@
       "@swisspost/design-system-icons",
       "@swisspost/internet-header",
       "@swisspost/design-system-integration-next",
+      "@swisspost/design-system-integration-ag-grid",
       "@swisspost/design-system-styles",
       "@swisspost/design-system-styles-primeng",
       "@swisspost/design-system-theme-ag-grid",

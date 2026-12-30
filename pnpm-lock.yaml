@@ -481,6 +481,49 @@ importers:
         specifier: 6.1.1
         version: 6.1.1(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@2.3.0)(sass@1.109.0)(yaml@2.9.1))
 
+  apps/integration-ag-grid:
+    dependencies:
+      '@swisspost/design-system-styles':
+        specifier: workspace:*
+        version: link:../../packages/styles/dist
+      '@swisspost/design-system-theme-ag-grid':
+        specifier: workspace:*
+        version: link:../../packages/theme-ag-grid
+      ag-grid-community:
+        specifier: 37.0.0
+        version: 37.0.0
+    devDependencies:
+      '@playwright/test':
+        specifier: 'catalog:'
+        version: 1.66.1
+      '@swisspost/design-system-eslint-config':
+        specifier: workspace:*
+        version: link:../../tooling/eslint
+      '@swisspost/design-system-prettier-config':
+        specifier: workspace:*
+        version: link:../../tooling/prettier
+      '@swisspost/design-system-tsconfig':
+        specifier: workspace:*
+        version: link:../../tooling/typescript
+      '@types/node':
+        specifier: catalog:node
+        version: 26.6.12
+      eslint:
+        specifier: 'catalog:'
+        version: 10.17.0(jiti@2.7.0)(supports-color@11.0.0)
+      prettier:
+        specifier: 'catalog:'
+        version: 3.10.3
+      rimraf:
+        specifier: 6.1.6
+        version: 6.1.6
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      vite:
+        specifier: 'catalog:'
+        version: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.109.0)(yaml@2.9.1)
+
   apps/integration-angular:
     dependencies:
       '@angular/common':
@@ -1212,10 +1255,6 @@ importers:
         version: 5.9.3
 
   packages/theme-ag-grid:
-    dependencies:
-      ag-grid-community:
-        specifier: '>=33.3.2 <38'
-        version: 37.0.0
     devDependencies:
       '@swisspost/design-system-prettier-config':
         specifier: workspace:*
@@ -1223,6 +1262,9 @@ importers:
       '@swisspost/design-system-tsconfig':
         specifier: workspace:*
         version: link:../../tooling/typescript
+      ag-grid-community:
+        specifier: 37.0.0
+        version: 37.0.0
       prettier:
         specifier: 'catalog:'
         version: 3.10.3

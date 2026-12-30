@@ -44,6 +44,7 @@
   "devDependencies": {
     "@swisspost/design-system-prettier-config": "workspace:*",
     "@swisspost/design-system-tsconfig": "workspace:*",
+    "ag-grid-community": "37.0.0",
     "prettier": "catalog:",
     "typescript": "catalog:"
   },
