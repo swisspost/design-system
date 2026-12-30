@@ -23,6 +23,7 @@ test.describe('sorting', () => {
     await page.keyboard.press('Enter');
 
     await expect(quantity).toHaveAttribute('aria-sort', 'ascending');
-    await expect(cell(page, 0, 'quantity')).toHaveText('0');
+    // The second row, because the first one is already the lowest before sorting
+    await expect(cell(page, 1, 'quantity')).toHaveText('3');
   });
 });

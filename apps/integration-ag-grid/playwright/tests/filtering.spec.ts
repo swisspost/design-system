@@ -17,7 +17,10 @@ test.describe('filtering', () => {
     const quantityFloatingFilter = page.locator('[role="gridcell"]', {
       has: page.getByRole('spinbutton', { name: 'Quantity Filter Input' }),
     });
-    await quantityFloatingFilter.getByRole('button', { name: 'Open Filter Menu' }).click();
+    // Since v37 the label also contains the column name
+    await quantityFloatingFilter
+      .getByRole('button', { name: /^Open (Quantity )?Filter Menu$/ })
+      .click();
 
     await expect(page.getByRole('combobox', { name: 'Filtering operator' }).first()).toBeVisible();
     await page.getByRole('spinbutton', { name: 'Filter Value' }).first().fill('13');

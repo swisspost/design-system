@@ -1,6 +1,6 @@
 {
   "name": "@swisspost/design-system-integration-ag-grid",
-  "version": "10.11.0",
+  "version": "10.12.0",
   "description": "AG Grid integration test app for the Swiss Post Design System",
   "author": "Swiss Post <design-system@post.ch>",
   "license": "Apache-2.0",
@@ -30,21 +30,21 @@
     "playwright:install": "playwright install --with-deps chromium"
   },
   "dependencies": {
-    "@swisspost/design-system-styles": "workspace:10.11.0",
-    "@swisspost/design-system-theme-ag-grid": "workspace:10.11.0",
-    "ag-grid-community": "36.3.0"
+    "@swisspost/design-system-styles": "workspace:*",
+    "@swisspost/design-system-theme-ag-grid": "workspace:*",
+    "ag-grid-community": "37.0.0"
   },
   "devDependencies": {
     "@playwright/test": "catalog:",
-    "@swisspost/design-system-eslint-config": "workspace:10.11.0",
-    "@swisspost/design-system-prettier-config": "workspace:10.11.0",
-    "@swisspost/design-system-tsconfig": "workspace:10.11.0",
+    "@swisspost/design-system-eslint-config": "workspace:*",
+    "@swisspost/design-system-prettier-config": "workspace:*",
+    "@swisspost/design-system-tsconfig": "workspace:*",
     "@types/node": "catalog:node",
     "eslint": "catalog:",
     "prettier": "catalog:",
-    "rimraf": "6.1.4",
+    "rimraf": "6.1.6",
     "typescript": "catalog:",
-    "vite": "7.3.8"
+    "vite": "catalog:"
   },
   "prettier": "@swisspost/design-system-prettier-config"
 }

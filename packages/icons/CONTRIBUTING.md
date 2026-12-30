@@ -18,6 +18,8 @@ In order to start the workflow, run
   pnpm --filter design-system-icons fetchSVGs
 ```
 
+The published `design-system-icons fetch` command requires `--out <dir>` and preserves existing files except for matching generated filenames (see [README](./README.md)). The internal command above retains the package paths and cleans old outputs.
+
 This will call the API sequentially and download SVGs in batches of 100. Icons are named in numbers and each 1000 block has a different theme. There is a filter ignoring some icon ranges because they are not targeted at the web.
 
 ## The report
@@ -26,7 +28,7 @@ After downloading the whole set, a `report.json` is generated containing informa
 
 ## Transforming icons
 
-We're using [SVGO]() in order to normalize and minify SVG icons.
+We're using [SVGO](https://github.com/svg/svgo) in order to normalize and minify SVG icons.
 
 ## Reading the report
 

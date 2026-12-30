@@ -22,5 +22,7 @@ export default defineConfig({
     url: 'http://localhost:9230',
     reuseExistingServer: !process.env.CI,
     timeout: 120000,
+    // Lets Vite remove its lock when it stops, otherwise running the tests twice in a row fails
+    gracefulShutdown: { signal: 'SIGTERM', timeout: 5000 },
   },
 });

@@ -30,4 +30,4 @@ myOptions: GridOptions = {
 
 ## Compatibility
 
-The theme supports AG Grid (`ag-grid-community`) versions 33 to 36.
+The theme supports AG Grid (`ag-grid-community`) versions 33.3.2 to 37.

@@ -1,3 +1,5 @@
+import 'cypress-real-events';
+
 const MEGADROPDOWN_ID = '212efc4e-875b-4497-912d-d28c6baf32f5';
 
 function waitForAnimationsToFinish() {
@@ -112,7 +114,7 @@ describe('megadropdown', () => {
           cy.get('@megadropdown-trigger').then($trigger => dispatchTabKeyup($trigger.get(0), true));
 
           recordOpacityUntilHidden();
-          cy.get('@megadropdown-trigger').trigger('keydown', { key });
+          cy.realPress(key === ' ' ? 'Space' : 'Enter');
 
           cy.get('@megadropdown-container').should('be.hidden');
           cy.get('@megadropdown-trigger').should('have.attr', 'aria-expanded', 'false');

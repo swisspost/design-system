@@ -3,7 +3,7 @@ import { renderGlobalNavPrimary } from '../renderers/global-nav-primary';
 import { renderGlobalNavSecondary } from '../renderers/global-nav-secondary';
 import { renderJobControls } from '../renderers/job-controls';
 import { renderLanguageMenu } from '../renderers/language-menu';
-import { renderLoginLink } from '../renderers/login-link';
+import { renderLoginWidget } from '../renderers/login-widget';
 import { renderLogo } from '../renderers/logo';
 import { renderMainnavigation } from '../renderers/main-navigation';
 import { renderLocalNav } from '../renderers/local-nav';
@@ -17,7 +17,7 @@ const defaultRenderers = {
   renderGlobalNavSecondary,
   renderJobControls,
   renderLanguageMenu,
-  renderLoginLink,
+  renderLoginWidget,
   renderLogo,
   renderMainnavigation,
   renderLocalNav,

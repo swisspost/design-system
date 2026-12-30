@@ -1,6 +1,7 @@
 import { EventFrom, Required, Type } from '@/utils';
 import { version } from '@root/package.json';
 import { Build, Component, Element, h, Host, Listen, Prop, State } from '@stencil/core';
+import { EffectManager } from '@/utils/effect-manager';
 
 /**
  * @slot - Slot for the focusable element that toggles the megadropdown, usually a `<button>`.
@@ -13,7 +14,9 @@ import { Build, Component, Element, h, Host, Listen, Prop, State } from '@stenci
 export class PostMegadropdownTrigger {
   @Element() host: HTMLPostMegadropdownTriggerElement;
 
-  private mutationObserver: MutationObserver;
+  private readonly effects = new EffectManager(this);
+
+  private readonly mutationObserver = this.effects.createMutationObserver(this.cloneSlottedButton);
   private interactiveButton: HTMLButtonElement;
 
   @State() private isMegadropdownExpanded: boolean = false;
@@ -32,12 +35,25 @@ export class PostMegadropdownTrigger {
   @Type('string')
   for!: string;
 
-  componentWillRender() {
-    this.handleSlottedContentChanges();
+  connectedCallback() {
+    if (!Build.isBrowser) return;
+
+    this.mutationObserver.observe(this.host, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+    });
+
+    this.cloneSlottedButton();
+  }
+
+  componentWillLoad() {
+    // Runs on the server, so that the bold sizing copy is part of the SSR markup
+    this.cloneSlottedButton();
   }
 
   disconnectedCallback() {
-    if (this.mutationObserver) this.mutationObserver.disconnect();
+    this.effects.disconnect();
   }
 
   @Listen('postToggleMegadropdown', { target: 'document' })
@@ -51,7 +67,7 @@ export class PostMegadropdownTrigger {
       if (!haveBeenClosed || !event.detail.focusParent) return;
 
       // Focus on the trigger parent of the dropdown after it's closed if the close button had been clicked
-      setTimeout(() => {
+      this.effects.setTimeout(() => {
         this.interactiveButton.focus();
       }, 100);
     }
@@ -66,15 +82,6 @@ export class PostMegadropdownTrigger {
     }
 
     return ref as HTMLPostMegadropdownElement;
-  }
-
-  private handleSlottedContentChanges() {
-    if (Build.isServer) return;
-
-    this.cloneSlottedButton();
-
-    this.mutationObserver = new MutationObserver(this.cloneSlottedButton.bind(this));
-    this.mutationObserver.observe(this.host, { childList: true, subtree: true });
   }
 
   private cloneSlottedButton() {
@@ -108,10 +115,10 @@ export class PostMegadropdownTrigger {
           class={{ active: this.active }}
         >
           <span>
-            <span innerHTML={this.slottedContent}></span>
-            <span aria-hidden="true">
+            <span>
               <slot></slot>
             </span>
+            <span aria-hidden="true" innerHTML={this.slottedContent}></span>
           </span>
           <post-icon name="chevrondown"></post-icon>
         </button>

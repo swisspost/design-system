@@ -2,7 +2,6 @@ import { angularOutputTarget } from '@stencil/angular-output-target';
 import { Config } from '@stencil/core';
 import { reactOutputTarget } from '@stencil/react-output-target';
 import { sass } from '@stencil/sass';
-import postcss from 'rollup-plugin-postcss';
 import { angularValueAccessorBindings } from './.config/bindings.angular';
 import { airDatepickerLocalePlugin } from './.config/rollup-plugin.air-datepicker-locale';
 
@@ -74,6 +73,10 @@ export const config: Config = {
           src: '../node_modules/@swisspost/design-system-icons/public/post-icons/*.svg',
           dest: 'assets/icons',
         },
+        {
+          src: 'playground',
+          dest: 'playground',
+        },
       ],
       serviceWorker: null, // disable service workers,
     },
@@ -135,21 +138,15 @@ export const config: Config = {
     }),
   ],
   rollupPlugins: {
-    before: [
-      airDatepickerLocalePlugin(),
-      postcss({
-        use: {
-          sass: {
-            includePaths: ['node_modules'],
-          },
-          stylus: false,
-          less: false,
-        },
-      }),
-    ],
+    before: [airDatepickerLocalePlugin()],
   },
   testing: {
     setupFilesAfterEnv: ['<rootDir>/src/test-setup.ts'],
+    // Jest does not read the tsconfig `paths`, so component specs need these spelled out.
+    moduleNameMapper: {
+      '^@root/(.*)$': '<rootDir>/$1',
+      '^@/(.*)$': '<rootDir>/src/$1',
+    },
     testPathIgnorePatterns: [
       '<rootDir>/dist/',
       '<rootDir>/loader/',

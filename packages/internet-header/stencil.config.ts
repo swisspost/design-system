@@ -1,6 +1,5 @@
 import { Config } from '@stencil/core';
 import { sass } from '@stencil/sass';
-import scss from 'rollup-plugin-scss';
 
 export const config: Config = {
   namespace: 'swisspost-internet-header',
@@ -48,13 +47,6 @@ export const config: Config = {
       includePaths: ['node_modules'],
     }),
   ],
-  rollupPlugins: {
-    before: [
-      scss({
-        output: false,
-      }),
-    ],
-  },
   extras: {
     enableImportInjection: true,
   },

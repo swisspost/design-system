@@ -1,8 +1,5 @@
-import { test, expect, type Locator } from '@playwright/test';
+import { test, expect } from '@playwright/test';
 import { cell, gotoGrid } from '../support/grid';
-
-const borderColor = (locator: Locator) =>
-  locator.evaluate(element => getComputedStyle(element).borderTopColor);
 
 test.describe('keyboard navigation', () => {
   test('moves the focus between cells with the arrow keys', async ({ page }) => {
@@ -20,16 +17,14 @@ test.describe('keyboard navigation', () => {
 
   test('shows a visible focus indicator on the focused cell', async ({ page }) => {
     await gotoGrid(page);
+    const target = cell(page, 1, 'name');
+    const unfocused = await target.screenshot();
 
     await cell(page, 0, 'name').click();
     await page.keyboard.press('ArrowDown');
+    await expect(target).toBeFocused();
 
-    const focused = cell(page, 1, 'name');
-    await expect(focused).toBeFocused();
-
-    const focusedBorder = await borderColor(focused);
-    const unfocusedBorder = await borderColor(cell(page, 2, 'name'));
-    expect(focusedBorder).not.toBe('rgba(0, 0, 0, 0)');
-    expect(focusedBorder).not.toBe(unfocusedBorder);
+    // Compares pixels, because since v37 the focus border is drawn on top of the cell and not on the cell itself
+    expect((await target.screenshot()).equals(unfocused)).toBe(false);
   });
 });

@@ -3,5 +3,11 @@
   "compilerOptions": {
     "types": []
   },
-  "include": ["paths.ts", "preview/vite.config.ts", "preview/src/main.ts", "shell/vite.config.ts"]
+  "include": [
+    "paths.ts",
+    "eslint/*.mts",
+    "preview/vite.config.ts",
+    "preview/src/main.ts",
+    "shell/vite.config.ts"
+  ]
 }

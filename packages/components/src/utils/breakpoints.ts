@@ -22,15 +22,19 @@ class Breakpoint {
 
   private currentBreakpoint: BreakpointDefinition;
 
-  private resizeObserver: ResizeObserver | null = globalThis.ResizeObserver
-    ? new ResizeObserver(() => this.updateCurrentBreakpoint())
-    : null;
+  private resizeObserver: ResizeObserver | null = null;
 
-  constructor() {
-    if (this.resizeObserver) {
-      this.updateCurrentBreakpoint({ emitEvents: false });
-      this.resizeObserver.observe(document.body);
-    }
+  /**
+   * Starts observing the viewport and dispatching the `postBreakpoint:*` events on `window`.
+   * It is not started on module load, so the module stays free of side effects and can be
+   * tree-shaken. Calling it more than once has no effect.
+   */
+  public observe() {
+    if (this.resizeObserver || !globalThis.ResizeObserver || !globalThis.document?.body) return;
+
+    this.updateCurrentBreakpoint({ emitEvents: false });
+    this.resizeObserver = new ResizeObserver(() => this.updateCurrentBreakpoint());
+    this.resizeObserver.observe(document.body);
   }
 
   private updateCurrentBreakpoint = (options: { emitEvents: boolean } = { emitEvents: true }) => {
@@ -60,9 +64,10 @@ class Breakpoint {
   }
 
   public get<T extends BreakpointProperty>(property: T): BreakpointDefinition[T] {
+    this.observe();
     this.updateCurrentBreakpoint({ emitEvents: false });
     return this.currentBreakpoint[property];
   }
 }
 
-export const breakpoint = new Breakpoint();
+export const breakpoint = /* @__PURE__ */ new Breakpoint();

@@ -15,23 +15,17 @@ button {
   @include header-mx.nav-item-rotating-chevron;
 
   // Bellow styles prevent layout shifts caused by the real button toggling between normal and bold font-weights.
+  // Both copies share one grid cell, so the label always takes the width of the bold copy.
   > span {
-    position: relative;
+    display: inline-grid;
 
-    // The hidden text provides size to the host.
+    > span {
+      grid-area: 1 / 1;
+    }
+
     > span[aria-hidden] {
       font-weight: 700;
       visibility: hidden;
-
-      &:where(span:empty + *) {
-        visibility: visible;
-      }
-    }
-
-    // The visible text is positioned on top of the hidden one and adopts the same height and width.
-    > span:not([aria-hidden]) {
-      position: absolute;
-      inset: 0;
     }
   }
 
