@@ -7,6 +7,9 @@ on:
       - 'packages/components/**'
       - 'packages/components-react/**'
       - 'packages/components-angular/**'
+      - 'packages/optimusui-theme/**'
+      - 'packages/styles-primeng/**'
+      - 'apps/integration-angular/**'
       - 'apps/integration-next/**'
 
 permissions:

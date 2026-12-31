@@ -58,6 +58,14 @@
               "extractLicenses": false,
               "sourceMap": true,
               "namedChunks": true
+            },
+            "optimus": {
+              "fileReplacements": [
+                {
+                  "replace": "src/app/ui-integration.ts",
+                  "with": "src/app/ui-integration.optimus.ts"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"
@@ -70,6 +78,9 @@
             },
             "development": {
               "buildTarget": "integration-angular:build:development"
+            },
+            "optimus": {
+              "buildTarget": "integration-angular:build:development,optimus"
             }
           },
           "defaultConfiguration": "development"

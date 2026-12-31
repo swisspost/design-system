@@ -30,15 +30,18 @@
     "format:check": "prettier . --check --ignore-path .gitignore --ignore-path ../../.gitignore"
   },
   "dependencies": {
+    "@angular/cdk": "catalog:angular",
     "@angular/common": "catalog:angular",
     "@angular/compiler": "catalog:angular",
     "@angular/core": "catalog:angular",
     "@angular/forms": "catalog:angular",
     "@angular/platform-browser": "catalog:angular",
     "@angular/router": "catalog:angular",
+    "@openng/optimus-ui": "2.2.3",
     "@swisspost/design-system-components-angular": "workspace:*",
     "@swisspost/design-system-icons": "workspace:*",
     "@swisspost/design-system-styles": "workspace:*",
+    "@swisspost/design-system-optimusui-theme": "workspace:*",
     "@swisspost/design-system-styles-primeng": "workspace:*",
     "@swisspost/internet-header": "workspace:*",
     "primeng": "21.1.10",

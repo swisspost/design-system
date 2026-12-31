@@ -116,7 +116,8 @@
     "changeset:publish": "pnpm exec changeset publish",
     "changeset:version": "pnpm exec changeset version && pnpm install --lockfile-only",
     "theme-ag-grid:build": "pnpm --filter design-system-theme-ag-grid build",
-    "styles-primeng:build": "pnpm --filter design-system-styles-primeng build"
+    "styles-primeng:build": "pnpm --filter design-system-styles-primeng build",
+    "optimusui-theme:build": "pnpm --filter design-system-optimusui-theme build"
   },
   "devDependencies": {
     "@changesets/cli": "3.2.0",

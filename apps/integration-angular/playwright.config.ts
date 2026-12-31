@@ -17,10 +17,19 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'] },
     },
   ],
-  webServer: {
-    command: 'ng serve --port 4200',
-    url: 'http://localhost:4200',
-    reuseExistingServer: !process.env.CI,
-    timeout: 120000,
-  },
+  // Both servers share Angular's Vite cache, so prebundling can mix their chunks.
+  webServer: [
+    {
+      command: 'ng serve --port 4200 --prebundle=false',
+      url: 'http://localhost:4200',
+      reuseExistingServer: !process.env.CI,
+      timeout: 120000,
+    },
+    {
+      command: 'ng serve --configuration optimus --port 4201 --prebundle=false',
+      url: 'http://localhost:4201',
+      reuseExistingServer: !process.env.CI,
+      timeout: 120000,
+    },
+  ],
 });

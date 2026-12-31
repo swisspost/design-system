@@ -125,9 +125,19 @@
       "matchUpdateTypes": ["digest", "patch", "minor", "major"]
     },
     {
-      "groupName": "PrimeNG",
-      "matchPackageNames": ["primeng", "@primeuix/themes"],
+      "groupName": "Optimus UI",
+      "matchPackageNames": ["@openng/optimus-ui", "@openng/optimus-ui-themes"],
       "matchUpdateTypes": ["digest", "patch", "minor", "major"]
+    },
+    {
+      "description": "The deprecated PrimeNG theme supports only the MIT-licensed PrimeNG v21.",
+      "matchPackageNames": ["primeng"],
+      "allowedVersions": "<22"
+    },
+    {
+      "description": "Keep the deprecated PrimeNG theme on the MIT-licensed theme release.",
+      "matchPackageNames": ["@primeuix/themes"],
+      "allowedVersions": "<3"
     },
     {
       "groupName": "Cypress",
